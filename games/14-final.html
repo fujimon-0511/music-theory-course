@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14回 8小節メーカー｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* 8小節メーカー専用スタイル（common.css の変数を使用し、ダークモード・360px幅対応） */
+    .mk-diff-note {
+      margin: 10px auto 0;
+      max-width: 480px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .mk-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .mk-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mk-stepper {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .mk-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 6px 2px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .mk-step-btn__num {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .mk-step-btn__label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .mk-step-btn.is-active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mk-step-btn.is-done:not(.is-active) {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .mk-step-head {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      line-height: 1.35;
+    }
+
+    .mk-step-lead {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .mk-field {
+      margin-bottom: 14px;
+    }
+
+    .mk-label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .mk-label__sub {
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .mk-input,
+    .mk-select,
+    .mk-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .mk-input:focus-visible,
+    .mk-select:focus-visible,
+    .mk-textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .mk-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mk-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mk-chip {
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mk-chip.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mk-chip.is-ct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .mk-chip.is-spice {
+      border-color: var(--accent);
+    }
+
+    .mk-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mk-range {
+      flex: 1 1 auto;
+      min-width: 0;
+      accent-color: var(--primary);
+    }
+
+    .mk-bpm-val {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 72px;
+      text-align: right;
+      color: var(--primary);
+    }
+
+    .mk-info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .mk-prog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mk-prog-card {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .mk-prog-card:hover {
+      border-color: var(--primary);
+    }
+
+    .mk-prog-card.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mk-prog-card__title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .mk-prog-card__deg {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .mk-prog-card__chords {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      overflow-wrap: anywhere;
+    }
+
+    .mk-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--warn);
+    }
+
+    .mk-bar-tabs {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .mk-bar-tab {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 2px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .mk-bar-tab__chord {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .mk-bar-tab.is-chorus {
+      background: var(--try-bg);
+    }
+
+    .mk-bar-tab.is-selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mk-bar-tab.is-selected .mk-bar-tab__chord {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .mk-bar-tab.is-playing {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .mk-beats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mk-beat-slot {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mk-beat-slot.is-strong {
+      background: var(--surface-2);
+    }
+
+    .mk-beat-slot.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .mk-beat-slot__pos {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mk-beat-slot__note {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .mk-beat-slot__tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .mk-beat-slot__tag.is-ct {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .mk-beat-slot__tag.is-sc {
+      background: var(--try-bg);
+      color: var(--try);
+    }
+
+    .mk-beat-slot__tag.is-out {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .mk-kbd-wrap .mt-kbd {
+      height: 132px;
+    }
+
+    .mk-lyric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mk-lyric-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: var(--surface-2);
+    }
+
+    .mk-lyric-row.is-chorus {
+      background: var(--try-bg);
+    }
+
+    .mk-lyric-row__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 8px;
+      margin-bottom: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .mk-mora-badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .mk-mora-badge.is-ok {
+      color: var(--success);
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .mk-mora-badge.is-bad {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .mk-lyric-meta {
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .mk-toggle-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .mk-toggle-card input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .mk-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .mk-preview-bar {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      padding: 7px 6px;
+      text-align: center;
+      min-width: 0;
+      transition: border-color 0.1s ease, background 0.1s ease;
+    }
+
+    .mk-preview-bar.is-chorus {
+      background: var(--try-bg);
+    }
+
+    .mk-preview-bar.is-playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mk-preview-bar__num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mk-preview-bar__chord {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .mk-preview-bar__lyric {
+      font-size: 0.72rem;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .mk-checklist {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mk-check-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.86rem;
+    }
+
+    .mk-check-item.is-ok {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .mk-check-item.is-miss {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    .mk-check-item__body {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    .mk-check-item__title {
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .mk-check-item__detail {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .mk-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mk-contour {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 3px;
+      align-items: end;
+      height: 54px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .mk-contour__col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .mk-contour__bar {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      background: var(--primary);
+      min-height: 4px;
+    }
+
+    .mk-contour__bar.is-chorus {
+      background: var(--try);
+    }
+
+    .mk-contour__bar.is-peak {
+      background: var(--accent);
+    }
+
+    .mk-export-box {
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .mk-result-extra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mk-summary-checks {
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .mk-stepper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .mk-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .mk-bar-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .mk-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mk-prog-grid {
+        grid-template-columns: 1fr;
+      }
+      .mk-kbd-wrap .mt-kbd {
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../assets/mt-core.js"></script>
+  <script id="mt-game-logic">
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-14.test.mjs からも検証） */
+    function createGame14Logic(MT) {
+      'use strict';
+
+      var T = MT.theory;
+      var LESSON_NN = '14';
+      var TOTAL_BARS = 8;
+      var BEATS_PER_BAR = 4;
+      var MAX_SCORE = 10;
+      var KEY_FROM = 60; // C4
+      var KEY_TO = 76;   // E5（360px幅でも白鍵10本でタップしやすい音域）
+
+      var DIFFICULTIES = [
+        {
+          id: 'easy',
+          label: 'やさしい',
+          keys: ['C'],
+          allowSpice: false,
+          desc: 'キー C 固定で、白鍵中心の安心スタート。空欄を埋めるだけで1曲完成！'
+        },
+        {
+          id: 'normal',
+          label: 'ふつう',
+          keys: ['C', 'G', 'F', 'D'],
+          allowSpice: false,
+          desc: '4つの主要キーと定番進行から自由に選んで、10項目の達成を目指そう。'
+        },
+        {
+          id: 'hard',
+          label: 'むずかしい',
+          keys: ['C', 'G', 'F', 'D', 'Bb', 'Eb'],
+          allowSpice: true,
+          desc: '6つのキーと、借用和音（IVm・♭VII）や副属七（III7）入り進行も解禁！'
+        }
+      ];
+
+      var GENRES = [
+        {
+          id: 'pop',
+          name: '王道J-POP',
+          bpmRange: [105, 140],
+          defaultBpm: 120,
+          arrange: { drum: '8beat', bass: '8th', chordInst: 'piano', leadInst: 'lead', verseSubtract: true }
+        },
+        {
+          id: 'vocaloid',
+          name: 'ボカロ',
+          bpmRange: [130, 180],
+          defaultBpm: 156,
+          arrange: { drum: '8beat', bass: '8th', chordInst: 'piano', leadInst: 'lead', verseSubtract: true }
+        },
+        {
+          id: 'citypop',
+          name: 'シティポップ',
+          bpmRange: [100, 125],
+          defaultBpm: 112,
+          arrange: { drum: '16beat', bass: 'bounce', chordInst: 'epiano', leadInst: 'epiano', verseSubtract: true }
+        },
+        {
+          id: 'lofi',
+          name: 'Lo-fi',
+          bpmRange: [70, 90],
+          defaultBpm: 80,
+          arrange: { drum: 'swing', bass: 'long', chordInst: 'epiano', leadInst: 'pluck', verseSubtract: true }
+        },
+        {
+          id: 'edm',
+          name: 'EDM',
+          bpmRange: [120, 140],
+          defaultBpm: 128,
+          arrange: { drum: 'four', bass: '8th', chordInst: 'synth', leadInst: 'lead', verseSubtract: true }
+        },
+        {
+          id: 'rock',
+          name: 'ロック',
+          bpmRange: [110, 160],
+          defaultBpm: 140,
+          arrange: { drum: '8beat', bass: '8th', chordInst: 'synth', leadInst: 'lead', verseSubtract: true }
+        },
+        {
+          id: 'ballad',
+          name: 'バラード',
+          bpmRange: [60, 85],
+          defaultBpm: 72,
+          arrange: { drum: 'minimal', bass: 'long', chordInst: 'pad', leadInst: 'piano', verseSubtract: true }
+        }
+      ];
+
+      var PROG_PRESETS = [
+        { id: '1625',     name: 'イチロクニーゴー', degrees: ['I', 'VIm', 'IIm', 'V'],         minDiff: 'easy',   spice: false, feel: '明るく親しみやすい' },
+        { id: '1564',     name: '定番4コード',      degrees: ['I', 'V', 'VIm', 'IV'],         minDiff: 'easy',   spice: false, feel: '王道ポップス感' },
+        { id: '1451',     name: 'ストレート',       degrees: ['I', 'IV', 'V', 'I'],           minDiff: 'easy',   spice: false, feel: 'まっすぐ安心' },
+        { id: 'oudou',    name: '王道進行',         degrees: ['IVM7', 'V7', 'IIIm7', 'VIm'],  minDiff: 'easy',   spice: false, feel: '切なく華やか' },
+        { id: 'komuro',   name: '小室進行',         degrees: ['VIm', 'IV', 'V', 'I'],         minDiff: 'easy',   spice: false, feel: '切なく前向き' },
+        { id: 'canon_a',  name: 'カノン前半',       degrees: ['I', 'V', 'VIm', 'IIIm'],       minDiff: 'normal', spice: false, feel: '滑らかな導入' },
+        { id: 'canon_b',  name: 'カノン後半',       degrees: ['IV', 'I', 'IV', 'V'],          minDiff: 'normal', spice: false, feel: '広がりから期待' },
+        { id: 'marusa_4', name: '丸サ風（副属七）', degrees: ['IVM7', 'III7', 'VIm7', 'Vm7'], minDiff: 'hard',   spice: true,  feel: '都会的・おしゃれ' },
+        { id: 'sdm',      name: '借用 IVm 入り',    degrees: ['IVM7', 'V7', 'IVm', 'I'],      minDiff: 'hard',   spice: true,  feel: '胸キュンな切なさ' },
+        { id: 'rock_b7',  name: '借用 ♭VII 入り',   degrees: ['I', '♭VII', 'IV', 'I'],        minDiff: 'hard',   spice: true,  feel: '力強い抜け感' }
+      ];
+
+      var DRUM_OPTIONS = [
+        { id: '8beat',   label: '8ビート' },
+        { id: '16beat',  label: '16ビート' },
+        { id: 'four',    label: '四つ打ち' },
+        { id: 'swing',   label: 'スウィング' },
+        { id: 'minimal', label: '控えめ' },
+        { id: 'none',    label: 'なし' }
+      ];
+
+      var BASS_OPTIONS = [
+        { id: 'long',   label: 'のばし（白玉）' },
+        { id: '8th',    label: '8分きざみ' },
+        { id: 'bounce', label: 'オクターブ跳ね' }
+      ];
+
+      var CHORD_INST_OPTIONS = [
+        { id: 'piano',  label: 'ピアノ' },
+        { id: 'epiano', label: 'エレピ' },
+        { id: 'pad',    label: 'パッド' },
+        { id: 'synth',  label: 'シンセ' },
+        { id: 'pluck',  label: 'プラック' }
+      ];
+
+      var LEAD_INST_OPTIONS = [
+        { id: 'lead',   label: 'リード' },
+        { id: 'piano',  label: 'ピアノ' },
+        { id: 'epiano', label: 'エレピ' },
+        { id: 'pluck',  label: 'プラック' }
+      ];
+
+      /* すべて自作の短文（ひらがな・5モーラ） */
+      var LYRIC_PRESETS = [
+        {
+          id: 'morning',
+          name: '朝焼けのホーム',
+          lines: ['あさのかぜ', 'まだねむい', 'かばんもつ', 'えきにつく', 'はしりだせ', 'あおいそら', 'むねのおと', 'ひびけほら']
+        },
+        {
+          id: 'night',
+          name: '夜のベランダ',
+          lines: ['よるのまど', 'ほしがみる', 'しずかだね', 'おとをきく', 'かぜをこえ', 'よるのかぜ', 'あしたまで', 'ひろげはね']
+        },
+        {
+          id: 'dream',
+          name: '小さなステップ',
+          lines: ['ちいさなて', 'まえにだす', 'ゆめがある', 'いっぽずつ', 'こえになれ', 'とぶみらい', 'わらおうよ', 'このひかり']
+        }
+      ];
+
+      var VOWEL_MAP = {
+        a: 'あかさたなはまやらわがざだばぱゃぁゎ',
+        i: 'いきしちにひみりぎじぢびぴぃ',
+        u: 'うくすつぬふむゆるぐずづぶぷゅぅゔ',
+        e: 'えけせてねへめれげぜでべぺぇ',
+        o: 'おこそとのほもよろをごぞどぼぽょぉ'
+      };
+      var CHAR_TO_VOWEL = {};
+      (function () {
+        var keys = Object.keys(VOWEL_MAP);
+        for (var i = 0; i < keys.length; i++) {
+          var v = keys[i];
+          var chars = VOWEL_MAP[v];
+          for (var j = 0; j < chars.length; j++) {
+            CHAR_TO_VOWEL[chars.charAt(j)] = v;
+          }
+        }
+      })();
+
+      function toHiragana(str) {
+        return String(str || '').replace(/[\u30A1-\u30F6]/g, function (ch) {
+          return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+        });
+      }
+
+      function vowelOfMora(mora, prevVowel) {
+        if (!mora) return null;
+        var h = toHiragana(mora);
+        if (h === 'ー') return prevVowel || null;
+        if (h === 'っ' || h === 'ん') return null;
+        var last = h.charAt(h.length - 1);
+        return CHAR_TO_VOWEL[last] || null;
+      }
+
+      function getMoraVowels(text) {
+        var moras = T.splitMora(text || '');
+        var out = [];
+        var prev = null;
+        for (var i = 0; i < moras.length; i++) {
+          var v = vowelOfMora(moras[i], prev);
+          if (v) {
+            out.push(v);
+            prev = v;
+          }
+        }
+        return out;
+      }
+
+      function getDifficultyConfig(diffId) {
+        for (var i = 0; i < DIFFICULTIES.length; i++) {
+          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
+        }
+        return DIFFICULTIES[0];
+      }
+
+      function getGenre(genreId) {
+        for (var i = 0; i < GENRES.length; i++) {
+          if (GENRES[i].id === genreId) return GENRES[i];
+        }
+        return GENRES[0];
+      }
+
+      function getProgPreset(progId) {
+        for (var i = 0; i < PROG_PRESETS.length; i++) {
+          if (PROG_PRESETS[i].id === progId) return PROG_PRESETS[i];
+        }
+        return PROG_PRESETS[0];
+      }
+
+      function getAvailableProgs(diffId) {
+        var rank = diffId === 'hard' ? 2 : (diffId === 'normal' ? 1 : 0);
+        return PROG_PRESETS.filter(function (p) {
+          var pRank = p.minDiff === 'hard' ? 2 : (p.minDiff === 'normal' ? 1 : 0);
+          return pRank <= rank;
+        });
+      }
+
+      function calcDurationSec(bpm, bars) {
+        var b = Math.max(40, Math.min(220, Number(bpm) || 120));
+        var n = Math.max(1, Number(bars) || TOTAL_BARS);
+        return (n * 240) / b;
+      }
+
+      function getKeyScalePcs(keyRoot) {
+        var notes = T.scaleNotes(keyRoot, 'major', 4);
+        var pcs = {};
+        for (var i = 0; i < notes.length; i++) pcs[T.pc(notes[i])] = true;
+        return pcs;
+      }
+
+      function getKeyScaleMidis(keyRoot, fromMidi, toMidi) {
+        var lo = fromMidi === undefined ? KEY_FROM : fromMidi;
+        var hi = toMidi === undefined ? KEY_TO : toMidi;
+        var pcs = getKeyScalePcs(keyRoot);
+        var out = [];
+        for (var m = lo; m <= hi; m++) {
+          if (pcs[T.pc(m)]) out.push(m);
+        }
+        return out;
+      }
+
+      function getSongChords(song) {
+        var vp = getProgPreset(song.verseProgId);
+        var cp = getProgPreset(song.chorusProgId);
+        var degrees = vp.degrees.concat(cp.degrees);
+        var scalePcs = getKeyScalePcs(song.key);
+        var out = [];
+        for (var i = 0; i < degrees.length; i++) {
+          var deg = degrees[i];
+          var cname = T.degreeToChord(song.key, deg) || song.key;
+          var notes = T.chordNotes(cname, { octave: 4 });
+          var pcs = [];
+          var pcMap = {};
+          var allInKey = true;
+          for (var j = 0; j < notes.length; j++) {
+            var p = T.pc(notes[j]);
+            if (!pcMap[p]) {
+              pcMap[p] = true;
+              pcs.push(p);
+            }
+            if (!scalePcs[p]) allInKey = false;
+          }
+          out.push({
+            bar: i,
+            section: i < 4 ? 'verse' : 'chorus',
+            degree: deg,
+            chordName: cname,
+            prettyName: T.pretty(cname),
+            notes: notes,
+            pcs: pcs,
+            pcMap: pcMap,
+            inKey: allInKey
+          });
+        }
+        return out;
+      }
+
+      function suggestChordTones(keyRoot, chordInfo, lo, hi) {
+        var minM = lo === undefined ? KEY_FROM : lo;
+        var maxM = hi === undefined ? KEY_TO : hi;
+        var scalePcs = getKeyScalePcs(keyRoot);
+        var out = [];
+        for (var m = minM; m <= maxM; m++) {
+          var p = T.pc(m);
+          if (chordInfo && chordInfo.pcMap[p]) {
+            out.push({
+              midi: m,
+              name: T.pretty(T.midiToName(m, { flat: keyRoot.indexOf('b') !== -1 || keyRoot === 'F', octave: true })),
+              inKey: !!scalePcs[p]
+            });
+          }
+        }
+        return out;
+      }
+
+      function pickClosestMidi(target, candidates) {
+        if (!candidates.length) return KEY_FROM;
+        var best = candidates[0];
+        var bestDist = Math.abs(best - target);
+        for (var i = 1; i < candidates.length; i++) {
+          var d = Math.abs(candidates[i] - target);
+          if (d < bestDist) {
+            best = candidates[i];
+            bestDist = d;
+          }
+        }
+        return best;
+      }
+
+      function autoGenerateMelody(song, opts) {
+        opts = opts || {};
+        var chords = getSongChords(song);
+        var scalePcs = getKeyScalePcs(song.key);
+        var allScale = getKeyScaleMidis(song.key, KEY_FROM, KEY_TO);
+        var melody = [];
+
+        var verseTarget1 = opts.flatPeak ? 67 : 64; // E4
+        var verseTarget3 = opts.flatPeak ? 69 : 67; // G4
+        var chorusTarget1 = opts.flatPeak ? 67 : 69; // A4
+        var chorusTarget3 = opts.flatPeak ? 69 : 71; // B4
+        var peakTarget = opts.flatPeak ? 69 : 74;    // D5 / E5
+
+        for (var i = 0; i < TOTAL_BARS; i++) {
+          var ch = chords[i];
+          var isChorus = i >= 4;
+          var hiCap = isChorus ? KEY_TO : (opts.flatPeak ? 71 : 69);
+          var loCap = isChorus ? (opts.flatPeak ? KEY_FROM : 64) : KEY_FROM;
+
+          var inKeyCts = [];
+          for (var m = loCap; m <= hiCap; m++) {
+            var p = T.pc(m);
+            if (ch.pcMap[p] && scalePcs[p]) inKeyCts.push(m);
+          }
+          if (!inKeyCts.length) {
+            for (var m2 = KEY_FROM; m2 <= hiCap; m2++) {
+              if (scalePcs[T.pc(m2)]) inKeyCts.push(m2);
+            }
+          }
+
+          var barScale = allScale.filter(function (n) { return n >= loCap && n <= hiCap; });
+          if (!barScale.length) barScale = allScale;
+
+          var b1 = pickClosestMidi(isChorus ? chorusTarget1 : verseTarget1, inKeyCts);
+          var b3Target = isChorus ? (i === 4 || i === 5 ? peakTarget : chorusTarget3) : verseTarget3;
+          var b3;
+          if (isChorus && i === 4 && !opts.flatPeak) {
+            // サビ頭の3拍目に最高音（歌いやすく確実に前半より高い音）
+            var highCts = inKeyCts.filter(function (n) { return n >= 72; });
+            b3 = highCts.length ? highCts[0] : inKeyCts[inKeyCts.length - 1];
+          } else {
+            b3 = pickClosestMidi(b3Target, inKeyCts);
+          }
+
+          // 2拍目は1拍目と3拍目の間をなめらかにつなぐ経過音
+          var mid = Math.round((b1 + b3) / 2);
+          var b2 = pickClosestMidi(mid, barScale);
+          if (b2 === b1 && b2 === b3 && barScale.length > 1) {
+            var idx = barScale.indexOf(b1);
+            b2 = barScale[idx + 1 < barScale.length ? idx + 1 : Math.max(0, idx - 1)];
+          }
+
+          // 8小節目は主音に近いコードトーンで落ち着く
+          if (i === TOTAL_BARS - 1) {
+            b3 = pickClosestMidi(67, inKeyCts);
+          }
+
+          melody.push([b1, b2, b3, null]);
+        }
+
+        if (!opts.flatPeak) {
+          var vPeak = getRangePeak(melody, 0, 4);
+          var cPeak = getRangePeak(melody, 4, 8);
+          if (cPeak <= vPeak) {
+            var ch4 = chords[4];
+            var highPool = [];
+            for (var hm = vPeak + 1; hm <= KEY_TO; hm++) {
+              if (scalePcs[T.pc(hm)] && ch4.pcMap[T.pc(hm)]) highPool.push(hm);
+            }
+            if (!highPool.length) {
+              for (var hs = vPeak + 1; hs <= KEY_TO; hs++) {
+                if (scalePcs[T.pc(hs)]) highPool.push(hs);
+              }
+            }
+            if (highPool.length) melody[4][2] = highPool[0];
+          }
+        }
+
+        return melody;
+      }
+
+      function cloneMelody(melody) {
+        return melody.map(function (bar) { return bar.slice(); });
+      }
+
+      function getRangePeak(melody, fromBar, toBar) {
+        var max = -1;
+        for (var i = fromBar; i < toBar; i++) {
+          var bar = melody[i] || [];
+          for (var j = 0; j < bar.length; j++) {
+            var n = bar[j];
+            if (typeof n === 'number' && n > max) max = n;
+          }
+        }
+        return max;
+      }
+
+      function createDefaultSong(diffId) {
+        var diff = getDifficultyConfig(diffId);
+        var genre = getGenre('pop');
+        var song = {
+          difficulty: diff.id,
+          title: '',
+          key: 'C',
+          genreId: genre.id,
+          bpm: genre.defaultBpm,
+          verseProgId: '1625',
+          chorusProgId: 'oudou',
+          melody: [],
+          lyrics: LYRIC_PRESETS[0].lines.slice(0, 6).concat(['', '']),
+          arrange: {
+            drum: genre.arrange.drum,
+            bass: genre.arrange.bass,
+            chordInst: genre.arrange.chordInst,
+            leadInst: genre.arrange.leadInst,
+            verseSubtract: false
+          }
+        };
+        // 最初はサビの最高音を低くしてあり、ユーザーが1ステップずつ仕上げていく
+        song.melody = autoGenerateMelody(song, { flatPeak: true });
+        return song;
+      }
+
+      function boostChorusPeak(song) {
+        var nextMelody = cloneMelody(song.melody);
+        var chords = getSongChords(song);
+        var scalePcs = getKeyScalePcs(song.key);
+        var vPeak = getRangePeak(nextMelody, 0, 4);
+        var targetBar = 4; // 5小節目（サビ頭）
+        var targetMin = Math.max(72, vPeak + 2);
+        var ctCandidates = [];
+        var scCandidates = [];
+        for (var m = targetMin; m <= KEY_TO; m++) {
+          var p = T.pc(m);
+          if (!scalePcs[p]) continue;
+          scCandidates.push(m);
+          if (chords[targetBar].pcMap[p]) ctCandidates.push(m);
+        }
+        var pool = ctCandidates.length ? ctCandidates : scCandidates;
+        if (!pool.length) {
+          for (var m2 = KEY_FROM; m2 <= KEY_TO; m2++) {
+            if (scalePcs[T.pc(m2)]) pool.push(m2);
+          }
+          if (pool.length) {
+            nextMelody[targetBar][2] = pool[pool.length - 1];
+            return nextMelody;
+          }
+        }
+        if (pool.length) {
+          nextMelody[targetBar][2] = pool[0];
+        }
+        return nextMelody;
+      }
+
+      function analyzeLyrics(lyrics) {
+        var perBar = [];
+        var allFilled = true;
+        var allFit = true;
+        for (var i = 0; i < TOTAL_BARS; i++) {
+          var line = (lyrics && lyrics[i]) || '';
+          var moras = T.splitMora(line);
+          var count = moras.length;
+          var vowels = getMoraVowels(line);
+          var ok = count >= 1 && count <= 8;
+          if (count < 1) allFilled = false;
+          if (!ok) allFit = false;
+          perBar.push({
+            bar: i,
+            text: line,
+            moras: moras,
+            count: count,
+            vowels: vowels,
+            ok: ok
+          });
+        }
+
+        // サビ（5〜8小節）の韻（末尾2モーラの母音一致ペア）
+        var rhymePair = null;
+        for (var a = 4; a < TOTAL_BARS; a++) {
+          var va = perBar[a].vowels;
+          if (va.length < 2) continue;
+          var tailA = va.slice(-2).join('-');
+          for (var b = a + 1; b < TOTAL_BARS; b++) {
+            var vb = perBar[b].vowels;
+            if (vb.length < 2) continue;
+            var tailB = vb.slice(-2).join('-');
+            if (tailA === tailB) {
+              rhymePair = { bars: [a + 1, b + 1], vowels: tailA };
+              break;
+            }
+          }
+          if (rhymePair) break;
+        }
+
+        return {
+          perBar: perBar,
+          allFilled: allFilled,
+          allFit: allFit,
+          rhymePair: rhymePair
+        };
+      }
+
+      function findPeakInfo(melody) {
+        var peakMidi = -1;
+        var peakBar = -1;
+        var peakBeat = -1;
+        for (var i = 0; i < TOTAL_BARS; i++) {
+          var bar = melody[i] || [];
+          for (var j = 0; j < BEATS_PER_BAR; j++) {
+            var n = bar[j];
+            if (typeof n === 'number' && n > peakMidi) {
+              peakMidi = n;
+              peakBar = i;
+              peakBeat = j;
+            }
+          }
+        }
+        return { midi: peakMidi, bar: peakBar, beat: peakBeat };
+      }
+
+      function contourSignature(barNotes) {
+        var active = [];
+        for (var i = 0; i < barNotes.length; i++) {
+          if (typeof barNotes[i] === 'number') active.push(barNotes[i]);
+        }
+        if (active.length < 2) return null;
+        var dirs = [];
+        for (var j = 1; j < active.length; j++) {
+          var d = active[j] - active[j - 1];
+          dirs.push(d > 0 ? 'U' : (d < 0 ? 'D' : 'S'));
+        }
+        return dirs.join('');
+      }
+
+      function hasMotifRepetition(melody) {
+        var counts = {};
+        var uniquePitchBars = {};
+        var nonEmptyBars = 0;
+        for (var i = 0; i < TOTAL_BARS; i++) {
+          var bar = melody[i] || [];
+          var active = bar.filter(function (n) { return typeof n === 'number'; });
+          if (active.length > 0) {
+            nonEmptyBars++;
+            uniquePitchBars[active.join(',')] = true;
+          }
+          var sig = contourSignature(bar);
+          if (sig) {
+            counts[sig] = (counts[sig] || 0) + 1;
+          }
+        }
+        if (nonEmptyBars < 4) return false;
+        var hasRepeat = false;
+        var keys = Object.keys(counts);
+        for (var k = 0; k < keys.length; k++) {
+          if (counts[keys[k]] >= 2) { hasRepeat = true; break; }
+        }
+        var hasVariation = Object.keys(uniquePitchBars).length >= 2;
+        return hasRepeat && hasVariation;
+      }
+
+      /* 10項目セルフチェック（純粋関数・score/max がそのまま得点） */
+      function evaluateSong(song) {
+        var genre = getGenre(song.genreId);
+        var chords = getSongChords(song);
+        var scalePcs = getKeyScalePcs(song.key);
+        var melody = song.melody || [];
+        var lyricInfo = analyzeLyrics(song.lyrics || []);
+        var arr = song.arrange || {};
+        var checks = [];
+
+        // 1. 企画がそろっている（タイトル・BPM目安内）
+        var titleOk = typeof song.title === 'string' && song.title.trim().length >= 1;
+        var bpmNum = Number(song.bpm) || 0;
+        var bpmOk = bpmNum >= genre.bpmRange[0] && bpmNum <= genre.bpmRange[1];
+        checks.push({
+          id: 'concept',
+          step: 0,
+          ok: titleOk && bpmOk,
+          title: '企画がそろっている（タイトル・BPM）',
+          detail: titleOk
+            ? ('タイトル「' + song.title.trim() + '」／' + genre.name + '・BPM ' + bpmNum + (bpmOk ? '（目安内）' : '（目安 ' + genre.bpmRange[0] + '〜' + genre.bpmRange[1] + '）'))
+            : '曲タイトルがまだ空欄です（BPM ' + bpmNum + '）',
+          fixTip: 'ステップ1「企画」でタイトルを入れ、BPM を ' + genre.bpmRange[0] + '〜' + genre.bpmRange[1] + ' の目安に合わせよう。'
+        });
+
+        // 2. 8小節のコード進行が完成＆前半・後半で展開がある
+        var hasAll8 = chords.length === TOTAL_BARS;
+        var progContrast = song.verseProgId !== song.chorusProgId;
+        checks.push({
+          id: 'chords',
+          step: 1,
+          ok: hasAll8 && progContrast,
+          title: '前半と後半でコード進行に変化がある',
+          detail: progContrast
+            ? ('前半：' + getProgPreset(song.verseProgId).name + ' → 後半：' + getProgPreset(song.chorusProgId).name)
+            : '前半と後半が同じ進行です',
+          fixTip: 'ステップ2「コード」で、前半と後半に別の進行を選んでみよう。'
+        });
+
+        // 3. メロディの音がすべてキー内に収まる
+        var totalNotes = 0;
+        var outNotes = [];
+        for (var i = 0; i < TOTAL_BARS; i++) {
+          var bar = melody[i] || [];
+          for (var j = 0; j < BEATS_PER_BAR; j++) {
+            var n = bar[j];
+            if (typeof n !== 'number') continue;
+            totalNotes++;
+            if (!scalePcs[T.pc(n)]) {
+              outNotes.push((i + 1) + '小節' + (j + 1) + '拍');
+            }
+          }
+        }
+        var inKeyOk = totalNotes >= 8 && outNotes.length === 0;
+        checks.push({
+          id: 'in-key',
+          step: 2,
+          ok: inKeyOk,
+          title: 'メロディの音がすべてキー内に収まる',
+          detail: totalNotes < 8
+            ? '音がまだ少なすぎます（' + totalNotes + '音）'
+            : (outNotes.length === 0 ? '全 ' + totalNotes + ' 音がキー ' + T.pretty(song.key) + ' のスケール内！' : 'キー外の音：' + outNotes.slice(0, 4).join('・')),
+          fixTip: 'ステップ3「メロディ」で、赤く表示された音（キー外）を緑／青のキー内の音に直そう。'
+        });
+
+        // 4. 強拍（1・3拍目）にコードトーン
+        var strongTotal = 0;
+        var strongCt = 0;
+        for (var sb = 0; sb < TOTAL_BARS; sb++) {
+          var sBar = melody[sb] || [];
+          var ch = chords[sb];
+          var strongIdx = [0, 2];
+          for (var si = 0; si < strongIdx.length; si++) {
+            var sn = sBar[strongIdx[si]];
+            if (typeof sn === 'number') {
+              strongTotal++;
+              if (ch && ch.pcMap[T.pc(sn)]) strongCt++;
+            }
+          }
+        }
+        var ctRatio = strongTotal > 0 ? strongCt / strongTotal : 0;
+        var strongOk = strongTotal >= 8 && ctRatio >= 0.7;
+        checks.push({
+          id: 'chord-tone',
+          step: 2,
+          ok: strongOk,
+          title: '強拍（1・3拍目）にコードトーンが多い',
+          detail: '強拍 ' + strongCt + ' / ' + strongTotal + ' 音がコードトーン（' + Math.round(ctRatio * 100) + '%、目標70%以上）',
+          fixTip: 'ステップ3「メロディ」で、1拍目と3拍目を「コードトーン提案」の緑ボタンから選ぼう。'
+        });
+
+        // 5. モチーフの反復と変化
+        var motifOk = hasMotifRepetition(melody);
+        checks.push({
+          id: 'motif',
+          step: 2,
+          ok: motifOk,
+          title: 'モチーフの反復と変化がある',
+          detail: motifOk
+            ? '似た上がり下がりの形をくり返しつつ変化しています'
+            : '同じ形（輪郭）のくり返しか、変化が足りません',
+          fixTip: 'ステップ3「メロディ」の「今の小節を次へコピー」や「おまかせ生成」を活用しよう。'
+        });
+
+        // 6. サビ（後半）が最高音
+        var vPeak = getRangePeak(melody, 0, 4);
+        var cPeak = getRangePeak(melody, 4, 8);
+        var peakOk = vPeak >= 0 && cPeak > vPeak;
+        var vPeakName = vPeak >= 0 ? T.pretty(T.midiToName(vPeak)) : '-';
+        var cPeakName = cPeak >= 0 ? T.pretty(T.midiToName(cPeak)) : '-';
+        checks.push({
+          id: 'peak',
+          step: 2,
+          ok: peakOk,
+          title: 'サビ（後半）が最高音になっている',
+          detail: '前半の最高音：' + vPeakName + ' ／ 後半の最高音：' + cPeakName,
+          fixTip: 'ステップ3「メロディ」で「サビを最高音にする」を押すか、5〜8小節に高い音を置こう。'
+        });
+
+        // 7. 息継ぎの休符がある
+        var restCount = 0;
+        for (var rb = 0; rb < TOTAL_BARS; rb++) {
+          var rBar = melody[rb] || [];
+          for (var rj = 0; rj < BEATS_PER_BAR; rj++) {
+            if (typeof rBar[rj] !== 'number') restCount++;
+          }
+        }
+        var restOk = restCount >= 2 && totalNotes >= 12;
+        checks.push({
+          id: 'rest',
+          step: 2,
+          ok: restOk,
+          title: '息継ぎの休符が入っている',
+          detail: '休符 ' + restCount + ' 拍（目標2拍以上）／ 鳴る音 ' + totalNotes + ' 拍（目標12拍以上）',
+          fixTip: 'ステップ3「メロディ」で、4拍目などを「休符」にして呼吸の間を作ろう。'
+        });
+
+        // 8. 歌詞のモーラ数が拍（8分音符8マス）に収まっている
+        var missingBars = [];
+        var overBars = [];
+        for (var li = 0; li < lyricInfo.perBar.length; li++) {
+          var lp = lyricInfo.perBar[li];
+          if (lp.count < 1) missingBars.push(li + 1);
+          else if (lp.count > 8) overBars.push((li + 1) + '小節(' + lp.count + ')');
+        }
+        var lyricFitOk = lyricInfo.allFilled && lyricInfo.allFit;
+        checks.push({
+          id: 'mora',
+          step: 3,
+          ok: lyricFitOk,
+          title: '全8小節の歌詞が8マス以内に収まる',
+          detail: lyricFitOk
+            ? '全8小節に 1〜8 モーラの歌詞が入っています'
+            : (missingBars.length ? '未入力：' + missingBars.join('・') + '小節 ' : '') + (overBars.length ? '長すぎ：' + overBars.join('・') : ''),
+          fixTip: 'ステップ4「歌詞」で、空欄の小節をひらがなで入れるかプリセット歌詞を選ぼう。'
+        });
+
+        // 9. サビの韻 or 最高音の開いた母音（あ・お・え）
+        var peakInfo = findPeakInfo(melody);
+        var chorusLastLine = lyricInfo.perBar[7] ? lyricInfo.perBar[7].vowels : [];
+        var peakBarLine = (peakInfo.bar >= 4 && lyricInfo.perBar[peakInfo.bar]) ? lyricInfo.perBar[peakInfo.bar].vowels : [];
+        var peakEndVowel = peakBarLine.length ? peakBarLine[peakBarLine.length - 1] : (chorusLastLine.length ? chorusLastLine[chorusLastLine.length - 1] : null);
+        var openVowelOk = peakEndVowel === 'a' || peakEndVowel === 'o' || peakEndVowel === 'e';
+        var rhymeOk = !!lyricInfo.rhymePair;
+        checks.push({
+          id: 'rhyme',
+          step: 3,
+          ok: rhymeOk || openVowelOk,
+          title: 'サビに韻または開いた母音がある',
+          detail: rhymeOk
+            ? ('韻あり：' + lyricInfo.rhymePair.bars[0] + '・' + lyricInfo.rhymePair.bars[1] + '小節（' + lyricInfo.rhymePair.vowels + '）')
+            : (openVowelOk ? ('最高音付近の語尾が伸ばしやすい母音「' + peakEndVowel + '」です') : '韻や開いた母音（あ・お・え）が見つかりませんでした'),
+          fixTip: 'ステップ4「歌詞」で、6・8小節目の語尾の母音をそろえるか、「あ・お・え」で終わる言葉にしよう。'
+        });
+
+        // 10. アレンジのメリハリ（前半引き算＋ドラム有効）
+        var hasDrum = !!arr.drum && arr.drum !== 'none';
+        var arrOk = hasDrum && !!arr.verseSubtract;
+        checks.push({
+          id: 'arrange',
+          step: 4,
+          ok: arrOk,
+          title: 'アレンジに前半・後半のメリハリがある',
+          detail: arrOk
+            ? '前半は引き算、後半は全開で広がります'
+            : (!hasDrum ? 'ドラムが「なし」になっています' : '前半の引き算アレンジがOFFです'),
+          fixTip: 'ステップ5「アレンジ」でドラムを選び、「前半（Aメロ）を引き算する」をONにしよう。'
+        });
+
+        var score = 0;
+        for (var ci = 0; ci < checks.length; ci++) {
+          if (checks[ci].ok) score++;
+        }
+
+        return {
+          score: score,
+          max: MAX_SCORE,
+          checks: checks
+        };
+      }
+
+      function chooseBassMidi(chordInfo, prevBass) {
+        var parsed = T.parseChord(chordInfo.chordName);
+        if (!parsed) return 36;
+        var bassPc = parsed.bass !== null ? parsed.bassPc : parsed.rootPc;
+        var candidate = 36 + bassPc; // C2〜B2
+        if (candidate < 33) candidate += 12;
+        if (prevBass !== null) {
+          var options = [candidate - 12, candidate, candidate + 12];
+          var best = candidate;
+          var bestDist = Math.abs(candidate - prevBass);
+          for (var i = 0; i < options.length; i++) {
+            var m = options[i];
+            if (m >= 31 && m <= 50 && Math.abs(m - prevBass) < bestDist) {
+              best = m;
+              bestDist = Math.abs(m - prevBass);
+            }
+          }
+          candidate = best;
+        }
+        return candidate;
+      }
+
+      /* 再生イベント列を生成（純粋関数・MT.audio.playSequence 互換） */
+      function buildSequenceEvents(song, opts) {
+        opts = opts || {};
+        var fromBar = Math.max(0, Math.min(TOTAL_BARS - 1, opts.fromBar || 0));
+        var toBar = Math.max(fromBar + 1, Math.min(TOTAL_BARS, opts.toBar || TOTAL_BARS));
+        var chords = getSongChords(song);
+        var melody = song.melody || [];
+        var arr = song.arrange || {};
+        var drumStyle = arr.drum || '8beat';
+        var bassStyle = arr.bass || '8th';
+        var chordInst = arr.chordInst || 'piano';
+        var leadInst = arr.leadInst || 'lead';
+        var verseSub = !!arr.verseSubtract;
+
+        var events = [];
+        var prevBass = null;
+
+        for (var b = fromBar; b < toBar; b++) {
+          var relBeat = (b - fromBar) * BEATS_PER_BAR;
+          var isChorus = b >= 4;
+          var ch = chords[b];
+          var bass = chooseBassMidi(ch, prevBass);
+          prevBass = bass;
+          var upper = ch.notes.filter(function (n) { return n >= 48; });
+          if (!upper.length) upper = ch.notes.slice();
+          var thinUpper = upper.slice(0, Math.min(3, upper.length));
+
+          // 1) ドラム
+          var quietBar = verseSub && !isChorus;
+          if (drumStyle !== 'none') {
+            if (quietBar) {
+              events.push({ beat: relBeat, drum: 'kick', vel: 0.56 });
+              events.push({ beat: relBeat + 2, drum: 'rim', vel: 0.42 });
+              events.push({ beat: relBeat + 1, drum: 'hat', vel: 0.24 });
+              events.push({ beat: relBeat + 3, drum: 'hat', vel: 0.24 });
+              if (b === 3) {
+                events.push({ beat: relBeat + 3.5, drum: 'snare', vel: 0.62 });
+                events.push({ beat: relBeat + 3.75, drum: 'snare', vel: 0.72 });
+              }
+            } else if (drumStyle === 'four') {
+              for (var fq = 0; fq < 4; fq++) {
+                events.push({ beat: relBeat + fq, drum: 'kick', vel: 0.88 });
+                events.push({ beat: relBeat + fq + 0.5, drum: 'openhat', vel: 0.52 });
+                if (fq === 1 || fq === 3) events.push({ beat: relBeat + fq, drum: 'clap', vel: 0.72 });
+              }
+            } else if (drumStyle === '16beat') {
+              events.push({ beat: relBeat, drum: 'kick', vel: 0.8 });
+              events.push({ beat: relBeat + 1.75, drum: 'kick', vel: 0.68 });
+              events.push({ beat: relBeat + 2.5, drum: 'kick', vel: 0.72 });
+              events.push({ beat: relBeat + 1, drum: 'snare', vel: 0.74 });
+              events.push({ beat: relBeat + 3, drum: 'snare', vel: 0.76 });
+              for (var s16 = 0; s16 < 8; s16++) {
+                events.push({ beat: relBeat + s16 * 0.5, drum: s16 === 7 ? 'openhat' : 'hat', vel: 0.42 });
+              }
+            } else if (drumStyle === 'swing') {
+              events.push({ beat: relBeat, drum: 'kick', vel: 0.72 });
+              events.push({ beat: relBeat + 2.1, drum: 'kick', vel: 0.68 });
+              events.push({ beat: relBeat + 1.04, drum: 'snare', vel: 0.5 });
+              events.push({ beat: relBeat + 3.04, drum: 'snare', vel: 0.52 });
+              for (var sw = 0; sw < 4; sw++) {
+                events.push({ beat: relBeat + sw, drum: 'hat', vel: 0.3 });
+                events.push({ beat: relBeat + sw + 0.64, drum: 'hat', vel: 0.24 });
+              }
+            } else if (drumStyle === 'minimal') {
+              events.push({ beat: relBeat, drum: 'kick', vel: 0.65 });
+              events.push({ beat: relBeat + 2, drum: 'rim', vel: 0.45 });
+              if (isChorus) {
+                events.push({ beat: relBeat + 2.5, drum: 'kick', vel: 0.58 });
+                events.push({ beat: relBeat + 3, drum: 'hat', vel: 0.32 });
+              }
+            } else {
+              // 8beat
+              events.push({ beat: relBeat, drum: 'kick', vel: 0.86 });
+              events.push({ beat: relBeat + 2, drum: 'kick', vel: 0.8 });
+              events.push({ beat: relBeat + 2.5, drum: 'kick', vel: 0.72 });
+              events.push({ beat: relBeat + 1, drum: 'snare', vel: 0.8 });
+              events.push({ beat: relBeat + 3, drum: 'snare', vel: 0.82 });
+              for (var h8 = 0; h8 < 8; h8++) {
+                events.push({ beat: relBeat + h8 * 0.5, drum: (h8 === 7 && isChorus) ? 'openhat' : 'hat', vel: 0.45 });
+              }
+            }
+          }
+
+          // 2) ベース
+          if (quietBar || bassStyle === 'long') {
+            events.push({ beat: relBeat, notes: [bass], len: 3.7, inst: 'bass', vel: quietBar ? 0.55 : 0.68 });
+          } else if (bassStyle === 'bounce') {
+            events.push({ beat: relBeat, notes: [bass], len: 0.45, inst: 'bass', vel: 0.74 });
+            events.push({ beat: relBeat + 0.5, notes: [bass + 12], len: 0.3, inst: 'bass', vel: 0.56 });
+            events.push({ beat: relBeat + 1.5, notes: [bass + 7], len: 0.35, inst: 'bass', vel: 0.6 });
+            events.push({ beat: relBeat + 2, notes: [bass], len: 0.45, inst: 'bass', vel: 0.72 });
+            events.push({ beat: relBeat + 3, notes: [bass + 12], len: 0.4, inst: 'bass', vel: 0.58 });
+          } else {
+            for (var bs = 0; bs < 8; bs++) {
+              events.push({
+                beat: relBeat + bs * 0.5,
+                notes: [bs === 7 ? bass + 12 : bass],
+                len: 0.42,
+                inst: 'bass',
+                vel: bs % 2 === 0 ? 0.72 : 0.56
+              });
+            }
+          }
+
+          // 3) コード楽器
+          if (quietBar) {
+            events.push({ beat: relBeat, notes: thinUpper, len: 3.7, inst: chordInst === 'synth' ? 'epiano' : chordInst, vel: 0.42 });
+          } else if (isChorus && chordInst !== 'pad') {
+            events.push({ beat: relBeat, notes: upper, len: 0.9, inst: chordInst, vel: 0.58 });
+            events.push({ beat: relBeat + 1, notes: upper, len: 0.9, inst: chordInst, vel: 0.5 });
+            events.push({ beat: relBeat + 2, notes: upper, len: 0.9, inst: chordInst, vel: 0.58 });
+            events.push({ beat: relBeat + 3, notes: upper, len: 0.85, inst: chordInst, vel: 0.52 });
+          } else {
+            events.push({ beat: relBeat, notes: upper, len: 1.85, inst: chordInst, vel: 0.52 });
+            events.push({ beat: relBeat + 2, notes: upper, len: 1.85, inst: chordInst, vel: 0.5 });
+          }
+
+          // 4) メロディ（上モノ）
+          var mBar = melody[b] || [];
+          for (var j = 0; j < BEATS_PER_BAR; j++) {
+            var note = mBar[j];
+            if (typeof note === 'number') {
+              events.push({
+                beat: relBeat + j,
+                notes: [note],
+                len: 0.88,
+                inst: leadInst,
+                vel: isChorus ? 0.82 : 0.68
+              });
+            }
+          }
+        }
+
+        return events;
+      }
+
+      function formatSongSummary(song, evalResult) {
+        var genre = getGenre(song.genreId);
+        var chords = getSongChords(song);
+        var dur = calcDurationSec(song.bpm, TOTAL_BARS).toFixed(1);
+        var lines = [];
+        lines.push('【8小節メーカー 設計図】');
+        lines.push('タイトル：' + ((song.title || '').trim() || '（無題）'));
+        lines.push('キー：' + T.pretty(song.key) + ' メジャー ／ BPM：' + song.bpm + '（約 ' + dur + ' 秒）');
+        lines.push('ジャンル：' + genre.name);
+        lines.push('前半（1〜4小節）：' + chords.slice(0, 4).map(function (c) { return c.prettyName; }).join(' → '));
+        lines.push('後半（5〜8小節）：' + chords.slice(4, 8).map(function (c) { return c.prettyName; }).join(' → '));
+        lines.push('歌詞：');
+        for (var i = 0; i < TOTAL_BARS; i++) {
+          lines.push('  ' + (i + 1) + '. ' + ((song.lyrics && song.lyrics[i]) || '（未入力）'));
+        }
+        if (evalResult) {
+          lines.push('チェック達成：' + evalResult.score + ' / ' + evalResult.max);
+        }
+        return lines.join('\n');
+      }
+
+      return {
+        LESSON_NN: LESSON_NN,
+        TOTAL_BARS: TOTAL_BARS,
+        BEATS_PER_BAR: BEATS_PER_BAR,
+        MAX_SCORE: MAX_SCORE,
+        KEY_FROM: KEY_FROM,
+        KEY_TO: KEY_TO,
+        DIFFICULTIES: DIFFICULTIES,
+        GENRES: GENRES,
+        PROG_PRESETS: PROG_PRESETS,
+        DRUM_OPTIONS: DRUM_OPTIONS,
+        BASS_OPTIONS: BASS_OPTIONS,
+        CHORD_INST_OPTIONS: CHORD_INST_OPTIONS,
+        LEAD_INST_OPTIONS: LEAD_INST_OPTIONS,
+        LYRIC_PRESETS: LYRIC_PRESETS,
+        toHiragana: toHiragana,
+        vowelOfMora: vowelOfMora,
+        getMoraVowels: getMoraVowels,
+        getDifficultyConfig: getDifficultyConfig,
+        getGenre: getGenre,
+        getProgPreset: getProgPreset,
+        getAvailableProgs: getAvailableProgs,
+        calcDurationSec: calcDurationSec,
+        getKeyScalePcs: getKeyScalePcs,
+        getKeyScaleMidis: getKeyScaleMidis,
+        getSongChords: getSongChords,
+        suggestChordTones: suggestChordTones,
+        autoGenerateMelody: autoGenerateMelody,
+        boostChorusPeak: boostChorusPeak,
+        createDefaultSong: createDefaultSong,
+        analyzeLyrics: analyzeLyrics,
+        hasMotifRepetition: hasMotifRepetition,
+        evaluateSong: evaluateSong,
+        buildSequenceEvents: buildSequenceEvents,
+        formatSongSummary: formatSongSummary
+      };
+    }
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var logic = createGame14Logic(MT);
+      var T = MT.theory;
+      var root = document.getElementById('game-root');
+
+      MT.ui.header(logic.LESSON_NN, { mode: 'game' });
+
+      var STEP_NAMES = ['企画', 'コード', 'メロディ', '歌詞', 'アレンジ', '再生・判定'];
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+            var v = attrs[k];
+            if (k === 'class') node.className = v;
+            else if (k === 'text') node.textContent = v;
+            else if (k.indexOf('on') === 0 && typeof v === 'function') {
+              node.addEventListener(k.slice(2).toLowerCase(), v);
+            } else if (v !== null && v !== undefined && v !== false) {
+              node.setAttribute(k, v === true ? '' : String(v));
+            }
+          }
+        }
+        if (children) {
+          for (var i = 0; i < children.length; i++) {
+            var c = children[i];
+            if (c == null) continue;
+            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      var state = {
+        difficulty: 'easy',
+        step: 0,
+        song: null,
+        selectedBar: 0,
+        selectedBeat: 0,
+        activeSeq: null,
+        playTimers: [],
+        playingBar: -1
+      };
+
+      function stopPlayback() {
+        if (state.activeSeq) {
+          state.activeSeq.stop();
+          state.activeSeq = null;
+        }
+        for (var i = 0; i < state.playTimers.length; i++) {
+          clearTimeout(state.playTimers[i]);
+        }
+        state.playTimers = [];
+        state.playingBar = -1;
+        MT.audio.stopAll();
+        updatePlayHighlights();
+      }
+
+      function updatePlayHighlights() {
+        var nodes = document.querySelectorAll('[data-mk-bar]');
+        for (var i = 0; i < nodes.length; i++) {
+          var b = Number(nodes[i].getAttribute('data-mk-bar'));
+          if (b === state.playingBar) nodes[i].classList.add('is-playing');
+          else nodes[i].classList.remove('is-playing');
+        }
+      }
+
+      function playRange(fromBar, toBar) {
+        MT.audio.unlock();
+        stopPlayback();
+        var events = logic.buildSequenceEvents(state.song, { fromBar: fromBar, toBar: toBar });
+        state.activeSeq = MT.audio.playSequence(events, { bpm: state.song.bpm });
+        var secPerBeat = 60 / Math.max(40, Number(state.song.bpm) || 120);
+        for (var b = fromBar; b < toBar; b++) {
+          (function (barIdx, delayMs) {
+            state.playTimers.push(setTimeout(function () {
+              state.playingBar = barIdx;
+              updatePlayHighlights();
+            }, delayMs));
+          })(b, (b - fromBar) * 4 * secPerBeat * 1000);
+        }
+        var totalMs = (toBar - fromBar) * 4 * secPerBeat * 1000 + 250;
+        state.playTimers.push(setTimeout(function () {
+          state.playingBar = -1;
+          state.activeSeq = null;
+          updatePlayHighlights();
+        }, totalMs));
+      }
+
+      function previewProg(progId) {
+        MT.audio.unlock();
+        stopPlayback();
+        var preset = logic.getProgPreset(progId);
+        var events = [];
+        for (var i = 0; i < preset.degrees.length; i++) {
+          var cname = T.degreeToChord(state.song.key, preset.degrees[i]) || state.song.key;
+          var notes = T.chordNotes(cname, { octave: 4 });
+          var parsed = T.parseChord(cname);
+          var bass = parsed ? 36 + (parsed.bass !== null ? parsed.bassPc : parsed.rootPc) : 36;
+          events.push({ beat: i * 2, notes: notes, len: 1.85, inst: 'piano', vel: 0.65 });
+          events.push({ beat: i * 2, notes: [bass], len: 1.85, inst: 'bass', vel: 0.62 });
+        }
+        state.activeSeq = MT.audio.playSequence(events, { bpm: state.song.bpm });
+      }
+
+      function noteLabel(midi) {
+        if (typeof midi !== 'number') return '休';
+        var useFlat = state.song.key.indexOf('b') !== -1 || state.song.key === 'F';
+        return T.pretty(T.midiToName(midi, { flat: useFlat, octave: true }));
+      }
+
+      function renderStart() {
+        stopPlayback();
+        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
+        var noteBox = el('p', { class: 'mk-diff-note', text: selectedCfg.desc });
+
+        var card = el('section', { class: 'mt-card mt-game-start' }, [
+          el('h1', { class: 'mt-game-title', text: '8小節メーカー' }),
+          el('div', { class: 'mt-game-desc' }, [
+            el('p', { text: '企画→コード→メロディ→歌詞→アレンジの順で、8小節の曲を作ろう！' }),
+            el('p', { text: '各ステップで試聴しながら整え、最後に通し再生＆10項目チェックで採点。' }),
+            el('p', { text: '音が出ない環境でも、コードトーン表示とチェックリストだけで遊べます。' })
+          ])
+        ]);
+
+        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
+        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
+          (function (df) {
+            var btn = el('button', {
+              type: 'button',
+              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
+              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
+              text: df.label,
+              onClick: function () {
+                state.difficulty = df.id;
+                var all = diffGroup.querySelectorAll('.mt-diff-btn');
+                for (var j = 0; j < all.length; j++) {
+                  all[j].classList.remove('is-selected');
+                  all[j].setAttribute('aria-pressed', 'false');
+                }
+                btn.classList.add('is-selected');
+                btn.setAttribute('aria-pressed', 'true');
+                noteBox.textContent = df.desc;
+              }
+            });
+            diffGroup.appendChild(btn);
+          })(logic.DIFFICULTIES[i]);
+        }
+
+        card.appendChild(diffGroup);
+        card.appendChild(noteBox);
+        card.appendChild(el('div', { class: 'mt-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--lg',
+            text: '作曲をはじめる',
+            onClick: function () {
+              MT.audio.unlock();
+              state.song = logic.createDefaultSong(state.difficulty);
+              state.step = 0;
+              state.selectedBar = 0;
+              state.selectedBeat = 0;
+              renderStudio();
+            }
+          })
+        ]));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      function renderStepper(evalRes) {
+        var stepOkMap = [true, true, true, true, true, false];
+        for (var i = 0; i < evalRes.checks.length; i++) {
+          var ck = evalRes.checks[i];
+          if (!ck.ok) stepOkMap[ck.step] = false;
+        }
+        var nav = el('div', { class: 'mk-stepper', role: 'tablist', 'aria-label': '作曲ステップ' });
+        for (var s = 0; s < STEP_NAMES.length; s++) {
+          (function (idx) {
+            var cls = 'mk-step-btn';
+            if (idx === state.step) cls += ' is-active';
+            else if (idx < 5 && stepOkMap[idx]) cls += ' is-done';
+            nav.appendChild(el('button', {
+              type: 'button',
+              role: 'tab',
+              'aria-selected': idx === state.step ? 'true' : 'false',
+              class: cls,
+              onClick: function () {
+                stopPlayback();
+                state.step = idx;
+                renderStudio();
+              }
+            }, [
+              el('span', { class: 'mk-step-btn__num', text: (idx + 1) }),
+              el('span', { class: 'mk-step-btn__label', text: STEP_NAMES[idx] })
+            ]));
+          })(s);
+        }
+        return nav;
+      }
+
+      function renderStep1(body) {
+        var song = state.song;
+        var diffCfg = logic.getDifficultyConfig(song.difficulty);
+        var genre = logic.getGenre(song.genreId);
+
+        body.appendChild(el('h2', { class: 'mk-step-head', text: 'ステップ1：企画（キー・BPM・ジャンル）' }));
+        body.appendChild(el('p', { class: 'mk-step-lead', text: '曲のタイトルと雰囲気を決めよう。BPM を変えると8小節の秒数が自動で計算されます。' }));
+
+        // タイトル
+        var titleInput = el('input', {
+          type: 'text',
+          class: 'mk-input',
+          maxlength: '30',
+          placeholder: '例：朝焼けのホーム',
+          value: song.title
+        });
+        titleInput.addEventListener('input', function () {
+          song.title = titleInput.value;
+          syncTopScore();
+        });
+        body.appendChild(el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [
+            el('span', { text: '曲タイトル（自作）' }),
+            el('span', { class: 'mk-label__sub', text: '空欄だとチェック未達成' })
+          ]),
+          titleInput,
+          el('div', { class: 'mk-chip-row', style: 'margin-top:6px;' }, [
+            el('button', {
+              type: 'button',
+              class: 'mk-chip',
+              text: '例：朝焼けのホーム',
+              onClick: function () { song.title = '朝焼けのホーム'; titleInput.value = song.title; syncTopScore(); }
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mk-chip',
+              text: '例：夜のベランダ',
+              onClick: function () { song.title = '夜のベランダ'; titleInput.value = song.title; syncTopScore(); }
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mk-chip',
+              text: '例：小さなステップ',
+              onClick: function () { song.title = '小さなステップ'; titleInput.value = song.title; syncTopScore(); }
+            })
+          ])
+        ]));
+
+        // ジャンル
+        var gRow = el('div', { class: 'mk-chip-row' });
+        for (var i = 0; i < logic.GENRES.length; i++) {
+          (function (g) {
+            gRow.appendChild(el('button', {
+              type: 'button',
+              class: 'mk-chip' + (song.genreId === g.id ? ' is-selected' : ''),
+              text: g.name,
+              onClick: function () {
+                song.genreId = g.id;
+                song.bpm = g.defaultBpm;
+                song.arrange = {
+                  drum: g.arrange.drum,
+                  bass: g.arrange.bass,
+                  chordInst: g.arrange.chordInst,
+                  leadInst: g.arrange.leadInst,
+                  verseSubtract: song.arrange.verseSubtract
+                };
+                renderStudio();
+              }
+            }));
+          })(logic.GENRES[i]);
+        }
+        body.appendChild(el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [
+            el('span', { text: 'ジャンル' }),
+            el('span', { class: 'mk-label__sub', text: '選ぶと推奨BPMと音色が入ります' })
+          ]),
+          gRow
+        ]));
+
+        // キー
+        var kRow = el('div', { class: 'mk-chip-row' });
+        for (var ki = 0; ki < diffCfg.keys.length; ki++) {
+          (function (keyName) {
+            kRow.appendChild(el('button', {
+              type: 'button',
+              class: 'mk-chip' + (song.key === keyName ? ' is-selected' : ''),
+              text: T.pretty(keyName) + ' メジャー',
+              onClick: function () {
+                if (song.key === keyName) return;
+                song.key = keyName;
+                // キーが変わったらキー内のメロディに自動再調整
+                song.melody = logic.autoGenerateMelody(song, { flatPeak: false });
+                renderStudio();
+              }
+            }));
+          })(diffCfg.keys[ki]);
+        }
+        body.appendChild(el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [
+            el('span', { text: 'キー（調）' }),
+            el('span', { class: 'mk-label__sub', text: '難易度：' + diffCfg.label })
+          ]),
+          kRow
+        ]));
+
+        // BPM
+        var bpmVal = el('span', { class: 'mk-bpm-val', text: 'BPM ' + song.bpm });
+        var durText = el('span', { text: '8小節 ＝ 約 ' + logic.calcDurationSec(song.bpm, 8).toFixed(1) + ' 秒' });
+        var bpmRange = el('input', {
+          type: 'range',
+          class: 'mk-range',
+          min: '60',
+          max: '185',
+          step: '1',
+          value: String(song.bpm)
+        });
+        bpmRange.addEventListener('input', function () {
+          song.bpm = Number(bpmRange.value);
+          bpmVal.textContent = 'BPM ' + song.bpm;
+          durText.textContent = '8小節 ＝ 約 ' + logic.calcDurationSec(song.bpm, 8).toFixed(1) + ' 秒';
+          syncTopScore();
+        });
+        body.appendChild(el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [
+            el('span', { text: 'BPM（テンポ）' }),
+            el('span', { class: 'mk-label__sub', text: genre.name + ' の目安：' + genre.bpmRange[0] + '〜' + genre.bpmRange[1] })
+          ]),
+          el('div', { class: 'mk-range-wrap' }, [bpmRange, bpmVal])
+        ]));
+
+        body.appendChild(el('div', { class: 'mk-info-strip' }, [
+          el('strong', { text: '尺の目安：' }),
+          durText,
+          el('span', { text: '（式：8 × 240 ÷ BPM）' })
+        ]));
+      }
+
+      function renderProgPicker(title, selectedId, onPick) {
+        var progs = logic.getAvailableProgs(state.song.difficulty);
+        var wrap = el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [el('span', { text: title })])
+        ]);
+        var grid = el('div', { class: 'mk-prog-grid' });
+        for (var i = 0; i < progs.length; i++) {
+          (function (p) {
+            var chordLabels = p.degrees.map(function (d) {
+              return T.pretty(T.degreeToChord(state.song.key, d) || d);
+            }).join(' → ');
+            var card = el('button', {
+              type: 'button',
+              class: 'mk-prog-card' + (p.id === selectedId ? ' is-selected' : ''),
+              onClick: function () {
+                onPick(p.id);
+                previewProg(p.id);
+                renderStudio();
+              }
+            }, [
+              el('div', { class: 'mk-prog-card__title' }, [
+                el('span', { text: p.name }),
+                p.spice ? el('span', { class: 'mk-tag', text: 'スパイス' }) : null
+              ]),
+              el('div', { class: 'mk-prog-card__deg', text: p.degrees.join(' → ') }),
+              el('div', { class: 'mk-prog-card__chords', text: chordLabels })
+            ]);
+            grid.appendChild(card);
+          })(progs[i]);
+        }
+        wrap.appendChild(grid);
+        return wrap;
+      }
+
+      function renderStep2(body) {
+        body.appendChild(el('h2', { class: 'mk-step-head', text: 'ステップ2：8小節のコード進行' }));
+        body.appendChild(el('p', { class: 'mk-step-lead', text: '前半4小節（Aメロ風）と後半4小節（サビ風）に別の進行を選ぶと、景色がガラッと変わります。タップすると試聴できます。' }));
+
+        body.appendChild(renderProgPicker('前半（1〜4小節：Aメロ風）', state.song.verseProgId, function (id) {
+          state.song.verseProgId = id;
+        }));
+        body.appendChild(renderProgPicker('後半（5〜8小節：サビ風）', state.song.chorusProgId, function (id) {
+          state.song.chorusProgId = id;
+        }));
+
+        body.appendChild(el('div', { class: 'mk-chip-row' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ 前半を聴く',
+            onClick: function () { previewProg(state.song.verseProgId); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ 後半を聴く',
+            onClick: function () { previewProg(state.song.chorusProgId); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '■ 停止',
+            onClick: stopPlayback
+          })
+        ]));
+      }
+
+      function renderContour() {
+        var box = el('div', { class: 'mk-contour', 'aria-label': '8小節の高さの波' });
+        var overallPeak = -1;
+        var peaks = [];
+        for (var i = 0; i < 8; i++) {
+          var bar = state.song.melody[i] || [];
+          var p = -1;
+          for (var j = 0; j < 4; j++) {
+            if (typeof bar[j] === 'number' && bar[j] > p) p = bar[j];
+          }
+          peaks.push(p);
+          if (p > overallPeak) overallPeak = p;
+        }
+        for (var b = 0; b < 8; b++) {
+          var hPct = peaks[b] >= 0 ? Math.max(12, Math.round(((peaks[b] - 58) / (logic.KEY_TO - 58)) * 100)) : 8;
+          var cls = 'mk-contour__bar';
+          if (peaks[b] >= 0 && peaks[b] === overallPeak) cls += ' is-peak';
+          else if (b >= 4) cls += ' is-chorus';
+          box.appendChild(el('div', { class: 'mk-contour__col' }, [
+            el('div', { class: cls, style: 'height:' + hPct + '%;', title: (b + 1) + '小節 最高音：' + noteLabel(peaks[b] >= 0 ? peaks[b] : null) })
+          ]));
+        }
+        return box;
+      }
+
+      function renderStep3(body) {
+        var song = state.song;
+        var chords = logic.getSongChords(song);
+        var scalePcs = logic.getKeyScalePcs(song.key);
+        var curBarIdx = state.selectedBar;
+        var curBeatIdx = state.selectedBeat;
+        var curChord = chords[curBarIdx];
+        var barNotes = song.melody[curBarIdx];
+
+        body.appendChild(el('h2', { class: 'mk-step-head', text: 'ステップ3：メロディ作り（コードトーン提案）' }));
+        body.appendChild(el('p', { class: 'mk-step-lead', text: '小節と拍を選んで、下の鍵盤か「コードトーン提案」で音を置こう。1・3拍目に緑（コードトーン）を置き、後半を一番高くするのがコツ！' }));
+
+        body.appendChild(renderContour());
+
+        // 8小節タブ
+        var barTabs = el('div', { class: 'mk-bar-tabs' });
+        for (var bi = 0; bi < 8; bi++) {
+          (function (idx) {
+            var cls = 'mk-bar-tab';
+            if (idx >= 4) cls += ' is-chorus';
+            if (idx === curBarIdx) cls += ' is-selected';
+            barTabs.appendChild(el('button', {
+              type: 'button',
+              class: cls,
+              'data-mk-bar': String(idx),
+              onClick: function () {
+                state.selectedBar = idx;
+                renderStudio();
+              }
+            }, [
+              el('span', { text: (idx + 1) + (idx >= 4 ? 'サ' : 'A') }),
+              el('span', { class: 'mk-bar-tab__chord', text: chords[idx].prettyName })
+            ]));
+          })(bi);
+        }
+        body.appendChild(barTabs);
+
+        // 現在の小節の情報
+        body.appendChild(el('div', { class: 'mk-info-strip' }, [
+          el('strong', { text: (curBarIdx + 1) + '小節（' + (curBarIdx < 4 ? '前半・Aメロ' : '後半・サビ') + '）' }),
+          el('span', { text: 'コード：' + curChord.prettyName + '（' + curChord.degree + '）' }),
+          el('span', { text: '歌詞：' + (song.lyrics[curBarIdx] || '未入力') })
+        ]));
+
+        // 4拍スロット
+        var beatsRow = el('div', { class: 'mk-beats' });
+        for (var j = 0; j < 4; j++) {
+          (function (beatIdx) {
+            var midi = barNotes[beatIdx];
+            var isStrong = beatIdx === 0 || beatIdx === 2;
+            var tagText = '休符';
+            var tagCls = 'mk-beat-slot__tag';
+            if (typeof midi === 'number') {
+              var pcVal = T.pc(midi);
+              if (curChord.pcMap[pcVal]) {
+                tagText = '✓ CT';
+                tagCls += ' is-ct';
+              } else if (scalePcs[pcVal]) {
+                tagText = 'キー内';
+                tagCls += ' is-sc';
+              } else {
+                tagText = '✗ 外';
+                tagCls += ' is-out';
+              }
+            }
+            var slot = el('button', {
+              type: 'button',
+              class: 'mk-beat-slot' + (isStrong ? ' is-strong' : '') + (beatIdx === curBeatIdx ? ' is-selected' : ''),
+              onClick: function () {
+                state.selectedBeat = beatIdx;
+                if (typeof midi === 'number') {
+                  MT.audio.unlock();
+                  MT.audio.playNote(midi, { dur: 0.4, inst: song.arrange.leadInst || 'piano' });
+                }
+                renderStudio();
+              }
+            }, [
+              el('span', { class: 'mk-beat-slot__pos', text: (beatIdx + 1) + '拍' + (isStrong ? '（強）' : '') }),
+              el('span', { class: 'mk-beat-slot__note', text: noteLabel(midi) }),
+              el('span', { class: tagCls, text: tagText })
+            ]);
+            beatsRow.appendChild(slot);
+          })(j);
+        }
+        body.appendChild(beatsRow);
+
+        // コードトーン提案チップ
+        var ctSug = logic.suggestChordTones(song.key, curChord, logic.KEY_FROM, logic.KEY_TO);
+        var ctRow = el('div', { class: 'mk-chip-row' });
+        for (var ci = 0; ci < ctSug.length; ci++) {
+          (function (sug) {
+            ctRow.appendChild(el('button', {
+              type: 'button',
+              class: 'mk-chip' + (sug.inKey ? ' is-ct' : ' is-spice'),
+              text: sug.name + (sug.inKey ? '' : '（外）'),
+              onClick: function () {
+                MT.audio.unlock();
+                MT.audio.playNote(sug.midi, { dur: 0.4, inst: song.arrange.leadInst || 'piano' });
+                barNotes[curBeatIdx] = sug.midi;
+                state.selectedBeat = (curBeatIdx + 1) % 4;
+                renderStudio();
+              }
+            }));
+          })(ctSug[ci]);
+        }
+        ctRow.appendChild(el('button', {
+          type: 'button',
+          class: 'mk-chip',
+          text: '休符にする',
+          onClick: function () {
+            barNotes[curBeatIdx] = null;
+            state.selectedBeat = (curBeatIdx + 1) % 4;
+            renderStudio();
+          }
+        }));
+        body.appendChild(el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [
+            el('span', { text: 'コードトーン提案（選ぶと次の拍へ進みます）' })
+          ]),
+          ctRow
+        ]));
+
+        // 鍵盤
+        var kbdHost = el('div', { class: 'mk-kbd-wrap' });
+        body.appendChild(kbdHost);
+        var kbd = MT.ui.keyboard(kbdHost, {
+          from: logic.KEY_FROM,
+          to: logic.KEY_TO,
+          labels: 'name',
+          playSound: false,
+          onPress: function (midi) {
+            MT.audio.unlock();
+            MT.audio.playNote(midi, { dur: 0.45, inst: song.arrange.leadInst || 'piano' });
+            barNotes[curBeatIdx] = midi;
+            state.selectedBeat = (curBeatIdx + 1) % 4;
+            renderStudio();
+          }
+        });
+        var ctHighlight = ctSug.filter(function (s) { return s.inKey; }).map(function (s) { return s.midi; });
+        kbd.highlight(ctHighlight, 'is-hint');
+        if (typeof barNotes[curBeatIdx] === 'number') kbd.highlight(barNotes[curBeatIdx], 'is-active');
+
+        // 便利ボタン
+        body.appendChild(el('div', { class: 'mk-chip-row', style: 'margin-top:10px;' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ この小節を試聴',
+            onClick: function () { playRange(curBarIdx, curBarIdx + 1); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '★ サビを最高音にする',
+            onClick: function () {
+              song.melody = logic.boostChorusPeak(song);
+              state.selectedBar = 4;
+              state.selectedBeat = 2;
+              renderStudio();
+            }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '次の小節へコピー',
+            onClick: function () {
+              if (curBarIdx < 7) {
+                song.melody[curBarIdx + 1] = barNotes.slice();
+                state.selectedBar = curBarIdx + 1;
+                MT.ui.toast((curBarIdx + 1) + '小節を' + (curBarIdx + 2) + '小節へコピーしました');
+                renderStudio();
+              }
+            }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: 'おまかせ再生成',
+            onClick: function () {
+              song.melody = logic.autoGenerateMelody(song, { flatPeak: false });
+              MT.ui.toast('8小節のメロディを整えました');
+              renderStudio();
+            }
+          })
+        ]));
+      }
+
+      function renderStep4(body) {
+        var song = state.song;
+        var chords = logic.getSongChords(song);
+
+        body.appendChild(el('h2', { class: 'mk-step-head', text: 'ステップ4：歌詞と譜割りチェック' }));
+        body.appendChild(el('p', { class: 'mk-step-lead', text: '各小節の歌詞をひらがな（またはカタカナ）で入力しよう。8分音符8マス以内（1〜8モーラ）が目安です。' }));
+
+        var pRow = el('div', { class: 'mk-chip-row', style: 'margin-bottom:10px;' });
+        for (var pi = 0; pi < logic.LYRIC_PRESETS.length; pi++) {
+          (function (preset) {
+            pRow.appendChild(el('button', {
+              type: 'button',
+              class: 'mk-chip',
+              text: 'プリセット：' + preset.name,
+              onClick: function () {
+                song.lyrics = preset.lines.slice();
+                if (!song.title.trim()) song.title = preset.name;
+                renderStudio();
+              }
+            }));
+          })(logic.LYRIC_PRESETS[pi]);
+        }
+        body.appendChild(pRow);
+
+        var list = el('div', { class: 'mk-lyric-list' });
+        for (var i = 0; i < logic.TOTAL_BARS; i++) {
+          (function (barIdx) {
+            var moras = T.splitMora(song.lyrics[barIdx] || '');
+            var badge = el('span', {
+              class: 'mk-mora-badge ' + (moras.length >= 1 && moras.length <= 8 ? 'is-ok' : 'is-bad'),
+              text: moras.length + ' / 8 モーラ'
+            });
+            var meta = el('div', {
+              class: 'mk-lyric-meta',
+              text: moras.length ? ('分け方：' + moras.join(' / ')) : 'ひらがなで1〜8モーラ入れてみよう'
+            });
+            var input = el('input', {
+              type: 'text',
+              class: 'mk-input',
+              maxlength: '20',
+              placeholder: '例：あさのかぜ',
+              value: song.lyrics[barIdx] || ''
+            });
+            input.addEventListener('input', function () {
+              song.lyrics[barIdx] = input.value;
+              var m = T.splitMora(input.value);
+              badge.textContent = m.length + ' / 8 モーラ';
+              badge.className = 'mk-mora-badge ' + (m.length >= 1 && m.length <= 8 ? 'is-ok' : 'is-bad');
+              meta.textContent = m.length ? ('分け方：' + m.join(' / ')) : 'ひらがなで1〜8モーラ入れてみよう';
+              syncTopScore();
+            });
+            list.appendChild(el('div', { class: 'mk-lyric-row' + (barIdx >= 4 ? ' is-chorus' : '') }, [
+              el('div', { class: 'mk-lyric-row__head' }, [
+                el('span', { text: (barIdx + 1) + '小節（' + (barIdx < 4 ? 'Aメロ' : 'サビ') + '・' + chords[barIdx].prettyName + '）' }),
+                badge
+              ]),
+              input,
+              meta
+            ]));
+          })(i);
+        }
+        body.appendChild(list);
+
+        var info = logic.analyzeLyrics(song.lyrics);
+        body.appendChild(el('div', { class: 'mk-info-strip' }, [
+          el('strong', { text: '韻チェック：' }),
+          el('span', {
+            text: info.rhymePair
+              ? (info.rhymePair.bars[0] + '・' + info.rhymePair.bars[1] + '小節目の語尾が「' + info.rhymePair.vowels + '」でそろっています！')
+              : 'サビの2行（例：6小節と8小節）の語尾の母音をそろえると印象に残ります。'
+          })
+        ]));
+      }
+
+      function renderOptionChips(label, options, currentId, onPick) {
+        var row = el('div', { class: 'mk-chip-row' });
+        for (var i = 0; i < options.length; i++) {
+          (function (opt) {
+            row.appendChild(el('button', {
+              type: 'button',
+              class: 'mk-chip' + (opt.id === currentId ? ' is-selected' : ''),
+              text: opt.label,
+              onClick: function () {
+                onPick(opt.id);
+                renderStudio();
+              }
+            }));
+          })(options[i]);
+        }
+        return el('div', { class: 'mk-field' }, [
+          el('div', { class: 'mk-label' }, [el('span', { text: label })]),
+          row
+        ]);
+      }
+
+      function renderStep5(body) {
+        var arr = state.song.arrange;
+        body.appendChild(el('h2', { class: 'mk-step-head', text: 'ステップ5：アレンジ（4パート＋引き算）' }));
+        body.appendChild(el('p', { class: 'mk-step-lead', text: 'ドラム・ベース・コード楽器・メロディ音色を組み合わせよう。前半を引き算して、後半のサビで広げるとメリハリが生まれます。' }));
+
+        var subChk = el('input', { type: 'checkbox', checked: arr.verseSubtract });
+        subChk.addEventListener('change', function () {
+          arr.verseSubtract = !!subChk.checked;
+          syncTopScore();
+        });
+        body.appendChild(el('label', { class: 'mk-toggle-card' }, [
+          subChk,
+          el('div', {}, [
+            el('div', { style: 'font-weight:800;', text: '前半（1〜4小節）を引き算してメリハリを付ける' }),
+            el('div', { style: 'font-size:0.82rem;color:var(--text-muted);', text: 'Aメロはドラム控えめ＆ロングベースにし、4小節末のフィルからサビで一気に開きます。' })
+          ])
+        ]));
+
+        body.appendChild(renderOptionChips('ドラムパターン', logic.DRUM_OPTIONS, arr.drum, function (id) { arr.drum = id; }));
+        body.appendChild(renderOptionChips('ベースの動き', logic.BASS_OPTIONS, arr.bass, function (id) { arr.bass = id; }));
+        body.appendChild(renderOptionChips('コード楽器の音色', logic.CHORD_INST_OPTIONS, arr.chordInst, function (id) { arr.chordInst = id; }));
+        body.appendChild(renderOptionChips('メロディ（上モノ）音色', logic.LEAD_INST_OPTIONS, arr.leadInst, function (id) { arr.leadInst = id; }));
+
+        body.appendChild(el('div', { class: 'mk-chip-row' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ 前半（1〜4小節）',
+            onClick: function () { playRange(0, 4); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ 後半（5〜8小節）',
+            onClick: function () { playRange(4, 8); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--small',
+            text: '▶ 8小節ぜんぶ試聴',
+            onClick: function () { playRange(0, 8); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '■ 停止',
+            onClick: stopPlayback
+          })
+        ]));
+      }
+
+      function renderStep6(body, evalRes) {
+        var song = state.song;
+        var chords = logic.getSongChords(song);
+        var genre = logic.getGenre(song.genreId);
+
+        body.appendChild(el('h2', { class: 'mk-step-head', text: 'ステップ6：通し再生＆10項目チェック' }));
+        body.appendChild(el('p', { class: 'mk-step-lead', text: '完成した8小節を最初から最後まで聴いてみよう。7項目以上の達成でクリア（バッジ「1曲完成」）、10項目でパーフェクト！' }));
+
+        body.appendChild(el('div', { class: 'mk-info-strip' }, [
+          el('strong', { text: song.title.trim() || '（タイトル未入力）' }),
+          el('span', { text: genre.name }),
+          el('span', { text: 'キー ' + T.pretty(song.key) }),
+          el('span', { text: 'BPM ' + song.bpm + '（約 ' + logic.calcDurationSec(song.bpm, 8).toFixed(1) + ' 秒）' })
+        ]));
+
+        var pGrid = el('div', { class: 'mk-preview-grid' });
+        for (var i = 0; i < 8; i++) {
+          pGrid.appendChild(el('div', {
+            class: 'mk-preview-bar' + (i >= 4 ? ' is-chorus' : ''),
+            'data-mk-bar': String(i)
+          }, [
+            el('div', { class: 'mk-preview-bar__num', text: (i + 1) + (i < 4 ? ' Aメロ' : ' サビ') }),
+            el('div', { class: 'mk-preview-bar__chord', text: chords[i].prettyName }),
+            el('div', { class: 'mk-preview-bar__lyric', text: song.lyrics[i] || '—' })
+          ]));
+        }
+        body.appendChild(pGrid);
+
+        body.appendChild(el('div', { class: 'mt-actions', style: 'margin-top:8px;' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary',
+            text: '▶ 8小節を通し再生',
+            onClick: function () { playRange(0, 8); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '■ 停止',
+            onClick: stopPlayback
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary',
+            text: 'この曲で完成・採点する →',
+            onClick: finishSong
+          })
+        ]));
+
+        // チェックリスト
+        var list = el('ul', { class: 'mk-checklist' });
+        for (var ci = 0; ci < evalRes.checks.length; ci++) {
+          (function (ck) {
+            var item = el('li', { class: 'mk-check-item ' + (ck.ok ? 'is-ok' : 'is-miss') }, [
+              el('div', { class: 'mk-check-item__body' }, [
+                el('div', { class: 'mk-check-item__title', text: (ck.ok ? '✓ ' : '✗ ') + ck.title }),
+                el('div', { class: 'mk-check-item__detail', text: ck.ok ? ck.detail : (ck.detail + ' ／ ' + ck.fixTip) })
+              ]),
+              !ck.ok ? el('button', {
+                type: 'button',
+                class: 'mt-btn mt-btn--ghost mt-btn--small',
+                text: '直す →',
+                onClick: function () {
+                  stopPlayback();
+                  state.step = ck.step;
+                  renderStudio();
+                }
+              }) : null
+            ]);
+            list.appendChild(item);
+          })(evalRes.checks[ci]);
+        }
+        body.appendChild(list);
+      }
+
+      var topScorePill = null;
+      function syncTopScore() {
+        if (!topScorePill || !state.song) return;
+        var res = logic.evaluateSong(state.song);
+        topScorePill.textContent = 'チェック ' + res.score + ' / ' + res.max;
+      }
+
+      function renderStudio() {
+        var evalRes = logic.evaluateSong(state.song);
+        var diffCfg = logic.getDifficultyConfig(state.song.difficulty);
+
+        var card = el('section', { class: 'mt-card' });
+
+        topScorePill = el('span', { class: 'mt-pill mt-pill--best', text: 'チェック ' + evalRes.score + ' / ' + evalRes.max });
+        card.appendChild(el('div', { class: 'mk-top-bar' }, [
+          el('div', { class: 'mk-pills' }, [
+            el('span', { class: 'mt-pill', text: '8小節メーカー（' + diffCfg.label + '）' }),
+            topScorePill
+          ]),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '最初から',
+            onClick: renderStart
+          })
+        ]));
+
+        card.appendChild(renderStepper(evalRes));
+
+        var body = el('div');
+        if (state.step === 0) renderStep1(body);
+        else if (state.step === 1) renderStep2(body);
+        else if (state.step === 2) renderStep3(body);
+        else if (state.step === 3) renderStep4(body);
+        else if (state.step === 4) renderStep5(body);
+        else renderStep6(body, evalRes);
+
+        card.appendChild(body);
+
+        // 下部ナビ
+        var navRow = el('div', { class: 'mk-nav-row' });
+        navRow.appendChild(state.step > 0 ? el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--secondary mt-btn--small',
+          text: '← ' + STEP_NAMES[state.step - 1],
+          onClick: function () {
+            stopPlayback();
+            state.step -= 1;
+            renderStudio();
+          }
+        }) : el('span'));
+
+        if (state.step < 5) {
+          navRow.appendChild(el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--small',
+            text: STEP_NAMES[state.step + 1] + ' →',
+            onClick: function () {
+              stopPlayback();
+              state.step += 1;
+              renderStudio();
+            }
+          }));
+        } else {
+          navRow.appendChild(el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--small',
+            text: '採点して結果へ',
+            onClick: finishSong
+          }));
+        }
+        card.appendChild(navRow);
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      function finishSong() {
+        stopPlayback();
+        var evalRes = logic.evaluateSong(state.song);
+        var rec = MT.progress.recordGame(logic.LESSON_NN, evalRes.score, evalRes.max);
+        var missed = [];
+        for (var i = 0; i < evalRes.checks.length; i++) {
+          var ck = evalRes.checks[i];
+          if (!ck.ok) {
+            missed.push({
+              prompt: ck.title,
+              yours: ck.detail,
+              correct: '達成',
+              explain: ck.fixTip
+            });
+          }
+        }
+
+        MT.ui.result({
+          el: root,
+          nn: logic.LESSON_NN,
+          score: evalRes.score,
+          max: evalRes.max,
+          review: missed,
+          gainedXp: rec.gainedXp,
+          newBest: rec.newBest,
+          cleared: rec.cleared,
+          newBadges: rec.newBadges,
+          onRetry: renderStart
+        });
+
+        var resultCard = root.querySelector('.mt-result');
+        if (resultCard) {
+          var genre = logic.getGenre(state.song.genreId);
+          var extra = el('div', { class: 'mk-result-extra' }, [
+            el('span', { class: 'mt-pill', text: '曲：' + (state.song.title.trim() || '無題') }),
+            el('span', { class: 'mt-pill mt-pill--read', text: genre.name + ' / ' + T.pretty(state.song.key) + ' / BPM ' + state.song.bpm })
+          ]);
+          var metaBox = resultCard.querySelector('.mt-result__meta');
+          if (metaBox) metaBox.parentNode.insertBefore(extra, metaBox.nextSibling);
+
+          var replayRow = el('div', { class: 'mt-actions', style: 'justify-content:center;' }, [
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary',
+              text: '▶ 完成した曲をもう一度聴く',
+              onClick: function () { playRange(0, 8); }
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--ghost mt-btn--small',
+              text: '■ 停止',
+              onClick: stopPlayback
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--ghost mt-btn--small',
+              text: '← この曲を編集する',
+              onClick: function () {
+                stopPlayback();
+                state.step = 5;
+                renderStudio();
+              }
+            })
+          ]);
+          resultCard.insertBefore(replayRow, resultCard.querySelector('.mt-actions'));
+
+          var summaryArea = el('textarea', {
+            class: 'mk-textarea',
+            rows: '10',
+            readonly: true
+          });
+          summaryArea.value = logic.formatSongSummary(state.song, evalRes);
+          var summaryBox = el('div', { class: 'mk-export-box' }, [
+            el('div', { class: 'mk-label' }, [el('span', { text: '完成した8小節の設計図メモ（コピーして保存できます）' })]),
+            summaryArea
+          ]);
+          resultCard.appendChild(summaryBox);
+        }
+      }
+
+      window.addEventListener('beforeunload', stopPlayback);
+      renderStart();
+    })();
+  </script>
+</body>
+</html>

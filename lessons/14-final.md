@@ -153,9 +153,9 @@ C4 |        *
 
 同じコードとメロディでも、**低音域はベースに譲り、コード楽器は中高域（C3〜C5）に置く**（音域のすみ分け）ことで、音が濁らずスッキリ聞こえます。
 
-前半（4小節目＝引き算）から後半（5小節目＝サビ突入・足し算）へ切り替わる瞬間を、4パート重ねた例で聴いてみましょう。
+前半（3〜4小節目＝引き算）から後半（5〜6小節目＝サビ突入・足し算）へ切り替わる瞬間を、4パート重ねた例で聴いてみましょう。
 
-[[seq: kick+D2+F3+A3+F4:0.5 E4:0.5 D4:0.5 r:0.5 rim+D2+F4:0.5 A4:1 r:0.5 kick+G2+B3+D4+G4:0.5 F4:0.5 E4:0.5 r:0.5 rim+G2+D4:0.5 G4:0.5 snare:0.25 snare:0.25 kick+hat+F2+A3+C4+E4+A4:0.5 hat+G4:0.5 snare+hat+F2+F4:0.5 hat+E4:0.5 kick+hat+F2+A3+C4+E4+C5:0.5 hat:0.5 snare+hat+F2+F4:0.5 openhat:0.5 kick+hat+G2+B3+D4+F4+B4:0.5 hat+A4:0.5 snare+hat+G2+G4:0.5 hat:0.5 kick+hat+G2+B3+D4+F4+B4:0.5 hat:0.5 snare+hat+G2+G4:0.5 openhat:0.5 | bpm=120]]
+[[seq: kick+D2+F3+A3+F4:0.5 E4:0.5 D4:0.5 r:0.5 rim+D2+F4:0.5 A4:1 r:0.5 kick+G2+B3+D4+G4:0.5 F4:0.5 E4:0.5 r:0.5 rim+G2+D4:0.5 G4:1 snare:0.25 snare:0.25 kick+hat+F2+A3+C4+E4+A4:0.5 hat+G4:0.5 snare+hat+F2+F4:0.5 hat+E4:0.5 kick+hat+F2+A3+C4+E4+C5:0.5 hat:0.5 snare+hat+F2+F4:0.5 openhat:0.5 kick+hat+G2+B3+D4+F4+B4:0.5 hat+A4:0.5 snare+hat+G2+G4:0.5 hat:0.5 kick+hat+G2+B3+D4+F4+B4:0.5 hat:0.5 snare+hat+G2+G4:0.5 openhat:0.5 | bpm=120]]
 
 4小節目の最後に小さなフィルイン（スネアの2連打）が入り、5小節目で `Fmaj7` の和音・8ビート・最高音 `C5` がいっぺんに開きますね。これが全13回の知識が1つにつながった瞬間です。
 
