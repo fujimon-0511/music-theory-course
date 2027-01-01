@@ -512,26 +512,118 @@
         return info.ja + '（' + info.short + '・半音' + s + '個）';
       }
 
-      function chooseFlatFlag(lowMidi, highMidi, semitones) {
-        var lowPc = T.pc(lowMidi);
-        var isLowBlack = T.midiToName(lowMidi, { flat: false, octave: false }) !==
-                         T.midiToName(lowMidi, { flat: true, octave: false });
-        if (isLowBlack) {
-          // 開始音が黒鍵の場合は、♭系を少し優先しつつ自然な方に寄せる
-          var lowFlat = (lowPc === 1 || lowPc === 3 || lowPc === 8 || lowPc === 10);
-          return { lowFlat: lowFlat, highFlat: lowFlat };
+      var LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+      var LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+      var LETTER_DOREMI = { C: 'ド', D: 'レ', E: 'ミ', F: 'ファ', G: 'ソ', A: 'ラ', B: 'シ' };
+      var INTERVAL_LETTER_DIFF = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7];
+
+      function spellWithLetter(letterIdx, targetPc) {
+        if (typeof T.spellWithLetter === 'function') {
+          return T.spellWithLetter(letterIdx, targetPc);
         }
-        // F からの完全4度（Bb）と、短2/短3/短6/短7 は ♭ 表記を優先する
-        var highFlat = (semitones === 1 || semitones === 3 || semitones === 8 || semitones === 10) ||
-                       (lowPc === 5 && semitones === 5);
-        return { lowFlat: false, highFlat: highFlat };
+        var idx = ((letterIdx % 7) + 7) % 7;
+        var letter = LETTERS[idx];
+        var diff = T.pc(targetPc) - LETTER_PC[letter];
+        if (diff > 6) diff -= 12;
+        if (diff < -6) diff += 12;
+        if (diff === 0) return letter;
+        if (diff > 0) return letter + new Array(diff + 1).join('#');
+        return letter + new Array(-diff + 1).join('b');
       }
 
-      function formatNoteWithDoremi(midi, useFlat) {
-        var name = T.pretty(T.midiToName(midi, { flat: !!useFlat, octave: true }));
-        var p = T.pc(midi);
-        var doremi = useFlat ? T.DOREMI_FLAT[p] : T.DOREMI[p];
+      function parsePitchSpelling(spelled) {
+        var letter = spelled.charAt(0);
+        var accStr = spelled.slice(1);
+        var acc = 0;
+        for (var i = 0; i < accStr.length; i++) {
+          var ch = accStr.charAt(i);
+          if (ch === '#' || ch === '♯') acc += 1;
+          else if (ch === 'b' || ch === '♭') acc -= 1;
+        }
+        return {
+          letter: letter,
+          letterIdx: LETTERS.indexOf(letter),
+          accStr: accStr,
+          acc: acc
+        };
+      }
+
+      function formatSpelledNote(spelled, midi) {
+        var info = parsePitchSpelling(spelled);
+        var oct = Math.floor((Math.round(midi) - info.acc) / 12) - 1;
+        var name = T.pretty(info.letter + info.accStr + oct);
+        var doremi = T.pretty(LETTER_DOREMI[info.letter] + info.accStr);
         return { name: name, doremi: doremi, full: name + '（' + doremi + '）' };
+      }
+
+      function getLetterDiff(semitones) {
+        var s = Math.round(semitones);
+        if (s >= 0 && s < INTERVAL_LETTER_DIFF.length) {
+          return INTERVAL_LETTER_DIFF[s];
+        }
+        return INTERVAL_LETTER_DIFF[((s % 12) + 12) % 12];
+      }
+
+      function spellPair(lowMidi, semitones) {
+        var lowM = Math.round(lowMidi);
+        var semi = Math.round(semitones);
+        var highM = lowM + semi;
+        var lowPc = T.pc(lowM);
+        var highPc = T.pc(highM);
+        var letterDiff = getLetterDiff(semi);
+
+        var sharpName = T.midiToName(lowM, { flat: false, octave: false });
+        var flatName = T.midiToName(lowM, { flat: true, octave: false });
+        var isBlack = sharpName !== flatName;
+        var lowCandidates = isBlack ? [sharpName, flatName] : [sharpName];
+
+        var valid = [];
+        for (var i = 0; i < lowCandidates.length; i++) {
+          var lowSpelled = lowCandidates[i];
+          var lowParsed = parsePitchSpelling(lowSpelled);
+          var highSpelled = spellWithLetter(lowParsed.letterIdx + letterDiff, highPc);
+          var highParsed = parsePitchSpelling(highSpelled);
+
+          if (Math.abs(lowParsed.acc) <= 1 && Math.abs(highParsed.acc) <= 1) {
+            valid.push({
+              lowSpelled: lowSpelled,
+              highSpelled: highSpelled,
+              accCount: Math.abs(lowParsed.acc) + Math.abs(highParsed.acc)
+            });
+          }
+        }
+
+        var chosen;
+        if (valid.length === 1) {
+          chosen = valid[0];
+        } else if (valid.length >= 2) {
+          var sharpCand = valid[0];
+          var flatCand = valid[1];
+          if (sharpCand.accCount < flatCand.accCount) {
+            chosen = sharpCand;
+          } else if (flatCand.accCount < sharpCand.accCount) {
+            chosen = flatCand;
+          } else {
+            chosen = (lowPc === 6) ? sharpCand : flatCand;
+          }
+        } else {
+          var useFlatFallback = isBlack && lowPc !== 6;
+          chosen = {
+            lowSpelled: useFlatFallback ? flatName : sharpName,
+            highSpelled: T.midiToName(highM, { flat: useFlatFallback, octave: false })
+          };
+        }
+
+        var lowFmt = formatSpelledNote(chosen.lowSpelled, lowM);
+        var highFmt = formatSpelledNote(chosen.highSpelled, highM);
+        return {
+          low: lowFmt.name,
+          high: highFmt.name,
+          lowDoremi: lowFmt.doremi,
+          highDoremi: highFmt.doremi,
+          lowFull: lowFmt.full,
+          highFull: highFmt.full
+        };
       }
 
       function separateConsecutive(items) {
@@ -702,17 +794,15 @@
         if (lowMidi + semitones > diffCfg.keyTo) lowMidi = diffCfg.keyTo - semitones;
 
         var highMidi = lowMidi + semitones;
-        var flags = chooseFlatFlag(lowMidi, highMidi, semitones);
-        var lowInfo = formatNoteWithDoremi(lowMidi, flags.lowFlat);
-        var highInfo = formatNoteWithDoremi(highMidi, flags.highFlat);
+        var spelled = spellPair(lowMidi, semitones);
 
         var isDown = direction === 'down';
         var firstMidi = isDown ? highMidi : lowMidi;
         var secondMidi = isDown ? lowMidi : highMidi;
         var anchorMidi = firstMidi;
         var targetMidi = secondMidi;
-        var anchorName = isDown ? highInfo.name : lowInfo.name;
-        var targetName = isDown ? lowInfo.name : highInfo.name;
+        var anchorName = isDown ? spelled.high : spelled.low;
+        var targetName = isDown ? spelled.low : spelled.high;
 
         var options = buildOptions(semitones, diffCfg, rand);
         var answerIndex = -1;
@@ -744,12 +834,12 @@
           secondMidi: secondMidi,
           anchorMidi: anchorMidi,
           targetMidi: targetMidi,
-          lowName: lowInfo.name,
-          highName: highInfo.name,
+          lowName: spelled.low,
+          highName: spelled.high,
           anchorName: anchorName,
           targetName: targetName,
-          lowFull: lowInfo.full,
-          highFull: highInfo.full,
+          lowFull: spelled.lowFull,
+          highFull: spelled.highFull,
           direction: direction,
           directionBadge: dirMeta.badge,
           directionLabel: dirMeta.label,
@@ -816,6 +906,7 @@
         getIntervalLabel: getIntervalLabel,
         getIntervalSub: getIntervalSub,
         formatIntervalFull: formatIntervalFull,
+        spellPair: spellPair,
         buildOptions: buildOptions,
         makeDeck: makeDeck,
         makeRound: makeRound,
