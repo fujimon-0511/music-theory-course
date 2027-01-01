@@ -6,483 +6,487 @@
   <title>第11回 構成ビルダー｜作曲・編曲のための音楽理論講座</title>
   <link rel="stylesheet" href="../assets/common.css">
   <style>
-    /* 構成ビルダー専用スタイル（common.css の変数を使用し、ダークモード・360px 幅対応） */
-    .sb-diff-note {
-      margin: 10px auto 0;
-      max-width: 460px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .sb-hud {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px 10px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      margin-bottom: 8px;
-    }
-
-    .sb-hud__right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sb-type-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    /* 目標ミッション概要 */
-    .sb-mission-box {
-      margin: 10px 0 12px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .sb-mission-desc {
-      margin: 0 0 8px;
-      font-size: 0.9rem;
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .sb-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    @media (min-width: 560px) {
-      .sb-stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .sb-stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      text-align: center;
-    }
-
-    .sb-stat__label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      line-height: 1.2;
-    }
-
-    .sb-stat__val {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-
-    .sb-stat.is-accent .sb-stat__val {
-      color: var(--primary);
-    }
-
-    /* 目標チェックリスト */
-    .sb-rules {
-      list-style: none;
-      margin: 10px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .sb-rule {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .sb-rule.is-ok {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    .sb-rule.is-ng {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .sb-rule__mark {
-      flex: 0 0 auto;
-      font-weight: 800;
-      width: 1.1em;
-      text-align: center;
-    }
-
-    /* エネルギーの波バー */
-    .sb-energy-wrap {
-      margin: 12px 0;
-      padding: 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .sb-energy-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .sb-energy-chart {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 62px;
-      width: 100%;
-    }
-
-    .sb-energy-empty {
-      width: 100%;
-      align-self: center;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .sb-ebar {
-      min-width: 10px;
-      border-radius: 5px 5px 2px 2px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 2px;
-      font-size: 0.65rem;
-      font-weight: 800;
-      color: #fff;
-      overflow: hidden;
-      text-overflow: clip;
-      white-space: nowrap;
-      transition: transform 0.12s ease, outline-color 0.12s ease;
-    }
-
-    .sb-ebar.is-playing {
-      outline: 3px solid var(--accent);
-      outline-offset: 1px;
-      transform: translateY(-2px);
-    }
-
-    /* セクション別カラー */
-    .sb-c-intro     { background: #6366f1; }
-    .sb-c-a         { background: #0284c7; }
-    .sb-c-b         { background: #b45309; }
-    .sb-c-chorus    { background: #e11d48; }
-    .sb-c-interlude { background: #0d9488; }
-    .sb-c-c         { background: #7c3aed; }
-    .sb-c-drop      { background: #475569; }
-    .sb-c-last      { background: #be123c; }
-    .sb-c-outro     { background: #64748b; }
-
-    /* パレット */
-    .sb-subhead {
-      margin: 12px 0 6px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .sb-palette {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    @media (min-width: 560px) {
-      .sb-palette {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
-    .sb-pal-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-height: 54px;
-      padding: 6px 4px;
-      border: 2px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 800;
-      line-height: 1.2;
-      transition: border-color 0.12s ease, transform 0.08s ease;
-    }
-
-    .sb-pal-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .sb-pal-btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .sb-pal-btn:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
-
-    .sb-pal-btn__dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-
-    .sb-pal-btn__name {
-      font-size: 0.85rem;
-      white-space: nowrap;
-    }
-
-    .sb-pal-btn__meta {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* タイムライン（並べたカード） */
-    .sb-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin: 6px 0 12px;
-    }
-
-    .sb-empty {
-      padding: 16px 12px;
-      border-radius: var(--radius-sm);
-      border: 2px dashed var(--border);
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .sb-slot {
+    /* 第11回 構成ビルダー専用スタイル (g11-*) */
+    .g11-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      border: 2px solid var(--border);
-      transition: border-color 0.12s ease, background 0.12s ease;
-    }
-
-    .sb-slot.is-playing {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .sb-slot__info {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      flex: 1 1 130px;
-    }
-
-    .sb-slot__num {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      min-width: 1.4em;
-    }
-
-    .sb-slot__chip {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
+      margin-bottom: 8px;
       font-size: 0.82rem;
-      font-weight: 800;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .sb-slot__sec {
-      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
-      white-space: nowrap;
     }
 
-    .sb-slot__controls {
+    .g11-mission {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .g11-mission__head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 4px 8px;
+      margin-bottom: 6px;
     }
 
-    .sb-bars-btn {
-      min-height: 34px;
-      padding: 3px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--primary);
+    .g11-mission__title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .g11-bpm-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      cursor: pointer;
       white-space: nowrap;
     }
 
-    .sb-mini-btn {
-      min-width: 34px;
-      min-height: 34px;
-      padding: 3px 7px;
-      border-radius: 8px;
+    .g11-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .g11-stat {
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .sb-mini-btn:hover:not(:disabled),
-    .sb-bars-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-    }
-
-    .sb-mini-btn:disabled,
-    .sb-bars-btn:disabled {
-      opacity: 0.42;
-      cursor: default;
-    }
-
-    .sb-mini-btn--del {
-      color: var(--danger);
-    }
-
-    /* クイズ用表示カード */
-    .sb-quiz-box {
-      margin: 12px 0;
-      padding: 16px 12px;
-      border-radius: var(--radius);
-      background: var(--surface-2);
-      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 4px;
       text-align: center;
     }
 
-    .sb-quiz-main {
-      font-size: clamp(1.2rem, 5.2vw, 1.65rem);
-      font-weight: 800;
-      line-height: 1.35;
-      color: var(--primary);
-      overflow-wrap: anywhere;
-    }
-
-    .sb-quiz-sub {
-      margin-top: 6px;
-      font-size: 0.9rem;
+    .g11-stat__label {
+      display: block;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.2;
     }
 
-    .sb-formula {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 10px;
-      border-radius: 8px;
+    .g11-stat__val {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .g11-stat.is-ok .g11-stat__val {
+      color: var(--success);
+    }
+
+    .g11-rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .g11-rule {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .g11-rule.is-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* 落ちものアリーナ */
+    .g11-arena {
+      position: relative;
+      width: 100%;
+      height: 172px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 80%, var(--danger-bg) 100%);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .g11-arena__lanes {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      pointer-events: none;
+    }
+
+    .g11-arena__lane {
+      border-right: 1px dashed var(--border);
+      transition: background 0.08s ease;
+    }
+
+    .g11-arena__lane:last-child {
+      border-right: none;
+    }
+
+    .g11-arena__lane.is-active {
+      background: rgba(79, 70, 229, 0.09);
+    }
+
+    .g11-arena__lane.is-trash.is-active {
+      background: rgba(220, 38, 38, 0.1);
+    }
+
+    .g11-arena__guide {
+      position: absolute;
+      top: 5px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
       font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .g11-arena__floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 20px;
+      border-top: 2px dashed var(--danger);
+      background: rgba(220, 38, 38, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--danger);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .g11-card {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, 0);
+      min-width: 96px;
+      max-width: calc(100% - 14px);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      box-shadow: var(--shadow);
+      text-align: center;
+      z-index: 4;
+      transition: left 0.08s ease-out;
+      will-change: top, left;
+    }
+
+    .g11-card__name {
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .g11-card__meta {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .g11-card__badge {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .g11-card.is-danger {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .g11-card.is-ok {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    /* スロット行（置き場所） */
+    .g11-slots {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .g11-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 5px 3px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      overflow: hidden;
+      transition: border-color 0.1s ease, background 0.1s ease, transform 0.08s ease;
+    }
+
+    .g11-slot.is-cursor {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.18);
+    }
+
+    .g11-slot.is-filled {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .g11-slot.is-trash {
+      border-style: dashed;
+      border-color: var(--danger);
+      background: var(--surface-2);
+    }
+
+    .g11-slot.is-trash.is-cursor {
+      background: var(--danger-bg);
+      border-style: solid;
+    }
+
+    .g11-slot__num {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .g11-slot__name {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .g11-slot__sub {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .g11-slot__bar {
+      width: 80%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .g11-slot__fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* セクション別カラー */
+    .g11-c-intro     { background: #6366f1; }
+    .g11-c-a         { background: #0284c7; }
+    .g11-c-b         { background: #b45309; }
+    .g11-c-chorus    { background: #e11d48; }
+    .g11-c-interlude { background: #0d9488; }
+    .g11-c-c         { background: #7c3aed; }
+    .g11-c-drop      { background: #475569; }
+    .g11-c-last      { background: #be123c; }
+    .g11-c-outro     { background: #64748b; }
+
+    /* サビはどこ？ステージ */
+    .g11-listen-box {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .g11-listen-q {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .g11-listen-clue {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .g11-listen-clue.is-chorus {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .g11-beats {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .g11-beat-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+
+    .g11-beat-dot.is-on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: scale(1.14);
+    }
+
+    .g11-beat-dot.is-chorus.is-on {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .g11-meter-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      height: 54px;
+      margin-bottom: 8px;
+    }
+
+    .g11-meter-bar {
+      width: 18px;
+      border-radius: 4px 4px 2px 2px;
+      background: var(--border);
+      transition: height 0.1s ease, background 0.1s ease;
+    }
+
+    .g11-meter-bar.is-active {
+      background: var(--primary);
+    }
+
+    .g11-meter-bar.is-chorus {
+      background: var(--danger);
+    }
+
+    .g11-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .g11-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.04s linear;
+    }
+
+    .g11-hint-box {
+      margin-bottom: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--try-bg);
+      border: 1px solid var(--try);
+      font-size: 0.8rem;
       color: var(--text);
     }
 
-    .sb-result-extra {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .sb-action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .sb-feedback-seq {
-      margin-top: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+    .g11-pads-host {
+      margin-top: 4px;
     }
 
     @media (max-width: 420px) {
-      .sb-slot {
-        padding: 7px 8px;
+      .g11-arena {
+        height: 152px;
       }
-      .sb-palette {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .g11-slot {
+        min-height: 62px;
+        padding: 4px 2px;
       }
-      .sb-pal-btn__name {
-        font-size: 0.78rem;
+      .g11-slot__name {
+        font-size: 0.66rem;
       }
-      .sb-pal-btn__dot {
-        width: 8px;
-        height: 8px;
-        margin-right: 3px;
+      .g11-slot__sub {
+        font-size: 0.58rem;
       }
-      .sb-quiz-box {
-        padding: 13px 10px;
+      .g11-card {
+        min-width: 82px;
+        padding: 6px 8px;
+      }
+      .g11-card__name {
+        font-size: 0.88rem;
+      }
+      .g11-card__meta {
+        font-size: 0.66rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .g11-card,
+      .g11-slot,
+      .g11-beat-dot,
+      .g11-meter-bar,
+      .g11-progress-fill {
+        transition: none !important;
+        transform: none !important;
       }
     }
   </style>
@@ -494,38 +498,17 @@
   </main>
 
   <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-game.js"></script>
   <script id="mt-game-logic">
-    /* 純粋関数群（DOM・Audio 非依存。tests/game-11.test.mjs からも検証） */
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-11.test.mjs から検証） */
     function createGame11Logic(MT) {
       'use strict';
 
       var T = MT.theory;
       var LESSON_NN = '11';
-      var TOTAL_ROUNDS = 8;
-      var MAX_SLOTS = 16;
+      var CHORUS_TIMING_WIN = { perfect: 0.14, good: 0.30 };
 
-      var DIFFICULTIES = [
-        {
-          id: 'easy',
-          label: 'やさしい',
-          liveChecks: true,
-          desc: '短い構成でセクションの役割と秒数感覚をつかもう（条件チェックはリアルタイム表示）。'
-        },
-        {
-          id: 'normal',
-          label: 'ふつう',
-          liveChecks: true,
-          desc: '3分のJ-POP・ボカロ風・15秒／60秒ショートなど定番ミッションに挑戦！'
-        },
-        {
-          id: 'hard',
-          label: 'むずかしい',
-          liveChecks: false,
-          desc: 'BPM と秒数を見て自分の計算で構成を組もう（判定前チェックはヒントで確認可能）。'
-        }
-      ];
-
-      /* MT.theory の PROGRESSIONS・degreeToChord・transpose から進行を作る */
+      /* MT.theory の定番進行・度数変換・移調から各セクションのコードを生成 */
       function chordsFromDegrees(keyRoot, degrees) {
         var out = [];
         for (var i = 0; i < degrees.length; i++) {
@@ -544,7 +527,7 @@
 
       var OUDOU_C = chordsFromDegrees('C', findProgDegrees('oudou'));
       var P1625_C = chordsFromDegrees('C', findProgDegrees('1625'));
-      var P251_C  = chordsFromDegrees('C', ['IIm7', 'V7', 'IIm7', 'V7']);
+      var P251_C  = chordsFromDegrees('C', ['IIm7', 'IIIm7', 'IVM7', 'V7']);
       var LAST_D  = OUDOU_C.map(function (c) { return T.transpose(c, 2, 'D'); });
 
       var SECTIONS = [
@@ -552,126 +535,126 @@
           id: 'intro',
           name: 'イントロ',
           short: 'Intro',
-          colorClass: 'sb-c-intro',
+          colorClass: 'g11-c-intro',
           energy: 3,
           defaultBars: 4,
-          allowedBars: [2, 4, 8],
           inst: 'pluck',
           drum: 'light',
           octave: 4,
           chords: chordsFromDegrees('C', ['I', 'V', 'VIm', 'IV']),
+          clue: 'プラック＋軽いハイハット（曲の入口）',
           role: '曲の空気をつかみ、歌へ案内する入口のセクション'
         },
         {
           id: 'a',
           name: 'Aメロ',
           short: 'Aメロ',
-          colorClass: 'sb-c-a',
+          colorClass: 'g11-c-a',
           energy: 2,
           defaultBars: 8,
-          allowedBars: [4, 8, 16],
           inst: 'epiano',
           drum: 'soft',
           octave: 4,
           chords: P1625_C,
+          clue: 'エレピ＋落ち着いたビート（静かな展開）',
           role: '物語・状況・世界観を落ち着いて伝えるセクション'
         },
         {
           id: 'b',
           name: 'Bメロ',
           short: 'Bメロ',
-          colorClass: 'sb-c-b',
+          colorClass: 'g11-c-b',
           energy: 4,
           defaultBars: 8,
-          allowedBars: [4, 8],
           inst: 'piano',
           drum: 'build',
           octave: 4,
           chords: P251_C,
+          clue: 'コード上昇＋スネア連打（サビ前の助走！）',
           role: 'サビに向けて期待と緊張を高める助走のセクション'
         },
         {
           id: 'chorus',
           name: 'サビ',
           short: 'サビ',
-          colorClass: 'sb-c-chorus',
+          colorClass: 'g11-c-chorus',
           energy: 5,
           defaultBars: 8,
-          allowedBars: [4, 8, 16],
           inst: 'synth',
           drum: 'full',
           octave: 4,
           chords: OUDOU_C,
+          clue: '★ シンセ＋高音メロ＋フルドラム（一気に広がる！）',
           role: '曲の中でいちばん盛り上がり、耳に残る主役のセクション'
         },
         {
           id: 'interlude',
           name: '間奏',
           short: '間奏',
-          colorClass: 'sb-c-interlude',
+          colorClass: 'g11-c-interlude',
           energy: 3,
           defaultBars: 4,
-          allowedBars: [2, 4, 8],
           inst: 'pluck',
           drum: 'soft',
           octave: 4,
           chords: chordsFromDegrees('C', ['IV', 'I', 'V', 'I']),
-          role: '一息ついて次の展開や2番へつなぐセクション'
+          clue: 'プラック＋軽いビート（場面のつなぎ）',
+          role: '一息ついて次の展開へつなぐセクション'
         },
         {
           id: 'c',
           name: 'Cメロ',
           short: 'Cメロ',
-          colorClass: 'sb-c-c',
+          colorClass: 'g11-c-c',
           energy: 3,
           defaultBars: 8,
-          allowedBars: [4, 8],
           inst: 'pad',
           drum: 'half',
           octave: 4,
           chords: chordsFromDegrees('C', ['IVM7', 'III7', 'VIm7', 'I7']),
-          role: 'それまでの流れを変えて飽きを防ぐセクション（ブリッジ）'
+          clue: 'パッド＋雰囲気チェンジ（流れを変える）',
+          role: 'それまでの流れを変えて飽きを防ぐセクション'
         },
         {
           id: 'drop',
           name: '落ちサビ',
           short: '落サビ',
-          colorClass: 'sb-c-drop',
+          colorClass: 'g11-c-drop',
           energy: 2,
           defaultBars: 4,
-          allowedBars: [4, 8],
           inst: 'pad',
           drum: 'none',
           octave: 4,
           chords: OUDOU_C,
+          clue: 'ドラムなし・静かなパッド（ラスサビ前の溜め）',
           role: '一度音数を減らして、次のラスサビを際立たせるセクション'
         },
         {
           id: 'last',
           name: 'ラスサビ',
           short: 'ﾗｽｻﾋﾞ',
-          colorClass: 'sb-c-last',
+          colorClass: 'g11-c-last',
           energy: 5,
           defaultBars: 8,
-          allowedBars: [8, 16],
           inst: 'synth',
           drum: 'full',
           octave: 4,
           chords: LAST_D,
+          clue: '★ 全音上転調（キーD）＋フルドラム（最高潮！）',
           role: '転調や厚みで最高潮を作り、曲を締めくくる最後のサビ'
         },
         {
           id: 'outro',
           name: 'アウトロ',
           short: 'Outro',
-          colorClass: 'sb-c-outro',
+          colorClass: 'g11-c-outro',
           energy: 2,
           defaultBars: 4,
-          allowedBars: [2, 4, 8],
           inst: 'epiano',
           drum: 'fade',
           octave: 4,
           chords: chordsFromDegrees('C', ['IV', 'V', 'I', 'I']),
+          clue: 'エレピ＋余韻（曲の出口）',
           role: '余韻を残して曲をしめくくる出口のセクション'
         }
       ];
@@ -685,14 +668,7 @@
         return SECTION_MAP[id] || null;
       }
 
-      function getDifficultyConfig(diffId) {
-        for (var i = 0; i < DIFFICULTIES.length; i++) {
-          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
-        }
-        return DIFFICULTIES[0];
-      }
-
-      /* 拍子・BPM から秒数を計算 */
+      /* 拍子・BPM から秒数を計算（4/4拍子：240 / BPM × 小節数） */
       function barSeconds(bpm, beatsPerBar) {
         var b = Math.max(1, Number(bpm) || 120);
         var beats = Math.max(1, Number(beatsPerBar) || 4);
@@ -700,9 +676,7 @@
       }
 
       function sectionSeconds(bars, bpm, beatsPerBar) {
-        var b = Math.max(1, Number(bpm) || 120);
-        var beats = Math.max(1, Number(beatsPerBar) || 4);
-        return (Math.max(0, Number(bars) || 0) * beats * 60) / b;
+        return Math.max(0, Number(bars) || 0) * barSeconds(bpm, beatsPerBar);
       }
 
       function formatSec(sec) {
@@ -711,600 +685,440 @@
         var rounded = Math.round(s);
         var mins = Math.floor(rounded / 60);
         var rem = rounded % 60;
-        var remStr = rem < 10 ? '0' + rem : String(rem);
-        return mins + '分' + remStr + '秒';
-      }
-
-      function formatSecShort(sec) {
-        var s = Math.max(0, Number(sec) || 0);
-        if (Math.abs(s - Math.round(s)) < 0.05) return Math.round(s) + '秒';
-        return s.toFixed(1) + '秒';
-      }
-
-      function formatSlotsSummary(slots) {
-        if (!Array.isArray(slots) || slots.length === 0) return '（空）';
-        var parts = [];
-        for (var i = 0; i < slots.length; i++) {
-          var sec = getSection(slots[i].id);
-          parts.push((sec ? sec.name : slots[i].id) + '(' + slots[i].bars + ')');
-        }
-        return parts.join(' → ');
-      }
-
-      function cloneSlots(slots) {
-        var out = [];
-        if (!Array.isArray(slots)) return out;
-        for (var i = 0; i < slots.length; i++) {
-          out.push({ id: slots[i].id, bars: Number(slots[i].bars) || 4 });
-        }
-        return out;
-      }
-
-      function cycleSlotBars(id, currentBars) {
-        var sec = getSection(id);
-        if (!sec || !sec.allowedBars.length) return currentBars;
-        var idx = sec.allowedBars.indexOf(Number(currentBars));
-        return sec.allowedBars[(idx + 1) % sec.allowedBars.length];
+        return mins + '分' + (rem < 10 ? '0' + rem : String(rem)) + '秒';
       }
 
       function calcStructureStats(slots, bpm, beatsPerBar) {
         var list = Array.isArray(slots) ? slots : [];
         var totalBars = 0;
         var chorusBars = 0;
-        var countById = {};
-        var i;
+        var filledCount = 0;
+        var energies = [];
+        var firstId = null;
+        var lastId = null;
+        var firstBars = 0;
 
-        for (i = 0; i < SECTIONS.length; i++) {
-          countById[SECTIONS[i].id] = 0;
-        }
-        for (i = 0; i < list.length; i++) {
-          var s = list[i];
-          var b = Math.max(0, Number(s.bars) || 0);
+        for (var i = 0; i < list.length; i++) {
+          var sl = list[i];
+          if (!sl || !sl.id) {
+            energies.push(0);
+            continue;
+          }
+          var sec = getSection(sl.id);
+          var b = Math.max(0, Number(sl.bars) || 0);
+          filledCount += 1;
           totalBars += b;
-          countById[s.id] = (countById[s.id] || 0) + 1;
-          if (s.id === 'chorus' || s.id === 'last') chorusBars += b;
+          if (sl.id === 'chorus' || sl.id === 'last') chorusBars += b;
+          energies.push(sec ? sec.energy : 0);
+          if (firstId === null) {
+            firstId = sl.id;
+            firstBars = b;
+          }
+          lastId = sl.id;
         }
 
         var totalSec = sectionSeconds(totalBars, bpm, beatsPerBar);
-        var chorusSec = sectionSeconds(chorusBars, bpm, beatsPerBar);
-        var firstId = list.length > 0 ? list[0].id : null;
-        var lastId = list.length > 0 ? list[list.length - 1].id : null;
-        var introSec = (firstId === 'intro') ? sectionSeconds(list[0].bars, bpm, beatsPerBar) : 0;
+        var introSec = (firstId === 'intro') ? sectionSeconds(firstBars, bpm, beatsPerBar) : 0;
 
         return {
-          count: list.length,
+          filledCount: filledCount,
           totalBars: totalBars,
           totalSec: totalSec,
           introSec: introSec,
           chorusBars: chorusBars,
-          chorusSec: chorusSec,
-          chorusCount: (countById.chorus || 0) + (countById.last || 0),
-          chorusRatio: totalSec > 0 ? chorusSec / totalSec : 0,
-          countById: countById,
           firstId: firstId,
-          lastId: lastId
+          lastId: lastId,
+          energies: energies
         };
       }
 
-      /* 並び順ヘルパー */
-      function hasSequence(slots, idSeq) {
-        var pos = 0;
-        for (var i = 0; i < slots.length && pos < idSeq.length; i++) {
-          if (slots[i].id === idSeq[pos]) pos++;
+      /* 5 ステージ定義（最後がボス） */
+      var STAGES = [
+        {
+          id: 'one-chorus',
+          name: 'ステージ1：王道ワンコーラス',
+          goal: 'イントロ→Aメロ→Bメロ→サビを ←/→ と Space で並べて約1分にしよう',
+          mode: 'builder',
+          boss: false,
+          lives: 3,
+          timeLimitSec: 50,
+          quickTimeLimitSec: 18,
+          fallSec: 9.0,
+          quickFallSec: 5.0,
+          rounds: [
+            {
+              title: '王道ワンコーラス（目標 52〜68秒）',
+              bpm: 120,
+              targetMinSec: 52,
+              targetMaxSec: 68,
+              hasTrash: false,
+              slots: [
+                { id: 'intro', bars: 4, hint: '1番目：曲の入口' },
+                { id: 'a', bars: 8, hint: '2番目：静かに物語を始める' },
+                { id: 'b', bars: 8, hint: '3番目：サビへ引き上げる助走' },
+                { id: 'chorus', bars: 8, hint: '4番目：いちばん盛り上がる主役' }
+              ],
+              trashCards: [],
+              rules: [
+                { type: 'durationRange', min: 52, max: 68, label: '合計 52〜68秒（28小節＝56.0秒）' },
+                { type: 'firstIs', id: 'intro', label: '先頭がイントロ' },
+                { type: 'lastIs', id: 'chorus', label: '最後がサビ' }
+              ],
+              hint: 'BPM 120 は1小節＝2.0秒。イントロ(4)→Aメロ(8)→Bメロ(8)→サビ(8)で合計56.0秒！'
+            }
+          ]
+        },
+        {
+          id: 'short-intro',
+          name: 'ステージ2：ボカロ風・イントロ5秒',
+          goal: 'イントロ5秒以内の構成を組もう（長すぎる罠カードはゴミ箱へ）',
+          mode: 'builder',
+          boss: false,
+          lives: 3,
+          timeLimitSec: 55,
+          quickTimeLimitSec: 20,
+          fallSec: 8.2,
+          quickFallSec: 4.8,
+          rounds: [
+            {
+              title: 'ボカロ風・イントロ5秒以内（目標 42〜50秒）',
+              bpm: 180,
+              targetMinSec: 42,
+              targetMaxSec: 50,
+              hasTrash: true,
+              slots: [
+                { id: 'intro', bars: 2, hint: '1番目：5秒以内（2小節＝2.7秒）' },
+                { id: 'a', bars: 8, hint: '2番目：Aメロ' },
+                { id: 'b', bars: 8, hint: '3番目：Bメロ' },
+                { id: 'chorus', bars: 16, hint: '4番目：サビ16小節' }
+              ],
+              trashCards: [
+                { id: 'intro', bars: 4, reason: 'BPM 180 の4小節は 5.3秒で 5秒オーバー！ゴミ箱へ捨てよう' },
+                { id: 'outro', bars: 8, reason: 'この構成に長いアウトロは不要。ゴミ箱へ捨てよう' }
+              ],
+              rules: [
+                { type: 'durationRange', min: 42, max: 50, label: '合計 42〜50秒（34小節＝45.3秒）' },
+                { type: 'introMaxSec', max: 5, label: 'イントロ 5.0秒以内（2小節＝2.7秒）' },
+                { type: 'lastIs', id: 'chorus', label: '最後がサビ' }
+              ],
+              hint: 'BPM 180 は1小節＝約1.33秒。4小節イントロ(5.3秒)はオーバーなので右端のゴミ箱へ！'
+            }
+          ]
+        },
+        {
+          id: 'find-chorus',
+          name: 'ステージ3：サビはどこ？',
+          goal: '流れる曲を聴き、サビが始まった瞬間に Space を叩こう',
+          mode: 'listen',
+          boss: false,
+          lives: 3,
+          count: 5,
+          quickCount: 3
+        },
+        {
+          id: 'energy-wave',
+          name: 'ステージ4：落ちサビ→ラスサビ',
+          goal: '静から動の波（Bメロ→サビ→落ちサビ→ラスサビ→アウトロ）を完成させよう',
+          mode: 'builder',
+          boss: false,
+          lives: 3,
+          timeLimitSec: 65,
+          quickTimeLimitSec: 22,
+          fallSec: 7.4,
+          quickFallSec: 4.6,
+          rounds: [
+            {
+              title: '落ちサビ→ラスサビ構成（目標 48〜56秒）',
+              bpm: 128,
+              targetMinSec: 48,
+              targetMaxSec: 56,
+              hasTrash: true,
+              slots: [
+                { id: 'b', bars: 4, hint: '1番目：助走（Bメロ）' },
+                { id: 'chorus', bars: 8, hint: '2番目：サビ（盛り上がり最大）' },
+                { id: 'drop', bars: 4, hint: '3番目：落ちサビ（一度静かに溜める）' },
+                { id: 'last', bars: 8, hint: '4番目：ラスサビ（全音上転調！）' },
+                { id: 'outro', bars: 4, hint: '5番目：アウトロ（余韻）' }
+              ],
+              trashCards: [
+                { id: 'intro', bars: 8, reason: '終盤の展開に長いイントロは不要。ゴミ箱へ捨てよう' },
+                { id: 'a', bars: 16, reason: '16小節のAメロは秒数オーバー＆流れが途切れる。ゴミ箱へ！' }
+              ],
+              rules: [
+                { type: 'durationRange', min: 48, max: 56, label: '合計 48〜56秒（28小節＝52.5秒）' },
+                { type: 'adjacent', from: 'drop', to: 'last', label: '落ちサビ → ラスサビ を隣に並べる' },
+                { type: 'lastIs', id: 'outro', label: '最後がアウトロ' }
+              ],
+              hint: 'BPM 128 は1小節＝1.875秒。落ちサビ(4)の直後にラスサビ(8)を並べて静→動の波を作ろう！'
+            }
+          ]
+        },
+        {
+          id: 'boss-short-30',
+          name: 'ボス：30秒ショート（サビ始まり）',
+          goal: 'BPM 160 でサビ始まりの30秒ショート（20小節＝30.0秒）を完成させよう！',
+          mode: 'builder',
+          boss: true,
+          lives: 3,
+          timeLimitSec: 75,
+          quickTimeLimitSec: 20,
+          fallSec: 6.4,
+          quickFallSec: 4.5,
+          rounds: [
+            {
+              title: 'ボス第1本：30秒フック（サビ→B→サビ）',
+              bpm: 160,
+              targetMinSec: 29,
+              targetMaxSec: 31,
+              hasTrash: true,
+              slots: [
+                { id: 'chorus', bars: 4, hint: '1番目：頭サビ4小節（6.0秒）' },
+                { id: 'b', bars: 8, hint: '2番目：Bメロ8小節（12.0秒）' },
+                { id: 'chorus', bars: 8, hint: '3番目：サビ8小節（12.0秒）' }
+              ],
+              trashCards: [
+                { id: 'intro', bars: 4, reason: '頭サビ構成なのでイントロは使わない！ゴミ箱へ捨てよう' },
+                { id: 'a', bars: 8, reason: 'Aメロ8小節を入れると30秒をオーバー！ゴミ箱へ捨てよう' }
+              ],
+              rules: [
+                { type: 'durationRange', min: 29, max: 31, label: '合計 30.0秒（20小節）' },
+                { type: 'firstIs', id: 'chorus', label: '先頭がサビ（頭サビ）' },
+                { type: 'lastIs', id: 'chorus', label: '最後もサビで締める' }
+              ],
+              hint: 'BPM 160 は1小節＝1.5秒。サビ(4)＋Bメロ(8)＋サビ(8)＝20小節で30.0秒ぴったり！'
+            },
+            {
+              title: 'ボス第2本：30秒駆け抜け（サビ→A→B→ラスサビ）',
+              bpm: 160,
+              targetMinSec: 29,
+              targetMaxSec: 31,
+              hasTrash: true,
+              slots: [
+                { id: 'chorus', bars: 4, hint: '1番目：頭サビ4小節（6.0秒）' },
+                { id: 'a', bars: 4, hint: '2番目：Aメロ4小節（6.0秒）' },
+                { id: 'b', bars: 4, hint: '3番目：Bメロ4小節（6.0秒）' },
+                { id: 'last', bars: 8, hint: '4番目：ラスサビ8小節（12.0秒）' }
+              ],
+              trashCards: [
+                { id: 'intro', bars: 2, reason: 'サビ始まりなのでイントロは不要！ゴミ箱へ捨てよう' },
+                { id: 'outro', bars: 4, reason: '30秒ショートはラスサビでスパッと締める！ゴミ箱へ捨てよう' }
+              ],
+              rules: [
+                { type: 'durationRange', min: 29, max: 31, label: '合計 30.0秒（20小節）' },
+                { type: 'firstIs', id: 'chorus', label: '先頭がサビ（頭サビ）' },
+                { type: 'lastIs', id: 'last', label: '最後がラスサビ（転調）' }
+              ],
+              hint: 'サビ(4)＋A(4)＋B(4)＋ラスサビ(8)＝20小節（30.0秒）。イントロとアウトロは捨てよう！'
+            }
+          ]
         }
-        return pos === idSeq.length;
-      }
+      ];
 
-      function hasAdjacent(slots, aId, bId) {
-        for (var i = 0; i < slots.length - 1; i++) {
-          if (slots[i].id === aId && slots[i + 1].id === bId) return true;
+      /* 「サビはどこ？」用の 5 曲 */
+      var CHORUS_QUIZZES = [
+        {
+          id: 'q-ab-chorus',
+          title: '定番の助走（Aメロ → Bメロ → サビ）',
+          bpm: 124,
+          sections: [
+            { id: 'a', bars: 2 },
+            { id: 'b', bars: 2 },
+            { id: 'chorus', bars: 2 }
+          ],
+          explain: '静かなAメロ→スネアで盛り上げるBメロの直後、シンセとフルドラムで広がる瞬間がサビ頭です。'
+        },
+        {
+          id: 'q-intro-b-chorus',
+          title: '短い入口から一気に（イントロ → Bメロ → サビ）',
+          bpm: 132,
+          sections: [
+            { id: 'intro', bars: 2 },
+            { id: 'b', bars: 1 },
+            { id: 'chorus', bars: 2 }
+          ],
+          explain: 'プラックのイントロ2小節＋短いBメロ1小節のあと、4小節目の頭でサビに入ります。'
+        },
+        {
+          id: 'q-drop-last',
+          title: '静寂からの爆発（Aメロ → 落ちサビ → ラスサビ）',
+          bpm: 128,
+          sections: [
+            { id: 'a', bars: 1 },
+            { id: 'drop', bars: 2 },
+            { id: 'last', bars: 2 }
+          ],
+          explain: 'ドラムが消える落ちサビ2小節で溜めた直後、全音上に転調して広がる瞬間がラスサビ頭です。'
+        },
+        {
+          id: 'q-c-b-chorus',
+          title: '流れを変えてから（Cメロ → Bメロ → サビ）',
+          bpm: 120,
+          sections: [
+            { id: 'c', bars: 2 },
+            { id: 'b', bars: 1 },
+            { id: 'chorus', bars: 2 }
+          ],
+          explain: 'パッド中心のCメロ2小節→Bメロ1小節の助走を経て、王道進行のサビへ飛び込みます。'
+        },
+        {
+          id: 'q-a-drop-last',
+          title: 'タメの長い展開（イントロ → Aメロ → 落ちサビ → ラスサビ）',
+          bpm: 136,
+          sections: [
+            { id: 'intro', bars: 1 },
+            { id: 'a', bars: 1 },
+            { id: 'drop', bars: 2 },
+            { id: 'last', bars: 2 }
+          ],
+          explain: 'イントロ→Aメロ→ドラムなしの落ちサビ2小節のあと、5小節目の頭でラスサビが一気に鳴ります。'
         }
-        return false;
-      }
+      ];
 
-      function isChorusId(id) {
-        return id === 'chorus' || id === 'last';
-      }
-
-      /* ミッション用ルール評価器 */
-      function evaluateBuild(mission, slots) {
+      /* 条件チェック評価器 */
+      function evaluateStageGoal(roundCfg, slots) {
         var list = Array.isArray(slots) ? slots : [];
-        var stats = calcStructureStats(list, mission.bpm, 4);
+        var stats = calcStructureStats(list, roundCfg.bpm, 4);
         var eps = 0.05;
         var checks = [];
-        var rules = mission.rules || [];
+        var rules = roundCfg.rules || [];
 
         for (var i = 0; i < rules.length; i++) {
           var r = rules[i];
           var ok = false;
-          var detail = '';
-
           if (r.type === 'durationRange') {
             ok = stats.totalSec >= r.min - eps && stats.totalSec <= r.max + eps;
-            detail = '現在 ' + formatSec(stats.totalSec);
-          } else if (r.type === 'minCount') {
-            ok = stats.count >= r.min;
-            detail = '現在 ' + stats.count + '個';
           } else if (r.type === 'firstIs') {
             ok = stats.firstId === r.id;
           } else if (r.type === 'lastIs') {
             ok = stats.lastId === r.id;
-          } else if (r.type === 'lastIsAny') {
-            ok = stats.lastId !== null && r.ids.indexOf(stats.lastId) !== -1;
           } else if (r.type === 'introMaxSec') {
             ok = stats.firstId === 'intro' && stats.introSec <= r.max + eps;
-            detail = stats.firstId === 'intro' ? '現在 ' + stats.introSec.toFixed(1) + '秒' : '最初がイントロではありません';
-          } else if (r.type === 'chorusOrShortIntro') {
-            ok = stats.firstId === 'chorus' || (stats.firstId === 'intro' && stats.introSec <= r.max + eps);
-            detail = stats.firstId === 'chorus' ? 'サビ始まり OK' : (stats.firstId === 'intro' ? 'イントロ ' + stats.introSec.toFixed(1) + '秒' : '先頭を変更しよう');
-          } else if (r.type === 'noSection') {
-            ok = (stats.countById[r.id] || 0) === 0;
-          } else if (r.type === 'hasSection') {
-            ok = (stats.countById[r.id] || 0) >= (r.min || 1);
-            detail = '現在 ' + (stats.countById[r.id] || 0) + '回';
-          } else if (r.type === 'hasSectionsAll') {
-            ok = true;
-            var missing = [];
-            for (var hi = 0; hi < r.ids.length; hi++) {
-              if ((stats.countById[r.ids[hi]] || 0) < 1) {
-                ok = false;
-                var ms = getSection(r.ids[hi]);
-                missing.push(ms ? ms.name : r.ids[hi]);
+          } else if (r.type === 'adjacent') {
+            for (var j = 0; j < list.length - 1; j++) {
+              if (list[j] && list[j + 1] && list[j].id === r.from && list[j + 1].id === r.to) {
+                ok = true;
+                break;
               }
             }
-            if (!ok) detail = '不足：' + missing.join('・');
-          } else if (r.type === 'chorusMinCount') {
-            ok = stats.chorusCount >= r.min;
-            detail = '現在 ' + stats.chorusCount + '回';
-          } else if (r.type === 'chorusMinBars') {
-            ok = stats.chorusBars >= r.min;
-            detail = '現在 ' + stats.chorusBars + '小節';
-          } else if (r.type === 'chorusMinRatio') {
-            ok = stats.totalSec > 0 && stats.chorusRatio + 0.001 >= r.min;
-            detail = '現在 ' + Math.round(stats.chorusRatio * 100) + '%';
-          } else if (r.type === 'hasNonChorus') {
-            var nonChorus = 0;
-            for (var nc = 0; nc < list.length; nc++) {
-              if (!isChorusId(list[nc].id)) nonChorus++;
-            }
-            ok = nonChorus >= 1;
-          } else if (r.type === 'sequence') {
-            ok = hasSequence(list, r.ids);
-          } else if (r.type === 'adjacent') {
-            ok = hasAdjacent(list, r.from, r.to);
-          } else if (r.type === 'beforeLastChorus') {
-            var lastIdx = -1;
-            for (var li = list.length - 1; li >= 0; li--) {
-              if (isChorusId(list[li].id)) { lastIdx = li; break; }
-            }
-            ok = lastIdx > 0 && r.ids.indexOf(list[lastIdx - 1].id) !== -1;
-          } else if (r.type === 'anyCountMin') {
-            ok = (stats.countById[r.id] || 0) >= r.min;
-            detail = '現在 ' + (stats.countById[r.id] || 0) + '回';
           }
-
-          checks.push({
-            label: r.label,
-            ok: ok,
-            detail: detail
-          });
+          checks.push({ label: r.label, ok: ok });
         }
 
-        var allOk = checks.length > 0 && checks.every(function (c) { return c.ok; });
+        var allFilled = list.length === roundCfg.slots.length && stats.filledCount === roundCfg.slots.length;
+        var allOk = allFilled && checks.every(function (c) { return c.ok; });
+        return { ok: allOk, allFilled: allFilled, stats: stats, checks: checks };
+      }
+
+      /* 落ちもの山札生成（純粋関数） */
+      function makeBuilderDeck(roundCfg, rng) {
+        var rand = rng || Math.random;
+        var cards = [];
+        var i;
+        for (i = 0; i < roundCfg.slots.length; i++) {
+          var sl = roundCfg.slots[i];
+          cards.push({
+            uid: 's-' + i,
+            id: sl.id,
+            bars: sl.bars,
+            targetSlot: i,
+            isTrash: false,
+            hint: sl.hint || ''
+          });
+        }
+        var trash = roundCfg.trashCards || [];
+        for (i = 0; i < trash.length; i++) {
+          cards.push({
+            uid: 't-' + i,
+            id: trash[i].id,
+            bars: trash[i].bars,
+            targetSlot: -1,
+            isTrash: true,
+            reason: trash[i].reason || 'この構成には不要なカードです'
+          });
+        }
+        return T.shuffle(cards, rand);
+      }
+
+      /* カードを落とすべき目標レーン番号を返す */
+      function findTargetLane(card, expectedSlots, placedSlots, hasTrash) {
+        if (!card) return 0;
+        if (card.isTrash) {
+          return hasTrash ? expectedSlots.length : 0;
+        }
+        if (typeof card.targetSlot === 'number' &&
+            card.targetSlot >= 0 &&
+            card.targetSlot < expectedSlots.length &&
+            !placedSlots[card.targetSlot]) {
+          return card.targetSlot;
+        }
+        for (var i = 0; i < expectedSlots.length; i++) {
+          if (!placedSlots[i] &&
+              expectedSlots[i].id === card.id &&
+              expectedSlots[i].bars === card.bars) {
+            return i;
+          }
+        }
+        return 0;
+      }
+
+      /* 落ちものドロップ判定 */
+      function judgeDrop(card, laneIdx, expectedSlots, placedSlots, hasTrash) {
+        var trashLane = hasTrash ? expectedSlots.length : -1;
+        var sec = getSection(card.id);
+        var secName = sec ? sec.name : card.id;
+        var cardLabel = secName + '(' + card.bars + '小節)';
+
+        if (card.isTrash) {
+          if (laneIdx === trashLane) {
+            return {
+              ok: true,
+              isTrash: true,
+              targetLane: trashLane,
+              cardLabel: cardLabel,
+              explain: '不要な ' + cardLabel + ' を正しくゴミ箱へ捨てました。'
+            };
+          }
+          return {
+            ok: false,
+            isTrash: true,
+            targetLane: trashLane,
+            cardLabel: cardLabel,
+            answerLabel: 'ゴミ箱（右端レーン）',
+            explain: card.reason || (cardLabel + ' はこの構成に合わないため、右端のゴミ箱へ捨てます。')
+          };
+        }
+
+        if (laneIdx >= 0 && laneIdx < expectedSlots.length &&
+            !placedSlots[laneIdx] &&
+            expectedSlots[laneIdx].id === card.id &&
+            expectedSlots[laneIdx].bars === card.bars) {
+          return {
+            ok: true,
+            isTrash: false,
+            targetLane: laneIdx,
+            cardLabel: cardLabel,
+            explain: cardLabel + ' を ' + (laneIdx + 1) + '番目に配置しました。'
+          };
+        }
+
+        var correctLane = findTargetLane(card, expectedSlots, placedSlots, hasTrash);
+        var correctHint = expectedSlots[correctLane] ? expectedSlots[correctLane].hint : '';
         return {
-          ok: allOk,
-          stats: stats,
-          checks: checks
+          ok: false,
+          isTrash: false,
+          targetLane: correctLane,
+          cardLabel: cardLabel,
+          answerLabel: (correctLane + 1) + '番目のスロット',
+          explain: cardLabel + ' は ' + (correctLane + 1) + '番目（' + correctHint + '）に置きます。'
         };
       }
 
-      /* ミッション定義（全3難易度×各5問 = 15問、すべて数学的に検証済み） */
-      var BUILD_MISSIONS = {
-        easy: [
-          {
-            id: 'easy-short-30',
-            title: '30秒ショート動画用',
-            bpm: 160,
-            desc: 'BPM 160（1小節＝1.5秒）。サビに向けて一気に盛り上がる約30秒の切り抜きを作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'outro'],
-            initial: [{ id: 'b', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 27, max: 33, label: '合計時間が 27〜33秒（約30秒）' },
-              { type: 'sequence', ids: ['b', 'chorus'], label: 'Bメロ → サビ の順に並べる' },
-              { type: 'lastIs', id: 'chorus', label: '最後が サビ で終わる' }
-            ],
-            solution: [{ id: 'b', bars: 4 }, { id: 'chorus', bars: 16 }],
-            hint: '1小節＝1.5秒なので、20小節でちょうど 30.0秒！ Bメロ(4小節)＋サビ(16小節) を試してみよう。',
-            explain: 'BPM 160 では Bメロ4小節（6.0秒）＋サビ16小節（24.0秒）＝合計20小節で 30.0秒ぴったりになります。'
-          },
-          {
-            id: 'easy-chorus-start',
-            title: 'サビ始まりの20秒フック',
-            bpm: 120,
-            desc: 'BPM 120（1小節＝2.0秒）。最初の1秒で心をつかむ「頭サビ」構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'interlude'],
-            initial: [{ id: 'a', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 18, max: 26, label: '合計時間が 18〜26秒' },
-              { type: 'firstIs', id: 'chorus', label: '最初が サビ（サビ始まり）' },
-              { type: 'hasNonChorus', label: 'サビ以外のセクションを1つ以上入れる' }
-            ],
-            solution: [{ id: 'chorus', bars: 4 }, { id: 'a', bars: 8 }],
-            hint: 'サビのカードをタップして先頭へ移動し、Aメロや間奏と組み合わせて 9〜13小節にしよう。',
-            explain: '頭サビでキャッチーに始めてから Aメロへ落とすと、配信やショート動画で冒頭の離脱を防げます。'
-          },
-          {
-            id: 'easy-one-chorus',
-            title: '定番ワンコーラス（約1分）',
-            bpm: 120,
-            desc: 'BPM 120（1小節＝2.0秒）。いちばん基本の「イントロ→A→B→サビ」を並べよう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'outro'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 52, max: 68, label: '合計時間が 52〜68秒（約1分）' },
-              { type: 'sequence', ids: ['intro', 'a', 'b', 'chorus'], label: 'イントロ → Aメロ → Bメロ → サビ の順に並べる' },
-              { type: 'minCount', min: 4, label: '4セクション以上並べる' }
-            ],
-            solution: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }],
-            hint: 'BPM 120 は1小節＝2.0秒。26〜34小節に収めよう。4＋8＋8＋8＝28小節（56.0秒）が王道です。',
-            explain: '4・8・16小節のかたまりでイントロ→Aメロ→Bメロ→サビを並べると、王道のエネルギーの波が作れます。'
-          },
-          {
-            id: 'easy-fast-intro',
-            title: 'イントロ5秒以内の疾走スタート',
-            bpm: 160,
-            desc: 'BPM 160（1小節＝1.5秒）。歌入りまで5秒以内のスピーディな構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'outro'],
-            initial: [{ id: 'intro', bars: 8 }, { id: 'a', bars: 8 }, { id: 'chorus', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 36, max: 48, label: '合計時間が 36〜48秒' },
-              { type: 'introMaxSec', max: 5, label: '最初がイントロで 5.0秒以内' },
-              { type: 'lastIs', id: 'chorus', label: '最後が サビ で終わる' }
-            ],
-            solution: [{ id: 'intro', bars: 2 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }],
-            hint: 'イントロの小節数ボタンをタップして「2小節（3.0秒）」に縮めよう！4小節だと 6.0秒でオーバーします。',
-            explain: 'BPM 160 でイントロを5秒以内にするには、2小節（3.0秒）にするのがポイントです。'
-          },
-          {
-            id: 'easy-drop-finish',
-            title: '落ちサビでためてラスサビへ',
-            bpm: 128,
-            desc: 'BPM 128（1小節＝約1.9秒）。音数を引いた「落ちサビ」から最高潮の「ラスサビ」へつなげよう！',
-            palette: ['a', 'b', 'chorus', 'drop', 'last', 'outro'],
-            initial: [{ id: 'chorus', bars: 8 }, { id: 'last', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 30, max: 45, label: '合計時間が 30〜45秒' },
-              { type: 'adjacent', from: 'drop', to: 'last', label: '落ちサビ のすぐ次が ラスサビ' },
-              { type: 'minCount', min: 3, label: '3セクション以上並べる' }
-            ],
-            solution: [{ id: 'chorus', bars: 8 }, { id: 'drop', bars: 4 }, { id: 'last', bars: 8 }],
-            hint: 'サビとラスサビの間に「落ちサビ（4小節）」を差し込んでみよう。',
-            explain: '落ちサビで一度静かに溜めてからラスサビ（全音上転調など）に入ると、最後の盛り上がりが何倍にも大きく聞こえます。'
-          }
-        ],
-        normal: [
-          {
-            id: 'normal-jpop-3min',
-            title: '王道3分のJ-POP',
-            bpm: 120,
-            desc: 'BPM 120（1小節＝2.0秒）。2番・Cメロ・アウトロまでそろった約3分のフル構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'interlude', 'c', 'drop', 'last', 'outro'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }, { id: 'outro', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 168, max: 192, label: '合計時間が 2分48秒〜3分12秒（168〜192秒）' },
-              { type: 'firstIs', id: 'intro', label: '最初が イントロ' },
-              { type: 'lastIs', id: 'outro', label: '最後が アウトロ' },
-              { type: 'hasSectionsAll', ids: ['a', 'b', 'c'], label: 'Aメロ・Bメロ・Cメロ を各1回以上含む' },
-              { type: 'chorusMinCount', min: 2, label: 'サビ／ラスサビを合計2回以上含む' }
-            ],
-            solution: [
-              { id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 },
-              { id: 'interlude', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 },
-              { id: 'c', bars: 8 }, { id: 'drop', bars: 4 }, { id: 'last', bars: 8 }, { id: 'outro', bars: 4 }
-            ],
-            hint: 'BPM 120 で約3分は「84〜96小節」。間奏・2番A/B・サビ・Cメロ・落ちサビ・ラスサビを追加して調整しよう。',
-            explain: 'BPM 120 では 88小節がちょうど 176.0秒（2分56秒）。王道のフルコーラスにぴったり収まります。'
-          },
-          {
-            id: 'normal-vocaloid-5s',
-            title: 'ボカロ風・イントロ5秒以内',
-            bpm: 180,
-            desc: 'BPM 180（1小節＝約1.33秒）。高速イントロから一気にサビ16小節を駆け抜ける構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'drop', 'last'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 42, max: 56, label: '合計時間が 42〜56秒' },
-              { type: 'introMaxSec', max: 5, label: '最初がイントロで 5.0秒以内' },
-              { type: 'sequence', ids: ['a', 'b', 'chorus'], label: 'Aメロ → Bメロ → サビ の順に並べる' },
-              { type: 'chorusMinBars', min: 16, label: 'サビ／ラスサビ合計 16小節以上' }
-            ],
-            solution: [{ id: 'intro', bars: 2 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 }],
-            hint: 'BPM 180 では 4小節イントロ＝5.3秒でオーバー！イントロを 2小節（2.7秒）にし、サビを 16小節に伸ばそう。',
-            explain: 'BPM 180 でも4小節は5.3秒かかります。2小節イントロ（約2.7秒）＋A8＋B8＋サビ16＝約45.3秒が王道のボカロ風ワンコーラスです。'
-          },
-          {
-            id: 'normal-short-15s',
-            title: '15秒ショート切り抜き',
-            bpm: 120,
-            desc: 'BPM 120（1小節＝2.0秒）。スクロールする手を止める、サビ中心の15秒切り抜きを作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'outro'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 12, max: 18, label: '合計時間が 12〜18秒（約15秒）' },
-              { type: 'noSection', id: 'intro', label: 'イントロを使わない' },
-              { type: 'chorusMinRatio', min: 0.5, label: 'サビ／ラスサビの時間が全体の50%以上' }
-            ],
-            solution: [{ id: 'chorus', bars: 8 }],
-            hint: 'イントロを消して、サビ8小節（16.0秒）や Bメロ4小節＋サビ4小節（16.0秒）にしてみよう。',
-            explain: '15秒ショートはイントロを外し、サビだけで半分以上を占めると最も伝わりやすくなります。'
-          },
-          {
-            id: 'normal-short-60s',
-            title: '60秒ショート動画（完全版）',
-            bpm: 150,
-            desc: 'BPM 150（1小節＝1.6秒）。冒頭でつかんで展開し、最後のサビで締める約60秒の構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'drop', 'last'],
-            initial: [{ id: 'intro', bars: 8 }, { id: 'a', bars: 8 }, { id: 'chorus', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 56, max: 64, label: '合計時間が 56〜64秒（約60秒）' },
-              { type: 'chorusOrShortIntro', max: 4, label: 'サビ始まり または イントロ 4.0秒以内' },
-              { type: 'hasSectionsAll', ids: ['a', 'b'], label: 'Aメロ・Bメロ を各1回以上含む' },
-              { type: 'beforeLastChorus', ids: ['b', 'drop'], label: '最後のサビ／ラスサビの直前が Bメロ か 落ちサビ' }
-            ],
-            solution: [{ id: 'chorus', bars: 8 }, { id: 'a', bars: 8 }, { id: 'b', bars: 4 }, { id: 'chorus', bars: 16 }],
-            hint: 'BPM 150 は 35〜40小節で約60秒。頭サビ(8)→A(8)→B(4)→サビ(16)＝36小節（57.6秒）など！',
-            explain: '頭サビで興味を引いてから A→B→大サビ とつなぐ構成は、60秒ショート動画で最後まで視聴されやすい王道パターンです。'
-          },
-          {
-            id: 'normal-ballad-2min',
-            title: '2分のバラード（余韻あり）',
-            bpm: 80,
-            desc: 'BPM 80（1小節＝3.0秒）。1小節が長いバラードで、ちょうど2分前後の流れを組もう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'drop', 'last', 'outro'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'chorus', bars: 8 }, { id: 'outro', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 108, max: 132, label: '合計時間が 1分48秒〜2分12秒（108〜132秒）' },
-              { type: 'firstIs', id: 'intro', label: '最初が イントロ' },
-              { type: 'lastIs', id: 'outro', label: '最後が アウトロ' },
-              { type: 'hasSectionsAll', ids: ['a', 'b', 'chorus', 'drop', 'last'], label: 'A・B・サビ・落ちサビ・ラスサビ をすべて含む' },
-              { type: 'adjacent', from: 'drop', to: 'last', label: '落ちサビ のすぐ次が ラスサビ' }
-            ],
-            solution: [
-              { id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 4 },
-              { id: 'chorus', bars: 8 }, { id: 'drop', bars: 4 }, { id: 'last', bars: 8 }, { id: 'outro', bars: 4 }
-            ],
-            hint: 'BPM 80 は1小節＝3.0秒！たった40小節で 2分00秒 になります。',
-            explain: 'BPM が遅いバラードは1小節が3秒あるため、40小節でも十分に聴きごたえのある2分の構成になります。'
-          }
-        ],
-        hard: [
-          {
-            id: 'hard-jpop-3min-140',
-            title: '疾走3分J-POP（BPM 140）',
-            bpm: 140,
-            desc: 'BPM 140（1小節＝約1.71秒）。短いイントロと落ちサビ→ラスサビを備えた3分弱のフル構成を設計しよう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'interlude', 'c', 'drop', 'last', 'outro'],
-            initial: [{ id: 'intro', bars: 8 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }, { id: 'outro', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 170, max: 188, label: '合計時間が 2分50秒〜3分08秒（170〜188秒）' },
-              { type: 'introMaxSec', max: 7, label: '最初がイントロで 7.0秒以内' },
-              { type: 'lastIs', id: 'outro', label: '最後が アウトロ' },
-              { type: 'hasSectionsAll', ids: ['a', 'b', 'c'], label: 'Aメロ・Bメロ・Cメロ を各1回以上含む' },
-              { type: 'chorusMinCount', min: 2, label: 'サビ／ラスサビを合計2回以上含む' },
-              { type: 'adjacent', from: 'drop', to: 'last', label: '落ちサビ のすぐ次が ラスサビ' }
-            ],
-            solution: [
-              { id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 },
-              { id: 'interlude', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 },
-              { id: 'c', bars: 8 }, { id: 'drop', bars: 4 }, { id: 'last', bars: 16 }, { id: 'outro', bars: 4 }
-            ],
-            hint: 'BPM 140 では約100〜109小節で 3分前後。イントロ4小節は約6.9秒でギリギリ 7秒以内！',
-            explain: 'BPM 140・104小節は 178.3秒（2分58秒）。サビ16小節を軸に組むと疾走感のある3分J-POPになります。'
-          },
-          {
-            id: 'hard-vocaloid-2m30',
-            title: 'ボカロ風2分半（超短イントロ）',
-            bpm: 180,
-            desc: 'BPM 180（1小節＝約1.33秒）。3.5秒以内の超短イントロで駆け抜ける2分半構成を組もう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'interlude', 'c', 'drop', 'last', 'outro'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 }, { id: 'outro', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 140, max: 160, label: '合計時間が 2分20秒〜2分40秒（140〜160秒）' },
-              { type: 'introMaxSec', max: 3.5, label: '最初がイントロで 3.5秒以内' },
-              { type: 'anyCountMin', id: 'a', min: 2, label: 'Aメロを 2回以上含む' },
-              { type: 'hasSection', id: 'c', min: 1, label: 'Cメロを 1回以上含む' },
-              { type: 'chorusMinCount', min: 3, label: 'サビ／ラスサビを合計3回以上含む' }
-            ],
-            solution: [
-              { id: 'intro', bars: 2 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 },
-              { id: 'interlude', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 16 },
-              { id: 'c', bars: 8 }, { id: 'chorus', bars: 16 }, { id: 'last', bars: 16 }, { id: 'outro', bars: 4 }
-            ],
-            hint: 'BPM 180 では 2小節イントロ＝約2.7秒。合計 105〜120小節で 2分20秒〜2分40秒になります。',
-            explain: '高速 BPM 180 だと 114小節でもたった 152.0秒（2分32秒）。展開を多く入れてもコンパクトに収まります。'
-          },
-          {
-            id: 'hard-short-30s-hook',
-            title: '30秒ショート（サビ始まり＋再サビ）',
-            bpm: 160,
-            desc: 'BPM 160（1小節＝1.5秒）。サビでつかみ、Bメロを挟んで再びサビで締める30秒構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'drop', 'last'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 28, max: 32, label: '合計時間が 28〜32秒' },
-              { type: 'firstIs', id: 'chorus', label: '最初が サビ（頭サビ）' },
-              { type: 'noSection', id: 'intro', label: 'イントロを使わない' },
-              { type: 'sequence', ids: ['chorus', 'b', 'chorus'], label: 'サビ → Bメロ → サビ の流れを作る' },
-              { type: 'lastIsAny', ids: ['chorus', 'last'], label: '最後が サビ または ラスサビ' }
-            ],
-            solution: [{ id: 'chorus', bars: 4 }, { id: 'b', bars: 8 }, { id: 'chorus', bars: 8 }],
-            hint: '合計 19〜21小節で 28.5〜31.5秒！ サビ(4)→Bメロ(8)→サビ(8) はちょうど 30.0秒です。',
-            explain: '頭サビで覚えてもらったメロディを、Bメロの助走後にもう一度聴かせると、30秒でも強烈な印象が残ります。'
-          },
-          {
-            id: 'hard-short-15s-exact',
-            title: '15秒ぴったり切り抜き（BPM 128）',
-            bpm: 128,
-            desc: 'BPM 128（1小節＝1.875秒）。8小節でちょうど15.0秒になる設計で、助走→サビを組もう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'drop', 'outro'],
-            initial: [{ id: 'intro', bars: 4 }, { id: 'a', bars: 4 }],
-            rules: [
-              { type: 'durationRange', min: 14, max: 16, label: '合計時間が 14.0〜16.0秒' },
-              { type: 'noSection', id: 'intro', label: 'イントロを使わない' },
-              { type: 'lastIsAny', ids: ['chorus', 'last'], label: '最後が サビ または ラスサビ' },
-              { type: 'beforeLastChorus', ids: ['b', 'drop'], label: '最後のサビの直前が Bメロ か 落ちサビ' }
-            ],
-            solution: [{ id: 'b', bars: 4 }, { id: 'chorus', bars: 4 }],
-            hint: 'BPM 128 は「4小節＝7.5秒、8小節＝15.0秒」という覚えやすいテンポです！',
-            explain: 'BPM 128 では Bメロ4小節（7.5秒）＋サビ4小節（7.5秒）＝合計8小節でぴったり 15.0秒になります。'
-          },
-          {
-            id: 'hard-double-chorus-60s',
-            title: '60秒ダイジェスト（落ちサビ→転調ラスサビ）',
-            bpm: 144,
-            desc: 'BPM 144（1小節＝約1.67秒）。36小節で60秒ぴったり！起承転結を凝縮した1分構成を作ろう！',
-            palette: ['intro', 'a', 'b', 'chorus', 'drop', 'last', 'outro'],
-            initial: [{ id: 'intro', bars: 8 }, { id: 'a', bars: 8 }, { id: 'chorus', bars: 8 }],
-            rules: [
-              { type: 'durationRange', min: 56, max: 64, label: '合計時間が 56〜64秒（約60秒）' },
-              { type: 'introMaxSec', max: 7, label: '最初がイントロで 7.0秒以内' },
-              { type: 'lastIs', id: 'outro', label: '最後が アウトロ' },
-              { type: 'hasSectionsAll', ids: ['a', 'b'], label: 'Aメロ・Bメロ を各1回以上含む' },
-              { type: 'adjacent', from: 'drop', to: 'last', label: '落ちサビ のすぐ次が ラスサビ' }
-            ],
-            solution: [
-              { id: 'intro', bars: 4 }, { id: 'a', bars: 8 }, { id: 'b', bars: 8 },
-              { id: 'drop', bars: 4 }, { id: 'last', bars: 8 }, { id: 'outro', bars: 4 }
-            ],
-            hint: 'BPM 144 は 36小節×240÷144＝60.0秒！ 4＋8＋8＋4＋8＋4＝36小節 を試してみよう。',
-            explain: 'BPM 144 の 36小節はちょうど 60.0秒。短いイントロから落ちサビ→転調ラスサビ→アウトロまで綺麗に収まります。'
-          }
-        ]
-      };
-
-      /* 秒数計算クイズ素材 */
-      var CALC_POOL = {
-        easy: [
-          { bpm: 120, bars: 1 },
-          { bpm: 120, bars: 4 },
-          { bpm: 120, bars: 8 },
-          { bpm: 120, bars: 16 },
-          { bpm: 160, bars: 4 },
-          { bpm: 160, bars: 2 }
-        ],
-        normal: [
-          { bpm: 100, bars: 4 },
-          { bpm: 100, bars: 8 },
-          { bpm: 150, bars: 4 },
-          { bpm: 150, bars: 16 },
-          { bpm: 80,  bars: 8 },
-          { bpm: 160, bars: 20 }
-        ],
-        hard: [
-          { bpm: 140, bars: 4 },
-          { bpm: 128, bars: 8 },
-          { bpm: 144, bars: 36 },
-          { bpm: 180, bars: 2 },
-          { bpm: 180, bars: 4 },
-          { bpm: 150, bars: 10 }
-        ]
-      };
-
-      /* 聞き分けトランジション素材 */
-      var TRANSITIONS = [
-        {
-          id: 'intro_to_a',
-          label: 'イントロ → Aメロ',
-          sub: '軽やかなリフから落ち着いた歌い出しへ',
-          hint: '前半は軽快なプラックの入口、後半は落ち着いたエレピの伴奏に変化しています。',
-          explain: '曲の入口（イントロ）から、音数やリズムを少し抑えて物語を始める Aメロ への切り替わりです。',
-          first: 'intro',
-          second: 'a'
-        },
-        {
-          id: 'b_to_chorus',
-          label: 'Bメロ → サビ',
-          sub: '期待を高める上昇感から最大の盛り上がりへ',
-          hint: '前半はツーファイブ系で緊張が高まり（スネア連打）、後半で王道進行とフルドラムが開けます。',
-          explain: 'Bメロで期待をためてから、サビで王道進行・高めの音域・フルドラムへと一気に広がる王道の展開です。',
-          first: 'b',
-          second: 'chorus'
-        },
-        {
-          id: 'chorus_to_a',
-          label: 'サビ始まり → Aメロ',
-          sub: 'フルパワーの頭サビから落ち着いた本編へ',
-          hint: '前半は厚みのあるシンセとフルドラムで始まり、後半で一気に静かなエレピへ下がります。',
-          explain: '配信やショート動画で定番の「頭サビ」から Aメロ へ落とし、メリハリを作る構成です。',
-          first: 'chorus',
-          second: 'a'
-        },
-        {
-          id: 'drop_to_last',
-          label: '落ちサビ → ラスサビ',
-          sub: 'ドラム抜きの静けさから転調クライマックスへ',
-          hint: '前半はドラムが抜けた静かなパッド和音、後半は全音上（キー D）へ転調しフルドラムが炸裂します。',
-          explain: '落ちサビで一度音数を引くことで、転調したラスサビの開放感と迫力を最大に引き出しています。',
-          first: 'drop',
-          second: 'last'
-        }
-      ];
-
-      function buildCalcOptions(exactSec, bpm, bars, rng) {
-        var answerLabel = formatSecShort(exactSec);
-        var used = {};
-        used[answerLabel] = true;
-        var vals = [exactSec];
-        var candidates = [
-          sectionSeconds(Math.max(1, bars + 2), bpm),
-          sectionSeconds(Math.max(1, bars - 2), bpm),
-          sectionSeconds(bars * 2, bpm),
-          sectionSeconds(Math.max(1, bars / 2), bpm),
-          exactSec + 4,
-          exactSec - 4,
-          exactSec + 2,
-          exactSec - 2,
-          exactSec + 6,
-          exactSec + 10,
-          exactSec / 4,
-          exactSec * 1.5
-        ];
-        candidates = T.shuffle(candidates, rng);
-        for (var i = 0; i < candidates.length && vals.length < 4; i++) {
-          var v = candidates[i];
-          if (!(v > 0.4) || !isFinite(v)) continue;
-          var lbl = formatSecShort(v);
-          if (used[lbl]) continue;
-          used[lbl] = true;
-          vals.push(v);
-        }
-        var extra = 1;
-        while (vals.length < 4) {
-          var ev = exactSec + extra * 3;
-          var elbl = formatSecShort(ev);
-          if (!used[elbl]) {
-            used[elbl] = true;
-            vals.push(ev);
-          }
-          extra++;
-        }
-        vals.sort(function (a, b) { return a - b; });
-        var options = [];
-        var answerIdx = 0;
-        for (var j = 0; j < vals.length; j++) {
-          var text = formatSecShort(vals[j]);
-          if (text === answerLabel) answerIdx = j;
-          options.push({ label: text, value: j });
-        }
-        return { options: options, answer: answerIdx, answerLabel: answerLabel };
-      }
-
-      /* 音声イベント生成（MT.theory.chordNotes のみ使用） */
+      /* 音声イベント生成（MT.theory.chordNotes / parseChord を使用） */
       function buildSectionClipEvents(sectionId, startBeat, beatsLen) {
         var sec = getSection(sectionId) || SECTIONS[0];
         var events = [];
         var chordCount = Math.max(1, Math.floor(beatsLen / 2));
-        var ci, beat, b;
+        var ci, b, beat;
 
         for (ci = 0; ci < chordCount; ci++) {
           var chName = sec.chords[ci % sec.chords.length];
@@ -1319,7 +1133,7 @@
             notes: notes,
             len: Math.max(0.4, len * (sec.drum === 'none' ? 1.0 : 0.92)),
             inst: sec.inst,
-            vel: sec.energy >= 5 ? 0.8 : (sec.energy <= 2 ? 0.52 : 0.68)
+            vel: sec.energy >= 5 ? 0.82 : (sec.energy <= 2 ? 0.52 : 0.68)
           });
 
           if (parsed && sec.drum !== 'none') {
@@ -1328,7 +1142,7 @@
               notes: [36 + parsed.rootPc],
               len: Math.max(0.4, len * 0.9),
               inst: 'bass',
-              vel: sec.energy >= 5 ? 0.72 : 0.5
+              vel: sec.energy >= 5 ? 0.75 : 0.5
             });
           }
 
@@ -1336,12 +1150,21 @@
             var topMidi = notes[notes.length - 1] + (sec.id === 'last' ? 12 : 0);
             if (topMidi > 84) topMidi -= 12;
             events.push({
-              beat: chordBeat + 0.5,
+              beat: chordBeat,
               notes: [topMidi],
-              len: 0.45,
+              len: 0.75,
               inst: 'lead',
-              vel: 0.5
+              vel: 0.62
             });
+            if (len >= 1.5) {
+              events.push({
+                beat: chordBeat + 1,
+                notes: [topMidi + 2],
+                len: 0.55,
+                inst: 'lead',
+                vel: 0.54
+              });
+            }
           } else if (sec.id === 'intro' || sec.id === 'interlude') {
             events.push({
               beat: chordBeat + 1,
@@ -1357,12 +1180,12 @@
           beat = startBeat + b;
           var step = b % 4;
           if (sec.drum === 'full') {
-            events.push({ beat: beat, drum: (step === 0 || step === 2) ? 'kick' : 'snare', vel: 0.78 });
+            events.push({ beat: beat, drum: (step === 0 || step === 2) ? 'kick' : 'snare', vel: 0.82 });
             events.push({ beat: beat, drum: 'hat', vel: 0.36 });
             events.push({ beat: beat + 0.5, drum: 'hat', vel: 0.32 });
           } else if (sec.drum === 'build') {
             events.push({ beat: beat, drum: 'kick', vel: 0.62 });
-            events.push({ beat: beat + 0.5, drum: 'snare', vel: step >= 2 ? 0.58 : 0.32 });
+            events.push({ beat: beat + 0.5, drum: 'snare', vel: step >= 2 ? 0.65 : 0.36 });
           } else if (sec.drum === 'soft' || sec.drum === 'half') {
             if (step === 0) events.push({ beat: beat, drum: 'kick', vel: 0.52 });
             if (step === 2) events.push({ beat: beat, drum: 'rim', vel: 0.42 });
@@ -1376,195 +1199,100 @@
         return events;
       }
 
-      function buildStructurePreviewEvents(slots) {
-        var list = Array.isArray(slots) ? slots : [];
-        var beatsPerSlot = list.length > 8 ? 2 : 4;
+      /* 「サビはどこ？」用の曲イベント＆タイムライン生成 */
+      function buildChorusSong(quiz, opts) {
+        opts = opts || {};
+        var quick = !!opts.quick;
+        var bpm = quick ? 160 : (quiz.bpm || 124);
         var events = [];
-        var markers = [];
-        var cursor = 0;
-        for (var i = 0; i < list.length; i++) {
-          var part = buildSectionClipEvents(list[i].id, cursor, beatsPerSlot);
-          for (var j = 0; j < part.length; j++) events.push(part[j]);
-          markers.push({ index: i, startBeat: cursor, lenBeats: beatsPerSlot });
-          cursor += beatsPerSlot;
-        }
-        return { events: events, markers: markers, totalBeats: cursor, beatsPerSlot: beatsPerSlot };
-      }
+        var timeline = [];
+        var cursorBeat = 0;
+        var chorusStartBeat = -1;
 
-      function buildTransitionEvents(transId) {
-        var tr = null;
-        for (var i = 0; i < TRANSITIONS.length; i++) {
-          if (TRANSITIONS[i].id === transId) { tr = TRANSITIONS[i]; break; }
-        }
-        if (!tr) tr = TRANSITIONS[0];
-        var a = buildSectionClipEvents(tr.first, 0, 8);
-        var b = buildSectionClipEvents(tr.second, 8, 8);
-        return a.concat(b);
-      }
-
-      /* デッキ生成：build 5問 + quiz 3問（calc / role / listen）= 8問 */
-      function makeDeck(difficulty, rng) {
-        var rand = rng || Math.random;
-        var diff = getDifficultyConfig(difficulty).id;
-        var missions = T.shuffle(BUILD_MISSIONS[diff], rand);
-        var calcItem = T.pick(CALC_POOL[diff], rand);
-        var roleSec = T.pick(SECTIONS, rand);
-        var transItem = T.pick(TRANSITIONS, rand);
-
-        return [
-          { type: 'build',  mission: missions[0] },
-          { type: 'calc',   item: calcItem },
-          { type: 'build',  mission: missions[1] },
-          { type: 'role',   sectionId: roleSec.id },
-          { type: 'build',  mission: missions[2] },
-          { type: 'listen', transitionId: transItem.id },
-          { type: 'build',  mission: missions[3] },
-          { type: 'build',  mission: missions[4] }
-        ];
-      }
-
-      function makeRound(index, rng, difficulty, deckItem) {
-        var rand = rng || Math.random;
-        var diffCfg = getDifficultyConfig(difficulty);
-        var qNum = 'Q' + (index + 1);
-        var item = deckItem || { type: 'build', mission: T.pick(BUILD_MISSIONS[diffCfg.id], rand) };
-
-        if (item.type === 'build') {
-          var m = item.mission;
-          return {
-            index: index,
-            type: 'build',
-            typeLabel: '構成ビルダー',
-            difficulty: diffCfg.id,
-            liveChecks: diffCfg.liveChecks,
-            mission: m,
-            prompt: qNum + '：「' + m.title + '」の構成を作ろう',
-            hint: 'ヒント：' + m.hint,
-            answerLabel: formatSlotsSummary(m.solution),
-            explain: m.explain
-          };
-        }
-
-        if (item.type === 'calc') {
-          var ci = item.item || T.pick(CALC_POOL[diffCfg.id], rand);
-          var exact = sectionSeconds(ci.bars, ci.bpm, 4);
-          var built = buildCalcOptions(exact, ci.bpm, ci.bars, rand);
-          return {
-            index: index,
-            type: 'calc',
-            typeLabel: '秒数計算',
-            difficulty: diffCfg.id,
-            bpm: ci.bpm,
-            bars: ci.bars,
-            exactSec: exact,
-            prompt: qNum + '：4/4拍子・BPM ' + ci.bpm + ' の「' + ci.bars + '小節」は何秒？',
-            mainText: 'BPM ' + ci.bpm + ' × ' + ci.bars + '小節',
-            subText: '1小節の秒数を出してから、小節数をかけてみよう。',
-            formula: '全体の秒数 ＝ 小節数 × 240 ÷ BPM',
-            hint: 'ヒント：240 ÷ ' + ci.bpm + ' ＝ 約' + barSeconds(ci.bpm, 4).toFixed(2) + '秒／小節。それに ' + ci.bars + ' をかけよう。',
-            options: built.options,
-            answer: built.answer,
-            answerLabel: built.answerLabel,
-            explain: '4/4拍子・BPM ' + ci.bpm + ' は 1小節＝' + barSeconds(ci.bpm, 4).toFixed(2) + '秒。' + ci.bars + '小節なら ' + built.answerLabel + ' になります。'
-          };
-        }
-
-        if (item.type === 'role') {
-          var target = getSection(item.sectionId) || T.pick(SECTIONS, rand);
-          var others = SECTIONS.filter(function (s) { return s.id !== target.id; });
-          var picks = T.shuffle(others, rand).slice(0, 3);
-          picks.push(target);
-          picks = T.shuffle(picks, rand);
-          var opts = [];
-          var ansIdx = 0;
-          for (var i = 0; i < picks.length; i++) {
-            if (picks[i].id === target.id) ansIdx = i;
-            opts.push({ label: picks[i].name, sub: picks[i].short, value: i });
+        for (var i = 0; i < quiz.sections.length; i++) {
+          var part = quiz.sections[i];
+          var sec = getSection(part.id) || SECTIONS[0];
+          var beatsLen = quick ? 2 : (part.bars * 4);
+          var isChorus = (part.id === 'chorus' || part.id === 'last');
+          if (isChorus && chorusStartBeat < 0) {
+            chorusStartBeat = cursorBeat;
           }
-          return {
-            index: index,
-            type: 'role',
-            typeLabel: 'セクション役割',
-            difficulty: diffCfg.id,
-            targetSectionId: target.id,
-            prompt: qNum + '：次の役割にあてはまるセクションはどれ？',
-            mainText: target.role,
-            subText: 'エネルギーの目安：' + target.energy + ' / 5 ／ 定番小節数：' + target.defaultBars + '小節',
-            hint: 'ヒント：盛り上がり度が ' + target.energy + '/5 のセクションを選ぼう（♪ で雰囲気を試聴できます）。',
-            options: opts,
-            answer: ansIdx,
-            answerLabel: target.name,
-            explain: '「' + target.role + '」は ' + target.name + '（' + target.short + '）の役割です。'
-          };
+          var evs = buildSectionClipEvents(part.id, cursorBeat, beatsLen);
+          for (var e = 0; e < evs.length; e++) events.push(evs[e]);
+
+          timeline.push({
+            id: part.id,
+            name: sec.name,
+            clue: sec.clue,
+            energy: sec.energy,
+            isChorus: isChorus,
+            startBeat: cursorBeat,
+            endBeat: cursorBeat + beatsLen
+          });
+          cursorBeat += beatsLen;
         }
 
-        /* listen */
-        var tr = null;
-        for (var ti = 0; ti < TRANSITIONS.length; ti++) {
-          if (TRANSITIONS[ti].id === item.transitionId) { tr = TRANSITIONS[ti]; break; }
-        }
-        if (!tr) tr = T.pick(TRANSITIONS, rand);
-        var trShuffled = T.shuffle(TRANSITIONS, rand);
-        var trOpts = [];
-        var trAns = 0;
-        for (var k = 0; k < trShuffled.length; k++) {
-          if (trShuffled[k].id === tr.id) trAns = k;
-          trOpts.push({ label: trShuffled[k].label, value: k });
-        }
         return {
-          index: index,
-          type: 'listen',
-          typeLabel: '構成チェンジ聴き分け',
-          difficulty: diffCfg.id,
-          transitionId: tr.id,
-          prompt: qNum + '：流れた音はどのセクションの切り替え？',
-          mainText: '前半（2小節）→ 後半（2小節）',
-          subText: 'コード進行・ドラムの増減・音の高さの変化を聴きくらべよう。',
-          hint: 'ヒント（音なしでもOK）：' + tr.hint,
-          options: trOpts,
-          answer: trAns,
-          answerLabel: tr.label,
-          explain: tr.explain
+          id: quiz.id,
+          title: quiz.title,
+          bpm: bpm,
+          events: events,
+          timeline: timeline,
+          chorusStartBeat: chorusStartBeat,
+          totalBeats: cursorBeat,
+          explain: quiz.explain
         };
       }
 
-      function judgeQuizAnswer(round, pickedIndex) {
-        if (!round || typeof pickedIndex !== 'number' || !isFinite(pickedIndex)) {
-          return { ok: false, label: '-' };
+      /* 「サビはどこ？」のタイミング判定（AudioContext 時刻基準＋遅延補正） */
+      function judgeChorusTap(tapTime, chorusStartTime, offsetSec, win) {
+        var w = win || CHORUS_TIMING_WIN;
+        var adjTap = tapTime - (Number(offsetSec) || 0);
+        var delta = adjTap - chorusStartTime;
+        var abs = Math.abs(delta);
+        if (abs <= w.perfect) {
+          return { kind: 'perfect', delta: delta, tooEarly: false, tooLate: false };
         }
-        var opt = round.options && round.options[pickedIndex];
+        if (abs <= w.good) {
+          return { kind: 'good', delta: delta, tooEarly: false, tooLate: false };
+        }
         return {
-          ok: pickedIndex === round.answer,
-          label: opt ? opt.label : '-'
+          kind: 'miss',
+          delta: delta,
+          tooEarly: delta < 0,
+          tooLate: delta > 0
         };
+      }
+
+      /* 目標最大スコア計算（全ヒット ok で★2、perfect で★3） */
+      function calcMaxScore(hitCount) {
+        var total = 0;
+        var n = Math.max(1, Number(hitCount) || 1);
+        for (var i = 0; i < n; i++) {
+          total += Math.round(92 * (1 + Math.min(i, 50) / 50));
+        }
+        return Math.max(100, total);
       }
 
       return {
         LESSON_NN: LESSON_NN,
-        TOTAL_ROUNDS: TOTAL_ROUNDS,
-        MAX_SLOTS: MAX_SLOTS,
-        DIFFICULTIES: DIFFICULTIES,
+        CHORUS_TIMING_WIN: CHORUS_TIMING_WIN,
         SECTIONS: SECTIONS,
-        BUILD_MISSIONS: BUILD_MISSIONS,
-        CALC_POOL: CALC_POOL,
-        TRANSITIONS: TRANSITIONS,
+        STAGES: STAGES,
+        CHORUS_QUIZZES: CHORUS_QUIZZES,
         getSection: getSection,
-        getDifficultyConfig: getDifficultyConfig,
         barSeconds: barSeconds,
         sectionSeconds: sectionSeconds,
         formatSec: formatSec,
-        formatSecShort: formatSecShort,
-        formatSlotsSummary: formatSlotsSummary,
-        cloneSlots: cloneSlots,
-        cycleSlotBars: cycleSlotBars,
         calcStructureStats: calcStructureStats,
-        evaluateBuild: evaluateBuild,
+        evaluateStageGoal: evaluateStageGoal,
+        makeBuilderDeck: makeBuilderDeck,
+        findTargetLane: findTargetLane,
+        judgeDrop: judgeDrop,
         buildSectionClipEvents: buildSectionClipEvents,
-        buildStructurePreviewEvents: buildStructurePreviewEvents,
-        buildTransitionEvents: buildTransitionEvents,
-        makeDeck: makeDeck,
-        makeRound: makeRound,
-        judgeQuizAnswer: judgeQuizAnswer
+        buildChorusSong: buildChorusSong,
+        judgeChorusTap: judgeChorusTap,
+        calcMaxScore: calcMaxScore
       };
     }
   </script>
@@ -1602,645 +1330,679 @@
         return node;
       }
 
-      var state = {
-        difficulty: 'easy',
-        deck: [],
-        index: 0,
-        score: 0,
-        mistakes: [],
-        rng: Math.random,
-        activeSeq: null,
-        timerIds: []
-      };
-
-      function stopPlayback() {
-        for (var i = 0; i < state.timerIds.length; i++) {
-          clearTimeout(state.timerIds[i]);
+      /* 落ちものビルダー（ステージ 1, 2, 4, 5） */
+      function playBuilderStage(stage, api) {
+        var rounds = api.quick ? stage.rounds.slice(0, 1) : stage.rounds.slice();
+        var totalCardsAll = 0;
+        for (var r = 0; r < rounds.length; r++) {
+          totalCardsAll += rounds[r].slots.length + (rounds[r].trashCards ? rounds[r].trashCards.length : 0);
         }
-        state.timerIds = [];
-        if (state.activeSeq) {
-          state.activeSeq.stop();
-          state.activeSeq = null;
-        }
-        MT.audio.stopAll();
-        var playing = root.querySelectorAll('.is-playing');
-        for (var j = 0; j < playing.length; j++) {
-          playing[j].classList.remove('is-playing');
-        }
-      }
+        var maxScore = logic.calcMaxScore(totalCardsAll);
+        api.setMax(maxScore);
 
-      function renderStart() {
-        stopPlayback();
-        var cfg = logic.getDifficultyConfig(state.difficulty);
-        var noteBox = el('p', { class: 'sb-diff-note', text: cfg.desc });
+        var timeLimit = api.quick ? (stage.quickTimeLimitSec || 18) : (stage.timeLimitSec || 55);
+        api.setTimer(timeLimit);
 
-        var card = el('section', { class: 'mt-card mt-game-start' }, [
-          el('h1', { class: 'mt-game-title', text: '構成ビルダー' }),
-          el('div', { class: 'mt-game-desc' }, [
-            el('p', { text: 'セクションカードを並べて「3分のJ-POP」「30秒ショート」などの目標をクリアしよう！' }),
-            el('p', { text: 'BPM と小節数から秒数を自動計算。構成を試聴しながら耳と目で確かめられます。' }),
-            el('p', { text: '全' + logic.TOTAL_ROUNDS + '問（構成ビルディング5問＋計算・役割・聴き分け3問）。' })
-          ])
-        ]);
+        var roundIdx = 0;
+        var finished = false;
+        var rafId = null;
+        var nextTimer = null;
+        var activeSeq = null;
 
-        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
-        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
-          (function (df) {
-            var btn = el('button', {
-              type: 'button',
-              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
-              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
-              text: df.label,
-              onClick: function () {
-                state.difficulty = df.id;
-                var all = diffGroup.querySelectorAll('.mt-diff-btn');
-                for (var j = 0; j < all.length; j++) {
-                  all[j].classList.remove('is-selected');
-                  all[j].setAttribute('aria-pressed', 'false');
-                }
-                btn.classList.add('is-selected');
-                btn.setAttribute('aria-pressed', 'true');
-                noteBox.textContent = df.desc;
-              }
-            });
-            diffGroup.appendChild(btn);
-          })(logic.DIFFICULTIES[i]);
-        }
+        var currentRound = null;
+        var deck = [];
+        var deckPos = 0;
+        var placedSlots = [];
+        var laneCount = 4;
+        var cursorLane = 0;
+        var activeCard = null; // { data, el, spawnAt, fallSec }
 
-        card.appendChild(diffGroup);
-        card.appendChild(noteBox);
-        card.appendChild(el('div', { class: 'mt-actions' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary mt-btn--lg',
-            text: 'スタート',
-            onClick: function () {
-              MT.audio.unlock();
-              startGame();
-            }
-          })
-        ]));
-
-        root.innerHTML = '';
-        root.appendChild(card);
-      }
-
-      function startGame() {
-        stopPlayback();
-        state.index = 0;
-        state.score = 0;
-        state.mistakes = [];
-        state.rng = Math.random;
-        state.deck = logic.makeDeck(state.difficulty, state.rng);
-        renderRound();
-      }
-
-      function finishGame() {
-        stopPlayback();
-        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
-        var cfg = logic.getDifficultyConfig(state.difficulty);
-
-        MT.ui.result({
-          el: root,
-          nn: logic.LESSON_NN,
-          score: state.score,
-          max: logic.TOTAL_ROUNDS,
-          review: state.mistakes,
-          gainedXp: res.gainedXp,
-          newBest: res.newBest,
-          cleared: res.cleared,
-          newBadges: res.newBadges,
-          onRetry: renderStart
+        var progressEl = el('span', { text: '' });
+        var hintBox = el('div', { class: 'g11-hint-box', hidden: true });
+        var hintBtn = el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--ghost mt-btn--small',
+          text: '💡 ヒント',
+          onClick: function () { hintBox.hidden = !hintBox.hidden; }
         });
 
-        var metaBox = root.querySelector('.mt-result__meta');
-        if (metaBox) {
-          metaBox.parentNode.insertBefore(
-            el('div', { class: 'sb-result-extra' }, [
-              el('span', { class: 'mt-pill', text: '難易度：' + cfg.label })
+        var topBar = el('div', { class: 'g11-top' }, [
+          progressEl,
+          hintBtn
+        ]);
+
+        var missionBox = el('div', { class: 'g11-mission' });
+        var arena = el('div', { class: 'g11-arena', 'aria-live': 'polite' });
+        var slotsEl = el('div', { class: 'g11-slots' });
+        var padsHost = el('div', { class: 'g11-pads-host' });
+
+        api.stageEl.appendChild(topBar);
+        api.stageEl.appendChild(hintBox);
+        api.stageEl.appendChild(missionBox);
+        api.stageEl.appendChild(arena);
+        api.stageEl.appendChild(slotsEl);
+        api.stageEl.appendChild(padsHost);
+
+        var padsInst = api.pads(padsHost, {
+          pads: [
+            { key: 'ArrowLeft', label: '← ひだり' },
+            { key: 'Space', label: '▼ おとす' },
+            { key: 'ArrowRight', label: 'みぎ →' }
+          ],
+          onPad: function (idx) {
+            if (finished || !activeCard) return;
+            if (idx === 0) moveCursor(-1);
+            else if (idx === 2) moveCursor(1);
+            else if (idx === 1) dropCurrentCard();
+          }
+        });
+
+        function stopAudio() {
+          if (activeSeq) {
+            try { activeSeq.stop(); } catch (e) {}
+            activeSeq = null;
+          }
+        }
+
+        function playCardPreview(secId, bpm) {
+          stopAudio();
+          var evs = logic.buildSectionClipEvents(secId, 0, 2);
+          activeSeq = MT.audio.playSequence(evs, { bpm: Math.min(180, Math.max(110, bpm || 120)), when: 0.01 });
+        }
+
+        function laneLeftPercent(lane) {
+          return ((lane + 0.5) / laneCount) * 100;
+        }
+
+        function renderMission() {
+          var ev = logic.evaluateStageGoal(currentRound, placedSlots);
+          var barSec = logic.barSeconds(currentRound.bpm, 4);
+          var secOk = ev.stats.totalSec >= currentRound.targetMinSec - 0.05 &&
+                      ev.stats.totalSec <= currentRound.targetMaxSec + 0.05;
+
+          missionBox.innerHTML = '';
+          missionBox.appendChild(el('div', { class: 'g11-mission__head' }, [
+            el('span', { class: 'g11-mission__title', text: currentRound.title }),
+            el('span', {
+              class: 'g11-bpm-pill',
+              text: 'BPM ' + currentRound.bpm + '（1小節 ' + barSec.toFixed(2) + '秒）'
+            })
+          ]));
+
+          missionBox.appendChild(el('div', { class: 'g11-stats' }, [
+            el('div', { class: 'g11-stat' + (secOk ? ' is-ok' : '') }, [
+              el('span', { class: 'g11-stat__label', text: '現在の合計' }),
+              el('span', { class: 'g11-stat__val', text: logic.formatSec(ev.stats.totalSec) })
             ]),
-            metaBox.nextSibling
-          );
-        }
-      }
-
-      function makeHud(round) {
-        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: 'スコア ' + state.score });
-        var hud = el('div', { class: 'sb-hud' }, [
-          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
-          el('div', { class: 'sb-hud__right' }, [
-            el('span', { class: 'sb-type-pill', text: round.typeLabel }),
-            scorePill
-          ])
-        ]);
-        var bar = el('div', { class: 'mt-progress' }, [
-          el('div', {
-            class: 'mt-progress__bar',
-            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
-          })
-        ]);
-        return { hud: hud, bar: bar, scorePill: scorePill };
-      }
-
-      function makeNextBtn() {
-        return el('button', {
-          type: 'button',
-          class: 'mt-btn mt-btn--primary',
-          text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
-          onClick: function () {
-            stopPlayback();
-            state.index += 1;
-            renderRound();
-          }
-        });
-      }
-
-      function renderBuildRound(round) {
-        var mission = round.mission;
-        var slots = logic.cloneSlots(mission.initial);
-        var locked = false;
-
-        var card = el('section', { class: 'mt-card mt-game-play' });
-        var h = makeHud(round);
-        card.appendChild(h.hud);
-        card.appendChild(h.bar);
-        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
-
-        var statsGrid = el('div', { class: 'sb-stats-grid' });
-        var rulesList = el('ul', { class: 'sb-rules' });
-        var missionBox = el('div', { class: 'sb-mission-box' }, [
-          el('p', { class: 'sb-mission-desc', text: mission.desc }),
-          statsGrid,
-          rulesList
-        ]);
-        card.appendChild(missionBox);
-
-        var energyChart = el('div', { class: 'sb-energy-chart', 'aria-label': 'エネルギーの波グラフ' });
-        card.appendChild(el('div', { class: 'sb-energy-wrap' }, [
-          el('div', { class: 'sb-energy-head' }, [
-            el('span', { text: 'エネルギーの波（横幅＝小節数・高さ＝盛り上がり）' }),
-            el('span', { text: '1小節＝' + logic.barSeconds(mission.bpm, 4).toFixed(2) + '秒' })
-          ]),
-          energyChart
-        ]));
-
-        var hintBox = el('div', { class: 'mt-hint-box', hidden: true });
-        var tools = el('div', { class: 'mt-game-tools' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '▶ 構成を試聴する',
-            onClick: function () { playSlotsPreview(slots, mission.bpm); }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '■ 停止',
-            onClick: stopPlayback
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '💡 ヒント',
-            onClick: function () {
-              hintBox.hidden = !hintBox.hidden;
-              refreshHint();
-            }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '↺ 初期配置',
-            onClick: function () {
-              if (locked) return;
-              stopPlayback();
-              slots = logic.cloneSlots(mission.initial);
-              refreshAll();
-            }
-          })
-        ]);
-        card.appendChild(tools);
-        card.appendChild(hintBox);
-
-        var timeline = el('div', { class: 'sb-timeline', 'aria-label': '並べたセクション一覧' });
-        card.appendChild(el('div', { class: 'sb-subhead', text: '現在の構成（最大 ' + logic.MAX_SLOTS + ' 個）' }));
-        card.appendChild(timeline);
-
-        var paletteEl = el('div', { class: 'sb-palette', 'aria-label': '追加するセクションカード' });
-        card.appendChild(el('div', { class: 'sb-subhead', text: 'タップしてセクションを追加' }));
-        card.appendChild(paletteEl);
-
-        var feedback = el('div', { class: 'mt-feedback', hidden: true });
-        var checkBtn = el('button', {
-          type: 'button',
-          class: 'mt-btn mt-btn--primary mt-btn--lg',
-          text: '判定する',
-          onClick: onSubmit
-        });
-        var submitRow = el('div', { class: 'mt-actions' }, [checkBtn]);
-        card.appendChild(submitRow);
-        card.appendChild(feedback);
-
-        function playSlotsPreview(targetSlots, bpm) {
-          if (!targetSlots.length) return;
-          MT.audio.unlock();
-          stopPlayback();
-          var playBpm = Math.max(100, Math.min(180, bpm));
-          var preview = logic.buildStructurePreviewEvents(targetSlots);
-          state.activeSeq = MT.audio.playSequence(preview.events, { bpm: playBpm });
-          var secPerBeat = 60 / playBpm;
-
-          for (var i = 0; i < preview.markers.length; i++) {
-            (function (mk) {
-              var tid = setTimeout(function () {
-                var old = root.querySelectorAll('.is-playing');
-                for (var o = 0; o < old.length; o++) old[o].classList.remove('is-playing');
-                var slotNode = timeline.querySelector('[data-slot-idx="' + mk.index + '"]');
-                var barNode = energyChart.querySelector('[data-bar-idx="' + mk.index + '"]');
-                if (slotNode) slotNode.classList.add('is-playing');
-                if (barNode) barNode.classList.add('is-playing');
-              }, Math.round(mk.startBeat * secPerBeat * 1000));
-              state.timerIds.push(tid);
-            })(preview.markers[i]);
-          }
-          var endTid = setTimeout(function () {
-            var old = root.querySelectorAll('.is-playing');
-            for (var o = 0; o < old.length; o++) old[o].classList.remove('is-playing');
-          }, Math.round(preview.totalBeats * secPerBeat * 1000) + 120);
-          state.timerIds.push(endTid);
-        }
-
-        function refreshHint() {
-          if (hintBox.hidden) return;
-          if (!round.liveChecks && !locked) {
-            var ev = logic.evaluateBuild(mission, slots);
-            var passed = ev.checks.filter(function (c) { return c.ok; }).length;
-            hintBox.textContent = round.hint + '（現在 ' + passed + ' / ' + ev.checks.length + ' 条件クリア）';
-          } else {
-            hintBox.textContent = round.hint;
-          }
-        }
-
-        function refreshAll(forceReveal) {
-          var ev = logic.evaluateBuild(mission, slots);
-          var stats = ev.stats;
-          var showChecks = forceReveal || round.liveChecks;
-
-          /* 統計表示 */
-          statsGrid.innerHTML = '';
-          statsGrid.appendChild(el('div', { class: 'sb-stat' }, [
-            el('span', { class: 'sb-stat__label', text: 'BPM' }),
-            el('span', { class: 'sb-stat__val', text: String(mission.bpm) })
-          ]));
-          statsGrid.appendChild(el('div', { class: 'sb-stat' }, [
-            el('span', { class: 'sb-stat__label', text: '合計小節数' }),
-            el('span', { class: 'sb-stat__val', text: stats.totalBars + '小節' })
-          ]));
-          statsGrid.appendChild(el('div', { class: 'sb-stat is-accent' }, [
-            el('span', { class: 'sb-stat__label', text: '合計時間' }),
-            el('span', {
-              class: 'sb-stat__val',
-              text: stats.totalSec >= 60
-                ? logic.formatSec(stats.totalSec) + '（' + Math.round(stats.totalSec) + '秒）'
-                : stats.totalSec.toFixed(1) + '秒'
-            })
-          ]));
-          statsGrid.appendChild(el('div', { class: 'sb-stat' }, [
-            el('span', { class: 'sb-stat__label', text: 'イントロ秒数' }),
-            el('span', {
-              class: 'sb-stat__val',
-              text: stats.firstId === 'intro' ? stats.introSec.toFixed(1) + '秒' : '0.0秒'
-            })
+            el('div', { class: 'g11-stat' }, [
+              el('span', { class: 'g11-stat__label', text: '目標秒数' }),
+              el('span', { class: 'g11-stat__val', text: currentRound.targetMinSec + '〜' + currentRound.targetMaxSec + '秒' })
+            ]),
+            el('div', { class: 'g11-stat' }, [
+              el('span', { class: 'g11-stat__label', text: '合計小節' }),
+              el('span', { class: 'g11-stat__val', text: ev.stats.totalBars + '小節' })
+            ])
           ]));
 
-          /* ルールリスト */
-          rulesList.innerHTML = '';
-          for (var ri = 0; ri < ev.checks.length; ri++) {
-            var ch = ev.checks[ri];
-            var cls = 'sb-rule';
-            var mark = '・';
-            if (showChecks) {
-              cls += ch.ok ? ' is-ok' : (forceReveal ? ' is-ng' : '');
-              mark = ch.ok ? '✓' : (forceReveal ? '✗' : '○');
-            }
-            var text = ch.label;
-            if (showChecks && ch.detail) text += '（' + ch.detail + '）';
-            rulesList.appendChild(el('li', { class: cls }, [
-              el('span', { class: 'sb-rule__mark', text: mark }),
-              el('span', { text: text })
-            ]));
-          }
-
-          /* エネルギーグラフ */
-          energyChart.innerHTML = '';
-          if (slots.length === 0) {
-            energyChart.appendChild(el('div', { class: 'sb-energy-empty', text: '下のボタンからセクションを追加しよう' }));
-          } else {
-            for (var ei = 0; ei < slots.length; ei++) {
-              var es = logic.getSection(slots[ei].id);
-              if (!es) continue;
-              energyChart.appendChild(el('div', {
-                class: 'sb-ebar ' + es.colorClass,
-                'data-bar-idx': String(ei),
-                title: es.name + '（' + slots[ei].bars + '小節）',
-                style: 'flex:' + slots[ei].bars + ' 1 0;height:' + (es.energy * 20) + '%;',
-                text: es.short
-              }));
-            }
-          }
-
-          /* タイムライン */
-          timeline.innerHTML = '';
-          if (slots.length === 0) {
-            timeline.appendChild(el('div', { class: 'sb-empty', text: 'まだセクションがありません。下からタップして追加してください。' }));
-          } else {
-            for (var si = 0; si < slots.length; si++) {
-              (function (idx) {
-                var sl = slots[idx];
-                var sec = logic.getSection(sl.id);
-                if (!sec) return;
-                var secLen = logic.sectionSeconds(sl.bars, mission.bpm, 4);
-                var row = el('div', { class: 'sb-slot', 'data-slot-idx': String(idx) }, [
-                  el('div', { class: 'sb-slot__info' }, [
-                    el('span', { class: 'sb-slot__num', text: (idx + 1) + '.' }),
-                    el('span', { class: 'sb-slot__chip ' + sec.colorClass, text: sec.name }),
-                    el('span', { class: 'sb-slot__sec', text: secLen.toFixed(1) + '秒' })
-                  ]),
-                  el('div', { class: 'sb-slot__controls' }, [
-                    el('button', {
-                      type: 'button',
-                      class: 'sb-bars-btn',
-                      disabled: locked,
-                      'aria-label': sec.name + 'の小節数を変更（現在' + sl.bars + '小節）',
-                      text: sl.bars + '小節 ↻',
-                      onClick: function () {
-                        if (locked) return;
-                        sl.bars = logic.cycleSlotBars(sl.id, sl.bars);
-                        refreshAll();
-                      }
-                    }),
-                    el('button', {
-                      type: 'button',
-                      class: 'sb-mini-btn',
-                      disabled: locked || idx === 0,
-                      'aria-label': sec.name + 'を前へ移動',
-                      text: '↑',
-                      onClick: function () {
-                        if (locked || idx === 0) return;
-                        var tmp = slots[idx - 1];
-                        slots[idx - 1] = slots[idx];
-                        slots[idx] = tmp;
-                        refreshAll();
-                      }
-                    }),
-                    el('button', {
-                      type: 'button',
-                      class: 'sb-mini-btn',
-                      disabled: locked || idx === slots.length - 1,
-                      'aria-label': sec.name + 'を後ろへ移動',
-                      text: '↓',
-                      onClick: function () {
-                        if (locked || idx === slots.length - 1) return;
-                        var tmp = slots[idx + 1];
-                        slots[idx + 1] = slots[idx];
-                        slots[idx] = tmp;
-                        refreshAll();
-                      }
-                    }),
-                    el('button', {
-                      type: 'button',
-                      class: 'sb-mini-btn',
-                      'aria-label': sec.name + 'の雰囲気を試聴',
-                      text: '♪',
-                      onClick: function () {
-                        MT.audio.unlock();
-                        stopPlayback();
-                        var evs = logic.buildSectionClipEvents(sl.id, 0, 4);
-                        state.activeSeq = MT.audio.playSequence(evs, { bpm: Math.max(100, Math.min(160, mission.bpm)) });
-                      }
-                    }),
-                    el('button', {
-                      type: 'button',
-                      class: 'sb-mini-btn sb-mini-btn--del',
-                      disabled: locked,
-                      'aria-label': sec.name + 'を削除',
-                      text: '×',
-                      onClick: function () {
-                        if (locked) return;
-                        slots.splice(idx, 1);
-                        refreshAll();
-                      }
-                    })
-                  ])
-                ]);
-                timeline.appendChild(row);
-              })(si);
-            }
-          }
-
-          /* パレット */
-          paletteEl.innerHTML = '';
-          for (var pi = 0; pi < mission.palette.length; pi++) {
-            (function (sid) {
-              var sec = logic.getSection(sid);
-              if (!sec) return;
-              var defSec = logic.sectionSeconds(sec.defaultBars, mission.bpm, 4);
-              paletteEl.appendChild(el('button', {
-                type: 'button',
-                class: 'sb-pal-btn',
-                disabled: locked || slots.length >= logic.MAX_SLOTS,
-                onClick: function () {
-                  if (locked || slots.length >= logic.MAX_SLOTS) return;
-                  MT.audio.unlock();
-                  slots.push({ id: sec.id, bars: sec.defaultBars });
-                  refreshAll();
-                }
-              }, [
-                el('span', { class: 'sb-pal-btn__name' }, [
-                  el('span', { class: 'sb-pal-btn__dot ' + sec.colorClass, 'aria-hidden': 'true' }),
-                  document.createTextNode('+ ' + sec.name)
-                ]),
-                el('span', { class: 'sb-pal-btn__meta', text: sec.defaultBars + '小節 / ' + defSec.toFixed(1) + '秒' })
-              ]));
-            })(mission.palette[pi]);
-          }
-
-          checkBtn.disabled = locked || slots.length === 0;
-          refreshHint();
-        }
-
-        function onSubmit() {
-          if (locked) return;
-          locked = true;
-          stopPlayback();
-          var ev = logic.evaluateBuild(mission, slots);
-          refreshAll(true);
-
-          if (ev.ok) {
-            state.score += 1;
-            h.scorePill.textContent = 'スコア ' + state.score;
-          } else {
-            state.mistakes.push({
-              prompt: round.prompt,
-              yours: logic.formatSlotsSummary(slots) + '（' + logic.formatSec(ev.stats.totalSec) + '）',
-              correct: logic.formatSlotsSummary(mission.solution),
-              explain: mission.explain
-            });
-          }
-
-          submitRow.innerHTML = '';
-          feedback.hidden = false;
-          feedback.className = 'mt-feedback ' + (ev.ok ? 'is-correct' : 'is-wrong');
-          feedback.innerHTML = '';
-          feedback.appendChild(el('div', {
-            class: 'mt-feedback__title',
-            text: ev.ok ? '✓ クリア！すべての目標を達成しました！' : '✗ もう少し！未達成の条件を確認しよう'
-          }));
-          feedback.appendChild(el('div', {
-            class: 'sb-feedback-seq',
-            text: 'あなたの構成：' + logic.formatSlotsSummary(slots) + '（合計 ' + ev.stats.totalBars + '小節／' + logic.formatSec(ev.stats.totalSec) + '）'
-          }));
-          if (!ev.ok) {
-            var solStats = logic.calcStructureStats(mission.solution, mission.bpm, 4);
-            feedback.appendChild(el('div', {
-              class: 'sb-feedback-seq',
-              text: '模範構成の例：' + logic.formatSlotsSummary(mission.solution) + '（' + logic.formatSec(solStats.totalSec) + '）'
+          var ul = el('ul', { class: 'g11-rules' });
+          for (var i = 0; i < ev.checks.length; i++) {
+            var ck = ev.checks[i];
+            ul.appendChild(el('li', {
+              class: 'g11-rule' + (ck.ok ? ' is-ok' : ''),
+              text: (ck.ok ? '✓ ' : '○ ') + ck.label
             }));
           }
-          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: mission.explain }));
+          missionBox.appendChild(ul);
+        }
 
-          var nextBtn = makeNextBtn();
-          feedback.appendChild(el('div', { class: 'sb-action-row' }, [
-            nextBtn,
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: '♪ 模範構成を聴く',
-              onClick: function () { playSlotsPreview(mission.solution, mission.bpm); }
-            })
+        function renderSlotsAndLanes() {
+          var colsStyle = 'repeat(' + laneCount + ', minmax(0, 1fr))';
+          slotsEl.style.gridTemplateColumns = colsStyle;
+          slotsEl.innerHTML = '';
+
+          for (var i = 0; i < laneCount; i++) {
+            var isTrash = currentRound.hasTrash && i === currentRound.slots.length;
+            var placed = !isTrash ? placedSlots[i] : null;
+            var cls = 'g11-slot';
+            if (i === cursorLane) cls += ' is-cursor';
+            if (isTrash) cls += ' is-trash';
+            if (placed) cls += ' is-filled';
+
+            if (isTrash) {
+              slotsEl.appendChild(el('div', { class: cls }, [
+                el('span', { class: 'g11-slot__num', text: '不要' }),
+                el('span', { class: 'g11-slot__name', text: '🗑 捨てる' }),
+                el('span', { class: 'g11-slot__sub', text: '罠カード' })
+              ]));
+            } else if (placed) {
+              var sec = logic.getSection(placed.id);
+              var pSec = logic.sectionSeconds(placed.bars, currentRound.bpm, 4);
+              var fillPct = sec ? Math.round((sec.energy / 5) * 100) : 40;
+              slotsEl.appendChild(el('div', { class: cls }, [
+                el('span', { class: 'g11-slot__num', text: '✓ [' + (i + 1) + ']' }),
+                el('span', { class: 'g11-slot__name', text: sec ? sec.short : placed.id }),
+                el('span', { class: 'g11-slot__sub', text: placed.bars + '小節 ' + pSec.toFixed(1) + 's' }),
+                el('div', { class: 'g11-slot__bar' }, [
+                  el('div', {
+                    class: 'g11-slot__fill ' + (sec ? sec.colorClass : ''),
+                    style: 'width:' + fillPct + '%;'
+                  })
+                ])
+              ]));
+            } else {
+              var exp = currentRound.slots[i];
+              var expSec = logic.getSection(exp.id);
+              slotsEl.appendChild(el('div', { class: cls }, [
+                el('span', { class: 'g11-slot__num', text: '[' + (i + 1) + ']' }),
+                el('span', { class: 'g11-slot__name', text: '？' }),
+                el('span', { class: 'g11-slot__sub', text: exp.bars + '小節' }),
+                el('div', { class: 'g11-slot__bar' }, [
+                  el('div', {
+                    class: 'g11-slot__fill',
+                    style: 'width:' + (expSec ? Math.round((expSec.energy / 5) * 100) : 30) + '%;opacity:0.28;background:var(--primary);'
+                  })
+                ])
+              ]));
+            }
+          }
+
+          var laneNodes = arena.querySelectorAll('.g11-arena__lane');
+          for (var l = 0; l < laneNodes.length; l++) {
+            laneNodes[l].classList.toggle('is-active', l === cursorLane);
+          }
+          if (activeCard && activeCard.el) {
+            activeCard.el.style.left = laneLeftPercent(cursorLane) + '%';
+          }
+        }
+
+        function buildArenaBackdrop() {
+          arena.innerHTML = '';
+          var lanesWrap = el('div', {
+            class: 'g11-arena__lanes',
+            style: 'grid-template-columns:repeat(' + laneCount + ', minmax(0, 1fr));'
+          });
+          for (var i = 0; i < laneCount; i++) {
+            var isTrash = currentRound.hasTrash && i === currentRound.slots.length;
+            lanesWrap.appendChild(el('div', {
+              class: 'g11-arena__lane' + (isTrash ? ' is-trash' : '') + (i === cursorLane ? ' is-active' : '')
+            }));
+          }
+          arena.appendChild(lanesWrap);
+          arena.appendChild(el('div', { class: 'g11-arena__guide' }, [
+            el('span', { text: '← / → で位置をえらび Space で落とす' }),
+            el('span', { text: '残り ' + (deck.length - deckPos) + ' 枚' })
           ]));
-          nextBtn.focus();
+          arena.appendChild(el('div', { class: 'g11-arena__floor', text: '▲ 落ちきる前に配置しよう ▲' }));
         }
 
-        refreshAll(false);
-        root.innerHTML = '';
-        root.appendChild(card);
-      }
-
-      function renderQuizRound(round) {
-        var answered = false;
-        var card = el('section', { class: 'mt-card mt-game-play' });
-        var h = makeHud(round);
-        card.appendChild(h.hud);
-        card.appendChild(h.bar);
-        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
-
-        var boxKids = [
-          el('div', { class: 'sb-quiz-main', text: round.mainText }),
-          el('div', { class: 'sb-quiz-sub', text: round.subText })
-        ];
-        if (round.formula) {
-          boxKids.push(el('div', { class: 'sb-formula', text: round.formula }));
-        }
-        card.appendChild(el('div', { class: 'sb-quiz-box' }, boxKids));
-
-        function playQuizAudio() {
-          MT.audio.unlock();
-          stopPlayback();
-          if (round.type === 'calc') {
-            MT.audio.metronome({ bpm: round.bpm, beats: 4, bars: 1, accent: true });
-          } else if (round.type === 'role') {
-            var evs = logic.buildSectionClipEvents(round.targetSectionId, 0, 8);
-            state.activeSeq = MT.audio.playSequence(evs, { bpm: 120 });
-          } else if (round.type === 'listen') {
-            var trEvs = logic.buildTransitionEvents(round.transitionId);
-            state.activeSeq = MT.audio.playSequence(trEvs, { bpm: 124 });
+        function updateGuideRemaining() {
+          var guideSpans = arena.querySelectorAll('.g11-arena__guide span');
+          if (guideSpans.length >= 2) {
+            guideSpans[1].textContent = '残り ' + Math.max(0, deck.length - deckPos) + ' 枚';
           }
+          var roundLabel = rounds.length > 1 ? ('本数 ' + (roundIdx + 1) + '/' + rounds.length + ' ・ ') : '';
+          progressEl.textContent = roundLabel + 'カード ' + Math.min(deck.length, deckPos + 1) + ' / ' + deck.length;
+          api.hud.setMeta((roundIdx + 1) + '/' + rounds.length + '本目');
         }
 
-        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
-        var playLabel = round.type === 'calc'
-          ? '♩ テンポを聴く（BPM ' + round.bpm + '）'
-          : '▶ もう一度聞く';
-
-        card.appendChild(el('div', { class: 'mt-game-tools' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: playLabel,
-            onClick: playQuizAudio
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '💡 ヒント',
-            onClick: function () { hintBox.hidden = !hintBox.hidden; }
-          })
-        ]));
-        card.appendChild(hintBox);
-
-        var choicesHost = el('div');
-        card.appendChild(choicesHost);
-
-        var feedback = el('div', { class: 'mt-feedback', hidden: true });
-        card.appendChild(feedback);
-
-        var ch = MT.ui.choices(choicesHost, round.options, function (idx) {
-          if (answered) return;
-          answered = true;
-          stopPlayback();
-          var judged = logic.judgeQuizAnswer(round, idx);
-          ch.mark(idx, judged.ok);
-          if (!judged.ok) ch.mark(round.answer, true);
-          ch.disable(true);
-
-          if (judged.ok) {
-            state.score += 1;
-            h.scorePill.textContent = 'スコア ' + state.score;
+        function scheduleAutoStep() {
+          if (finished || !activeCard) {
+            api.expect(null);
+            return;
+          }
+          var targetLane = logic.findTargetLane(activeCard.data, currentRound.slots, placedSlots, currentRound.hasTrash);
+          if (cursorLane < targetLane) {
+            api.expect({ pad: 2 });
+          } else if (cursorLane > targetLane) {
+            api.expect({ pad: 0 });
           } else {
-            state.mistakes.push({
-              prompt: round.prompt,
-              yours: judged.label,
-              correct: round.answerLabel,
-              explain: round.explain
-            });
+            api.expect({ pad: 1 });
+          }
+        }
+
+        function moveCursor(dir) {
+          var next = Math.max(0, Math.min(laneCount - 1, cursorLane + dir));
+          if (next !== cursorLane) {
+            cursorLane = next;
+            api.sfx('tick');
+            renderSlotsAndLanes();
+          }
+          scheduleAutoStep();
+        }
+
+        function removeActiveCardEl() {
+          if (activeCard && activeCard.el && activeCard.el.parentNode) {
+            activeCard.el.parentNode.removeChild(activeCard.el);
+          }
+          activeCard = null;
+        }
+
+        function spawnCard(cardData) {
+          if (finished) return;
+          removeActiveCardEl();
+
+          var sec = logic.getSection(cardData.id);
+          var cSec = logic.sectionSeconds(cardData.bars, currentRound.bpm, 4);
+          var cardEl = el('div', { class: 'g11-card' }, [
+            el('div', { class: 'g11-card__name' }, [
+              el('span', { class: 'g11-card__badge ' + (sec ? sec.colorClass : '') }),
+              sec ? sec.name : cardData.id
+            ]),
+            el('div', {
+              class: 'g11-card__meta',
+              text: cardData.bars + '小節（' + cSec.toFixed(1) + '秒）'
+            })
+          ]);
+          cardEl.style.left = laneLeftPercent(cursorLane) + '%';
+          cardEl.style.top = '18px';
+          arena.appendChild(cardEl);
+
+          activeCard = {
+            data: cardData,
+            el: cardEl,
+            spawnAt: api.now(),
+            fallSec: api.quick ? (stage.quickFallSec || 4.8) : (stage.fallSec || 8.0)
+          };
+
+          updateGuideRemaining();
+          scheduleAutoStep();
+        }
+
+        function advanceAfterCard() {
+          if (finished) return;
+          deckPos += 1;
+          if (deckPos < deck.length) {
+            nextTimer = setTimeout(function () {
+              if (!finished) spawnCard(deck[deckPos]);
+            }, api.quick ? 35 : 220);
+            return;
           }
 
-          feedback.hidden = false;
-          feedback.className = 'mt-feedback ' + (judged.ok ? 'is-correct' : 'is-wrong');
-          feedback.innerHTML = '';
-          feedback.appendChild(el('div', {
-            class: 'mt-feedback__title',
-            text: judged.ok ? '✓ 正解！ ' + round.answerLabel : '✗ 残念… 正解：' + round.answerLabel
-          }));
-          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
-          var nextBtn = makeNextBtn();
-          feedback.appendChild(el('div', { class: 'mt-actions' }, [nextBtn]));
-          nextBtn.focus();
+          // ラウンド完了！
+          renderMission();
+          renderSlotsAndLanes();
+          roundIdx += 1;
+          if (roundIdx < rounds.length) {
+            api.sfx('combo');
+            api.fx.pop('✓ 完成！次の構成へ', null, null, 'perfect');
+            nextTimer = setTimeout(function () {
+              if (!finished) startRound(roundIdx);
+            }, api.quick ? 60 : 650);
+          } else {
+            finished = true;
+            api.expect(null);
+            nextTimer = setTimeout(function () {
+              api.end({ max: maxScore });
+            }, api.quick ? 40 : 420);
+          }
+        }
+
+        function dropCurrentCard() {
+          if (finished || !activeCard) return;
+          var cur = activeCard;
+          var res = logic.judgeDrop(cur.data, cursorLane, currentRound.slots, placedSlots, currentRound.hasTrash);
+          var elapsed = Math.max(0, api.now() - cur.spawnAt);
+          var ratio = elapsed / cur.fallSec;
+
+          if (res.ok) {
+            if (!res.isTrash) {
+              placedSlots[cursorLane] = { id: cur.data.id, bars: cur.data.bars };
+              playCardPreview(cur.data.id, currentRound.bpm);
+            }
+            cur.el.classList.add('is-ok');
+            var rect = cur.el.getBoundingClientRect();
+            var kind = ratio <= 0.65 ? 'perfect' : 'ok';
+            padsInst.mark(1, 'ok');
+            api.hit(kind, rect.left + rect.width / 2, rect.top + rect.height / 2);
+            removeActiveCardEl();
+            renderMission();
+            renderSlotsAndLanes();
+            advanceAfterCard();
+          } else {
+            padsInst.mark(1, 'ng');
+            api.log({
+              q: currentRound.title + '：' + res.cardLabel + ' の置き場所',
+              a: res.answerLabel,
+              note: res.explain
+            });
+            removeActiveCardEl();
+            api.miss(res.isTrash ? '罠カードはゴミ箱へ！' : '置き場所がちがう！');
+            if (!finished && !api.score.state().over) {
+              // 同じカードをもう一度上から降らせる
+              nextTimer = setTimeout(function () {
+                if (!finished) spawnCard(cur.data);
+              }, api.quick ? 40 : 320);
+            }
+          }
+        }
+
+        function startRound(idx) {
+          currentRound = rounds[idx];
+          laneCount = currentRound.slots.length + (currentRound.hasTrash ? 1 : 0);
+          placedSlots = [];
+          for (var i = 0; i < currentRound.slots.length; i++) placedSlots.push(null);
+          deck = logic.makeBuilderDeck(currentRound, api.rng);
+          deckPos = 0;
+          cursorLane = Math.floor(currentRound.slots.length / 2);
+          hintBox.textContent = 'ヒント：' + currentRound.hint;
+          buildArenaBackdrop();
+          renderMission();
+          renderSlotsAndLanes();
+          spawnCard(deck[0]);
+        }
+
+        function tick() {
+          if (finished) return;
+          if (activeCard && activeCard.el) {
+            var elapsed = Math.max(0, api.now() - activeCard.spawnAt);
+            var progress = elapsed / activeCard.fallSec;
+            var arenaH = arena.clientHeight || 160;
+            var cardH = activeCard.el.offsetHeight || 52;
+            var minTop = 18;
+            var maxTop = Math.max(minTop + 8, arenaH - cardH - 22);
+
+            if (progress >= 1) {
+              var dropped = activeCard;
+              var targetLane = logic.findTargetLane(dropped.data, currentRound.slots, placedSlots, currentRound.hasTrash);
+              var isTrash = dropped.data.isTrash;
+              var sec = logic.getSection(dropped.data.id);
+              var cardLabel = (sec ? sec.name : dropped.data.id) + '(' + dropped.data.bars + '小節)';
+              api.log({
+                q: currentRound.title + '：' + cardLabel + '（時間切れ落下）',
+                a: isTrash ? 'ゴミ箱（右端レーン）' : ((targetLane + 1) + '番目のスロット'),
+                note: isTrash ? (dropped.data.reason || '不要カードはゴミ箱へ捨てます。') : (currentRound.slots[targetLane].hint || '')
+              });
+              removeActiveCardEl();
+              api.miss('落下！');
+              if (!finished && !api.score.state().over) {
+                nextTimer = setTimeout(function () {
+                  if (!finished) spawnCard(dropped.data);
+                }, api.quick ? 40 : 320);
+              }
+            } else {
+              activeCard.el.style.top = Math.round(minTop + progress * (maxTop - minTop)) + 'px';
+              activeCard.el.classList.toggle('is-danger', progress >= 0.72);
+            }
+          }
+
+          if (!finished) {
+            if (typeof requestAnimationFrame === 'function') {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = setTimeout(tick, 20);
+            }
+          }
+        }
+
+        api.onCleanup(function () {
+          finished = true;
+          stopAudio();
+          if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
         });
 
-        root.innerHTML = '';
-        root.appendChild(card);
-
-        if (round.type === 'listen') {
-          var tid = setTimeout(playQuizAudio, 180);
-          state.timerIds.push(tid);
-        }
+        startRound(0);
+        tick();
       }
 
-      function renderRound() {
-        stopPlayback();
-        if (state.index >= logic.TOTAL_ROUNDS) {
-          finishGame();
-          return;
+      /* 「サビはどこ？」ステージ（AudioContext 時刻基準のタイミング判定） */
+      function playListenStage(stage, api) {
+        var totalQ = api.quick ? (stage.quickCount || 3) : (stage.count || 5);
+        var quizzes = MT.theory.shuffle(logic.CHORUS_QUIZZES, api.rng).slice(0, totalQ);
+        var maxScore = logic.calcMaxScore(totalQ);
+        api.setMax(maxScore);
+
+        var qIdx = 0;
+        var finished = false;
+        var answered = false;
+        var rafId = null;
+        var nextTimer = null;
+        var autoExpectTimer = null;
+        var activeSeq = null;
+
+        var currentSong = null;
+        var songStartTime = 0;
+        var chorusStartTime = 0;
+
+        var progressEl = el('span', { text: '' });
+        var qTitleEl = el('div', { class: 'g11-listen-q', text: '' });
+        var clueEl = el('div', { class: 'g11-listen-clue', text: '聴いてみよう…' });
+        var beatDots = [];
+        var beatsRow = el('div', { class: 'g11-beats' });
+        for (var b = 0; b < 4; b++) {
+          var dot = el('span', { class: 'g11-beat-dot', text: String(b + 1) });
+          beatDots.push(dot);
+          beatsRow.appendChild(dot);
         }
-        var round = logic.makeRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
-        if (round.type === 'build') renderBuildRound(round);
-        else renderQuizRound(round);
+
+        var meterBars = [];
+        var meterWrap = el('div', { class: 'g11-meter-wrap' });
+        for (var m = 0; m < 5; m++) {
+          var bar = el('span', { class: 'g11-meter-bar', style: 'height:' + (12 + m * 8) + 'px;' });
+          meterBars.push(bar);
+          meterWrap.appendChild(bar);
+        }
+
+        var progFill = el('div', { class: 'g11-progress-fill' });
+        var listenBox = el('div', { class: 'g11-listen-box' }, [
+          qTitleEl,
+          clueEl,
+          meterWrap,
+          beatsRow,
+          el('div', { class: 'g11-progress-track' }, [progFill])
+        ]);
+
+        var padsHost = el('div', { class: 'g11-pads-host' });
+
+        api.stageEl.appendChild(el('div', { class: 'g11-top' }, [
+          progressEl,
+          el('span', { text: 'サビが始まった瞬間に Space！' })
+        ]));
+        api.stageEl.appendChild(listenBox);
+        api.stageEl.appendChild(padsHost);
+
+        var padsInst = api.pads(padsHost, {
+          pads: [{ key: 'Space', label: '★ いまサビ！' }],
+          onPad: function (idx, tapTime) {
+            if (finished || answered || !currentSong) return;
+            handleTap(tapTime);
+          }
+        });
+
+        function stopSong() {
+          if (activeSeq) {
+            try { activeSeq.stop(); } catch (e) {}
+            activeSeq = null;
+          }
+          if (autoExpectTimer) {
+            clearTimeout(autoExpectTimer);
+            autoExpectTimer = null;
+          }
+        }
+
+        function scheduleNextQuestion(delayMs) {
+          if (finished) return;
+          qIdx += 1;
+          if (qIdx >= quizzes.length) {
+            finished = true;
+            api.expect(null);
+            nextTimer = setTimeout(function () {
+              stopSong();
+              api.end({ max: maxScore });
+            }, api.quick ? 50 : 520);
+          } else {
+            nextTimer = setTimeout(function () {
+              if (!finished) startQuestion(qIdx);
+            }, delayMs);
+          }
+        }
+
+        function handleTap(tapTime) {
+          answered = true;
+          api.expect(null);
+          if (autoExpectTimer) { clearTimeout(autoExpectTimer); autoExpectTimer = null; }
+
+          var offsetSec = api.offset();
+          var delta = (tapTime - offsetSec) - chorusStartTime;
+          var kind = MTG.judgeTiming(delta, logic.CHORUS_TIMING_WIN);
+          var ms = Math.round(delta * 1000);
+          var msText = (ms >= 0 ? '+' : '') + ms + 'ms';
+
+          if (kind === 'perfect' || kind === 'good') {
+            padsInst.mark(0, 'ok');
+            api.hit(kind);
+            clueEl.textContent = (kind === 'perfect' ? '✓ Perfect! ' : '✓ Good! ') + '（ずれ ' + msText + '）';
+            clueEl.classList.add('is-chorus');
+            scheduleNextQuestion(api.quick ? 100 : 780);
+          } else {
+            padsInst.mark(0, 'ng');
+            stopSong();
+            var early = delta < 0;
+            api.log({
+              q: 'サビはどこ？：' + currentSong.title,
+              a: 'サビ頭の瞬間（' + (currentSong.chorusStartBeat / 4 + 1) + '小節目頭）',
+              note: (early ? '少し早く押しました。' : 'サビ頭を通り過ぎました。') + currentSong.explain
+            });
+            api.miss(early ? '早すぎた！' : '遅かった！');
+            if (!finished && !api.score.state().over) {
+              scheduleNextQuestion(api.quick ? 80 : 620);
+            }
+          }
+        }
+
+        function startQuestion(idx) {
+          stopSong();
+          answered = false;
+          var quiz = quizzes[idx];
+          currentSong = logic.buildChorusSong(quiz, { quick: api.quick });
+
+          var leadIn = 0.06;
+          songStartTime = api.now() + leadIn;
+          var secPerBeat = 60 / currentSong.bpm;
+          chorusStartTime = songStartTime + currentSong.chorusStartBeat * secPerBeat;
+
+          activeSeq = MT.audio.playSequence(currentSong.events, { bpm: currentSong.bpm, when: leadIn });
+
+          progressEl.textContent = '第 ' + (idx + 1) + ' / ' + quizzes.length + ' 問（BPM ' + currentSong.bpm + '）';
+          api.hud.setMeta((idx + 1) + ' / ' + quizzes.length + ' 問');
+          qTitleEl.textContent = '曲が進行中… サビ（またはラスサビ）の頭で Space！';
+          clueEl.textContent = '聴き分けよう…';
+          clueEl.classList.remove('is-chorus');
+          progFill.style.width = '0%';
+
+          // 自動プレイ用：サビ開始時刻ぴったりに pad 0 が押されるよう予約
+          var expectDelay = api.quick ? 65 : 240;
+          var waitMs = Math.max(0, Math.round((chorusStartTime - api.now()) * 1000) - expectDelay);
+          autoExpectTimer = setTimeout(function () {
+            autoExpectTimer = null;
+            if (!finished && !answered) {
+              api.expect({ pad: 0 });
+            }
+          }, waitMs);
+        }
+
+        function tick() {
+          if (finished) return;
+          if (currentSong) {
+            var now = api.now();
+            var secPerBeat = 60 / currentSong.bpm;
+            var curBeat = (now - songStartTime) / secPerBeat;
+
+            if (curBeat >= 0) {
+              var pct = Math.max(0, Math.min(100, (curBeat / currentSong.totalBeats) * 100));
+              progFill.style.width = pct.toFixed(1) + '%';
+
+              var curPart = currentSong.timeline[currentSong.timeline.length - 1];
+              for (var i = 0; i < currentSong.timeline.length; i++) {
+                var tl = currentSong.timeline[i];
+                if (curBeat >= tl.startBeat && curBeat < tl.endBeat) {
+                  curPart = tl;
+                  break;
+                }
+              }
+
+              if (!answered && curPart) {
+                clueEl.textContent = curPart.clue;
+                clueEl.classList.toggle('is-chorus', curPart.isChorus);
+              }
+
+              var beatInBar = Math.floor(curBeat) % 4;
+              for (var b = 0; b < beatDots.length; b++) {
+                beatDots[b].classList.toggle('is-on', b === beatInBar);
+                beatDots[b].classList.toggle('is-chorus', !!(curPart && curPart.isChorus));
+              }
+
+              var energy = curPart ? curPart.energy : 1;
+              for (var m = 0; m < meterBars.length; m++) {
+                var active = m < energy;
+                meterBars[m].classList.toggle('is-active', active && !(curPart && curPart.isChorus));
+                meterBars[m].classList.toggle('is-chorus', active && !!(curPart && curPart.isChorus));
+              }
+
+              // 見逃し判定
+              if (!answered && (now - api.offset()) > chorusStartTime + logic.CHORUS_TIMING_WIN.good) {
+                answered = true;
+                api.expect(null);
+                stopSong();
+                api.log({
+                  q: 'サビはどこ？：' + currentSong.title,
+                  a: 'サビ頭の瞬間（' + (currentSong.chorusStartBeat / 4 + 1) + '小節目頭）',
+                  note: 'サビ頭を見逃しました。' + currentSong.explain
+                });
+                api.miss('通り過ぎた！');
+                if (!finished && !api.score.state().over) {
+                  scheduleNextQuestion(api.quick ? 80 : 620);
+                }
+              }
+            }
+          }
+
+          if (!finished) {
+            if (typeof requestAnimationFrame === 'function') {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = setTimeout(tick, 16);
+            }
+          }
+        }
+
+        api.onCleanup(function () {
+          finished = true;
+          stopSong();
+          if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
+        });
+
+        startQuestion(0);
+        tick();
       }
 
-      window.addEventListener('beforeunload', stopPlayback);
-      renderStart();
+      MTG.run({
+        el: root,
+        nn: logic.LESSON_NN,
+        title: '構成ビルダー',
+        howto: [
+          '落ちてくるセクションカードを ← / → で動かし、Space で正しい位置に落とそう（不要な罠カードはゴミ箱へ）。',
+          'BPM と小節数から 4/4拍子の秒数を自動計算。目標秒数と条件をそろえると高得点！',
+          '「サビはどこ？」では流れる曲を聴き、サビが始まった瞬間に Space を叩こう。'
+        ],
+        stages: logic.STAGES,
+        playStage: function (stage, api) {
+          if (stage.mode === 'listen') {
+            playListenStage(stage, api);
+          } else {
+            playBuilderStage(stage, api);
+          }
+        }
+      });
     })();
   </script>
 </body>

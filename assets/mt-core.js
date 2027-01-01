@@ -1387,6 +1387,7 @@
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem('mtc-stages-v1'); // ゲームのステージ記録も消す
       }
     } catch (e) {}
     return emptyState();

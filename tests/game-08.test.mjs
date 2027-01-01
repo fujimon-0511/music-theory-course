@@ -7,150 +7,186 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MT = require(path.join(ROOT, 'assets', 'mt-core.js'));
+const MTG = require(path.join(ROOT, 'assets', 'mt-game.js'));
 
-function loadGame08Logic() {
+function loadLogic() {
   const html = fs.readFileSync(path.join(ROOT, 'games', '08-borrowed.html'), 'utf8');
   const match = /<script\s+id=["']mt-game-logic["'][^>]*>([\s\S]*?)<\/script>/i.exec(html);
-  assert.ok(match, 'games/08-borrowed.html に #mt-game-logic スクリプトが見つかりません');
+  assert.ok(match, 'mt-game-logic script exists');
   const sandbox = {};
   vm.runInNewContext(match[1], sandbox, { filename: 'games/08-borrowed.html#mt-game-logic' });
   assert.equal(typeof sandbox.createGame08Logic, 'function');
   return sandbox.createGame08Logic(MT);
 }
 
-const logic = loadGame08Logic();
+const logic = loadLogic();
 
-test('game-08 basic metadata and isDiatonicChord accuracy', () => {
+test('five stages cover borrowed, secondary dominants, mixed, rush, and modulation boss with HP gauge', () => {
   assert.equal(logic.LESSON_NN, '08');
-  assert.equal(logic.TOTAL_ROUNDS, 10);
-  assert.equal(logic.ROLE_DEFS.length, 8);
-  assert.equal(logic.EASY_ROLE_IDS.length, 5);
-  assert.equal(logic.MOD_TYPES.length, 6);
-
-  // キー C のダイアトニック判定
-  for (const ch of ['C', 'Dm', 'Em', 'F', 'G', 'Am', 'Bdim', 'Cmaj7', 'Dm7', 'Em7', 'Fmaj7', 'G7', 'Am7', 'Bm7b5']) {
-    assert.equal(logic.isDiatonicChord('C', ch), true, `${ch} はキー C のダイアトニック`);
-  }
-  for (const ch of ['Fm', 'Ab', 'Bb', 'Eb', 'D7', 'E7', 'A7', 'C7', 'Gm7']) {
-    assert.equal(logic.isDiatonicChord('C', ch), false, `${ch} はキー C のノンダイアトニック`);
+  assert.deepEqual(
+    [...logic.STAGES.map((s) => s.id)],
+    ['borrowed', 'secondary', 'mixed', 'rush', 'boss-modulation']
+  );
+  assert.equal(logic.STAGES[logic.STAGES.length - 1].boss, true);
+  for (const stage of logic.STAGES) {
+    assert.ok(stage.goal.length > 0);
+    assert.ok(stage.count >= 6 && stage.count <= 10);
+    assert.ok(stage.quickCount >= 2 && stage.quickCount <= 4);
+    assert.ok(stage.hp && stage.hp.maxHp === 100, `${stage.id} uses HP mode`);
+    const sc = MTG.createScore({ hp: stage.hp });
+    assert.equal(sc.state().hp, 100);
   }
 });
 
-test('game-08 every identify template in every hard key has exactly one non-diatonic chord', () => {
-  const rng = MT.theory.makeRng(808);
-  for (const key of [...logic.KEYS_HARD]) {
-    for (const role of [...logic.ROLE_DEFS]) {
-      for (let tplIdx = 0; tplIdx < role.templates.length; tplIdx++) {
-        const round = logic.makeRound(0, rng, 'hard', {
-          kind: 'identify',
-          roleId: role.id,
-          keyRoot: key,
-          templateIdx: tplIdx
+test('isDiatonicChord matches MT.theory diatonicChords across all twelve major keys', () => {
+  const keys = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  for (const key of keys) {
+    const triads = MT.theory.diatonicChords(key, 'major', { seventh: false });
+    const sevenths = MT.theory.diatonicChords(key, 'major', { seventh: true });
+    for (const chord of [...triads, ...sevenths]) {
+      assert.equal(logic.isDiatonicChord(key, chord.name), true, `${key} major ${chord.name}`);
+    }
+    for (const degree of ['IVm', '♭VI', '♭VII', '♭III', 'II7', 'III7', 'I7', 'VI7']) {
+      const chord = MT.theory.degreeToChord(key, degree);
+      assert.ok(chord, `${key} ${degree} should resolve`);
+      assert.equal(logic.isDiatonicChord(key, chord), false, `${key} ${degree} ${chord}`);
+    }
+  }
+});
+
+test('borrowed chords match parallel natural minor degrees, roots, qualities, and intervals', () => {
+  for (const key of logic.KEYS) {
+    const rootPc = MT.theory.parseChord(key).rootPc;
+    const minor = MT.theory.diatonicChords(key, 'minor', { seventh: false });
+    const cases = [
+      { degree: 'IVm', semitones: 5, type: 'm', intervals: [0, 3, 7], minorIdx: 3 },
+      { degree: '♭VI', semitones: 8, type: '', intervals: [0, 4, 7], minorIdx: 5 },
+      { degree: '♭VII', semitones: 10, type: '', intervals: [0, 4, 7], minorIdx: 6 },
+      { degree: '♭III', semitones: 3, type: '', intervals: [0, 4, 7], minorIdx: 2 }
+    ];
+    for (const item of cases) {
+      const chord = MT.theory.degreeToChord(key, item.degree);
+      const parsed = MT.theory.parseChord(chord);
+      assert.equal(MT.theory.pc(parsed.rootPc - rootPc), item.semitones, `${key} ${item.degree} root`);
+      assert.equal(parsed.type, item.type);
+      assert.deepEqual([...parsed.intervals], item.intervals);
+      const minorDeg = MT.theory.parseChord(minor[item.minorIdx].name);
+      assert.equal(parsed.rootPc, minorDeg.rootPc);
+      assert.equal(parsed.type, minorDeg.type);
+    }
+    // IV と IVm は第3音が半音差（長6度→短6度）
+    const majorIV = MT.theory.parseChord(MT.theory.degreeToChord(key, 'IV'));
+    const minorIV = MT.theory.parseChord(MT.theory.degreeToChord(key, 'IVm'));
+    assert.equal(MT.theory.pc(majorIV.rootPc + majorIV.intervals[1] - rootPc), 9);
+    assert.equal(MT.theory.pc(minorIV.rootPc + minorIV.intervals[1] - rootPc), 8);
+  }
+});
+
+test('all four secondary dominants are dominant sevenths resolving down a perfect fifth', () => {
+  const secCases = [
+    ['V/V', 'II7', 'V'],
+    ['V/VIm', 'III7', 'VIm'],
+    ['V/IV', 'I7', 'IV'],
+    ['V/IIm', 'VI7', 'IIm']
+  ];
+  for (const key of logic.KEYS) {
+    for (const [roleId, degree, destination] of secCases) {
+      const domName = MT.theory.degreeToChord(key, degree);
+      const destName = MT.theory.degreeToChord(key, destination);
+      const dominant = MT.theory.parseChord(domName);
+      const target = MT.theory.parseChord(destName);
+
+      assert.equal(dominant.type, '7', `${key} ${roleId} is dominant 7th`);
+      assert.deepEqual([...dominant.intervals], [0, 4, 7, 10]);
+      assert.equal(MT.theory.pc(dominant.rootPc - target.rootPc), 7, `${key} ${roleId} resolves down P5`);
+      assert.equal(MT.theory.intervalName(dominant.intervals[3] - dominant.intervals[1]).short, 'TT');
+
+      for (let p = 0; p < 2; p++) {
+        const round = logic.makeRound('secondary', p, MT.theory.makeRng(10 + p), {
+          key,
+          roleId,
+          patternIndex: p
         });
-
-        assert.equal(round.kind, 'identify');
-        assert.equal(round.nonDiaCount, 1, `key=${key} role=${role.id} tpl=${tplIdx}`);
-
-        const nonDia = round.chords.filter((c) => !c.isDiatonic);
-        assert.equal(nonDia.length, 1);
-
-        const step1Hits = [];
-        for (let i = 0; i < round.chords.length; i++) {
-          assert.ok(MT.theory.parseChord(round.chords[i].chord), `parseChord失敗: ${round.chords[i].chord}`);
-          assert.ok(round.chords[i].notes.length >= 3, `chordNotes不足: ${round.chords[i].chord}`);
-          if (logic.judgeStep1(round, i).ok) step1Hits.push(i);
-        }
-        assert.deepEqual([...step1Hits], [round.targetIndex], `key=${key} role=${role.id} tpl=${tplIdx}`);
-
-        const optionValues = round.options.map((o) => o.value);
-        assert.equal(new Set(optionValues).size, 4, '選択肢は4つ重複なし');
-        const step2Hits = optionValues.filter((v) => logic.judgeStep2(round, v).ok);
-        assert.deepEqual([...step2Hits], [role.id]);
-
-        assert.equal(logic.judgeAnswer(round, { step1FirstOk: true, roleId: role.id }).ok, true);
-        assert.equal(logic.judgeAnswer(round, { step1FirstOk: false, roleId: role.id }).ok, false);
-        assert.equal(logic.judgeAnswer(round, { step1FirstOk: true, roleId: 'invalid' }).ok, false);
+        assert.equal(round.progression[round.targetIndex], domName);
+        assert.equal(round.progression[round.targetIndex + 1], destName);
+        assert.equal(logic.judgeRole(round, round.correctNum).ok, true);
       }
     }
   }
 });
 
-test('game-08 modulation targets are distinct and every round has exactly one correct answer', () => {
-  const rng = MT.theory.makeRng(2026);
-  for (const fromKey of [...logic.KEYS_HARD]) {
-    const keyIds = logic.MOD_TYPES.map((m) => logic.computeModTarget(fromKey, m.id).keyId);
-    assert.equal(new Set(keyIds).size, logic.MOD_TYPES.length, `fromKey=${fromKey} で転調先が重複`);
+test('identify rounds hide the answer before catch, have one non-diatonic chord, and valid 4 options', () => {
+  const identifyStages = logic.STAGES.filter((s) => s.kind === 'identify');
+  for (const stage of identifyStages) {
+    for (const roleId of stage.roles) {
+      const round = logic.makeRound(stage.id, 0, MT.theory.makeRng(42), { key: 'C', roleId });
+      const outsiders = round.progression.filter((chord) => !logic.isDiatonicChord(round.key, chord));
+      assert.deepEqual([...outsiders], [round.chord]);
+      assert.equal(round.progression[round.targetIndex], round.chord);
+      assert.ok(round.targetIndex >= 1 && round.targetIndex <= 2);
 
-    for (const mod of [...logic.MOD_TYPES]) {
-      const round = logic.makeRound(1, rng, 'hard', {
-        kind: 'modulation',
-        modTypeId: mod.id,
-        fromKey
+      // キャッチ前の問題文に答えのコード名を先に出さないこと
+      assert.equal(round.catchPrompt.includes(round.chord), false, 'catchPrompt must not leak chord');
+      assert.equal(
+        round.catchPrompt.includes(MT.theory.pretty(round.chord)),
+        false,
+        'catchPrompt must not leak pretty chord'
+      );
+      // キャッチ後の問題文にはキャッチしたコード名が入ること
+      assert.equal(round.answerPrompt.includes(MT.theory.pretty(round.chord)), true);
+
+      assert.equal(round.options.length, 4);
+      assert.deepEqual(
+        [...round.options.map((o) => o.code)],
+        ['Digit1', 'Digit2', 'Digit3', 'Digit4']
+      );
+      assert.equal(round.options[round.correctNum - 1].roleId, roleId);
+      assert.equal(logic.judgeRole(round, round.correctNum).ok, true);
+      assert.equal(logic.judgeRole(round, 9).ok, false);
+      for (const chord of round.progression) {
+        assert.ok(MT.theory.parseChord(chord), `valid chord ${chord}`);
+      }
+    }
+  }
+});
+
+test('modulation boss targets the new tonic and timing/score thresholds clear with stars', () => {
+  for (const fromKey of logic.KEYS) {
+    for (const mod of logic.MODULATIONS) {
+      const round = logic.makeRound('boss-modulation', 0, MT.theory.makeRng(7), {
+        fromKey,
+        shift: mod.shift
       });
-
-      assert.equal(round.kind, 'modulation');
-      assert.equal(round.partA.length, 4);
-      assert.equal(round.partB.length, 4);
-      for (const ch of round.chords) {
-        assert.ok(MT.theory.parseChord(ch.chord), `parseChord失敗: ${ch.chord}`);
-        assert.ok(ch.notes.length >= 3, `chordNotes不足: ${ch.chord}`);
+      const fromPc = MT.theory.parseChord(fromKey).rootPc;
+      const toPc = MT.theory.parseChord(round.toKey).rootPc;
+      assert.equal(MT.theory.pc(toPc - fromPc), mod.shift);
+      assert.equal(MT.theory.pc(round.targetMidi), toPc);
+      assert.ok(round.targetMidi >= 60 && round.targetMidi <= 71);
+      assert.equal(logic.judgeBoss(round, round.targetMidi).ok, true);
+      assert.equal(logic.judgeBoss(round, round.targetMidi + 12).ok, true);
+      assert.equal(logic.judgeBoss(round, round.targetMidi + 1).ok, false);
+      assert.equal(round.before.length, 4);
+      assert.equal(round.after.length, 4);
+      for (const c of round.before) {
+        assert.equal(logic.isDiatonicChord(fromKey, c), true, `before ${c} in ${fromKey}`);
       }
-      for (const ch of round.partA) {
-        assert.equal(ch.isDiatonic, true, `partA は転調前キー ${fromKey} のダイアトニック: ${ch.chord}`);
+      for (const c of round.after) {
+        assert.equal(logic.isDiatonicChord(round.toKey, c), true, `after ${c} in ${round.toKey}`);
       }
-
-      const optionValues = round.options.map((o) => o.value);
-      assert.equal(new Set(optionValues).size, 4, '転調の選択肢は4つ重複なし');
-      const hits = optionValues.filter((v) => logic.judgeModulation(round, v).ok);
-      assert.deepEqual([...hits], [round.toKeyId], `fromKey=${fromKey} mod=${mod.id}`);
-      assert.equal(logic.judgeAnswer(round, round.toKeyId).ok, true);
-      assert.equal(logic.judgeAnswer(round, 'invalid:major').ok, false);
-      assert.ok(round.hint.includes(round.partB[3].chordPretty), 'ヒントに着地コードが含まれる');
     }
   }
-});
 
-test('game-08 makeDeck structure and coverage for all difficulties', () => {
-  for (let seed = 1; seed <= 10; seed++) {
-    const easyDeck = logic.makeDeck('easy', logic.TOTAL_ROUNDS, MT.theory.makeRng(seed * 17));
-    assert.equal(easyDeck.length, 10);
-    assert.ok(easyDeck.every((d) => d.kind === 'identify' && d.keyRoot === 'C'));
-    assert.equal(new Set(easyDeck.map((d) => d.roleId)).size, logic.EASY_ROLE_IDS.length);
-    for (let i = 1; i < easyDeck.length; i++) {
-      assert.notEqual(easyDeck[i].roleId, easyDeck[i - 1].roleId);
-    }
+  assert.equal(logic.judgeCatch(0.05), 'perfect');
+  assert.equal(logic.judgeCatch(0.18), 'good');
+  assert.equal(logic.judgeCatch(0.35), 'miss');
+  assert.equal(MTG.judgeTiming(0.05, logic.CATCH_TIMING_WIN), 'perfect');
+  assert.equal(MTG.judgeTiming(0.18, logic.CATCH_TIMING_WIN), 'good');
+  assert.equal(MTG.judgeTiming(0.35, logic.CATCH_TIMING_WIN), 'miss');
 
-    const normalDeck = logic.makeDeck('normal', logic.TOTAL_ROUNDS, MT.theory.makeRng(seed * 29));
-    assert.equal(normalDeck.length, 10);
-    assert.ok(normalDeck.every((d) => d.kind === 'identify' && logic.KEYS_NORMAL.includes(d.keyRoot)));
-    assert.equal(new Set(normalDeck.map((d) => d.roleId)).size, logic.ALL_ROLE_IDS.length);
-    for (let i = 1; i < normalDeck.length; i++) {
-      assert.notEqual(normalDeck[i].roleId, normalDeck[i - 1].roleId);
-    }
-
-    const hardDeck = logic.makeDeck('hard', logic.TOTAL_ROUNDS, MT.theory.makeRng(seed * 41));
-    assert.equal(hardDeck.length, 10);
-    const idItems = hardDeck.filter((d) => d.kind === 'identify');
-    const modItems = hardDeck.filter((d) => d.kind === 'modulation');
-    assert.equal(idItems.length, 5);
-    assert.equal(modItems.length, 5);
-    assert.equal(new Set(modItems.map((d) => d.modTypeId)).size, 5);
-  }
-});
-
-test('game-08 makeRound works standalone without deckItem', () => {
-  const rng = MT.theory.makeRng(777);
-  for (const diff of ['easy', 'normal', 'hard']) {
-    const r0 = logic.makeRound(0, rng, diff);
-    assert.equal(r0.kind, 'identify');
-    assert.equal(r0.nonDiaCount, 1);
-    assert.ok(logic.judgeStep1(r0, r0.targetIndex).ok);
-    assert.ok(logic.judgeStep2(r0, r0.roleId).ok);
-  }
-  const rHardMod = logic.makeRound(1, rng, 'hard');
-  assert.equal(rHardMod.kind, 'modulation');
-  assert.ok(logic.judgeModulation(rHardMod, rHardMod.toKeyId).ok);
+  const score = MTG.createScore(logic.STAGES[0].hp);
+  score.hit('perfect');
+  score.hit('ok');
+  assert.ok(MTG.stars(score.state().score, logic.maxScore('borrowed', 1), score.state().over) >= 1);
 });

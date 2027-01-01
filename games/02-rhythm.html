@@ -6,470 +6,346 @@
   <title>第02回 リズムタップ｜作曲・編曲のための音楽理論講座</title>
   <link rel="stylesheet" href="../assets/common.css">
   <style>
-    /* リズムタップ専用スタイル（common.css の変数を使用し、ダークモード・360px幅対応） */
-    .rt-mode-group {
+    /* 第02回 リズムタップ (v2) 専用スタイル（クラスは g02- で統一・360px幅対応） */
+    .g02-top {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 14px 0 6px;
-    }
-
-    .rt-mode-btn {
-      flex: 1 1 130px;
-      max-width: 210px;
-      border: 2px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .rt-mode-btn.is-selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .rt-mode-btn__sub {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .rt-diff-note {
-      margin: 10px auto 0;
-      max-width: 480px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .rt-offset-row {
-      display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .rt-offset-btn {
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .rt-hud {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 6px 10px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      gap: 6px 8px;
       margin-bottom: 8px;
     }
 
-    .rt-hud__stats {
+    .g02-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
       align-items: center;
-    }
-
-    .rt-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      margin: 10px 0 12px;
+      min-width: 0;
     }
 
-    .rt-tag {
-      display: inline-block;
+    .g02-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+      white-space: nowrap;
     }
 
-    .rt-tag--accent {
+    .g02-pill--meter {
       background: var(--primary-soft);
       color: var(--primary);
       border-color: var(--primary);
     }
 
-    .rt-tag--swing {
+    .g02-pill--bpm {
       background: var(--accent-soft);
       color: var(--warn);
       border-color: var(--accent);
+      font-family: var(--mono);
     }
 
-    /* リズムグリッド */
-    .rt-grid-panel {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 10px;
-      margin: 10px 0 12px;
+    .g02-pill--swing {
+      background: var(--try-bg);
+      color: var(--try);
+      border-color: var(--try);
     }
 
-    .rt-grid-head {
+    .g02-banner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 4px 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .g02-banner__title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .g02-banner__sub {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 8px;
     }
 
-    .rt-legend {
+    .g02-banner.is-countin {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .g02-banner.is-countin .g02-banner__title {
+      color: var(--warn);
+    }
+
+    .g02-hint {
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--try-bg);
+      border: 1px solid var(--try);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .g02-beat-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.75rem;
-    }
-
-    .rt-beats {
-      display: grid;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .rt-beats--cols-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .rt-beats--cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .rt-beats--cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .rt-beat-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 5px;
-      min-width: 0;
-    }
-
-    .rt-beat-group__title {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
-    .rt-beat-group__title.is-accent {
-      color: var(--primary);
-    }
-
-    .rt-slots {
-      display: grid;
-      gap: 3px;
-    }
-
-    .rt-slots--2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .rt-slots--3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .rt-slots--4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .rt-slot {
+    .g02-beat-dots {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .g02-beat-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 50px;
-      border-radius: 7px;
-      border: 2px solid var(--border);
-      background: var(--bg);
-      color: var(--text-muted);
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 2px 1px;
-      min-width: 0;
-      transition: transform 0.06s ease, border-color 0.08s ease, background 0.08s ease;
+      transition: transform 0.06s ease, background 0.06s ease, border-color 0.06s ease;
     }
 
-    .rt-slot.is-hit {
-      background: var(--primary-soft);
+    .g02-beat-dot.is-accent {
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .rt-slot.is-now {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-soft);
-      transform: translateY(-1px);
-    }
-
-    .rt-slot.is-hit.is-now {
+    .g02-beat-dot.is-lit {
       background: var(--primary);
+      border-color: var(--primary);
       color: #fff;
+      transform: scale(1.12);
     }
 
-    .rt-slot.is-perfect {
+    .g02-beat-dot.is-accent.is-lit {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1e2433;
+    }
+
+    .g02-timing {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      min-width: 96px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .g02-timing.is-perfect {
       background: var(--success-bg);
       border-color: var(--success);
       color: var(--success);
     }
 
-    .rt-slot.is-good {
+    .g02-timing.is-good {
       background: var(--try-bg);
       border-color: var(--try);
       color: var(--try);
     }
 
-    .rt-slot.is-miss {
+    .g02-timing.is-miss {
       background: var(--danger-bg);
       border-color: var(--danger);
       color: var(--danger);
     }
 
-    .rt-slot__mark {
-      font-size: 0.95rem;
-      line-height: 1.05;
+    .g02-pill[hidden],
+    .g02-hint[hidden],
+    .g02-countin-overlay[hidden],
+    .g02-bpm-countin[hidden] {
+      display: none !important;
     }
 
-    .rt-slot__sub {
-      font-size: 0.68rem;
-      font-weight: 700;
-      opacity: 0.85;
-      margin-top: 2px;
-      line-height: 1;
-    }
-
-    .rt-slot__grade {
-      font-size: 0.62rem;
-      font-weight: 800;
-      margin-top: 2px;
-      line-height: 1;
-    }
-
-    /* プレイヘッド進行バー */
-    .rt-progress-wrap {
-      margin-top: 10px;
-    }
-
-    .rt-progress-track {
+    .g02-highway-wrap {
+      position: relative;
       width: 100%;
-      height: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
     }
 
-    .rt-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
+    .g02-countin-overlay {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      pointer-events: none;
+      min-width: 78px;
+      height: 78px;
+      padding: 0 18px;
       border-radius: 999px;
-    }
-
-    /* カウントイン & 状態 */
-    .rt-status-bar {
+      background: rgba(20, 25, 43, 0.86);
+      border: 3px solid var(--accent);
+      color: #fbbf24;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      min-height: 62px;
-      padding: 8px 12px;
-      margin: 10px 0;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .g02-bpm-countin {
+      margin: 4px auto 8px;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      color: var(--warn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .g02-key-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
       text-align: center;
     }
 
-    .rt-status-bar.is-countin {
+    /* おまけ：BPM ぴったりタップ専用 */
+    .g02-bpm-panel {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .g02-bpm-panel__target {
+      font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .g02-bpm-panel__math {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .g02-bpm-panel__phase {
+      margin: 10px 0 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .g02-bpm-panel__phase.is-countin {
       background: var(--accent-soft);
       border-color: var(--accent);
+      color: var(--warn);
     }
 
-    .rt-status-bar.is-playing {
+    .g02-bpm-panel__phase.is-go {
       background: var(--success-bg);
       border-color: var(--success);
-    }
-
-    .rt-status-main {
-      font-size: clamp(1.1rem, 4.5vw, 1.5rem);
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .rt-status-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    /* ビートランプ */
-    .rt-beat-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin: 6px 0 8px;
-    }
-
-    .rt-beat-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      transition: transform 0.06s ease, background 0.06s ease, border-color 0.06s ease;
-    }
-
-    .rt-beat-dot.is-lit {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      transform: scale(1.15);
-    }
-
-    .rt-beat-dot.is-accent.is-lit {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #1e2433;
-    }
-
-    /* タップパッド */
-    .rt-tap-pad {
-      width: 100%;
-      min-height: 98px;
-      border-radius: var(--radius);
-      border: 3px solid var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: clamp(1.1rem, 4.5vw, 1.35rem);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      transition: transform 0.05s ease, background 0.08s ease;
-    }
-
-    .rt-tap-pad:hover:not(:disabled) {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .rt-tap-pad.is-active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .rt-tap-pad.is-hit-flash {
-      transform: scale(0.97);
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #1e2433;
-    }
-
-    .rt-tap-pad:disabled {
-      opacity: 0.55;
-      border-color: var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      cursor: not-allowed;
-    }
-
-    .rt-tap-pad__sub {
-      font-size: 0.8rem;
-      font-weight: 700;
-      opacity: 0.9;
-    }
-
-    /* 判定バッジ */
-    .rt-live-judge {
-      min-height: 28px;
-      margin-top: 8px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .rt-judge-pill {
-      display: inline-block;
-      padding: 2px 12px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
-
-    .rt-judge-pill.is-perfect {
-      background: var(--success-bg);
       color: var(--success);
     }
 
-    .rt-judge-pill.is-good {
+    .g02-bpm-lamps {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 10px;
+    }
+
+    .g02-tap-dots {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      margin: 10px 0 8px;
+    }
+
+    .g02-tap-dot {
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .g02-tap-dot.is-current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .g02-tap-dot.is-perfect {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .g02-tap-dot.is-good {
       background: var(--try-bg);
+      border-color: var(--try);
       color: var(--try);
     }
 
-    .rt-judge-pill.is-miss,
-    .rt-judge-pill.is-extra {
+    .g02-tap-dot.is-miss {
       background: var(--danger-bg);
+      border-color: var(--danger);
       color: var(--danger);
     }
 
-    .rt-score-row {
+    .g02-bpm-stats {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -477,90 +353,81 @@
       margin-top: 8px;
     }
 
-    .rt-score-pill {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .g02-pad-host .mtg-pads {
+      grid-template-columns: 1fr;
     }
 
-    .rt-score-pill.is-perfect { color: var(--success); border-color: var(--success); }
-    .rt-score-pill.is-good { color: var(--try); border-color: var(--try); }
-    .rt-score-pill.is-miss { color: var(--danger); border-color: var(--danger); }
-
-    /* BPM モード */
-    .rt-bpm-stage {
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 12px;
-      text-align: center;
-      margin: 10px 0 12px;
-    }
-
-    .rt-bpm-stage__big {
-      font-size: clamp(1.6rem, 6.5vw, 2.3rem);
-      font-weight: 800;
+    .g02-pad-host .mtg-pad {
+      min-height: 92px;
+      border-width: 3px;
+      border-color: var(--primary);
+      background: var(--primary-soft);
       color: var(--primary);
-      line-height: 1.2;
     }
 
-    .rt-bpm-stage__sub {
-      margin-top: 4px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-weight: 700;
+    .g02-pad-host .mtg-pad__label {
+      font-size: 1.1rem;
     }
 
-    .rt-bpm-choices .mt-choices {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .rt-bpm-choices .mt-choice {
-      min-height: 68px;
-      padding: 10px 6px;
-      font-size: 1.05rem;
-    }
-
-    .rt-result-extra {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .rt-key-help {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    @media (max-width: 520px) {
-      .rt-beats--cols-4.is-16th {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (max-width: 480px) {
+      body.mtg-is-playing .g02-top {
+        margin-bottom: 4px;
+        gap: 4px 6px;
       }
-      .rt-slot {
-        min-height: 46px;
+      body.mtg-is-playing .g02-pill {
+        font-size: 0.72rem;
+        padding: 2px 7px;
+      }
+      body.mtg-is-playing .g02-banner {
+        padding: 5px 8px;
+        margin-bottom: 4px;
+      }
+      body.mtg-is-playing .g02-banner__title {
+        font-size: 0.82rem;
+      }
+      body.mtg-is-playing .g02-banner__sub {
+        font-size: 0.72rem;
+      }
+      body.mtg-is-playing .g02-beat-bar {
+        padding: 4px 8px;
+        margin-bottom: 5px;
+      }
+      body.mtg-is-playing .g02-key-note {
+        margin-top: 4px;
+        font-size: 0.7rem;
+      }
+      body.mtg-is-playing .g02-bpm-panel {
+        padding: 8px 8px;
+        margin-bottom: 6px;
+      }
+      body.mtg-is-playing .g02-pad-host .mtg-pad {
+        min-height: 68px;
+      }
+      body.mtg-is-playing .g02-countin-overlay {
+        min-width: 64px;
+        height: 64px;
+        font-size: 2.1rem;
       }
     }
 
-    @media (max-width: 390px) {
-      .rt-grid-panel {
-        padding: 10px 6px;
+    @media (max-width: 400px) {
+      .g02-beat-dot {
+        width: 23px;
+        height: 23px;
+        font-size: 0.68rem;
       }
-      .rt-beats {
-        gap: 4px;
+      .g02-bpm-panel {
+        padding: 10px 8px;
       }
-      .rt-beat-group {
-        padding: 4px 3px;
+      .g02-tap-dot {
+        height: 22px;
+        font-size: 0.64rem;
       }
-      .rt-slot__sub {
-        font-size: 0.62rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .g02-beat-dot.is-lit {
+        transform: none !important;
       }
     }
   </style>
@@ -572,751 +439,647 @@
   </main>
 
   <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-game.js"></script>
   <script id="mt-game-logic">
-    /* 純粋関数群（DOM・Audio 非依存。tests/game-02.test.mjs からも検証） */
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-02.test.mjs から検証） */
     function createGame02Logic(MT) {
       'use strict';
 
       var T = MT.theory;
       var LESSON_NN = '02';
-      var TOTAL_ROUNDS = 10;
+      var PERFECT_SEC = 0.05;
+      var GOOD_SEC = 0.12;
       var PERFECT_MS = 50;
       var GOOD_MS = 120;
-      var PASS_RATIO = 0.7;
 
-      var MODES = [
-        {
-          id: 'tap',
-          label: 'リズムタップ',
-          sub: 'メトロノームに合わせて入力'
-        },
-        {
-          id: 'bpm',
-          label: 'BPM 当て（3択）',
-          sub: '速さを聞いてテンポを推理'
-        }
-      ];
-
-      var DIFFICULTIES = [
-        {
-          id: 'easy',
-          label: 'やさしい',
-          tapDesc: '4/4拍子。4分音符・8分音符・4分休符が中心のやさしいパターンです。',
-          bpmDesc: '選択肢の差は 30 BPM（例：84 / 114 / 144）。ゆっくり〜速いを聞き分けよう。',
-          bpmStep: 30,
-          bpmPool: [60, 72, 84, 96, 108, 120, 132, 144, 156, 168]
-        },
-        {
-          id: 'normal',
-          label: 'ふつう',
-          tapDesc: '付点（3＋3＋2）・裏拍・シンコペーション（食い）・3/4拍子が登場します。',
-          bpmDesc: '選択肢の差は 20 BPM（例：94 / 114 / 134）。基準 BPM 60/120 と比べよう。',
-          bpmStep: 20,
-          bpmPool: [68, 78, 86, 94, 104, 114, 124, 136, 148, 162]
-        },
-        {
-          id: 'hard',
-          label: 'むずかしい',
-          tapDesc: '16分音符・シンコペーション・6/8拍子・シャッフル（2：1）に挑戦しよう！',
-          bpmDesc: '選択肢の差は 14 BPM（例：102 / 116 / 130）。わずかなテンポ差を見極めよう。',
-          bpmStep: 14,
-          bpmPool: [76, 84, 92, 100, 108, 116, 126, 134, 144, 154]
-        }
-      ];
-
-      var SUB_LABELS_44_8 = ['1', 'と', '2', 'と', '3', 'と', '4', 'と'];
-      var SUB_LABELS_44_16 = ['1', 'e', '+', 'a', '2', 'e', '+', 'a', '3', 'e', '+', 'a', '4', 'e', '+', 'a'];
-      var SUB_LABELS_34_8 = ['1', 'と', '2', 'と', '3', 'と'];
-      var SUB_LABELS_68_8 = ['1', '2', '3', '4', '5', '6'];
-
-      var PATTERNS = {
-        easy: [
-          {
-            id: 'e-quarter',
-            name: '4分音符の基本',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 88,
-            hits: [0, 2, 4, 6],
-            swing: false,
-            tag: '4分音符',
-            hint: 'カウントの「1・2・3・4」とまったく同じ位置に4回タップしよう。',
-            explain: '4/4拍子の基本となる4分音符（1拍ずつ×4回）です。'
-          },
-          {
-            id: 'e-half',
-            name: '2分音符の間',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 84,
-            hits: [0, 4],
-            swing: false,
-            tag: '2分音符',
-            hint: '「1」と「3」だけタップします。「2」と「4」は伸ばして待ちます。',
-            explain: '2分音符は1個あたり2拍の長さ。1小節に2回（1拍目・3拍目）入ります。'
-          },
-          {
-            id: 'e-rest-3',
-            name: '3拍目の休符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 86,
-            hits: [0, 2, 6],
-            swing: false,
-            tag: '4分休符',
-            hint: '「1・2・（おやすみ）・4」のリズムです。3拍目をがまんしよう！',
-            explain: '3拍目に4分休符（1拍の休み）が入ることで、4拍目が際立ちます。'
-          },
-          {
-            id: 'e-rest-2',
-            name: '2拍目の休符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 86,
-            hits: [0, 4, 6],
-            swing: false,
-            tag: '4分休符',
-            hint: '「1・（おやすみ）・3・4」。2拍目はたたかずに通過します。',
-            explain: '2拍目を休符にすると、前半にゆったりした「間（ま）」が生まれます。'
-          },
-          {
-            id: 'e-rest-4',
-            name: '4拍目の休符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 88,
-            hits: [0, 2, 4],
-            swing: false,
-            tag: '4分休符',
-            hint: '「1・2・3・（おやすみ）」。最後の4拍目は休みです。',
-            explain: '4拍目を休符にすると、息継ぎや次の小節への切り替えがすっきりします。'
-          },
-          {
-            id: 'e-8th-b1',
-            name: '1拍目に8分音符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 84,
-            hits: [0, 1, 2, 4, 6],
-            swing: false,
-            tag: '8分音符',
-            hint: '「1と・2・3・4」。最初の1拍目だけ「タタ」と2回タップ！',
-            explain: '8分音符は1拍を2等分（0.5拍ずつ）した長さ。1拍目のうらが「1と」です。'
-          },
-          {
-            id: 'e-8th-b3',
-            name: '3拍目に8分音符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 84,
-            hits: [0, 2, 4, 5, 6],
-            swing: false,
-            tag: '8分音符',
-            hint: '「1・2・3と・4」。3拍目だけ「タタ」と2回に分けてたたきます。',
-            explain: '後半の3拍目に8分音符を置くと、4拍目に向けて軽い弾みが出ます。'
-          },
-          {
-            id: 'e-8th-b4',
-            name: '4拍目に8分音符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 82,
-            hits: [0, 2, 4, 6, 7],
-            swing: false,
-            tag: '8分音符',
-            hint: '「1・2・3・4と」。いちばん最後だけ「タタ」と2回タップします。',
-            explain: '4拍目のうら（4と）は、次の小節へ向かう勢いを作る定番の位置です。'
-          },
-          {
-            id: 'e-8th-half',
-            name: '後半8分音符',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 80,
-            hits: [0, 2, 4, 5, 6, 7],
-            swing: false,
-            tag: '8分音符',
-            hint: '「1・2・3と・4と」。前半はゆっくり4分、後半は均等に8分！',
-            explain: '前半4分音符・後半8分音符の対比で、リズムに流れが生まれます。'
-          },
-          {
-            id: 'e-half-8th',
-            name: '8分＋4分＋2分',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 86,
-            hits: [0, 1, 2, 4],
-            swing: false,
-            tag: '音符の組み合わせ',
-            hint: '「1と・2・3ー」。3拍目のあとは4拍目まで待ってフィニッシュ！',
-            explain: '短い音符（8分）と長い音符（2分）を組み合わせると、フレーズ感が出ます。'
-          }
-        ],
-        normal: [
-          {
-            id: 'n-332',
-            name: '付点のリズム（3＋3＋2）',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 94,
-            hits: [0, 3, 6],
-            swing: false,
-            tag: '付点・3＋3＋2',
-            hint: '「1・（と・2）・2と・（3・と）・4」。8分3マス・3マス・2マスで弾む！',
-            explain: '付点4分（1.5拍）＋付点4分（1.5拍）＋4分（1拍）＝4拍。ポップス定番のうねりです。'
-          },
-          {
-            id: 'n-sync-2',
-            name: '2拍目のうら入り',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 90,
-            hits: [0, 3, 4, 6],
-            swing: false,
-            tag: 'シンコペーション',
-            hint: '「1・（2）・2と・3・4」。2拍目の頭を抜いて「2と」で入ります。',
-            explain: '本来弱い位置（2拍目の裏）をタップすることで、前に押し出す感じが出ます。'
-          },
-          {
-            id: 'n-sync-4',
-            name: '4拍目うらの食い',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 92,
-            hits: [0, 2, 4, 7],
-            swing: false,
-            tag: 'シンコペーション',
-            hint: '「1・2・3・（4）・4と」。4拍目の頭を待たずに裏で先取り！',
-            explain: '次の小節へ向かう定番の「食い（シンコペーション）」パターンです。'
-          },
-          {
-            id: 'n-off-back',
-            name: '2拍目を食う形',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 88,
-            hits: [0, 1, 3, 4, 6],
-            swing: false,
-            tag: '裏拍',
-            hint: '「1と・（2）・2と・3・4」。1拍目うらから2拍目うらへ軽く跳ねます。',
-            explain: '裏拍（1と・2と）を連続させると、軽快なグルーヴ感が生まれます。'
-          },
-          {
-            id: 'n-off-3',
-            name: '3拍目を食う形',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 92,
-            hits: [0, 2, 5, 6],
-            swing: false,
-            tag: '裏拍・食い',
-            hint: '「1・2・（3）・3と・4」。3拍目の頭を休みにして裏で入ります。',
-            explain: '中強拍である3拍目をあえて抜くと、予想を裏切る心地よいノリになります。'
-          },
-          {
-            id: 'n-rest-1',
-            name: '1拍目が休符の入り',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 94,
-            hits: [2, 4, 6],
-            swing: false,
-            tag: '1拍目休符',
-            hint: '「（うん）・2・3・4」。最初の1拍目はぐっとこらえて休みます。',
-            explain: '1拍目を休符にすると「アウフタクト（遅れ入り）」のようなおしゃれな間が出ます。'
-          },
-          {
-            id: 'n-8th-all',
-            name: '8分音符イーブン',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 88,
-            hits: [0, 1, 2, 3, 4, 5, 6, 7],
-            swing: false,
-            tag: '8分イーブン',
-            hint: '「1と2と3と4と」を均等な1：1の速さで8回たたこう。',
-            explain: 'ハネずに1：1（50%：50%）で刻む基本のイーブン8分音符です。'
-          },
-          {
-            id: 'n-bounce',
-            name: '裏拍ポップス形',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 90,
-            hits: [0, 2, 3, 5, 6],
-            swing: false,
-            tag: 'シンコペーション',
-            hint: '「1・2と・（3）・3と・4」。3拍目の頭だけ飛ばして弾む形！',
-            explain: '「2と」から「3と」へ裏拍を続けて、4拍目の表に戻す人気パターンです。'
-          },
-          {
-            id: 'n-34-waltz',
-            name: '3/4拍子（ワルツ）',
-            meter: '3/4',
-            beatsPerBar: 3,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 6,
-            bpm: 98,
-            hits: [0, 2, 4],
-            swing: false,
-            tag: '3/4拍子',
-            hint: 'カウントは3拍ずつ！ 「1・2・3」の頭に合わせてタップします。',
-            explain: '3/4拍子は1小節に4分音符が3つ。ワルツのようにくるくる回る揺れ方です。'
-          },
-          {
-            id: 'n-34-step',
-            name: '3/4拍子＋8分音符',
-            meter: '3/4',
-            beatsPerBar: 3,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 6,
-            bpm: 94,
-            hits: [0, 2, 3, 4],
-            swing: false,
-            tag: '3/4拍子',
-            hint: '「1・2と・3」。2拍目だけ8分音符2つに分けてたたきます。',
-            explain: '3/4拍子は8分音符が合計6個（2つ×3かたまり）でまとめられます。'
-          }
-        ],
-        hard: [
-          {
-            id: 'h-16-b1',
-            name: '1拍目に16分4連',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 4,
-            stepBeats: 0.25,
-            totalSteps: 16,
-            bpm: 78,
-            hits: [0, 1, 2, 3, 4, 8, 12],
-            swing: false,
-            tag: '16分音符',
-            hint: '「タタタタ・2・3・4」。1拍目だけ16分音符で4回すばやく刻みます！',
-            explain: '16分音符は1拍を4等分（0.25拍ずつ）した長さ。疾走感の源です。'
-          },
-          {
-            id: 'h-16-b3',
-            name: '3拍目に16分4連',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 4,
-            stepBeats: 0.25,
-            totalSteps: 16,
-            bpm: 78,
-            hits: [0, 4, 8, 9, 10, 11, 12],
-            swing: false,
-            tag: '16分音符',
-            hint: '「1・2・タタタタ・4」。3拍目で16分音符を4連打してから4拍目へ！',
-            explain: '1拍の中に4個入れる16分音符を、3拍目に配置したフレーズです。'
-          },
-          {
-            id: 'h-16-groove',
-            name: '付点8分＋16分',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 4,
-            stepBeats: 0.25,
-            totalSteps: 16,
-            bpm: 80,
-            hits: [0, 3, 4, 8, 10, 12],
-            swing: false,
-            tag: '付点8分＋16分',
-            hint: '1拍目は「1（e +）a」で少し待ってから弾み、2拍目の頭につなげます！',
-            explain: '付点8分（0.75拍＝3マス）＋16分（0.25拍＝1マス）の鋭いハネ感です。'
-          },
-          {
-            id: 'h-16-funk',
-            name: '16分うらの食い',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 4,
-            stepBeats: 0.25,
-            totalSteps: 16,
-            bpm: 80,
-            hits: [0, 2, 4, 7, 10, 12],
-            swing: false,
-            tag: '16分シンコペーション',
-            hint: '2拍目の最後（a）から3拍目のうら（+）へ細かいステップで食います。',
-            explain: '16分音符のマス目で少しだけ前にズラす、キレのあるシンコペーションです。'
-          },
-          {
-            id: 'h-16-run',
-            name: '4拍目16分フィル',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 4,
-            stepBeats: 0.25,
-            totalSteps: 16,
-            bpm: 76,
-            hits: [0, 4, 6, 8, 12, 13, 14, 15],
-            swing: false,
-            tag: '16分フィル',
-            hint: '「1・2と・3・タタタタ」。最後の4拍目を16分4連で駆け抜けます！',
-            explain: '小節の終わりを16分4連で埋めると、ドラムのフィルイン風の勢いが出ます。'
-          },
-          {
-            id: 'h-16-sync',
-            name: '16分3マス刻み',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 4,
-            stepBeats: 0.25,
-            totalSteps: 16,
-            bpm: 78,
-            hits: [0, 3, 6, 8, 11, 14],
-            swing: false,
-            tag: '16分シンコペーション',
-            hint: '前半「3・3・2」、後半「3・3・2」の16マス版（付点8分が軸）！',
-            explain: '8分の3＋3＋2を半分に縮めた、EDMや現代ポップスで人気の細かいノリです。'
-          },
-          {
-            id: 'h-68-basic',
-            name: '6/8拍子（大きな2拍）',
-            meter: '6/8',
-            beatsPerBar: 2,
-            subdiv: 3,
-            stepBeats: 0.5,
-            totalSteps: 6,
-            bpm: 96,
-            hits: [0, 3],
-            swing: false,
-            tag: '6/8拍子',
-            hint: 'メトロノームは「1・2・3・4・5・6」。強い「1」と「4」の2回だけタップ！',
-            explain: '6/8拍子は8分音符が3つずつ2かたまり（3×2）。大きく2拍に揺れます。'
-          },
-          {
-            id: 'h-68-flow',
-            name: '6/8拍子の揺れる形',
-            meter: '6/8',
-            beatsPerBar: 2,
-            subdiv: 3,
-            stepBeats: 0.5,
-            totalSteps: 6,
-            bpm: 92,
-            hits: [0, 2, 3, 5],
-            swing: false,
-            tag: '6/8拍子',
-            hint: '「1・（2）・3・4・（5）・6」。スキップするように3つのかたまりを感じよう。',
-            explain: '「2拍目＋1拍目」で揺れる6/8拍子ならではのやわらかいノリです。'
-          },
-          {
-            id: 'h-shuffle-4',
-            name: 'シャッフル（2：1）',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 86,
-            hits: [0, 1, 2, 3, 4, 6],
-            swing: true,
-            tag: 'シャッフル',
-            hint: '「タッ・タ｜タッ・タ｜3｜4」。前半の8分音符は2：1で後ろを少し遅らせて！',
-            explain: '3連符の真ん中を抜いた「2：1（約66%：33%）」のハネるリズム（スウィング）です。'
-          },
-          {
-            id: 'h-shuffle-all',
-            name: '全面シャッフル（2：1）',
-            meter: '4/4',
-            beatsPerBar: 4,
-            subdiv: 2,
-            stepBeats: 0.5,
-            totalSteps: 8,
-            bpm: 82,
-            hits: [0, 1, 2, 3, 4, 5, 6, 7],
-            swing: true,
-            tag: 'スウィング',
-            hint: '「タッタ・タッタ・タッタ・タッタ」と弾むように8回！ 裏拍が少し遅れます。',
-            explain: 'ジャズやシティポップで使われる、全拍2：1比率のシャッフル8分音符です。'
-          }
-        ]
+      /* 音符・休符の長さ（4分音符＝1拍基準） */
+      var NOTE_VALUES = {
+        whole: 4,
+        dottedHalf: 3,
+        half: 2,
+        dottedQuarter: 1.5,
+        quarter: 1,
+        dottedEighth: 0.75,
+        eighth: 0.5,
+        tripletEighth: 1 / 3,
+        sixteenth: 0.25
       };
 
-      function getModeConfig(modeId) {
-        for (var i = 0; i < MODES.length; i++) {
-          if (MODES[i].id === modeId) return MODES[i];
+      /* 拍子定義（4/4・3/4・6/8） */
+      var METERS = {
+        '4/4': {
+          meter: '4/4',
+          beatsPerBar: 4,
+          beatUnit: 4,
+          quarterBeats: 4,
+          clickStepQuarter: 1,
+          accentIndices: [0, 2],
+          countLabels: ['1', '2', '3', '4'],
+          groupDesc: '強・弱・中強・弱（4拍子の基本）'
+        },
+        '3/4': {
+          meter: '3/4',
+          beatsPerBar: 3,
+          beatUnit: 4,
+          quarterBeats: 3,
+          clickStepQuarter: 1,
+          accentIndices: [0],
+          countLabels: ['1', '2', '3'],
+          groupDesc: '強・弱・弱（2×3 の3拍子・ワルツ）'
+        },
+        '6/8': {
+          meter: '6/8',
+          beatsPerBar: 6,
+          beatUnit: 8,
+          quarterBeats: 3,
+          clickStepQuarter: 0.5,
+          accentIndices: [0, 3],
+          countLabels: ['1', '2', '3', '4', '5', '6'],
+          groupDesc: '強・弱・弱・中強・弱・弱（3×2 の大きな2拍子）'
         }
-        return MODES[0];
+      };
+
+      var BPM_KEEP_POOL = [90, 100, 110, 120];
+
+      /* 伴奏用コード進行（MT.theory で実音に変換） */
+      var BACKING_PROGRESSIONS = {
+        basic:       { key: 'C', degrees: ['I', 'V', 'VIm', 'IV'] },
+        sixteenth:   { key: 'G', degrees: ['I', 'V', 'VIm', 'IV'] },
+        syncopation: { key: 'F', degrees: ['IVM7', 'V7', 'IIIm7', 'VIm'] },
+        meters:      { key: 'C', degrees: ['I', 'VIm', 'IIm', 'V'] },
+        bpmTap:      { key: 'C', degrees: ['I', 'IV', 'V', 'I'] },
+        boss:        { key: 'D', degrees: ['VIm', 'IV', 'V', 'I'] }
+      };
+
+      /* 全6ステージ（SPEC 6.2 準拠：4分→8分・休符→16分→シンコペーション→3/4・6/8→おまけBPM→ボス） */
+      var DEFAULT_HP = { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 };
+
+      var STAGES = [
+        {
+          id: 'stage1-basic',
+          name: 'ステージ1：4分・8分と休符',
+          goal: '4/4拍子の4分音符・休符・8分音符を Space でリズムよく叩こう',
+          boss: false,
+          type: 'highway',
+          lanes: [{ key: 'Space', label: 'タップ' }],
+          bpm: 96,
+          meter: '4/4',
+          hp: { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 },
+          speed: 1.6,
+          progKey: 'basic'
+        },
+        {
+          id: 'stage2-sixteenth',
+          name: 'ステージ2：16分音符＆付点',
+          goal: '1拍を4等分する16分音符と付点8分＋16分を Space で刻もう',
+          boss: false,
+          type: 'highway',
+          lanes: [{ key: 'Space', label: 'タップ' }],
+          bpm: 82,
+          meter: '4/4',
+          hp: { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 },
+          speed: 1.5,
+          progKey: 'sixteenth'
+        },
+        {
+          id: 'stage3-syncopation',
+          name: 'ステージ3：シンコペーション＆2レーン',
+          goal: '左(F)＝表拍・右(J)＝裏拍／食いで 3＋3＋2 やシャッフルを叩き分けよう',
+          boss: false,
+          type: 'highway',
+          lanes: [
+            { key: 'KeyF', label: '表拍（キック）' },
+            { key: 'KeyJ', label: '裏拍・食い' }
+          ],
+          bpm: 96,
+          meter: '4/4',
+          hp: { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 },
+          speed: 1.55,
+          progKey: 'syncopation'
+        },
+        {
+          id: 'stage4-meters',
+          name: 'ステージ4：3/4拍子 ＆ 6/8拍子',
+          goal: '左(F)＝強拍・右(J)＝弱拍で 3/4（2×3）と 6/8（3×2）の揺れを体感しよう',
+          boss: false,
+          type: 'highway',
+          lanes: [
+            { key: 'KeyF', label: '強拍（頭）' },
+            { key: 'KeyJ', label: '弱拍' }
+          ],
+          bpm: 104,
+          meter: '3/4 → 6/8',
+          hp: { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 },
+          speed: 1.5,
+          progKey: 'meters'
+        },
+        {
+          id: 'stage5-bpm-tap',
+          name: 'おまけ：BPM ぴったりタップ',
+          goal: '4拍カウントのあと、指定 BPM の間隔で16回ぴったり叩き続けよう',
+          boss: false,
+          type: 'bpm-tap',
+          lanes: [{ key: 'Space', label: 'テンポ維持タップ' }],
+          bpm: 120,
+          meter: '4/4',
+          hp: { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 },
+          tapCount: 16,
+          quickTapCount: 6,
+          progKey: 'bpmTap'
+        },
+        {
+          id: 'stage6-boss',
+          name: 'BOSS：BPM 上昇ミックス',
+          goal: 'BPM 92→108→124→140 へ加速！ 全リズム＆拍子ミックスを F／J で制覇しよう',
+          boss: true,
+          type: 'highway',
+          lanes: [
+            { key: 'KeyF', label: '表拍・強拍' },
+            { key: 'KeyJ', label: '裏拍・弱拍' }
+          ],
+          bpm: 92,
+          bpmRange: '92 → 140',
+          meter: '混合',
+          hp: { hp: 100, missDamage: 10, healPerfect: 2, healGood: 1 },
+          speed: 1.45,
+          progKey: 'boss'
+        }
+      ];
+
+      /* 各ステージの小節パターン定義（beat は4分音符＝1基準） */
+      var BAR_PATTERNS = {
+        /* ステージ1：4分→休符→8分 */
+        s1_q4: {
+          id: 's1_q4',
+          name: '4分音符の基本',
+          tag: '4分音符',
+          meter: '4/4',
+          hint: 'カウントの「1・2・3・4」と同じタイミングで均等に4回タップしよう。',
+          explain: '4分音符は1拍＝1個。4/4拍子の1小節に4つ入ります。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s1_half: {
+          id: 's1_half',
+          name: '2分音符の間',
+          tag: '2分音符',
+          meter: '4/4',
+          hint: '「1」と「3」だけタップ。2拍目と4拍目は伸ばして待とう。',
+          explain: '2分音符は1個あたり2拍の長さ。1小節に2回入ります。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 2, lane: 0, label: '3' }
+          ]
+        },
+        s1_rest3: {
+          id: 's1_rest3',
+          name: '3拍目の4分休符',
+          tag: '4分休符',
+          meter: '4/4',
+          hint: '「1・2・（おやすみ）・4」。3拍目をぐっとがまんしよう！',
+          explain: '休符で「間（ま）」を作ることで、次の4拍目の音が際立ちます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s1_rest2: {
+          id: 's1_rest2',
+          name: '2拍目の4分休符',
+          tag: '4分休符',
+          meter: '4/4',
+          hint: '「1・（おやすみ）・3・4」。2拍目は叩かずに見送ろう。',
+          explain: '2拍目を4分休符（1拍の休み）にすると、ゆったりした呼吸が生まれます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s1_e1: {
+          id: 's1_e1',
+          name: '1拍目に8分音符',
+          tag: '8分音符',
+          meter: '4/4',
+          hint: '「1と・2・3・4」。1拍目だけ0.5拍ずつ「タタ」と2回！',
+          explain: '8分音符は1拍を2等分（0.5拍ずつ）した長さ。「と」が裏拍です。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.5, lane: 0, label: 'と' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s1_e3: {
+          id: 's1_e3',
+          name: '3拍目に8分音符',
+          tag: '8分音符',
+          meter: '4/4',
+          hint: '「1・2・3と・4」。後半の3拍目だけ「タタ」と刻もう。',
+          explain: '3拍目を8分音符2つに分けると、4拍目に向けて軽い弾みが出ます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.5, lane: 0, label: 'と' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s1_e_half: {
+          id: 's1_e_half',
+          name: '後半8分音符',
+          tag: '8分音符',
+          meter: '4/4',
+          hint: '「1・2・3と・4と」。後半は均等なイーブン8分で駆け抜けよう！',
+          explain: '4分音符と8分音符を組み合わせると、フレーズに自然な流れが生まれます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.5, lane: 0, label: 'と' },
+            { beat: 3, lane: 0, label: '4' },
+            { beat: 3.5, lane: 0, label: 'と' }
+          ]
+        },
+        s1_e_rest: {
+          id: 's1_e_rest',
+          name: '8分音符＋休符ミックス',
+          tag: '8分・休符',
+          meter: '4/4',
+          hint: '「1と・2・（おやすみ）・4と」。3拍目はしっかり休もう！',
+          explain: '8分音符の動きと4分休符の間を合わせると、歌ものらしいリズムになります。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.5, lane: 0, label: 'と' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 3, lane: 0, label: '4' },
+            { beat: 3.5, lane: 0, label: 'と' }
+          ]
+        },
+
+        /* ステージ2：16分音符＆付点 */
+        s2_intro16: {
+          id: 's2_intro16',
+          name: '16分音符ウォームアップ',
+          tag: '16分音符',
+          meter: '4/4',
+          hint: '3拍目だけ「3・e・+」と細かく刻んで4拍目につなげよう。',
+          explain: '16分音符は1拍を4等分（0.25拍ずつ）。1小節に最大16個入ります。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.25, lane: 0, label: 'e' },
+            { beat: 2.5, lane: 0, label: '+' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s2_run1: {
+          id: 's2_run1',
+          name: '1拍目に16分4連',
+          tag: '16分4連',
+          meter: '4/4',
+          hint: '「タタタタ・2・3・4」。1拍目（1 e + a）を均等に4連打！',
+          explain: '1拍を4等分する16分音符4連打は、ロックやボカロの疾走感の源です。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.25, lane: 0, label: 'e' },
+            { beat: 0.5, lane: 0, label: '+' },
+            { beat: 0.75, lane: 0, label: 'a' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s2_run3: {
+          id: 's2_run3',
+          name: '3拍目に16分4連',
+          tag: '16分4連',
+          meter: '4/4',
+          hint: '「1・2・タタタタ・4」。3拍目で16分4連を決めて4拍目へ着地！',
+          explain: '3拍目に16分4連を置くと、小節の後半に勢いが生まれます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.25, lane: 0, label: 'e' },
+            { beat: 2.5, lane: 0, label: '+' },
+            { beat: 2.75, lane: 0, label: 'a' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s2_dotted: {
+          id: 's2_dotted',
+          name: '付点8分＋16分',
+          tag: '付点8分',
+          meter: '4/4',
+          hint: '「1（e +）a・2｜3（e +）a・4」。3マス待って鋭く跳ねよう！',
+          explain: '付点8分（0.75拍＝16分3マス）＋16分（0.25拍＝1マス）＝1拍のキレのあるノリです。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.75, lane: 0, label: 'a' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.75, lane: 0, label: 'a' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s2_sync16: {
+          id: 's2_sync16',
+          name: '16分3マス刻み（3＋3＋2）',
+          tag: '16分3＋3＋2',
+          meter: '4/4',
+          hint: '前半「0・0.75・1.5」、後半「2・2.75・3.5」。付点8分の連続！',
+          explain: '8分の3＋3＋2を半分に縮めた16分版。EDMや現代ポップス定番のノリです。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.75, lane: 0, label: 'a' },
+            { beat: 1.5, lane: 0, label: '2+' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.75, lane: 0, label: 'a' },
+            { beat: 3.5, lane: 0, label: '4+' }
+          ]
+        },
+        s2_fill4: {
+          id: 's2_fill4',
+          name: '4拍目16分フィル',
+          tag: '16分フィル',
+          meter: '4/4',
+          hint: '「1・2と・3・タタタタ」。最後の4拍目を16分4連で駆け抜けよう！',
+          explain: '小節の終わりの16分4連は、ドラムのフィルインのように次小節へつなぎます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 1.5, lane: 0, label: 'と' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' },
+            { beat: 3.25, lane: 0, label: 'e' },
+            { beat: 3.5, lane: 0, label: '+' },
+            { beat: 3.75, lane: 0, label: 'a' }
+          ]
+        },
+
+        /* ステージ3：シンコペーション＆2レーン（F=表拍, J=裏拍・食い） */
+        s3_backbeat: {
+          id: 's3_backbeat',
+          name: '表拍(F)とバックビート(J)',
+          tag: 'バックビート',
+          meter: '4/4',
+          hint: '1・3拍目を左(F)、2・4拍目を右(J)で交互に叩こう！',
+          explain: '4/4拍子の2拍目・4拍目はバックビートと呼ばれ、スネアや手拍子が入る定番位置です。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 1, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 1, label: '4' }
+          ]
+        },
+        s3_332: {
+          id: 's3_332',
+          name: '付点のリズム（3＋3＋2）',
+          tag: '付点 3＋3＋2',
+          meter: '4/4',
+          hint: '「1(F) → 2と(J) → 4(F)」。8分音符3マス・3マス・2マスで弾もう！',
+          explain: '付点4分(1.5拍)＋付点4分(1.5拍)＋4分(1拍)＝4拍。2回目が裏拍に来る人気ノリです。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1.5, lane: 1, label: '2と' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s3_off2: {
+          id: 's3_off2',
+          name: '2拍目の裏入り',
+          tag: 'シンコペーション',
+          meter: '4/4',
+          hint: '2拍目の頭を抜いて「2と(J)」で入ろう！ 表(F)と裏(J)の切り替え。',
+          explain: '弱い位置（裏拍）にアクセントを置くことで、前に押し出すグルーヴが生まれます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1.5, lane: 1, label: '2と' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s3_off3: {
+          id: 's3_off3',
+          name: '3拍目を食う形',
+          tag: '裏拍・食い',
+          meter: '4/4',
+          hint: '3拍目の頭を飛ばして「3と(J)」へ！ 4拍目(F)で着地しよう。',
+          explain: '中強拍の3拍目をあえて抜くと、予想を裏切る心地よいノリになります。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2.5, lane: 1, label: '3と' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s3_kui_a: {
+          id: 's3_kui_a',
+          name: '4拍目うらの食い（前半）',
+          tag: '食い（タイ）',
+          meter: '4/4',
+          hint: '最後を「4と(J・食い)」で半拍早く先取り！ 次の1拍目は休みだよ。',
+          explain: '4拍目の裏で先取りして次の小節頭まで伸ばすのが定番の「食い（シンコペーション）」です。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 1, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3.5, lane: 1, label: '食い' }
+          ]
+        },
+        s3_kui_b: {
+          id: 's3_kui_b',
+          name: '食いの着地（1拍目タイ）',
+          tag: '食い（タイ）',
+          meter: '4/4',
+          hint: '1拍目は前の音から伸ばしているので見送り！ 2拍目(J)から入ろう。',
+          explain: '小節の頭をタイで伸ばして鳴らし直さないことで、曲に強い推進力が生まれます。',
+          notes: [
+            { beat: 1, lane: 1, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 1, label: '4' }
+          ]
+        },
+        s3_pop: {
+          id: 's3_pop',
+          name: '裏拍ポップス形',
+          tag: '裏拍',
+          meter: '4/4',
+          hint: '「1(F)・2(F)・2と(J)・3と(J)・4(F)」。裏拍を2回つなげよう！',
+          explain: '「2と」から「3と」へ裏拍を連続させ、4拍目の表に戻すポップス定番パターンです。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 1.5, lane: 1, label: '2と' },
+            { beat: 2.5, lane: 1, label: '3と' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+        s3_shuffle: {
+          id: 's3_shuffle',
+          name: 'シャッフル（2：1 スウィング）',
+          tag: 'シャッフル 2：1',
+          meter: '4/4',
+          swing: true,
+          hint: '裏拍(J)が少し遅れて「タッ・タ｜タッ・タ」とハネるよ！',
+          explain: '3連符の真ん中を抜いた2：1（約66%：33%）の比率がスウィング／シャッフルです。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.5, lane: 1, label: 'ハネ' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 1.5, lane: 1, label: 'ハネ' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.5, lane: 1, label: 'ハネ' },
+            { beat: 3, lane: 0, label: '4' }
+          ]
+        },
+
+        /* ステージ4：3/4拍子 ＆ 6/8拍子（F=強拍, J=弱拍） */
+        s4_34_waltz: {
+          id: 's4_34_waltz',
+          name: '3/4拍子（ワルツ基本）',
+          tag: '3/4拍子',
+          meter: '3/4',
+          hint: '「1(F・強)・2(J・弱)・3(J・弱)」。くるくる回る3拍子を感じよう！',
+          explain: '3/4拍子は1小節に4分音符が3つ。1拍目が強拍、2・3拍目が弱拍です。',
+          notes: [
+            { beat: 0, lane: 0, label: '1強' },
+            { beat: 1, lane: 1, label: '2' },
+            { beat: 2, lane: 1, label: '3' }
+          ]
+        },
+        s4_34_8th: {
+          id: 's4_34_8th',
+          name: '3/4拍子＋8分音符（2×3）',
+          tag: '3/4拍子',
+          meter: '3/4',
+          hint: '「1(F)・2と(J・J)・3(J)」。8分2つ×3かたまりを意識しよう。',
+          explain: '3/4拍子は8分音符が合計6個（2つずつ3かたまり）でまとまります。',
+          notes: [
+            { beat: 0, lane: 0, label: '1強' },
+            { beat: 1, lane: 1, label: '2' },
+            { beat: 1.5, lane: 1, label: 'と' },
+            { beat: 2, lane: 1, label: '3' }
+          ]
+        },
+        s4_68_big2: {
+          id: 's4_68_big2',
+          name: '6/8拍子（大きな2拍）',
+          tag: '6/8拍子',
+          meter: '6/8',
+          hint: '「1(F)・2・3｜4(F)・5・6」。強い1番目と4番目だけ F で叩こう！',
+          explain: '6/8拍子は8分音符が3つずつ2かたまり（3×2）。付点4分＝大きな1拍に感じます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1強' },
+            { beat: 1.5, lane: 0, label: '4強' }
+          ]
+        },
+        s4_68_sway: {
+          id: 's4_68_sway',
+          name: '6/8拍子の揺れる形',
+          tag: '6/8拍子',
+          meter: '6/8',
+          hint: '「1(F)・（2）・3(J)｜4(F)・（5）・6(J)」。スキップする2拍の揺れ！',
+          explain: '「2つ＋1つ」で進む6/8拍子ならではの大きくやわらかい揺れ方です。',
+          notes: [
+            { beat: 0, lane: 0, label: '1強' },
+            { beat: 1.0, lane: 1, label: '3' },
+            { beat: 1.5, lane: 0, label: '4強' },
+            { beat: 2.5, lane: 1, label: '6' }
+          ]
+        },
+        s4_68_all: {
+          id: 's4_68_all',
+          name: '6/8拍子（3×2 フル刻み）',
+          tag: '6/8拍子',
+          meter: '6/8',
+          hint: '「1(F) 2(J) 3(J)｜4(F) 5(J) 6(J)」。3つごとの頭を F で強調！',
+          explain: '3/4と同じ8分6個でも、1と4に強拍を置くと6/8拍子の3×2に聞こえます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1強' },
+            { beat: 0.5, lane: 1, label: '2' },
+            { beat: 1.0, lane: 1, label: '3' },
+            { beat: 1.5, lane: 0, label: '4強' },
+            { beat: 2.0, lane: 1, label: '5' },
+            { beat: 2.5, lane: 1, label: '6' }
+          ]
+        },
+
+        /* ボス追加パターン（2レーン混合） */
+        boss_16fill: {
+          id: 'boss_16fill',
+          name: '16分交互フィル（BPM 92）',
+          tag: '16分フィル',
+          meter: '4/4',
+          hint: '4拍目を F→J→F→J の16分交互連打で次フェーズへ加速！',
+          explain: '左右交互の16分フィルで次のテンポへ勢いよく切り替えます。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 1, lane: 1, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 3, lane: 0, label: '4' },
+            { beat: 3.25, lane: 1, label: 'e' },
+            { beat: 3.5, lane: 0, label: '+' },
+            { beat: 3.75, lane: 1, label: 'a' }
+          ]
+        },
+        boss_fast_run: {
+          id: 'boss_fast_run',
+          name: '高速8分ドライブ（BPM 140）',
+          tag: '高速 8分',
+          meter: '4/4',
+          hint: 'BPM 140 の疾走感！ 表(F)と裏(J)をテンポよく刻み切ろう！',
+          explain: 'BPM 140 では1拍約0.43秒、8分音符は約0.21秒。ロックやEDMの定番テンポです。',
+          notes: [
+            { beat: 0, lane: 0, label: '1' },
+            { beat: 0.5, lane: 1, label: 'と' },
+            { beat: 1, lane: 0, label: '2' },
+            { beat: 2, lane: 0, label: '3' },
+            { beat: 2.5, lane: 1, label: 'と' },
+            { beat: 3, lane: 0, label: '4' },
+            { beat: 3.5, lane: 1, label: 'と' }
+          ]
+        }
+      };
+
+      /* 純粋な理論計算関数 */
+      function beatDurationSec(bpm) {
+        return 60 / Number(bpm);
       }
 
-      function getDifficultyConfig(diffId) {
-        for (var i = 0; i < DIFFICULTIES.length; i++) {
-          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
-        }
-        return DIFFICULTIES[0];
+      function getMeterInfo(meter) {
+        return METERS[meter] || METERS['4/4'];
       }
 
-      function getSubLabels(pattern) {
-        if (pattern.meter === '6/8') return SUB_LABELS_68_8.slice();
-        if (pattern.meter === '3/4') return SUB_LABELS_34_8.slice();
-        if (pattern.subdiv === 4) return SUB_LABELS_44_16.slice();
-        return SUB_LABELS_44_8.slice();
+      function barDurationSec(meter, bpm) {
+        var info = getMeterInfo(meter);
+        return info.quarterBeats * beatDurationSec(bpm);
       }
 
-      function getStepBeatOffset(pattern, stepIdx) {
-        var idx = Math.max(0, Math.min(pattern.totalSteps - 1, Math.floor(stepIdx)));
-        if (pattern.swing && pattern.subdiv === 2 && idx % 2 === 1) {
-          return Math.floor(idx / 2) + (2 / 3);
-        }
-        return idx * pattern.stepBeats;
+      function barsDurationSec(meter, bpm, bars) {
+        return barDurationSec(meter, bpm) * Math.max(0, Number(bars) || 0);
       }
 
-      function getBarDurationSec(pattern) {
-        return pattern.totalSteps * pattern.stepBeats * (60 / pattern.bpm);
+      function noteDurationBeats(kind) {
+        return Object.prototype.hasOwnProperty.call(NOTE_VALUES, kind) ? NOTE_VALUES[kind] : 0;
       }
 
-      function getPatternHitTimesMs(pattern) {
-        var secPerQuarter = 60 / pattern.bpm;
-        var out = [];
-        for (var i = 0; i < pattern.hits.length; i++) {
-          out.push(getStepBeatOffset(pattern, pattern.hits[i]) * secPerQuarter * 1000);
+      function applySwingBeat(beatPos, swing) {
+        if (!swing) return beatPos;
+        var whole = Math.floor(beatPos);
+        var frac = beatPos - whole;
+        if (Math.abs(frac - 0.5) < 0.001) {
+          return whole + (2 / 3);
         }
-        return out;
-      }
-
-      function formatPatternText(pattern) {
-        var hitMap = {};
-        for (var i = 0; i < pattern.hits.length; i++) hitMap[pattern.hits[i]] = true;
-        var parts = [];
-        for (var s = 0; s < pattern.totalSteps; s++) {
-          if (s > 0 && s % pattern.subdiv === 0) parts.push('|');
-          parts.push(hitMap[s] ? '●' : '・');
-        }
-        return parts.join('');
-      }
-
-      function makeTapDeck(difficulty, totalRounds, rng) {
-        var rand = rng || Math.random;
-        var cfg = getDifficultyConfig(difficulty);
-        var pool = PATTERNS[cfg.id] || PATTERNS.easy;
-        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
-        var deck = [];
-        while (deck.length < count) {
-          var batch = T.shuffle(pool, rand);
-          if (deck.length > 0 && batch[0].id === deck[deck.length - 1].id && batch.length > 1) {
-            var tmp = batch[0];
-            batch[0] = batch[1];
-            batch[1] = tmp;
-          }
-          for (var i = 0; i < batch.length && deck.length < count; i++) {
-            deck.push(batch[i]);
-          }
-        }
-        return deck;
-      }
-
-      function makeTapRound(index, difficulty, pattern) {
-        var cfg = getDifficultyConfig(difficulty);
-        var list = PATTERNS[cfg.id] || PATTERNS.easy;
-        var pat = pattern || list[index % list.length];
-        var hitTimesMs = getPatternHitTimesMs(pat);
-        var barDurationSec = getBarDurationSec(pat);
-        var subLabels = getSubLabels(pat);
-        var metronomeClicks = pat.meter === '6/8' ? 6 : pat.beatsPerBar;
-        var metronomeBpm = pat.meter === '6/8' ? pat.bpm * 2 : pat.bpm;
-
-        return {
-          mode: 'tap',
-          index: index,
-          difficulty: cfg.id,
-          pattern: pat,
-          hitTimesMs: hitTimesMs,
-          barDurationSec: barDurationSec,
-          subLabels: subLabels,
-          metronomeClicks: metronomeClicks,
-          metronomeBpm: metronomeBpm,
-          prompt: 'Q' + (index + 1) + '：' + pat.name + '（' + pat.meter + ' / BPM ' + pat.bpm + '）',
-          hint: pat.hint,
-          patternText: formatPatternText(pat),
-          explain: pat.explain
-        };
-      }
-
-      function judgeTapTimes(targetTimesMs, tapTimesMs, opts) {
-        opts = opts || {};
-        var perfectMs = opts.perfectMs === undefined ? PERFECT_MS : opts.perfectMs;
-        var goodMs = opts.goodMs === undefined ? GOOD_MS : opts.goodMs;
-        var passRatio = opts.passRatio === undefined ? PASS_RATIO : opts.passRatio;
-        var targets = Array.isArray(targetTimesMs) ? targetTimesMs : [];
-        var taps = Array.isArray(tapTimesMs) ? tapTimesMs : [];
-
-        var candidates = [];
-        for (var ti = 0; ti < targets.length; ti++) {
-          for (var ui = 0; ui < taps.length; ui++) {
-            var diff = taps[ui] - targets[ti];
-            var absDiff = Math.abs(diff);
-            if (absDiff <= goodMs) {
-              candidates.push({ ti: ti, ui: ui, diff: diff, absDiff: absDiff });
-            }
-          }
-        }
-        candidates.sort(function (a, b) {
-          if (a.absDiff !== b.absDiff) return a.absDiff - b.absDiff;
-          if (a.ti !== b.ti) return a.ti - b.ti;
-          return a.ui - b.ui;
-        });
-
-        var usedT = {};
-        var usedU = {};
-        var matched = {};
-        for (var c = 0; c < candidates.length; c++) {
-          var pair = candidates[c];
-          if (usedT[pair.ti] || usedU[pair.ui]) continue;
-          usedT[pair.ti] = true;
-          usedU[pair.ui] = true;
-          matched[pair.ti] = {
-            tapMs: taps[pair.ui],
-            diffMs: Math.round(pair.diff),
-            grade: pair.absDiff <= perfectMs ? 'perfect' : 'good'
-          };
-        }
-
-        var noteResults = [];
-        var perfectCount = 0;
-        var goodCount = 0;
-        var missCount = 0;
-        var sumDiff = 0;
-        var sumAbsDiff = 0;
-
-        for (var i = 0; i < targets.length; i++) {
-          var m = matched[i];
-          if (m) {
-            if (m.grade === 'perfect') perfectCount++;
-            else goodCount++;
-            sumDiff += m.diffMs;
-            sumAbsDiff += Math.abs(m.diffMs);
-            noteResults.push({
-              index: i,
-              targetMs: Math.round(targets[i]),
-              tapMs: Math.round(m.tapMs),
-              diffMs: m.diffMs,
-              grade: m.grade
-            });
-          } else {
-            missCount++;
-            noteResults.push({
-              index: i,
-              targetMs: Math.round(targets[i]),
-              tapMs: null,
-              diffMs: null,
-              grade: 'miss'
-            });
-          }
-        }
-
-        var extraTaps = [];
-        for (var u = 0; u < taps.length; u++) {
-          if (!usedU[u]) extraTaps.push(Math.round(taps[u]));
-        }
-
-        var total = targets.length;
-        var hitCount = perfectCount + goodCount;
-        var hitRatio = total > 0 ? hitCount / total : 0;
-        var maxExtraAllowed = Math.max(1, Math.floor(total * 0.4));
-        var extraCount = extraTaps.length;
-        var passed = total > 0 && hitRatio >= passRatio && extraCount <= maxExtraAllowed;
-
-        return {
-          total: total,
-          perfectCount: perfectCount,
-          goodCount: goodCount,
-          missCount: missCount,
-          extraCount: extraCount,
-          extraTaps: extraTaps,
-          maxExtraAllowed: maxExtraAllowed,
-          hitCount: hitCount,
-          hitRatio: hitRatio,
-          avgDiffMs: hitCount > 0 ? Math.round(sumDiff / hitCount) : 0,
-          avgAbsDiffMs: hitCount > 0 ? Math.round(sumAbsDiff / hitCount) : 0,
-          passed: passed,
-          noteResults: noteResults
-        };
-      }
-
-      function judgeSingleTap(targetTimesMs, usedMap, tapMs, opts) {
-        opts = opts || {};
-        var perfectMs = opts.perfectMs === undefined ? PERFECT_MS : opts.perfectMs;
-        var goodMs = opts.goodMs === undefined ? GOOD_MS : opts.goodMs;
-        var bestIdx = -1;
-        var bestDiff = 0;
-        var bestAbs = Infinity;
-
-        for (var i = 0; i < targetTimesMs.length; i++) {
-          if (usedMap && usedMap[i]) continue;
-          var diff = tapMs - targetTimesMs[i];
-          var absDiff = Math.abs(diff);
-          if (absDiff <= goodMs && absDiff < bestAbs) {
-            bestAbs = absDiff;
-            bestDiff = diff;
-            bestIdx = i;
-          }
-        }
-
-        if (bestIdx === -1) {
-          return { grade: 'extra', targetIndex: -1, diffMs: null };
-        }
-        if (usedMap) usedMap[bestIdx] = true;
-        return {
-          grade: bestAbs <= perfectMs ? 'perfect' : 'good',
-          targetIndex: bestIdx,
-          diffMs: Math.round(bestDiff)
-        };
+        return beatPos;
       }
 
       function getTempoFeel(bpm) {
@@ -1327,113 +1090,413 @@
         return 'かなり速い（テンポの速いボカロ・高速ロック）';
       }
 
-      function makeBpmDeck(difficulty, totalRounds, rng) {
-        var rand = rng || Math.random;
-        var cfg = getDifficultyConfig(difficulty);
-        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
-        var deck = [];
-        while (deck.length < count) {
-          var batch = T.shuffle(cfg.bpmPool, rand);
-          if (deck.length > 0 && batch[0] === deck[deck.length - 1] && batch.length > 1) {
-            var tmp = batch[0];
-            batch[0] = batch[1];
-            batch[1] = tmp;
-          }
-          for (var i = 0; i < batch.length && deck.length < count; i++) {
-            deck.push(batch[i]);
-          }
-        }
-        return deck;
-      }
-
-      function makeBpmRound(index, rng, difficulty, targetBpm) {
-        var rand = rng || Math.random;
-        var cfg = getDifficultyConfig(difficulty);
-        var bpm = typeof targetBpm === 'number' ? targetBpm : T.pick(cfg.bpmPool, rand);
-        var step = cfg.bpmStep;
-
-        var validPositions = [];
-        for (var pos = 0; pos < 3; pos++) {
-          var low = bpm - pos * step;
-          var high = bpm + (2 - pos) * step;
-          if (low >= 48 && high <= 205) validPositions.push(pos);
-        }
-        var answerPos = validPositions.length > 0 ? T.pick(validPositions, rand) : 1;
-        var choices = [
-          bpm - answerPos * step,
-          bpm + (1 - answerPos) * step,
-          bpm + (2 - answerPos) * step
-        ];
-
-        var secPerBeat = 60 / bpm;
-        var barSec = secPerBeat * 4;
-        var eightBarsSec = barSec * 8;
-        var feel = getTempoFeel(bpm);
-
-        var hint;
-        if (cfg.id === 'easy') {
-          hint = 'ヒント：上の「基準 60」（1拍＝1秒）と「基準 120」（1拍＝0.5秒）と比べてみよう。「' + feel + '」のゾーンです。';
-        } else if (cfg.id === 'normal') {
-          hint = 'ヒント：10秒間の拍数を6倍すると BPM になります。上の「基準 60」「基準 120」とも聞きくらべてみよう！';
-        } else {
-          hint = 'ヒント：「基準 120」（1拍＝0.5秒）より速いか遅いかを先に決めて、点滅とドラムの戻り具合で絞り込もう。';
-        }
-
-        var explain = '正解は BPM ' + bpm + '（' + feel + '）。' +
-          '1拍＝ 60 ÷ ' + bpm + ' ≒ ' + secPerBeat.toFixed(2) + '秒、' +
-          '4/4拍子の1小節 ≒ ' + barSec.toFixed(2) + '秒、8小節 ≒ ' + eightBarsSec.toFixed(1) + '秒です。';
-
+      /* MT.theory を使って伴奏コード構成音を生成 */
+      function buildChordVoicing(keyRoot, degree, octave) {
+        var oct = octave === undefined ? 4 : octave;
+        var chordName = T.degreeToChord(keyRoot, degree) || 'C';
+        var notes = T.chordNotes(chordName, { octave: oct });
+        var parsed = T.parseChord(chordName);
+        var bassMidi = parsed ? (36 + parsed.bassPc) : 48;
         return {
-          mode: 'bpm',
-          index: index,
-          difficulty: cfg.id,
-          answerBpm: bpm,
-          options: choices.map(function (v) { return { label: 'BPM ' + v, value: v }; }),
-          answer: answerPos,
-          answerLabel: 'BPM ' + bpm,
-          step: step,
-          secPerBeat: secPerBeat,
-          barSec: barSec,
-          eightBarsSec: eightBarsSec,
-          tempoFeel: feel,
-          prompt: 'Q' + (index + 1) + '：このリズムの BPM はどれ？',
-          hint: hint,
-          explain: explain
+          key: keyRoot,
+          degree: degree,
+          name: chordName,
+          prettyName: T.pretty(chordName),
+          notes: notes,
+          bassMidi: bassMidi
         };
       }
 
-      function judgeBpmChoice(round, pickedValue) {
-        if (!round || typeof pickedValue !== 'number' || !isFinite(pickedValue)) {
-          return { ok: false, diffBpm: null };
+      function getStage(stageId) {
+        for (var i = 0; i < STAGES.length; i++) {
+          if (STAGES[i].id === stageId) return STAGES[i];
         }
-        var ok = pickedValue === round.answerBpm;
-        return { ok: ok, diffBpm: pickedValue - round.answerBpm };
+        return STAGES[0];
+      }
+
+      /* ステージごとの小節並びを取得 */
+      function getStageBarPlan(stageId, quick) {
+        if (stageId === 'stage1-basic') {
+          if (quick) {
+            return [
+              { patId: 's1_q4', bpm: 96 },
+              { patId: 's1_e_half', bpm: 96 }
+            ];
+          }
+          return [
+            { patId: 's1_q4', bpm: 96 },
+            { patId: 's1_q4', bpm: 96 },
+            { patId: 's1_half', bpm: 96 },
+            { patId: 's1_rest3', bpm: 96 },
+            { patId: 's1_rest2', bpm: 96 },
+            { patId: 's1_rest3', bpm: 96 },
+            { patId: 's1_e1', bpm: 96 },
+            { patId: 's1_e3', bpm: 96 },
+            { patId: 's1_e1', bpm: 96 },
+            { patId: 's1_e_half', bpm: 96 },
+            { patId: 's1_e_rest', bpm: 96 },
+            { patId: 's1_e_half', bpm: 96 }
+          ];
+        }
+
+        if (stageId === 'stage2-sixteenth') {
+          if (quick) {
+            return [
+              { patId: 's2_run1', bpm: 82 },
+              { patId: 's2_dotted', bpm: 82 }
+            ];
+          }
+          return [
+            { patId: 's2_intro16', bpm: 82 },
+            { patId: 's2_intro16', bpm: 82 },
+            { patId: 's2_run1', bpm: 82 },
+            { patId: 's2_run3', bpm: 82 },
+            { patId: 's2_dotted', bpm: 82 },
+            { patId: 's2_dotted', bpm: 82 },
+            { patId: 's2_sync16', bpm: 82 },
+            { patId: 's2_sync16', bpm: 82 },
+            { patId: 's2_fill4', bpm: 82 },
+            { patId: 's2_fill4', bpm: 82 }
+          ];
+        }
+
+        if (stageId === 'stage3-syncopation') {
+          if (quick) {
+            return [
+              { patId: 's3_332', bpm: 96 },
+              { patId: 's3_kui_a', bpm: 96 }
+            ];
+          }
+          return [
+            { patId: 's3_backbeat', bpm: 96 },
+            { patId: 's3_backbeat', bpm: 96 },
+            { patId: 's3_332', bpm: 96 },
+            { patId: 's3_332', bpm: 96 },
+            { patId: 's3_off2', bpm: 96 },
+            { patId: 's3_off3', bpm: 96 },
+            { patId: 's3_kui_a', bpm: 96 },
+            { patId: 's3_kui_b', bpm: 96 },
+            { patId: 's3_pop', bpm: 96 },
+            { patId: 's3_pop', bpm: 96 },
+            { patId: 's3_shuffle', bpm: 92 },
+            { patId: 's3_shuffle', bpm: 92 }
+          ];
+        }
+
+        if (stageId === 'stage4-meters') {
+          if (quick) {
+            return [
+              { patId: 's4_34_waltz', bpm: 104 },
+              { patId: 's4_68_sway', bpm: 104 }
+            ];
+          }
+          return [
+            { patId: 's4_34_waltz', bpm: 104 },
+            { patId: 's4_34_waltz', bpm: 104 },
+            { patId: 's4_34_8th', bpm: 104 },
+            { patId: 's4_34_8th', bpm: 104 },
+            { patId: 's4_68_big2', bpm: 104 },
+            { patId: 's4_68_big2', bpm: 104 },
+            { patId: 's4_68_sway', bpm: 104 },
+            { patId: 's4_68_sway', bpm: 104 },
+            { patId: 's4_68_all', bpm: 104 },
+            { patId: 's4_68_all', bpm: 104 },
+            { patId: 's4_34_waltz', bpm: 104 },
+            { patId: 's4_34_8th', bpm: 104 },
+            { patId: 's4_68_sway', bpm: 104 },
+            { patId: 's4_68_all', bpm: 104 }
+          ];
+        }
+
+        if (stageId === 'stage6-boss') {
+          if (quick) {
+            return [
+              { patId: 's3_backbeat', bpm: 92, phase: 'フェーズ1（BPM 92）' },
+              { patId: 's3_332', bpm: 108, phase: 'フェーズ2（BPM 108）' },
+              { patId: 's4_68_sway', bpm: 124, phase: 'フェーズ3（BPM 124）' },
+              { patId: 'boss_fast_run', bpm: 140, phase: '最終フェーズ（BPM 140）' }
+            ];
+          }
+          return [
+            /* Phase 1: BPM 92（4分・8分・16分フィル） */
+            { patId: 's3_backbeat', bpm: 92, phase: 'フェーズ1：基本＆16分（BPM 92）' },
+            { patId: 's3_off2', bpm: 92, phase: 'フェーズ1：基本＆16分（BPM 92）' },
+            { patId: 's3_backbeat', bpm: 92, phase: 'フェーズ1：基本＆16分（BPM 92）' },
+            { patId: 'boss_16fill', bpm: 92, phase: 'フェーズ1：基本＆16分（BPM 92）' },
+            /* Phase 2: BPM 108（シンコペーション） */
+            { patId: 's3_332', bpm: 108, phase: 'フェーズ2：シンコペーション（BPM 108）' },
+            { patId: 's3_pop', bpm: 108, phase: 'フェーズ2：シンコペーション（BPM 108）' },
+            { patId: 's3_kui_a', bpm: 108, phase: 'フェーズ2：シンコペーション（BPM 108）' },
+            { patId: 's3_kui_b', bpm: 108, phase: 'フェーズ2：シンコペーション（BPM 108）' },
+            /* Phase 3: BPM 124（3/4 ＆ 6/8 チェンジ） */
+            { patId: 's4_34_waltz', bpm: 124, phase: 'フェーズ3：3/4→6/8 拍子変え（BPM 124）' },
+            { patId: 's4_34_8th', bpm: 124, phase: 'フェーズ3：3/4→6/8 拍子変え（BPM 124）' },
+            { patId: 's4_68_sway', bpm: 124, phase: 'フェーズ3：3/4→6/8 拍子変え（BPM 124）' },
+            { patId: 's4_68_all', bpm: 124, phase: 'フェーズ3：3/4→6/8 拍子変え（BPM 124）' },
+            /* Phase 4: BPM 140（高速フィニッシュ） */
+            { patId: 's3_332', bpm: 140, phase: '最終フェーズ：高速ミックス（BPM 140）' },
+            { patId: 'boss_fast_run', bpm: 140, phase: '最終フェーズ：高速ミックス（BPM 140）' },
+            { patId: 's3_pop', bpm: 140, phase: '最終フェーズ：高速ミックス（BPM 140）' },
+            { patId: 'boss_fast_run', bpm: 140, phase: '最終フェーズ：高速ミックス（BPM 140）' }
+          ];
+        }
+
+        return [];
+      }
+
+      /* コンボ倍率込みの満点スコアと目標スコア */
+      function calcFullPerfectScore(noteCount) {
+        var n = Math.max(1, Math.floor(Number(noteCount) || 1));
+        var total = 0;
+        for (var i = 0; i < n; i++) {
+          total += Math.round(100 * (1 + Math.min(i, 50) / 50));
+        }
+        return total;
+      }
+
+      function calcTargetMaxScore(noteCount) {
+        return Math.max(100, Math.round(calcFullPerfectScore(noteCount) * 0.88));
+      }
+
+      /* ステージの譜面／課題をまるごと生成 */
+      function buildStageChart(stageId, opts) {
+        opts = opts || {};
+        var quick = !!opts.quick;
+        var rand = opts.rng || Math.random;
+        var stage = getStage(stageId);
+        var prog = BACKING_PROGRESSIONS[stage.progKey] || BACKING_PROGRESSIONS.basic;
+
+        if (stage.type === 'bpm-tap') {
+          var targetBpm = typeof opts.bpm === 'number'
+            ? opts.bpm
+            : (quick ? 120 : T.pick(BPM_KEEP_POOL, rand));
+          var tapCount = quick ? (stage.quickTapCount || 6) : (stage.tapCount || 16);
+          var countInBeats = 4;
+          var beatSec = beatDurationSec(targetBpm);
+          var barSec = barDurationSec('4/4', targetBpm);
+          var targetsOffsetSec = [];
+          for (var ti = 0; ti < tapCount; ti++) {
+            targetsOffsetSec.push(ti * beatSec);
+          }
+          var chord = buildChordVoicing(prog.key, prog.degrees[0], 4);
+          return {
+            stage: stage,
+            type: 'bpm-tap',
+            targetBpm: targetBpm,
+            beatSec: beatSec,
+            barSec: barSec,
+            tempoFeel: getTempoFeel(targetBpm),
+            tapCount: tapCount,
+            countInBeats: countInBeats,
+            countInSec: countInBeats * beatSec,
+            totalDurationSec: (countInBeats + tapCount) * beatSec,
+            targetsOffsetSec: targetsOffsetSec,
+            chord: chord,
+            maxScore: calcFullPerfectScore(tapCount),
+            targetMaxScore: calcTargetMaxScore(tapCount)
+          };
+        }
+
+        var plan = getStageBarPlan(stage.id, quick);
+        var bars = [];
+        var notes = [];
+        var cursorSec = 0;
+        var noteId = 0;
+
+        for (var b = 0; b < plan.length; b++) {
+          var item = plan[b];
+          var pat = BAR_PATTERNS[item.patId];
+          var bpm = item.bpm;
+          var meter = pat.meter;
+          var mInfo = getMeterInfo(meter);
+          var durSec = barDurationSec(meter, bpm);
+          var qSec = beatDurationSec(bpm);
+          var deg = prog.degrees[b % prog.degrees.length];
+          var chordObj = buildChordVoicing(prog.key, deg, 4);
+
+          bars.push({
+            index: b,
+            startSec: cursorSec,
+            endSec: cursorSec + durSec,
+            durationSec: durSec,
+            bpm: bpm,
+            meter: meter,
+            meterInfo: mInfo,
+            patternId: pat.id,
+            patternName: pat.name,
+            phase: item.phase || '',
+            tag: pat.tag,
+            swing: !!pat.swing,
+            hint: pat.hint,
+            explain: pat.explain,
+            chord: chordObj
+          });
+
+          for (var ni = 0; ni < pat.notes.length; ni++) {
+            var pn = pat.notes[ni];
+            var adjBeat = applySwingBeat(pn.beat, !!pat.swing);
+            var localSec = adjBeat * qSec;
+            var laneIdx = stage.lanes.length > 1 ? Math.min(pn.lane, stage.lanes.length - 1) : 0;
+            notes.push({
+              id: noteId++,
+              offsetSec: cursorSec + localSec,
+              lane: laneIdx,
+              label: pn.label,
+              barIndex: b,
+              beat: adjBeat,
+              meter: meter,
+              bpm: bpm,
+              patternName: pat.name,
+              tag: pat.tag,
+              explain: pat.explain
+            });
+          }
+
+          cursorSec += durSec;
+        }
+
+        var firstBar = bars[0];
+        var leadInMeter = firstBar ? firstBar.meter : '4/4';
+        var leadInBpm = firstBar ? firstBar.bpm : stage.bpm;
+        var leadInBeats = 4;
+        var leadInStepSec = beatDurationSec(leadInBpm);
+        var leadInSec = leadInBeats * leadInStepSec;
+
+        return {
+          stage: stage,
+          type: 'highway',
+          bars: bars,
+          notes: notes,
+          leadInMeter: leadInMeter,
+          leadInBpm: leadInBpm,
+          leadInBeats: leadInBeats,
+          leadInStepSec: leadInStepSec,
+          leadInSec: leadInSec,
+          totalDurationSec: leadInSec + cursorSec,
+          maxScore: calcFullPerfectScore(notes.length),
+          targetMaxScore: calcTargetMaxScore(notes.length)
+        };
+      }
+
+      /* タイミング判定（±50ms / ±120ms・早遅の方向付き） */
+      function judgeDelta(deltaSec, win) {
+        var w = win || { perfect: PERFECT_SEC, good: GOOD_SEC };
+        var p = w.perfect !== undefined ? Number(w.perfect) : PERFECT_SEC;
+        var g = w.good !== undefined ? Number(w.good) : GOOD_SEC;
+        if (typeof deltaSec !== 'number' || !isFinite(deltaSec)) {
+          return { kind: 'miss', deltaMs: null, direction: 'late' };
+        }
+        var abs = Math.abs(deltaSec);
+        var kind = abs <= p ? 'perfect' : (abs <= g ? 'good' : 'miss');
+        var deltaMs = Math.round(deltaSec * 1000);
+        var direction = Math.abs(deltaMs) <= 15 ? 'just' : (deltaMs < 0 ? 'early' : 'late');
+        return { kind: kind, deltaMs: deltaMs, direction: direction };
+      }
+
+      /* タイミング表示文字列（実際に叩いたときだけ早遅を表示） */
+      function formatTimingText(deltaSec, kind, tapped) {
+        if (!tapped || deltaSec === null || deltaSec === undefined || !isFinite(deltaSec)) {
+          return kind === 'miss' ? 'Miss' : '';
+        }
+        var res = judgeDelta(deltaSec);
+        var sign = res.deltaMs >= 0 ? '+' : '';
+        if (res.direction === 'just') return 'JUST ' + sign + res.deltaMs + 'ms';
+        if (res.direction === 'early') return '早い ' + res.deltaMs + 'ms';
+        return '遅い ' + sign + res.deltaMs + 'ms';
+      }
+
+      /* BPM ぴったりタップのまとめて採点（テスト・振り返り共用） */
+      function evaluateBpmTaps(expectedSecList, actualSecList, opts) {
+        opts = opts || {};
+        var win = opts.win || { perfect: PERFECT_SEC, good: GOOD_SEC };
+        var exp = Array.isArray(expectedSecList) ? expectedSecList : [];
+        var act = Array.isArray(actualSecList) ? actualSecList : [];
+        var results = [];
+        var perfectCount = 0;
+        var goodCount = 0;
+        var missCount = 0;
+        var sumDeltaMs = 0;
+        var sumAbsMs = 0;
+        var validTaps = [];
+
+        for (var i = 0; i < exp.length; i++) {
+          var a = act[i];
+          if (typeof a !== 'number' || !isFinite(a)) {
+            missCount++;
+            results.push({ index: i, expectedSec: exp[i], actualSec: null, deltaMs: null, kind: 'miss', direction: 'late' });
+            continue;
+          }
+          var j = judgeDelta(a - exp[i], win);
+          if (j.kind === 'perfect') perfectCount++;
+          else if (j.kind === 'good') goodCount++;
+          else missCount++;
+          sumDeltaMs += j.deltaMs;
+          sumAbsMs += Math.abs(j.deltaMs);
+          validTaps.push(a);
+          results.push({
+            index: i,
+            expectedSec: exp[i],
+            actualSec: a,
+            deltaMs: j.deltaMs,
+            kind: j.kind,
+            direction: j.direction
+          });
+        }
+
+        var hitCount = perfectCount + goodCount;
+        var total = exp.length;
+        var estimatedBpm = null;
+        if (validTaps.length >= 2) {
+          var span = validTaps[validTaps.length - 1] - validTaps[0];
+          var intervals = validTaps.length - 1;
+          if (span > 0.05) {
+            estimatedBpm = Math.round((60 / (span / intervals)) * 10) / 10;
+          }
+        }
+
+        return {
+          total: total,
+          perfectCount: perfectCount,
+          goodCount: goodCount,
+          missCount: missCount,
+          hitCount: hitCount,
+          accuracy: total > 0 ? Math.round((hitCount / total) * 100) : 0,
+          avgDeltaMs: validTaps.length > 0 ? Math.round(sumDeltaMs / validTaps.length) : 0,
+          avgAbsDeltaMs: validTaps.length > 0 ? Math.round(sumAbsMs / validTaps.length) : 0,
+          estimatedBpm: estimatedBpm,
+          passed: total > 0 && (hitCount / total) >= 0.7,
+          results: results
+        };
       }
 
       return {
         LESSON_NN: LESSON_NN,
-        TOTAL_ROUNDS: TOTAL_ROUNDS,
+        PERFECT_SEC: PERFECT_SEC,
+        GOOD_SEC: GOOD_SEC,
         PERFECT_MS: PERFECT_MS,
         GOOD_MS: GOOD_MS,
-        PASS_RATIO: PASS_RATIO,
-        MODES: MODES,
-        DIFFICULTIES: DIFFICULTIES,
-        PATTERNS: PATTERNS,
-        getModeConfig: getModeConfig,
-        getDifficultyConfig: getDifficultyConfig,
-        getSubLabels: getSubLabels,
-        getStepBeatOffset: getStepBeatOffset,
-        getBarDurationSec: getBarDurationSec,
-        getPatternHitTimesMs: getPatternHitTimesMs,
-        formatPatternText: formatPatternText,
-        makeTapDeck: makeTapDeck,
-        makeTapRound: makeTapRound,
-        judgeTapTimes: judgeTapTimes,
-        judgeSingleTap: judgeSingleTap,
+        NOTE_VALUES: NOTE_VALUES,
+        METERS: METERS,
+        BPM_KEEP_POOL: BPM_KEEP_POOL,
+        BACKING_PROGRESSIONS: BACKING_PROGRESSIONS,
+        STAGES: STAGES,
+        BAR_PATTERNS: BAR_PATTERNS,
+        beatDurationSec: beatDurationSec,
+        getMeterInfo: getMeterInfo,
+        barDurationSec: barDurationSec,
+        barsDurationSec: barsDurationSec,
+        noteDurationBeats: noteDurationBeats,
+        applySwingBeat: applySwingBeat,
         getTempoFeel: getTempoFeel,
-        makeBpmDeck: makeBpmDeck,
-        makeBpmRound: makeBpmRound,
-        judgeBpmChoice: judgeBpmChoice
+        buildChordVoicing: buildChordVoicing,
+        getStage: getStage,
+        getStageBarPlan: getStageBarPlan,
+        calcFullPerfectScore: calcFullPerfectScore,
+        calcTargetMaxScore: calcTargetMaxScore,
+        buildStageChart: buildStageChart,
+        judgeDelta: judgeDelta,
+        formatTimingText: formatTimingText,
+        evaluateBpmTaps: evaluateBpmTaps
       };
     }
   </script>
@@ -1442,8 +1505,6 @@
       'use strict';
 
       var logic = createGame02Logic(MT);
-      var root = document.getElementById('game-root');
-
       MT.ui.header(logic.LESSON_NN, { mode: 'game' });
 
       function el(tag, attrs, children) {
@@ -1471,1043 +1532,713 @@
         return node;
       }
 
-      var state = {
-        mode: 'tap',
-        difficulty: 'easy',
-        offsetMs: 0,
-        deck: [],
-        index: 0,
-        score: 0,
-        totalPerfect: 0,
-        totalGood: 0,
-        totalMiss: 0,
-        totalExtra: 0,
-        diffSumMs: 0,
-        diffCount: 0,
-        mistakes: [],
-        rafId: null,
-        timers: [],
-        activeSeq: null,
-        keyHandler: null,
-        rng: Math.random
-      };
-
-      function clearAsync() {
-        if (state.rafId !== null) {
-          cancelAnimationFrame(state.rafId);
-          state.rafId = null;
+      /* AudioContext 時刻に合わせたスケジュール用オプション生成 */
+      function makeAudioOpts(api, targetClockSec, extra) {
+        var curClock = api.now();
+        var delta = targetClockSec - curClock;
+        if (delta < -0.025) return null;
+        var opts = {};
+        if (extra) {
+          for (var k in extra) {
+            if (Object.prototype.hasOwnProperty.call(extra, k)) opts[k] = extra[k];
+          }
         }
-        for (var i = 0; i < state.timers.length; i++) {
-          clearTimeout(state.timers[i]);
-          clearInterval(state.timers[i]);
+        var aNow = MT.audio.now();
+        if (typeof aNow === 'number' && isFinite(aNow) && aNow > 0 && Math.abs(aNow - curClock) < 0.08) {
+          opts.absTime = Math.max(aNow + 0.005, targetClockSec);
+        } else {
+          opts.when = Math.max(0.005, delta);
         }
-        state.timers.length = 0;
-        if (state.activeSeq && typeof state.activeSeq.stop === 'function') {
-          state.activeSeq.stop();
-          state.activeSeq = null;
-        }
-        if (state.keyHandler) {
-          document.removeEventListener('keydown', state.keyHandler);
-          state.keyHandler = null;
-        }
-        MT.audio.stopAll();
+        return opts;
       }
 
-      function addTimer(id) {
-        state.timers.push(id);
-        return id;
+      function scheduleClick(api, targetClockSec, isAccent, velScale) {
+        if (!MT.audio.isSupported()) return;
+        var scale = velScale === undefined ? 1 : velScale;
+        var o = makeAudioOpts(api, targetClockSec, {
+          dur: 0.048,
+          vel: (isAccent ? 0.64 : 0.44) * scale,
+          inst: 'pluck'
+        });
+        if (o) MT.audio.playNote(isAccent ? 88 : 81, o);
+        var rOpts = makeAudioOpts(api, targetClockSec, {
+          vel: (isAccent ? 0.56 : 0.36) * scale
+        });
+        if (rOpts) MT.audio.drum('rim', rOpts);
       }
 
-      function buildPatternSequence(pattern) {
-        var events = [];
-        var hitMap = {};
-        var i;
-        for (i = 0; i < pattern.hits.length; i++) hitMap[pattern.hits[i]] = true;
+      function playTapHitSound(laneIdx, matched, kind) {
+        if (!MT.audio.isSupported()) return;
+        MT.audio.unlock();
+        if (matched) {
+          if (laneIdx === 1) {
+            MT.audio.drum('clap', { vel: 0.82 });
+          } else {
+            MT.audio.drum('rim', { vel: 0.92 });
+            MT.audio.drum('snare', { vel: 0.32 });
+          }
+          MT.audio.playNote(kind === 'perfect' ? 88 : 83, {
+            dur: 0.06,
+            vel: 0.46,
+            inst: 'pluck'
+          });
+        } else {
+          MT.audio.drum(laneIdx === 1 ? 'hat' : 'rim', { vel: 0.48 });
+        }
+      }
 
-        // ガイドのメトロノームパルス（ドラム）
-        if (pattern.meter === '6/8') {
-          for (i = 0; i < 6; i++) {
-            events.push({
-              beat: i * 0.5,
-              drum: i % 3 === 0 ? 'kick' : 'hat',
-              vel: i === 0 ? 0.55 : (i === 3 ? 0.42 : 0.25)
-            });
+      function scheduleBackingBar(api, bar, chartStart) {
+        if (!MT.audio.isSupported()) return;
+        var barStart = chartStart + bar.startSec;
+        var qSec = logic.beatDurationSec(bar.bpm);
+
+        // コード伴奏（小節頭）
+        if (bar.chord && bar.chord.notes && bar.chord.notes.length > 0) {
+          var chordOpts = makeAudioOpts(api, barStart, {
+            dur: Math.max(0.35, bar.durationSec * 0.88),
+            vel: 0.32,
+            inst: 'epiano'
+          });
+          if (chordOpts) MT.audio.playChord(bar.chord.notes, chordOpts);
+
+          var bassOpts = makeAudioOpts(api, barStart, {
+            dur: Math.max(0.3, bar.durationSec * 0.85),
+            vel: 0.36,
+            inst: 'bass'
+          });
+          if (bassOpts) MT.audio.playNote(bar.chord.bassMidi, bassOpts);
+        }
+
+        // 拍子に沿ったガイドドラム＆メトロノームクリック（常に鳴る）
+        if (bar.meter === '6/8') {
+          for (var s = 0; s < 6; s++) {
+            var t68 = barStart + s * 0.5 * qSec;
+            var d68 = s === 0 ? 'kick' : (s === 3 ? 'snare' : 'hat');
+            var v68 = s === 0 ? 0.68 : (s === 3 ? 0.46 : 0.44);
+            var o68 = makeAudioOpts(api, t68, { vel: v68 });
+            if (o68) MT.audio.drum(d68, o68);
+            scheduleClick(api, t68, s === 0, (s === 0 || s === 3) ? 0.65 : 0.38);
+          }
+        } else if (bar.meter === '3/4') {
+          for (var b3 = 0; b3 < 3; b3++) {
+            var t34 = barStart + b3 * qSec;
+            var o34 = makeAudioOpts(api, t34, { vel: b3 === 0 ? 0.68 : 0.48 });
+            if (o34) MT.audio.drum(b3 === 0 ? 'kick' : 'hat', o34);
+            scheduleClick(api, t34, b3 === 0, 0.65);
           }
         } else {
-          for (i = 0; i < pattern.beatsPerBar; i++) {
-            events.push({
-              beat: i,
-              drum: i === 0 ? 'kick' : 'hat',
-              vel: i === 0 ? 0.5 : 0.28
-            });
+          for (var b4 = 0; b4 < 4; b4++) {
+            var t44 = barStart + b4 * qSec;
+            var d44 = (b4 === 0 || b4 === 2) ? 'kick' : 'snare';
+            var v44 = b4 === 0 ? 0.68 : (b4 === 2 ? 0.56 : 0.42);
+            var o44 = makeAudioOpts(api, t44, { vel: v44 });
+            if (o44) MT.audio.drum(d44, o44);
+            var h44 = makeAudioOpts(api, t44, { vel: 0.42 });
+            if (h44) MT.audio.drum('hat', h44);
+            scheduleClick(api, t44, b4 === 0, 0.55);
           }
         }
-
-        // お手本のメロディ/リズム音
-        for (i = 0; i < pattern.hits.length; i++) {
-          var stepIdx = pattern.hits[i];
-          var beatPos = logic.getStepBeatOffset(pattern, stepIdx);
-          var noteMidi = (stepIdx === 0) ? 72 : (stepIdx % pattern.subdiv === 0 ? 67 : 64);
-          events.push({
-            beat: beatPos,
-            notes: [noteMidi],
-            len: pattern.stepBeats * 0.8,
-            inst: 'pluck',
-            vel: stepIdx === 0 ? 0.92 : 0.78
-          });
-        }
-        return events;
       }
 
-      function buildBpmLoopSequence(bars) {
-        var events = [];
-        var chord = [60, 64, 67]; // C major
-        for (var b = 0; b < bars; b++) {
-          var base = b * 4;
-          events.push({ beat: base + 0, drum: 'kick', vel: 0.85, notes: chord, len: 1.5, inst: 'epiano' });
-          events.push({ beat: base + 0.5, drum: 'hat', vel: 0.35 });
-          events.push({ beat: base + 1, drum: 'snare', vel: 0.65 });
-          events.push({ beat: base + 1.5, drum: 'hat', vel: 0.35 });
-          events.push({ beat: base + 2, drum: 'kick', vel: 0.75, notes: [60, 64, 67], len: 1.5, inst: 'epiano' });
-          events.push({ beat: base + 2.5, drum: 'hat', vel: 0.35 });
-          events.push({ beat: base + 3, drum: 'snare', vel: 0.68 });
-          events.push({ beat: base + 3.5, drum: 'hat', vel: 0.35 });
-        }
-        return events;
+      function formatTimingText(deltaSec, kind, tapped) {
+        return logic.formatTimingText(deltaSec, kind, tapped);
       }
 
-      function formatOffsetLabel(ms) {
-        if (ms === 0) return '0 ms';
-        return (ms > 0 ? '+' : '') + ms + ' ms';
-      }
+      /* =========================================================
+       * ハイウェイ方式ステージ（ステージ1〜4・ボス）
+       * ========================================================= */
+      function playHighwayStage(stage, api) {
+        var chart = logic.buildStageChart(stage.id, { quick: api.quick, rng: api.rng });
+        api.setMax(chart.targetMaxScore);
 
-      function renderStart() {
-        clearAsync();
+        var speedSec = api.quick ? Math.min(1.0, stage.speed) : stage.speed;
+        var baseNow = api.now();
+        var countStart = baseNow + 0.08;
+        var chartStart = countStart + chart.leadInSec;
 
-        var selectedDiff = logic.getDifficultyConfig(state.difficulty);
-        var descBox = el('p', {
-          class: 'rt-diff-note',
-          text: state.mode === 'tap' ? selectedDiff.tapDesc : selectedDiff.bpmDesc
-        });
+        var totalNotes = chart.notes.length;
+        var judgedCount = 0;
+        var finished = false;
+        var completing = false;
+        var rafId = null;
+        var endTimer = null;
+        var lastBarIdx = -1;
+        var lastBeatKey = '';
 
-        var offsetVal = el('span', { text: formatOffsetLabel(state.offsetMs) });
-        var offsetRow = el('div', { class: 'rt-offset-row', 'aria-label': 'タイミング補正' }, [
-          el('span', { text: '判定補正：' }),
-          el('button', {
-            type: 'button',
-            class: 'rt-offset-btn',
-            'aria-label': '判定補正を10ミリ秒早くする',
-            text: '−',
-            onClick: function () {
-              state.offsetMs = Math.max(-80, state.offsetMs - 10);
-              offsetVal.textContent = formatOffsetLabel(state.offsetMs);
-            }
-          }),
-          offsetVal,
-          el('button', {
-            type: 'button',
-            class: 'rt-offset-btn',
-            'aria-label': '判定補正を10ミリ秒遅くする',
-            text: '+',
-            onClick: function () {
-              state.offsetMs = Math.min(80, state.offsetMs + 10);
-              offsetVal.textContent = formatOffsetLabel(state.offsetMs);
-            }
-          })
-        ]);
+        // 上部バー（拍子・BPM・スウィング表示・ヒント切替）
+        var stageHasSwing = chart.bars.some(function (b) { return !!b.swing; });
+        var meterPill = el('span', { class: 'g02-pill g02-pill--meter', text: '拍子 ' + chart.leadInMeter });
+        var bpmPill = el('span', { class: 'g02-pill g02-pill--bpm', text: 'BPM ' + chart.leadInBpm });
+        var swingPill = stageHasSwing
+          ? el('span', { class: 'g02-pill g02-pill--swing', text: 'シャッフル 2：1', hidden: true })
+          : null;
+        var hintBox = el('div', { class: 'g02-hint', hidden: true, text: chart.bars[0] ? chart.bars[0].hint : '' });
 
-        var modeGroup = el('div', { class: 'rt-mode-group', role: 'radiogroup', 'aria-label': 'モード選択' });
-        for (var m = 0; m < logic.MODES.length; m++) {
-          (function (md) {
-            var btn = el('button', {
-              type: 'button',
-              class: 'rt-mode-btn' + (md.id === state.mode ? ' is-selected' : ''),
-              'aria-pressed': md.id === state.mode ? 'true' : 'false',
-              onClick: function () {
-                state.mode = md.id;
-                var all = modeGroup.querySelectorAll('.rt-mode-btn');
-                for (var j = 0; j < all.length; j++) {
-                  all[j].classList.remove('is-selected');
-                  all[j].setAttribute('aria-pressed', 'false');
-                }
-                btn.classList.add('is-selected');
-                btn.setAttribute('aria-pressed', 'true');
-                var cfg = logic.getDifficultyConfig(state.difficulty);
-                descBox.textContent = state.mode === 'tap' ? cfg.tapDesc : cfg.bpmDesc;
-                offsetRow.hidden = state.mode !== 'tap';
-              }
-            }, [
-              el('span', { text: md.label }),
-              el('span', { class: 'rt-mode-btn__sub', text: md.sub })
-            ]);
-            modeGroup.appendChild(btn);
-          })(logic.MODES[m]);
-        }
-
-        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
-        for (var d = 0; d < logic.DIFFICULTIES.length; d++) {
-          (function (df) {
-            var btn = el('button', {
-              type: 'button',
-              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
-              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
-              text: df.label,
-              onClick: function () {
-                state.difficulty = df.id;
-                var all = diffGroup.querySelectorAll('.mt-diff-btn');
-                for (var j = 0; j < all.length; j++) {
-                  all[j].classList.remove('is-selected');
-                  all[j].setAttribute('aria-pressed', 'false');
-                }
-                btn.classList.add('is-selected');
-                btn.setAttribute('aria-pressed', 'true');
-                descBox.textContent = state.mode === 'tap' ? df.tapDesc : df.bpmDesc;
-              }
-            });
-            diffGroup.appendChild(btn);
-          })(logic.DIFFICULTIES[d]);
-        }
-
-        offsetRow.hidden = state.mode !== 'tap';
-
-        var card = el('section', { class: 'mt-card mt-game-start' }, [
-          el('h1', { class: 'mt-game-title', text: 'リズムタップ' }),
-          el('div', { class: 'mt-game-desc' }, [
-            el('p', { text: 'メトロノームに合わせて、画面ボタンかスペースキーでタップしよう！' }),
-            el('p', { text: '全' + logic.TOTAL_ROUNDS + '問。Perfect（±50ms）・Good（±120ms）・Miss で判定します。' }),
-            el('p', { text: '音が出ない環境でも、光るビートランプとマス目を見ながら遊べます。' })
-          ]),
-          modeGroup,
-          diffGroup,
-          descBox,
-          offsetRow,
-          el('div', { class: 'mt-actions' }, [
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--primary mt-btn--lg',
-              text: 'スタート',
-              onClick: function () {
-                MT.audio.unlock();
-                startGame();
-              }
-            })
-          ])
-        ]);
-
-        root.innerHTML = '';
-        root.appendChild(card);
-      }
-
-      function startGame() {
-        clearAsync();
-        state.index = 0;
-        state.score = 0;
-        state.totalPerfect = 0;
-        state.totalGood = 0;
-        state.totalMiss = 0;
-        state.totalExtra = 0;
-        state.diffSumMs = 0;
-        state.diffCount = 0;
-        state.mistakes = [];
-        state.rng = Math.random;
-
-        if (state.mode === 'tap') {
-          state.deck = logic.makeTapDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
-          renderTapRound();
-        } else {
-          state.deck = logic.makeBpmDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
-          renderBpmRound();
-        }
-      }
-
-      function finishGame() {
-        clearAsync();
-        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
-        var modeCfg = logic.getModeConfig(state.mode);
-        var diffCfg = logic.getDifficultyConfig(state.difficulty);
-
-        MT.ui.result({
-          el: root,
-          nn: logic.LESSON_NN,
-          score: state.score,
-          max: logic.TOTAL_ROUNDS,
-          review: state.mistakes,
-          gainedXp: res.gainedXp,
-          newBest: res.newBest,
-          cleared: res.cleared,
-          newBadges: res.newBadges,
-          onRetry: renderStart
-        });
-
-        var metaBox = root.querySelector('.mt-result__meta');
-        if (metaBox) {
-          var extras = [
-            el('span', { class: 'mt-pill', text: 'モード：' + modeCfg.label }),
-            el('span', { class: 'mt-pill', text: '難易度：' + diffCfg.label })
-          ];
-          if (state.mode === 'tap') {
-            var avgTxt = state.diffCount > 0
-              ? (Math.round(state.diffSumMs / state.diffCount) > 0 ? '+' : '') + Math.round(state.diffSumMs / state.diffCount) + ' ms'
-              : '-';
-            extras.push(el('span', { class: 'mt-pill mt-pill--best', text: 'Perfect ' + state.totalPerfect + ' / Good ' + state.totalGood }));
-            extras.push(el('span', { class: 'mt-pill mt-pill--read', text: '平均ズレ ' + avgTxt }));
-          }
-          var extraWrap = el('div', { class: 'rt-result-extra' }, extras);
-          metaBox.parentNode.insertBefore(extraWrap, metaBox.nextSibling);
-        }
-      }
-
-      function buildStepGrid(round) {
-        var pat = round.pattern;
-        var hitMap = {};
-        for (var i = 0; i < pat.hits.length; i++) hitMap[pat.hits[i]] = i;
-
-        var colsClass = pat.beatsPerBar === 2 ? 'rt-beats--cols-2' : (pat.beatsPerBar === 3 ? 'rt-beats--cols-3' : 'rt-beats--cols-4');
-        var gridWrap = el('div', { class: 'rt-beats ' + colsClass + (pat.subdiv === 4 ? ' is-16th' : '') });
-        var slotEls = [];
-        var hitIndexToSlotEl = {};
-
-        for (var b = 0; b < pat.beatsPerBar; b++) {
-          var titleText = pat.meter === '6/8'
-            ? (b === 0 ? 'まとまり 1（1・2・3）' : 'まとまり 2（4・5・6）')
-            : (b + 1) + '拍目';
-          var isAccentBeat = (b === 0) || (pat.meter === '4/4' && b === 2) || (pat.meter === '6/8' && b === 1);
-          var slotsRow = el('div', { class: 'rt-slots rt-slots--' + pat.subdiv });
-
-          for (var s = 0; s < pat.subdiv; s++) {
-            var idx = b * pat.subdiv + s;
-            var isHit = Object.prototype.hasOwnProperty.call(hitMap, idx);
-            var markEl = el('span', { class: 'rt-slot__mark', text: isHit ? '●' : '・' });
-            var subEl = el('span', { class: 'rt-slot__sub', text: round.subLabels[idx] || '' });
-            var gradeEl = el('span', { class: 'rt-slot__grade', text: '' });
-            var cell = el('div', {
-              class: 'rt-slot' + (isHit ? ' is-hit' : ''),
-              'aria-label': (pat.meter === '6/8' ? (idx + 1) + '番目' : (b + 1) + '拍目の' + round.subLabels[idx]) + (isHit ? '（タップ）' : '（休み）')
-            }, [markEl, subEl, gradeEl]);
-            slotEls.push(cell);
-            if (isHit) hitIndexToSlotEl[hitMap[idx]] = cell;
-            slotsRow.appendChild(cell);
-          }
-
-          var group = el('div', { class: 'rt-beat-group' }, [
-            el('div', {
-              class: 'rt-beat-group__title' + (isAccentBeat ? ' is-accent' : '')
-            }, [
-              el('span', { text: titleText }),
-              el('span', { text: b === 0 ? '強' : (isAccentBeat ? '中強' : '弱') })
-            ]),
-            slotsRow
-          ]);
-          gridWrap.appendChild(group);
-        }
-
-        return {
-          element: gridWrap,
-          slotEls: slotEls,
-          hitIndexToSlotEl: hitIndexToSlotEl
-        };
-      }
-
-      function clearGridNow(slotEls) {
-        for (var i = 0; i < slotEls.length; i++) slotEls[i].classList.remove('is-now');
-      }
-
-      function clearGridGrades(slotEls) {
-        for (var i = 0; i < slotEls.length; i++) {
-          slotEls[i].classList.remove('is-perfect', 'is-good', 'is-miss');
-          var g = slotEls[i].querySelector('.rt-slot__grade');
-          if (g) g.textContent = '';
-        }
-      }
-
-      function markSlotGrade(slotEl, grade, diffMs) {
-        if (!slotEl) return;
-        slotEl.classList.remove('is-perfect', 'is-good', 'is-miss');
-        var g = slotEl.querySelector('.rt-slot__grade');
-        if (grade === 'perfect') {
-          slotEl.classList.add('is-perfect');
-          if (g) g.textContent = 'P';
-        } else if (grade === 'good') {
-          slotEl.classList.add('is-good');
-          if (g) g.textContent = diffMs < 0 ? 'G早' : 'G遅';
-        } else if (grade === 'miss') {
-          slotEl.classList.add('is-miss');
-          if (g) g.textContent = '✗';
-        }
-      }
-
-      function renderTapRound() {
-        clearAsync();
-        if (state.index >= logic.TOTAL_ROUNDS) {
-          finishGame();
-          return;
-        }
-
-        var round = logic.makeTapRound(state.index, state.difficulty, state.deck[state.index]);
-        var pat = round.pattern;
-        var phase = 'idle'; // 'idle' | 'demo' | 'countin' | 'playing' | 'done'
-        var tapTimesMs = [];
-        var usedLiveMap = {};
-        var session = null;
-
-        var card = el('section', { class: 'mt-card mt-game-play' });
-
-        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: 'クリア ' + state.score });
-        card.appendChild(el('div', { class: 'rt-hud' }, [
-          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
-          el('div', { class: 'rt-hud__stats' }, [scorePill])
-        ]));
-
-        card.appendChild(el('div', { class: 'mt-progress' }, [
-          el('div', {
-            class: 'mt-progress__bar',
-            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
-          })
-        ]));
-
-        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
-
-        var metaRow = el('div', { class: 'rt-meta-bar' }, [
-          el('span', { class: 'rt-tag rt-tag--accent', text: pat.tag }),
-          el('span', { class: 'rt-tag', text: pat.meter + '拍子' }),
-          el('span', { class: 'rt-tag', text: 'BPM ' + pat.bpm }),
-          el('span', { class: 'rt-tag', text: '全 ' + pat.hits.length + ' タップ' })
-        ]);
-        if (pat.swing) {
-          metaRow.appendChild(el('span', { class: 'rt-tag rt-tag--swing', text: 'ハネる（2：1）' }));
-        }
-        card.appendChild(metaRow);
-
-        var gridInfo = buildStepGrid(round);
-        var playheadFill = el('div', { class: 'rt-progress-fill' });
-        var gridPanel = el('div', { class: 'rt-grid-panel' }, [
-          el('div', { class: 'rt-grid-head' }, [
-            el('span', { text: 'リズムパターン（1小節）' }),
-            el('div', { class: 'rt-legend' }, [
-              el('span', { text: '●＝タップ' }),
-              el('span', { text: '・＝休み' })
-            ])
-          ]),
-          gridInfo.element,
-          el('div', { class: 'rt-progress-wrap' }, [
-            el('div', { class: 'rt-progress-track' }, [playheadFill])
-          ])
-        ]);
-        card.appendChild(gridPanel);
-
-        // ビートランプ
-        var beatDots = [];
-        var dotsWrap = el('div', { class: 'rt-beat-dots', 'aria-hidden': 'true' });
-        for (var d = 0; d < round.metronomeClicks; d++) {
-          var isAcc = (d === 0) || (pat.meter === '6/8' && d === 3);
-          var dot = el('span', {
-            class: 'rt-beat-dot' + (isAcc ? ' is-accent' : ''),
-            text: String(d + 1)
-          });
-          beatDots.push(dot);
-          dotsWrap.appendChild(dot);
-        }
-        card.appendChild(dotsWrap);
-
-        var statusMain = el('div', { class: 'rt-status-main', text: 'まずはお手本を聞いてみよう' });
-        var statusSub = el('div', { class: 'rt-status-sub', text: '準備できたら「カウントイン開始」を押してください' });
-        var statusBar = el('div', { class: 'rt-status-bar' }, [statusMain, statusSub]);
-        card.appendChild(statusBar);
-
-        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
-        var demoBtn = el('button', {
+        var hintBtn = el('button', {
           type: 'button',
-          class: 'mt-btn mt-btn--secondary mt-btn--small',
-          text: '▶ お手本を聞く',
-          onClick: function () { startDemo(); }
+          class: 'mt-btn mt-btn--ghost mt-btn--small',
+          text: '💡 ヒント',
+          onClick: function () {
+            hintBox.hidden = !hintBox.hidden;
+            hintBtn.blur();
+          }
         });
-        var startTapBtn = el('button', {
-          type: 'button',
-          class: 'mt-btn mt-btn--primary mt-btn--small',
-          text: '● カウントイン開始',
-          onClick: function () { startCountInAndTap(); }
+
+        var topBar = el('div', { class: 'g02-top' }, [
+          el('div', { class: 'g02-pills' }, [meterPill, bpmPill, swingPill]),
+          hintBtn
+        ]);
+
+        var bannerTitle = el('span', { class: 'g02-banner__title', text: 'カウントイン：4' });
+        var bannerSub = el('span', { class: 'g02-banner__sub', text: '1 / ' + chart.bars.length + ' 小節' });
+        var banner = el('div', { class: 'g02-banner is-countin', 'aria-live': 'polite' }, [
+          bannerTitle,
+          bannerSub
+        ]);
+
+        // ビートランプ＆タイミング表示
+        var beatDotsWrap = el('div', { class: 'g02-beat-dots', 'aria-label': '拍インジケーター' });
+        var timingEl = el('span', { class: 'g02-timing', text: '±50ms Perfect' });
+        var beatBar = el('div', { class: 'g02-beat-bar' }, [beatDotsWrap, timingEl]);
+
+        var dotNodes = [];
+        var currentDotMeter = '';
+        function renderBeatDots(meter) {
+          if (meter === currentDotMeter) return;
+          currentDotMeter = meter;
+          beatDotsWrap.innerHTML = '';
+          dotNodes = [];
+          var mInfo = logic.getMeterInfo(meter);
+          for (var i = 0; i < mInfo.countLabels.length; i++) {
+            var isAcc = mInfo.accentIndices.indexOf(i) !== -1;
+            var d = el('span', {
+              class: 'g02-beat-dot' + (isAcc ? ' is-accent' : ''),
+              text: mInfo.countLabels[i]
+            });
+            dotNodes.push(d);
+            beatDotsWrap.appendChild(d);
+          }
+        }
+        renderBeatDots('4/4');
+
+        function highlightBeatDot(beatIdx) {
+          for (var i = 0; i < dotNodes.length; i++) {
+            dotNodes[i].classList.toggle('is-lit', i === beatIdx);
+          }
+        }
+
+        // ハイウェイ＋カウントイン表示（4・3・2・1）
+        var hwHost = el('div', { class: 'g02-highway-host' });
+        var countinOverlay = el('div', {
+          class: 'g02-countin-overlay',
+          'aria-hidden': 'true',
+          text: String(chart.leadInBeats)
+        });
+        var hwWrap = el('div', { class: 'g02-highway-wrap' }, [hwHost, countinOverlay]);
+        var keyNote = el('div', {
+          class: 'g02-key-note',
+          text: stage.lanes.length === 1
+            ? '操作：Space キー または下のボタンをタップ（±50ms Perfect／±120ms Good）'
+            : '操作：左レーン F キー・右レーン J キー または下のボタンをタップ（±50ms／±120ms）'
+        });
+
+        api.stageEl.appendChild(topBar);
+        api.stageEl.appendChild(banner);
+        api.stageEl.appendChild(hintBox);
+        api.stageEl.appendChild(beatBar);
+        api.stageEl.appendChild(hwWrap);
+        api.stageEl.appendChild(keyNote);
+
+        // カウントインのメトロノーム4拍スケジュール
+        for (var c = 0; c < chart.leadInBeats; c++) {
+          scheduleClick(api, countStart + c * chart.leadInStepSec, c === 0, 1);
+        }
+
+        // ノーツを AudioContext 時刻へ変換して MTG.highway に渡す
+        var hwNotes = chart.notes.map(function (n) {
+          return {
+            t: chartStart + n.offsetSec,
+            lane: n.lane,
+            label: n.label,
+            barIndex: n.barIndex,
+            meter: n.meter,
+            bpm: n.bpm,
+            patternName: n.patternName,
+            tag: n.tag,
+            explain: n.explain
+          };
+        });
+
+        api.hud.setMeta('ノーツ 0 / ' + totalNotes);
+
+        api.highway(hwHost, {
+          lanes: stage.lanes,
+          speed: speedSec,
+          win: { perfect: logic.PERFECT_SEC, good: logic.GOOD_SEC },
+          notes: hwNotes,
+          onTap: function (laneIdx, matched, kind) {
+            playTapHitSound(laneIdx, !!matched, kind);
+          },
+          onJudge: function (kind, note, delta, tapped) {
+            if (finished) return;
+            judgedCount += 1;
+            api.hud.setMeta('ノーツ ' + judgedCount + ' / ' + totalNotes);
+
+            var wasTapped = (typeof tapped === 'boolean') ? tapped : !!note.tapped;
+            timingEl.className = 'g02-timing is-' + kind;
+            timingEl.textContent = formatTimingText(delta, kind, wasTapped);
+
+            if (kind === 'perfect' || kind === 'good') {
+              api.hit(kind);
+            } else {
+              var laneName = stage.lanes[note.lane]
+                ? (MTG.codeToLabel(stage.lanes[note.lane].key) + '（' + stage.lanes[note.lane].label + '）')
+                : 'Space';
+              api.log({
+                q: '小節' + (note.barIndex + 1) + '「' + note.patternName + '」（' + note.meter + '・BPM ' + note.bpm + '）の「' + note.label + '」',
+                a: laneName + ' をタイミングよくタップ（±120ms以内）',
+                note: note.explain
+              });
+              api.miss('Miss');
+            }
+
+            if (!finished && !completing && judgedCount >= totalNotes) {
+              completing = true;
+              banner.className = 'g02-banner';
+              bannerTitle.textContent = '✓ フィニッシュ！';
+              endTimer = setTimeout(function () {
+                if (!finished) {
+                  finished = true;
+                  api.end({ max: chart.targetMaxScore });
+                }
+              }, api.quick ? 110 : 620);
+            }
+          }
+        });
+
+        // ループ：伴奏の先読みスケジュール＆拍子・ビートランプ更新
+        function tick() {
+          if (finished) return;
+          var now = api.now();
+          var songRel = now - chartStart;
+
+          // 伴奏バーを 0.55 秒先読みスケジュール
+          for (var b = 0; b < chart.bars.length; b++) {
+            var bar = chart.bars[b];
+            if (!bar._scheduled && now >= (chartStart + bar.startSec) - 0.55) {
+              bar._scheduled = true;
+              scheduleBackingBar(api, bar, chartStart);
+            }
+          }
+
+          if (songRel < 0) {
+            // カウントイン表示（4・3・2・1）
+            var elapsedCount = now - countStart;
+            if (elapsedCount >= 0) {
+              var cIdx = Math.min(chart.leadInBeats - 1, Math.floor(elapsedCount / chart.leadInStepSec));
+              var cKey = 'c-' + cIdx;
+              if (cKey !== lastBeatKey) {
+                lastBeatKey = cKey;
+                var remainCount = chart.leadInBeats - cIdx;
+                highlightBeatDot(cIdx);
+                countinOverlay.hidden = false;
+                countinOverlay.textContent = String(remainCount);
+                bannerTitle.textContent = 'カウントイン：' + remainCount;
+              }
+            }
+          } else {
+            countinOverlay.hidden = true;
+            // 再生中の小節を特定
+            var activeBar = null;
+            for (var i = 0; i < chart.bars.length; i++) {
+              if (songRel >= chart.bars[i].startSec && songRel < chart.bars[i].endSec) {
+                activeBar = chart.bars[i];
+                break;
+              }
+            }
+            if (activeBar) {
+              if (activeBar.index !== lastBarIdx) {
+                lastBarIdx = activeBar.index;
+                banner.className = 'g02-banner';
+                meterPill.textContent = '拍子 ' + activeBar.meter;
+                bpmPill.textContent = 'BPM ' + activeBar.bpm;
+                if (swingPill) swingPill.hidden = !activeBar.swing;
+                bannerTitle.textContent = activeBar.phase
+                  ? (activeBar.phase + ' ─ ' + activeBar.patternName)
+                  : activeBar.patternName;
+                bannerSub.textContent = (activeBar.index + 1) + ' / ' + chart.bars.length + ' 小節（' + activeBar.chord.prettyName + '）';
+                hintBox.textContent = 'ヒント：' + activeBar.hint + '（' + activeBar.meterInfo.groupDesc + '）';
+                renderBeatDots(activeBar.meter);
+              }
+              var local = songRel - activeBar.startSec;
+              var stepSec = activeBar.meterInfo.clickStepQuarter * logic.beatDurationSec(activeBar.bpm);
+              var beatIdx = Math.min(
+                activeBar.meterInfo.beatsPerBar - 1,
+                Math.max(0, Math.floor(local / stepSec))
+              );
+              var bKey = activeBar.index + '-' + beatIdx;
+              if (bKey !== lastBeatKey) {
+                lastBeatKey = bKey;
+                highlightBeatDot(beatIdx);
+              }
+            }
+          }
+
+          if (typeof requestAnimationFrame === 'function') {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = setTimeout(tick, 16);
+          }
+        }
+
+        api.onCleanup(function () {
+          finished = true;
+          if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
+        });
+
+        tick();
+      }
+
+      /* =========================================================
+       * おまけステージ：BPM ぴったりタップ（16回テンポ維持）
+       * ========================================================= */
+      function playBpmTapStage(stage, api) {
+        var chart = logic.buildStageChart(stage.id, { quick: api.quick, rng: api.rng });
+        api.setMax(chart.targetMaxScore);
+
+        var countStartAt = api.now() + (api.quick ? 0.16 : 0.36);
+        var tapStartAt = countStartAt + chart.countInBeats * chart.beatSec;
+
+        var tapIdx = 0;
+        var tapActuals = [];
+        var lastTapClock = -999;
+        var autoQueuedIdx = -1;
+        var lastCountLit = -1;
+        var finished = false;
+        var completing = false;
+        var rafId = null;
+        var endTimer = null;
+
+        api.hud.setMeta('0 / ' + chart.tapCount + ' 回');
+
+        // ヒントバー
+        var hintBox = el('div', {
+          class: 'g02-hint',
+          hidden: true,
+          text: 'ヒント：BPM ' + chart.targetBpm + ' は 1拍＝60 ÷ ' + chart.targetBpm + ' ≒ ' + chart.beatSec.toFixed(2) + '秒（' + chart.tempoFeel + '）。カウントの点滅と音を体で刻み続けよう！'
         });
         var hintBtn = el('button', {
           type: 'button',
           class: 'mt-btn mt-btn--ghost mt-btn--small',
           text: '💡 ヒント',
-          onClick: function () { hintBox.hidden = !hintBox.hidden; }
+          onClick: function () {
+            hintBox.hidden = !hintBox.hidden;
+            hintBtn.blur();
+          }
         });
-        card.appendChild(el('div', { class: 'mt-game-tools' }, [demoBtn, startTapBtn, hintBtn]));
-        card.appendChild(hintBox);
 
-        var tapPad = el('button', {
-          type: 'button',
-          class: 'rt-tap-pad',
-          disabled: true
-        }, [
-          el('span', { text: 'ここをタップ！' }),
-          el('span', { class: 'rt-tap-pad__sub', text: 'スペースキーでも入力できます' })
+        var topBar = el('div', { class: 'g02-top' }, [
+          el('div', { class: 'g02-pills' }, [
+            el('span', { class: 'g02-pill g02-pill--meter', text: '4/4拍子' }),
+            el('span', { class: 'g02-pill g02-pill--bpm', text: '目標 BPM ' + chart.targetBpm })
+          ]),
+          hintBtn
         ]);
-        card.appendChild(tapPad);
 
-        var liveJudge = el('div', { class: 'rt-live-judge', 'aria-live': 'polite' });
-        card.appendChild(liveJudge);
-
-        var feedback = el('div', { class: 'mt-feedback', hidden: true });
-        card.appendChild(feedback);
-
-        var keyHelp = el('div', {
-          class: 'rt-key-help',
-          text: '操作：Space＝タップ ／ R＝お手本を聞く ／ H＝ヒント'
+        // BPM パネル
+        var phaseEl = el('div', {
+          class: 'g02-bpm-panel__phase is-countin',
+          'aria-live': 'polite',
+          text: 'カウントイン ' + chart.countInBeats + '拍を聞いてテンポをつかもう！'
         });
-        card.appendChild(keyHelp);
 
-        function lightBeatDot(idx) {
-          for (var i = 0; i < beatDots.length; i++) {
-            beatDots[i].classList.toggle('is-lit', i === idx);
-          }
-        }
+        var bpmCountNumEl = el('div', {
+          class: 'g02-bpm-countin',
+          'aria-hidden': 'true',
+          text: String(chart.countInBeats)
+        });
 
-        function stopCurrentRun() {
-          if (state.rafId !== null) {
-            cancelAnimationFrame(state.rafId);
-            state.rafId = null;
-          }
-          if (state.activeSeq && typeof state.activeSeq.stop === 'function') {
-            state.activeSeq.stop();
-            state.activeSeq = null;
-          }
-          MT.audio.stopAll();
-          clearGridNow(gridInfo.slotEls);
-          lightBeatDot(-1);
-          playheadFill.style.width = '0%';
-          session = null;
-        }
-
-        function getActiveStepIndex(elapsedSec) {
-          var secPerQuarter = 60 / pat.bpm;
-          var beatPos = elapsedSec / secPerQuarter;
-          var active = -1;
-          for (var i = 0; i < pat.totalSteps; i++) {
-            if (logic.getStepBeatOffset(pat, i) <= beatPos + 0.001) active = i;
-          }
-          return active;
-        }
-
-        function startDemo() {
-          if (phase === 'done') return;
-          stopCurrentRun();
-          clearGridGrades(gridInfo.slotEls);
-          liveJudge.innerHTML = '';
-          MT.audio.unlock();
-
-          phase = 'demo';
-          tapPad.disabled = true;
-          tapPad.classList.remove('is-active');
-          statusBar.className = 'rt-status-bar';
-          statusMain.textContent = '♪ お手本を再生中…';
-          statusSub.textContent = '光るマスと音をよく覚えてね';
-
-          var seqEvents = buildPatternSequence(pat);
-          var leadSec = 0.08;
-          var audioStart = MT.audio.now() + leadSec;
-          var wallStart = performance.now() + leadSec * 1000;
-          var audioBase = MT.audio.now();
-          var useAudio = false;
-          state.activeSeq = MT.audio.playSequence(seqEvents, { bpm: pat.bpm, when: leadSec });
-
-          function tickDemo() {
-            if (phase !== 'demo') return;
-            var aNow = MT.audio.now();
-            if (!useAudio && aNow > audioBase + 0.015) useAudio = true;
-            var elapsed = useAudio ? (aNow - audioStart) : ((performance.now() - wallStart) / 1000);
-            if (elapsed >= round.barDurationSec + 0.06) {
-              clearGridNow(gridInfo.slotEls);
-              lightBeatDot(-1);
-              playheadFill.style.width = '0%';
-              phase = 'idle';
-              statusMain.textContent = '準備OK！ 挑戦してみよう';
-              statusSub.textContent = '「● カウントイン開始」を押してスタート';
-              return;
-            }
-            if (elapsed >= 0) {
-              var pct = Math.max(0, Math.min(100, (elapsed / round.barDurationSec) * 100));
-              playheadFill.style.width = pct.toFixed(1) + '%';
-              var stIdx = getActiveStepIndex(elapsed);
-              for (var s = 0; s < gridInfo.slotEls.length; s++) {
-                gridInfo.slotEls[s].classList.toggle('is-now', s === stIdx);
-              }
-              var clickDur = 60 / round.metronomeBpm;
-              var bIdx = Math.floor(elapsed / clickDur);
-              lightBeatDot(bIdx < round.metronomeClicks ? bIdx : -1);
-            }
-            state.rafId = requestAnimationFrame(tickDemo);
-          }
-          state.rafId = requestAnimationFrame(tickDemo);
-        }
-
-        function startCountInAndTap() {
-          if (phase === 'done') return;
-          stopCurrentRun();
-          clearGridGrades(gridInfo.slotEls);
-          liveJudge.innerHTML = '';
-          tapTimesMs = [];
-          usedLiveMap = {};
-          MT.audio.unlock();
-
-          var leadSec = 0.14;
-          var audioBase = MT.audio.now();
-          var audioStart = MT.audio.metronome({
-            bpm: round.metronomeBpm,
-            beats: round.metronomeClicks,
-            bars: 2,
-            accent: true,
-            when: leadSec
+        var lampWrap = el('div', { class: 'g02-bpm-lamps', 'aria-label': 'カウントランプ' });
+        var lampNodes = [];
+        for (var l = 0; l < chart.countInBeats; l++) {
+          var lamp = el('span', {
+            class: 'g02-beat-dot' + (l === 0 ? ' is-accent' : ''),
+            text: String(chart.countInBeats - l)
           });
-          var wallStart = performance.now() + leadSec * 1000;
-          var clickDur = 60 / round.metronomeBpm;
-          var barDur = round.barDurationSec;
-
-          session = {
-            audioBase: audioBase,
-            audioStart: audioStart > 0 ? audioStart : 0,
-            wallStart: wallStart,
-            useAudio: false,
-            barDur: barDur
-          };
-
-          phase = 'countin';
-          tapPad.disabled = false;
-          tapPad.classList.add('is-active');
-          statusBar.className = 'rt-status-bar is-countin';
-          statusMain.textContent = '準備…';
-          statusSub.textContent = '1小節カウントのあとにタップ開始！';
-
-          function getElapsedSecFromStart() {
-            if (!session) return 0;
-            var aNow = MT.audio.now();
-            if (!session.useAudio && session.audioStart > 0 && aNow > session.audioBase + 0.02) {
-              session.useAudio = true;
-            }
-            return session.useAudio
-              ? (aNow - session.audioStart)
-              : ((performance.now() - session.wallStart) / 1000);
-          }
-
-          session.getElapsedSec = getElapsedSecFromStart;
-
-          var endSec = barDur * 2 + 0.2;
-
-          function tickRun() {
-            if (phase !== 'countin' && phase !== 'playing') return;
-            var elapsed = getElapsedSecFromStart();
-            if (elapsed >= endSec) {
-              finishTapRound();
-              return;
-            }
-            if (elapsed >= 0 && elapsed < barDur) {
-              var ciBeat = Math.floor(elapsed / clickDur);
-              lightBeatDot(Math.min(round.metronomeClicks - 1, ciBeat));
-              statusBar.className = 'rt-status-bar is-countin';
-              statusMain.textContent = 'カウント：' + (ciBeat + 1) + ' / ' + round.metronomeClicks;
-              statusSub.textContent = 'このテンポに合わせて、次の小節でタップ！';
-              clearGridNow(gridInfo.slotEls);
-              playheadFill.style.width = '0%';
-            } else if (elapsed >= barDur) {
-              phase = 'playing';
-              var playSec = elapsed - barDur;
-              statusBar.className = 'rt-status-bar is-playing';
-              statusMain.textContent = 'TAP！ 演奏中';
-              statusSub.textContent = '● のタイミングでボタンかスペースキー';
-              var pct = Math.max(0, Math.min(100, (playSec / barDur) * 100));
-              playheadFill.style.width = pct.toFixed(1) + '%';
-              var stIdx = getActiveStepIndex(playSec);
-              for (var s = 0; s < gridInfo.slotEls.length; s++) {
-                gridInfo.slotEls[s].classList.toggle('is-now', s === stIdx);
-              }
-              var pbIdx = Math.floor(playSec / clickDur);
-              lightBeatDot(pbIdx < round.metronomeClicks ? pbIdx : -1);
-            }
-            state.rafId = requestAnimationFrame(tickRun);
-          }
-          state.rafId = requestAnimationFrame(tickRun);
+          lampNodes.push(lamp);
+          lampWrap.appendChild(lamp);
         }
 
-        function handleTapInput() {
-          if (phase !== 'countin' && phase !== 'playing') return;
-          if (!session) return;
-
-          var elapsed = session.getElapsedSec();
-          var playMs = (elapsed - session.barDur) * 1000 - state.offsetMs;
-
-          // タップフラッシュ＋短いリムショット音
-          tapPad.classList.add('is-hit-flash');
-          addTimer(setTimeout(function () { tapPad.classList.remove('is-hit-flash'); }, 80));
-          MT.audio.drum('rim', { vel: 0.72 });
-
-          // カウントイン中の早すぎる誤タップは無視（1拍目頭 -150ms からは受付）
-          if (playMs < -150) {
-            liveJudge.innerHTML = '';
-            liveJudge.appendChild(el('span', { class: 'rt-judge-pill', text: 'まだカウント中！' }));
-            return;
-          }
-
-          tapTimesMs.push(playMs);
-          var live = logic.judgeSingleTap(round.hitTimesMs, usedLiveMap, playMs);
-          liveJudge.innerHTML = '';
-          if (live.grade === 'perfect') {
-            var pTxt = '✓ Perfect（' + (live.diffMs > 0 ? '+' : '') + live.diffMs + 'ms）';
-            liveJudge.appendChild(el('span', { class: 'rt-judge-pill is-perfect', text: pTxt }));
-            markSlotGrade(gridInfo.hitIndexToSlotEl[live.targetIndex], 'perfect', live.diffMs);
-          } else if (live.grade === 'good') {
-            var gTxt = '○ Good（' + (live.diffMs > 0 ? '+' : '') + live.diffMs + 'ms）';
-            liveJudge.appendChild(el('span', { class: 'rt-judge-pill is-good', text: gTxt }));
-            markSlotGrade(gridInfo.hitIndexToSlotEl[live.targetIndex], 'good', live.diffMs);
-          } else {
-            liveJudge.appendChild(el('span', { class: 'rt-judge-pill is-extra', text: '✗ タイミング外（休み）' }));
-          }
+        var tapDotsWrap = el('div', { class: 'g02-tap-dots', 'aria-label': 'タップ進捗' });
+        var tapDotNodes = [];
+        for (var d = 0; d < chart.tapCount; d++) {
+          var td = el('span', { class: 'g02-tap-dot', text: String(d + 1) });
+          tapDotNodes.push(td);
+          tapDotsWrap.appendChild(td);
         }
 
-        function finishTapRound() {
-          stopCurrentRun();
-          phase = 'done';
-          tapPad.disabled = true;
-          tapPad.classList.remove('is-active');
-          demoBtn.disabled = false;
-          startTapBtn.disabled = true;
+        var timingPill = el('span', { class: 'g02-timing', text: '待機中' });
+        var avgPill = el('span', { class: 'g02-pill', text: '平均ずれ -- ms' });
+        var estBpmPill = el('span', { class: 'g02-pill g02-pill--bpm', text: '推定 BPM --' });
 
-          var res = logic.judgeTapTimes(round.hitTimesMs, tapTimesMs);
-          clearGridGrades(gridInfo.slotEls);
-          for (var i = 0; i < res.noteResults.length; i++) {
-            var nr = res.noteResults[i];
-            markSlotGrade(gridInfo.hitIndexToSlotEl[nr.index], nr.grade, nr.diffMs);
-          }
-
-          state.totalPerfect += res.perfectCount;
-          state.totalGood += res.goodCount;
-          state.totalMiss += res.missCount;
-          state.totalExtra += res.extraCount;
-          if (res.hitCount > 0) {
-            state.diffSumMs += res.avgDiffMs * res.hitCount;
-            state.diffCount += res.hitCount;
-          }
-
-          if (res.passed) {
-            state.score += 1;
-            scorePill.textContent = 'クリア ' + state.score;
-          } else {
-            state.mistakes.push({
-              prompt: round.prompt,
-              yours: 'Perfect ' + res.perfectCount + ' / Good ' + res.goodCount + ' / Miss ' + res.missCount + '（余計 ' + res.extraCount + '回）',
-              correct: pat.tag + '（' + round.patternText + '）',
-              explain: round.explain
-            });
-          }
-
-          statusBar.className = 'rt-status-bar ' + (res.passed ? 'is-playing' : '');
-          statusMain.textContent = res.passed ? '✓ クリア！' : '✗ もう少し！';
-          statusSub.textContent = 'ヒット率 ' + Math.round(res.hitRatio * 100) + '%（70%以上でクリア）';
-
-          var nextBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary',
-            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
-            onClick: function () {
-              clearAsync();
-              state.index += 1;
-              renderTapRound();
-            }
-          });
-
-          feedback.hidden = false;
-          feedback.className = 'mt-feedback ' + (res.passed ? 'is-correct' : 'is-wrong');
-          feedback.innerHTML = '';
-          feedback.appendChild(el('div', {
-            class: 'mt-feedback__title',
-            text: res.passed ? '✓ ナイスリズム！ クリア！' : '✗ おしい！ 70%以上かつ余計なタップ' + res.maxExtraAllowed + '回以内でクリア'
-          }));
-
-          var pills = [
-            el('span', { class: 'rt-score-pill is-perfect', text: 'Perfect ' + res.perfectCount }),
-            el('span', { class: 'rt-score-pill is-good', text: 'Good ' + res.goodCount }),
-            el('span', { class: 'rt-score-pill is-miss', text: 'Miss ' + res.missCount })
-          ];
-          if (res.extraCount > 0) {
-            pills.push(el('span', { class: 'rt-score-pill is-miss', text: '余計 ' + res.extraCount + '回' }));
-          }
-          if (res.hitCount > 0) {
-            var avgLabel = (res.avgDiffMs > 0 ? '+' : '') + res.avgDiffMs + 'ms';
-            var tend = Math.abs(res.avgDiffMs) <= 15 ? 'ど真ん中！' : (res.avgDiffMs < 0 ? 'やや早め' : 'やや遅め');
-            pills.push(el('span', { class: 'rt-score-pill', text: '平均 ' + avgLabel + '（' + tend + '）' }));
-          }
-          feedback.appendChild(el('div', { class: 'rt-score-row' }, pills));
-          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
-          feedback.appendChild(el('div', { class: 'mt-actions' }, [
-            nextBtn,
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: '♪ お手本を確認',
-              onClick: function () {
-                MT.audio.unlock();
-                MT.audio.stopAll();
-                MT.audio.playSequence(buildPatternSequence(pat), { bpm: pat.bpm, when: 0.05 });
-              }
-            })
-          ]));
-          nextBtn.focus();
-        }
-
-        // pointerdown で遅延なく反応（click の二重発火は使わない）
-        tapPad.addEventListener('pointerdown', function (ev) {
-          ev.preventDefault();
-          handleTapInput();
-        });
-        tapPad.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter') {
-            ev.preventDefault();
-            if (!ev.repeat) handleTapInput();
-          }
-        });
-
-        var keyHandler = function (ev) {
-          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-          var key = (ev.key || '').toLowerCase();
-          if (ev.code === 'Space' || key === ' ') {
-            if (phase === 'countin' || phase === 'playing') {
-              ev.preventDefault();
-              if (!ev.repeat) handleTapInput();
-            }
-          } else if (key === 'r') {
-            if (phase !== 'done') {
-              ev.preventDefault();
-              startDemo();
-            }
-          } else if (key === 'h') {
-            ev.preventDefault();
-            hintBox.hidden = !hintBox.hidden;
-          }
-        };
-        state.keyHandler = keyHandler;
-        document.addEventListener('keydown', state.keyHandler);
-
-        root.innerHTML = '';
-        root.appendChild(card);
-
-        // 問題表示直後に1回だけ自動でお手本を再生（無音でもマス目が動く）
-        addTimer(setTimeout(function () {
-          if (phase === 'idle') startDemo();
-        }, 220));
-      }
-
-      function renderBpmRound() {
-        clearAsync();
-        if (state.index >= logic.TOTAL_ROUNDS) {
-          finishGame();
-          return;
-        }
-
-        var round = logic.makeBpmRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
-        var answered = false;
-        var loopTimerId = null;
-        var playToken = 0;
-
-        var card = el('section', { class: 'mt-card mt-game-play' });
-        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: '正解 ' + state.score });
-        card.appendChild(el('div', { class: 'rt-hud' }, [
-          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
-          el('div', { class: 'rt-hud__stats' }, [scorePill])
-        ]));
-
-        card.appendChild(el('div', { class: 'mt-progress' }, [
+        var bpmPanel = el('div', { class: 'g02-bpm-panel' }, [
+          el('div', { class: 'g02-bpm-panel__target', text: 'BPM ' + chart.targetBpm }),
           el('div', {
-            class: 'mt-progress__bar',
-            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
-          })
-        ]));
-
-        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
-
-        var dots = [];
-        var dotsWrap = el('div', { class: 'rt-beat-dots', 'aria-hidden': 'true' });
-        for (var d = 0; d < 4; d++) {
-          var dot = el('span', {
-            class: 'rt-beat-dot' + (d === 0 ? ' is-accent' : ''),
-            text: String(d + 1)
-          });
-          dots.push(dot);
-          dotsWrap.appendChild(dot);
-        }
-
-        var stageBig = el('div', { class: 'rt-bpm-stage__big', text: 'BPM ？' });
-        var stageSub = el('div', { class: 'rt-bpm-stage__sub', text: '下の点滅とドラムの速さから当てよう' });
-        var stage = el('div', { class: 'rt-bpm-stage' }, [stageBig, stageSub, dotsWrap]);
-        card.appendChild(stage);
-
-        function stopBpmVisual() {
-          playToken += 1;
-          if (loopTimerId !== null) {
-            clearInterval(loopTimerId);
-            loopTimerId = null;
-          }
-          if (state.activeSeq && typeof state.activeSeq.stop === 'function') {
-            state.activeSeq.stop();
-            state.activeSeq = null;
-          }
-          for (var i = 0; i < dots.length; i++) dots[i].classList.remove('is-lit');
-        }
-
-        function startBeatDots(bpm, totalBeats, delayMs, token) {
-          var beatMs = (60 / bpm) * 1000;
-          var beat = 0;
-          function light() {
-            if (token !== playToken) return;
-            for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('is-lit', i === (beat % 4));
-            beat++;
-            if (beat >= totalBeats) {
-              addTimer(setTimeout(function () {
-                if (token !== playToken) return;
-                for (var j = 0; j < dots.length; j++) dots[j].classList.remove('is-lit');
-              }, beatMs * 0.85));
-            }
-          }
-          addTimer(setTimeout(function () {
-            if (token !== playToken) return;
-            light();
-            if (beat >= totalBeats) return;
-            loopTimerId = setInterval(function () {
-              if (token !== playToken || beat >= totalBeats) {
-                clearInterval(loopTimerId);
-                if (token === playToken) loopTimerId = null;
-                return;
-              }
-              light();
-            }, beatMs);
-            addTimer(loopTimerId);
-          }, delayMs));
-        }
-
-        function playBpmLoop() {
-          MT.audio.unlock();
-          MT.audio.stopAll();
-          stopBpmVisual();
-          var myToken = playToken;
-          var bars = 2;
-          state.activeSeq = MT.audio.playSequence(buildBpmLoopSequence(bars), { bpm: round.answerBpm, when: 0.05 });
-          startBeatDots(round.answerBpm, bars * 4, 50, myToken);
-        }
-
-        function playRefBpm(refBpm) {
-          MT.audio.unlock();
-          MT.audio.stopAll();
-          stopBpmVisual();
-          var myToken = playToken;
-          MT.audio.metronome({ bpm: refBpm, beats: 4, bars: 1, accent: true, when: 0.03 });
-          startBeatDots(refBpm, 4, 30, myToken);
-          stageSub.textContent = '基準クリック：BPM ' + refBpm + '（1拍＝' + (60 / refBpm).toFixed(2) + '秒）';
-        }
-
-        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
-        card.appendChild(el('div', { class: 'mt-game-tools' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '▶ もう一度聞く',
-            onClick: playBpmLoop
+            class: 'g02-bpm-panel__math',
+            text: '1拍 ＝ ' + chart.beatSec.toFixed(2) + '秒（' + Math.round(chart.beatSec * 1000) + 'ms） ／ 1小節 ＝ ' + chart.barSec.toFixed(2) + '秒'
           }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '♩ 基準 60',
-            onClick: function () { playRefBpm(60); }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '♩ 基準 120',
-            onClick: function () { playRefBpm(120); }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '💡 ヒント',
-            onClick: function () { hintBox.hidden = !hintBox.hidden; }
-          })
-        ]));
-        card.appendChild(hintBox);
+          phaseEl,
+          bpmCountNumEl,
+          lampWrap,
+          tapDotsWrap,
+          el('div', { class: 'g02-bpm-stats' }, [timingPill, avgPill, estBpmPill])
+        ]);
 
-        var choicesHost = el('div', { class: 'rt-bpm-choices' });
-        card.appendChild(choicesHost);
-
-        var feedback = el('div', { class: 'mt-feedback', hidden: true });
-        card.appendChild(feedback);
-
-        var ch = MT.ui.choices(choicesHost, round.options, function (idx, val) {
-          if (answered) return;
-          answered = true;
-          stopBpmVisual();
-          var res = logic.judgeBpmChoice(round, val);
-          ch.mark(idx, res.ok);
-          if (!res.ok) ch.mark(round.answer, true);
-          ch.disable(true);
-
-          stageBig.textContent = 'BPM ' + round.answerBpm;
-          stageSub.textContent = round.tempoFeel;
-
-          if (res.ok) {
-            state.score += 1;
-            scorePill.textContent = '正解 ' + state.score;
-          } else {
-            state.mistakes.push({
-              prompt: round.prompt,
-              yours: 'BPM ' + val,
-              correct: round.answerLabel,
-              explain: round.explain
-            });
-          }
-
-          var nextBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary',
-            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
-            onClick: function () {
-              clearAsync();
-              state.index += 1;
-              renderBpmRound();
-            }
-          });
-
-          feedback.hidden = false;
-          feedback.className = 'mt-feedback ' + (res.ok ? 'is-correct' : 'is-wrong');
-          feedback.innerHTML = '';
-          feedback.appendChild(el('div', {
-            class: 'mt-feedback__title',
-            text: res.ok ? '✓ 正解！ ' + round.answerLabel : '✗ 残念… 正解：' + round.answerLabel
-          }));
-          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
-          feedback.appendChild(el('div', { class: 'mt-actions' }, [nextBtn]));
-          nextBtn.focus();
+        var padHost = el('div', { class: 'g02-pad-host' });
+        var keyNote = el('div', {
+          class: 'g02-key-note',
+          text: '操作：Space キー または上のパッドをタップ（±50ms Perfect／±120ms Good）'
         });
 
-        state.keyHandler = function (ev) {
-          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-          var key = (ev.key || '').toLowerCase();
-          if (key === 'r') {
-            ev.preventDefault();
-            playBpmLoop();
-          } else if (key === 'h') {
-            ev.preventDefault();
-            hintBox.hidden = !hintBox.hidden;
+        api.stageEl.appendChild(topBar);
+        api.stageEl.appendChild(hintBox);
+        api.stageEl.appendChild(bpmPanel);
+        api.stageEl.appendChild(padHost);
+        api.stageEl.appendChild(keyNote);
+
+        // カウントイン音をスケジュール（カウント終了後は無音で自分のテンポ維持！）
+        for (var c = 0; c < chart.countInBeats; c++) {
+          scheduleClick(api, countStartAt + c * chart.beatSec, c === 0);
+        }
+        if (MT.audio.isSupported() && chart.chord) {
+          var introChordOpts = makeAudioOpts(api, countStartAt, {
+            dur: Math.max(0.4, chart.countInSec * 0.9),
+            vel: 0.3,
+            inst: 'epiano'
+          });
+          if (introChordOpts) MT.audio.playChord(chart.chord.notes, introChordOpts);
+        }
+
+        function refreshBpmStats() {
+          var expectedSlice = [];
+          for (var i = 0; i < tapActuals.length; i++) {
+            expectedSlice.push(tapStartAt + i * chart.beatSec);
           }
-        };
-        document.addEventListener('keydown', state.keyHandler);
+          var ev = logic.evaluateBpmTaps(expectedSlice, tapActuals);
+          avgPill.textContent = '平均ずれ ' + ev.avgAbsDeltaMs + ' ms';
+          estBpmPill.textContent = ev.estimatedBpm !== null ? ('推定 BPM ' + ev.estimatedBpm) : '推定 BPM --';
+        }
 
-        root.innerHTML = '';
-        root.appendChild(card);
+        function finishBpmStage() {
+          if (finished || completing) return;
+          completing = true;
+          var expectedAll = [];
+          for (var i = 0; i < chart.tapCount; i++) {
+            expectedAll.push(tapStartAt + i * chart.beatSec);
+          }
+          var summary = logic.evaluateBpmTaps(expectedAll, tapActuals);
+          phaseEl.className = 'g02-bpm-panel__phase is-go';
+          phaseEl.textContent = '✓ ' + chart.tapCount + '回完了！ 平均ずれ ' + summary.avgAbsDeltaMs + 'ms' +
+            (summary.estimatedBpm !== null ? ('（推定 BPM ' + summary.estimatedBpm + '）') : '');
+          endTimer = setTimeout(function () {
+            if (!finished) {
+              finished = true;
+              api.end({ max: chart.targetMaxScore });
+            }
+          }, api.quick ? 100 : 720);
+        }
 
-        addTimer(setTimeout(function () {
-          if (!answered) playBpmLoop();
-        }, 200));
+        function markCurrentDot() {
+          for (var i = 0; i < tapDotNodes.length; i++) {
+            tapDotNodes[i].classList.toggle('is-current', i === tapIdx);
+          }
+        }
+
+        var padInst = api.pads(padHost, {
+          pads: [{
+            key: 'Space',
+            label: 'テンポに合わせてタップ！',
+            sub: 'カウントのあと ' + chart.tapCount + ' 回（メトロノームなし）'
+          }],
+          onPad: function (padIndex, tapTime) {
+            if (finished || completing || tapIdx >= chart.tapCount) return;
+            var adjTime = tapTime - api.offset();
+            var expectedT = tapStartAt + tapIdx * chart.beatSec;
+            var delta = adjTime - expectedT;
+
+            // カウント中の早押しや直後のチャタリングは誤爆防止
+            if (tapIdx === 0 && delta < -chart.beatSec * 0.45) {
+              phaseEl.textContent = 'カウントイン中… 次の頭からタップしよう！';
+              return;
+            }
+            if (adjTime - lastTapClock < 0.12 && delta < -chart.beatSec * 0.45) {
+              return;
+            }
+            if (delta < -chart.beatSec * 0.45) {
+              timingPill.className = 'g02-timing is-miss';
+              timingPill.textContent = 'まだ早いよ！';
+              return;
+            }
+
+            lastTapClock = adjTime;
+            var res = logic.judgeDelta(delta);
+            playTapHitSound(0, res.kind === 'perfect' || res.kind === 'good', res.kind);
+            tapActuals.push(adjTime);
+
+            var dot = tapDotNodes[tapIdx];
+            if (dot) {
+              dot.classList.remove('is-current');
+              dot.classList.add('is-' + res.kind);
+            }
+
+            timingPill.className = 'g02-timing is-' + res.kind;
+            timingPill.textContent = formatTimingText(delta, res.kind, true);
+
+            if (res.kind === 'perfect' || res.kind === 'good') {
+              padInst.mark(0, 'ok');
+              api.hit(res.kind);
+            } else {
+              padInst.mark(0, 'ng');
+              api.log({
+                q: 'BPM ' + chart.targetBpm + ' キープ：' + (tapIdx + 1) + '回目',
+                a: '1拍＝' + Math.round(chart.beatSec * 1000) + 'ms（' + chart.beatSec.toFixed(2) + '秒）間隔でタップ',
+                note: 'ずれ：' + (res.deltaMs >= 0 ? '+' : '') + res.deltaMs + 'ms（' + (res.deltaMs < 0 ? '早すぎ' : '遅すぎ') + '）。60 ÷ ' + chart.targetBpm + ' ＝ ' + chart.beatSec.toFixed(2) + '秒を体で保とう。'
+              });
+              api.miss(res.deltaMs < 0 ? '早すぎ！' : '遅すぎ！');
+            }
+
+            tapIdx += 1;
+            api.hud.setMeta(tapIdx + ' / ' + chart.tapCount + ' 回');
+            refreshBpmStats();
+
+            if (!finished) {
+              if (tapIdx >= chart.tapCount) {
+                finishBpmStage();
+              } else {
+                markCurrentDot();
+                phaseEl.className = 'g02-bpm-panel__phase is-go';
+                phaseEl.textContent = 'テンポ維持中！ ' + tapIdx + ' / ' + chart.tapCount + ' 回';
+              }
+            }
+          }
+        });
+
+        function tick() {
+          if (finished || completing) return;
+          var now = api.now();
+
+          if (now < tapStartAt) {
+            var rel = now - countStartAt;
+            if (rel >= 0) {
+              var cIdx = Math.min(chart.countInBeats - 1, Math.floor(rel / chart.beatSec));
+              if (cIdx !== lastCountLit) {
+                lastCountLit = cIdx;
+                var remCnt = chart.countInBeats - cIdx;
+                for (var i = 0; i < lampNodes.length; i++) {
+                  lampNodes[i].classList.toggle('is-lit', i === cIdx);
+                }
+                bpmCountNumEl.hidden = false;
+                bpmCountNumEl.textContent = String(remCnt);
+                phaseEl.textContent = 'カウントイン：' + remCnt;
+              }
+            }
+          } else {
+            if (lastCountLit !== 99) {
+              lastCountLit = 99;
+              bpmCountNumEl.hidden = true;
+              for (var j = 0; j < lampNodes.length; j++) lampNodes[j].classList.remove('is-lit');
+              markCurrentDot();
+              phaseEl.className = 'g02-bpm-panel__phase is-go';
+              phaseEl.textContent = 'スタート！ メトロノームなしで ' + chart.tapCount + ' 回刻もう';
+            }
+          }
+
+          if (tapIdx < chart.tapCount) {
+            var expectedT = tapStartAt + tapIdx * chart.beatSec;
+            var autoLead = api.quick ? 0.065 : 0.24;
+
+            // 自動プレイ用：各拍の入力待ちで api.expect を登録
+            if (autoQueuedIdx < tapIdx && now >= expectedT - autoLead) {
+              autoQueuedIdx = tapIdx;
+              (function (myIdx, myTarget) {
+                api.expect(function () {
+                  if (!finished && !completing && tapIdx === myIdx) {
+                    padInst.trigger(0, myTarget + api.offset());
+                  }
+                });
+              })(tapIdx, expectedT);
+            }
+
+            // 判定窓（+120ms）を過ぎたら見送りミス
+            if ((now - api.offset()) - expectedT > logic.GOOD_SEC) {
+              tapActuals.push(null);
+              var dot = tapDotNodes[tapIdx];
+              if (dot) {
+                dot.classList.remove('is-current');
+                dot.classList.add('is-miss');
+              }
+              timingPill.className = 'g02-timing is-miss';
+              timingPill.textContent = 'Miss（見送り）';
+              api.log({
+                q: 'BPM ' + chart.targetBpm + ' キープ：' + (tapIdx + 1) + '回目',
+                a: '1拍＝' + Math.round(chart.beatSec * 1000) + 'ms 間隔でタップ',
+                note: '判定窓（±120ms）を過ぎました。60 ÷ ' + chart.targetBpm + ' ＝ ' + chart.beatSec.toFixed(2) + '秒の感覚をつかもう。'
+              });
+              api.miss('見送り！');
+              tapIdx += 1;
+              api.hud.setMeta(tapIdx + ' / ' + chart.tapCount + ' 回');
+              refreshBpmStats();
+              if (!finished) {
+                if (tapIdx >= chart.tapCount) finishBpmStage();
+                else markCurrentDot();
+              }
+            }
+          }
+
+          if (typeof requestAnimationFrame === 'function') {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = setTimeout(tick, 16);
+          }
+        }
+
+        api.onCleanup(function () {
+          finished = true;
+          if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
+        });
+
+        tick();
       }
 
-      window.addEventListener('beforeunload', clearAsync);
-      renderStart();
+      MTG.run({
+        el: document.getElementById('game-root'),
+        nn: logic.LESSON_NN,
+        title: 'リズムタップ',
+        howto: [
+          '流れるノーツが判定線に重なる瞬間に Space（2レーン時は F／J）または画面ボタンをタップ！',
+          '±50ms 以内で Perfect、±120ms 以内で Good。コンボを続けてハイスコアを目指そう。',
+          '4分・8分・16分・シンコペーション・3/4＆6/8・BPMキープ・加速ボスの全6ステージ！'
+        ],
+        controls: 'PCキー：1レーン＆BPMキープ＝Space ／ 2レーン＝左 F・右 J（スマホは画面ボタンをタップ）',
+        stages: logic.STAGES,
+        playStage: function (stage, api) {
+          if (stage.type === 'bpm-tap') {
+            playBpmTapStage(stage, api);
+          } else {
+            playHighwayStage(stage, api);
+          }
+        }
+      });
     })();
   </script>
 </body>

@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>サンプルゲーム｜作曲・編曲のための音楽理論講座</title>
   <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    .tpl-prompt {
+      text-align: center;
+      padding: 18px 12px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+    }
+    .tpl-prompt__main {
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .tpl-prompt__sub {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
   <div id="mt-header"></div>
@@ -13,64 +35,151 @@
   </main>
 
   <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-game.js"></script>
+  <script id="mt-game-logic">
+    /* 純粋関数：ステージ定義と出題ロジック（他ゲームのひな形） */
+    function createTemplateLogic(MT) {
+      'use strict';
+
+      var T = MT.theory;
+      var STAGES = [
+        {
+          id: 'step1',
+          name: 'ステージ1：ド・レ・ミを弾こう',
+          goal: 'C4・D4・E4 を PC キー（A・S・D）で弾こう',
+          boss: false,
+          pool: [60, 62, 64],
+          count: 6,
+          quickCount: 3,
+          timeLimitSec: 30
+        },
+        {
+          id: 'step2',
+          name: 'BOSS：白鍵チャレンジ',
+          goal: 'C4〜C5 の白鍵をすばやく弾き切ろう',
+          boss: true,
+          pool: [60, 62, 64, 65, 67, 69, 71, 72],
+          count: 8,
+          quickCount: 3,
+          timeLimitSec: 35
+        }
+      ];
+
+      function makeQuestions(stage, count, rng) {
+        var rand = rng || Math.random;
+        var out = [];
+        var prev = null;
+        for (var i = 0; i < count; i++) {
+          var cands = stage.pool.filter(function (m) { return m !== prev; });
+          var midi = T.pick(cands.length ? cands : stage.pool, rand);
+          prev = midi;
+          var name = T.pretty(T.midiToName(midi, { octave: true }));
+          var doremi = T.DOREMI[T.pc(midi)];
+          out.push({
+            midi: midi,
+            label: name,
+            sub: doremi,
+            answerLabel: name + '（' + doremi + '）'
+          });
+        }
+        return out;
+      }
+
+      function calcMaxScore(count) {
+        var sum = 0;
+        for (var i = 0; i < count; i++) {
+          sum += Math.round(80 * (1 + Math.min(i, 50) / 50));
+        }
+        return sum;
+      }
+
+      return {
+        STAGES: STAGES,
+        makeQuestions: makeQuestions,
+        calcMaxScore: calcMaxScore
+      };
+    }
+  </script>
   <script>
     (function () {
       'use strict';
 
       var LESSON_NN = '01';
+      var logic = createTemplateLogic(MT);
       MT.ui.header(LESSON_NN, { mode: 'game' });
 
-      // 純粋関数：ラウンド生成（テストしやすいよう UI と分離）
-      function makeRound(index, rng, difficulty) {
-        var pool = difficulty === 'easy'
-          ? [60, 62, 64, 65, 67]
-          : (difficulty === 'normal'
-              ? [60, 62, 64, 65, 67, 69, 71]
-              : [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]);
-
-        var answerMidi = MT.theory.pick(pool, rng);
-        var others = MT.theory.shuffle(pool.filter(function (m) { return m !== answerMidi; }), rng).slice(0, 3);
-        var choiceMidis = MT.theory.shuffle([answerMidi].concat(others), rng);
-        var answerIdx = choiceMidis.indexOf(answerMidi);
-
-        var options = choiceMidis.map(function (m) {
-          return {
-            label: MT.theory.pretty(MT.theory.midiToName(m, { octave: false })),
-            sub: MT.theory.DOREMI[MT.theory.pc(m)],
-            value: m
-          };
-        });
-
-        var answerLabel = MT.theory.pretty(MT.theory.midiToName(answerMidi, { octave: false })) +
-          '（' + MT.theory.DOREMI[MT.theory.pc(answerMidi)] + '）';
-        var whiteHint = MT.theory.midiToName(answerMidi, { octave: false }).indexOf('#') === -1
-          ? '白鍵の音です'
-          : '黒鍵（♯）の音です';
-
-        return {
-          prompt: 'Q' + (index + 1) + '：鳴った音の名前はどれ？',
-          hint: 'ヒント：' + whiteHint + '（高さは MIDI ' + answerMidi + '）',
-          options: options,
-          answer: answerIdx,
-          answerLabel: answerLabel,
-          explain: '正解は ' + answerLabel + '（' + MT.theory.midiToName(answerMidi, { octave: true }) + '）です。',
-          play: function () {
-            MT.audio.playNote(answerMidi, { dur: 0.75, vel: 0.85, inst: 'piano' });
-          }
-        };
-      }
-
-      MT.ui.game({
+      MTG.run({
         el: document.getElementById('game-root'),
         nn: LESSON_NN,
-        title: '音名クイズ（テンプレート）',
-        description: [
-          '鳴った音の名前を4択から選ぶ、最小構成のサンプルゲームです。',
-          '「もう一度聞く」ボタンで何度でも確認できます。',
-          '音が出ない環境では「ヒント」を見て確認できます。'
+        title: '鍵盤サンプル（テンプレート）',
+        howto: [
+          '表示された音名と同じ鍵盤を PC キー（またはタップ）で弾く最小サンプルです。',
+          '制限時間内にすべての音名を弾き切るとステージクリア！',
+          'ステージ1をクリア（★1以上）すると次のステージが開放されます。'
         ],
-        rounds: 3,
-        makeRound: makeRound
+        controls: 'PCキー：A(C4) S(D4) D(E4) F(F4) G(G4) H(A4) J(B4) K(C5)',
+        stages: logic.STAGES,
+        playStage: function (stage, api) {
+          var count = api.quick ? stage.quickCount : stage.count;
+          var questions = logic.makeQuestions(stage, count, api.rng);
+          var maxScore = logic.calcMaxScore(questions.length);
+          var idx = 0;
+
+          api.setMax(maxScore);
+          api.setTimer(api.quick ? 10 : stage.timeLimitSec);
+
+          var promptBox = document.createElement('div');
+          promptBox.className = 'tpl-prompt';
+          var mainEl = document.createElement('div');
+          mainEl.className = 'tpl-prompt__main';
+          var subEl = document.createElement('div');
+          subEl.className = 'tpl-prompt__sub';
+          promptBox.appendChild(mainEl);
+          promptBox.appendChild(subEl);
+
+          var pianoHost = document.createElement('div');
+          api.stageEl.appendChild(promptBox);
+          api.stageEl.appendChild(pianoHost);
+
+          function showCurrent() {
+            if (idx >= questions.length) {
+              api.end({ max: maxScore });
+              return;
+            }
+            var q = questions[idx];
+            api.hud.setMeta((idx + 1) + ' / ' + questions.length);
+            mainEl.textContent = q.label;
+            subEl.textContent = 'ドレミ：' + q.sub + ' を弾こう';
+            api.expect({ midi: q.midi });
+          }
+
+          var piano = api.piano(pianoHost, {
+            from: 60,
+            to: 72,
+            baseMidi: 60,
+            labels: 'name',
+            onNote: function (midi) {
+              if (idx >= questions.length) return;
+              var q = questions[idx];
+              if (midi === q.midi) {
+                piano.mark(midi, 'ok');
+                api.hit('ok');
+                idx += 1;
+                showCurrent();
+              } else {
+                piano.mark(midi, 'ng');
+                api.log({
+                  q: 'Q' + (idx + 1) + '：「' + q.label + '」',
+                  a: q.answerLabel,
+                  note: 'A=C4 から白鍵を順に数えて確認しよう。'
+                });
+                api.miss('ちがう！');
+              }
+            }
+          });
+
+          showCurrent();
+        }
       });
     })();
   </script>

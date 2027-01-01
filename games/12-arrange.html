@@ -6,265 +6,353 @@
   <title>第12回 バンドミキサー｜作曲・編曲のための音楽理論講座</title>
   <link rel="stylesheet" href="../assets/common.css">
   <style>
-    /* バンドミキサー専用スタイル（common.css の変数を使用し、ダークモード＆360px幅対応） */
-    .bm-diff-note {
-      margin: 10px auto 0;
-      max-width: 480px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .bm-hud {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px 10px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      margin-bottom: 8px;
-    }
-
-    .bm-hud__tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .bm-mode-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .bm-brief {
-      margin: 10px 0 12px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .bm-brief__title {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--primary);
-      margin: 0 0 4px;
-    }
-
-    .bm-brief__desc {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .bm-transport {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin: 10px 0 12px;
-    }
-
-    .bm-transport .mt-btn {
-      flex: 1 1 auto;
-      min-width: 112px;
-    }
-
-    .bm-playing-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid var(--success);
-    }
-
-    .bm-playing-badge.is-idle {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
-    /* 音域ガイドバー（クイズ時の視覚情報・ネタバレなし） */
-    .bm-part-map {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-
-    .bm-part-chip {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      padding: 8px 10px;
+    /* 第12回 バンドミキサー (v2) 専用スタイル（すべて g12- 接頭辞・360px対応） */
+    .g12-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 10px;
       min-width: 0;
     }
 
-    .bm-part-chip.is-focus {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+    .g12-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
-    .bm-part-chip__name {
+    .g12-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .g12-chord-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.76rem;
       font-weight: 800;
-      font-size: 0.88rem;
+    }
+
+    .g12-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .g12-flow__step {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .g12-flow__step.is-done {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .g12-flow__step.is-now {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .g12-cue {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--primary);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .g12-cue.is-ready {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .g12-cue__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 8px;
+    }
+
+    .g12-cue__badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .g12-cue.is-ready .g12-cue__badge {
+      background: var(--success);
+    }
+
+    .g12-cue__status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .g12-cue.is-ready .g12-cue__status {
+      color: var(--success);
+    }
+
+    .g12-cue__title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .g12-cue__sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    /* 小節頭タイミング＆ビート表示 */
+    .g12-clock {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .g12-clock__row {
       display: flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .bm-part-chip__range {
-      font-size: 0.74rem;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
       color: var(--text-muted);
-      line-height: 1.3;
     }
 
-    /* 4パート ミキサー */
-    .bm-mixer {
+    .g12-beats {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .g12-beat-led {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .g12-beat-led.is-now {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .g12-beat-led.is-head.is-now {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111;
+    }
+
+    .g12-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .g12-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: background 0.12s ease;
+    }
+
+    .g12-bar-fill.is-soon {
+      background: var(--accent);
+    }
+
+    .g12-bar-fill.is-ready {
+      background: var(--success);
+    }
+
+    /* ヒントボックス */
+    .g12-hint {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--try-bg);
+      border: 1px solid var(--try);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .g12-hint p {
+      margin: 2px 0;
+    }
+
+    /* 4チャンネル ミキサー */
+    .g12-mixer {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin: 10px 0 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
-    @media (min-width: 640px) {
-      .bm-mixer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .bm-part-map {
+    @media (min-width: 720px) {
+      .g12-mixer {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    .bm-strip {
+    .g12-strip {
       border: 2px solid var(--border);
       border-radius: var(--radius-sm);
       background: var(--surface);
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
-    .bm-strip.is-active {
+    .g12-strip.is-on {
       border-color: var(--primary);
+      background: var(--surface);
     }
 
-    .bm-strip.is-correct {
+    .g12-strip.is-match {
       border-color: var(--success);
-      background: var(--success-bg);
+      box-shadow: 0 0 0 1px var(--success);
     }
 
-    .bm-strip.is-wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-    }
-
-    .bm-strip__head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .bm-strip__meta {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .bm-strip__name {
-      font-weight: 800;
-      font-size: 0.94rem;
+    .g12-strip__head {
       display: flex;
       align-items: center;
-      gap: 5px;
-      line-height: 1.25;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
     }
 
-    .bm-strip__range {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      line-height: 1.3;
+    .g12-strip__name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .bm-solo-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
+    .g12-strip__state {
+      font-size: 0.68rem;
       font-weight: 800;
-      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .bm-solo-btn:hover:not(:disabled) {
-      border-color: var(--primary);
+    .g12-strip.is-on .g12-strip__state {
       background: var(--primary-soft);
+      color: var(--primary);
     }
 
-    .bm-solo-btn:disabled {
-      opacity: 0.5;
-      cursor: default;
+    .g12-strip.is-match .g12-strip__state {
+      background: var(--success-bg);
+      color: var(--success);
     }
 
-    .bm-dots {
+    .g12-strip__role {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .g12-strip__goal {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .g12-strip.is-match .g12-strip__goal {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .g12-dots {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 4px;
+      gap: 3px;
     }
 
-    .bm-dot {
-      height: 8px;
-      border-radius: 3px;
+    .g12-dot {
+      height: 7px;
+      border-radius: 2px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
-    .bm-dot.is-on {
+    .g12-dot.is-on {
       background: var(--primary);
       border-color: var(--primary);
     }
 
-    .bm-strip.is-correct .bm-dot.is-on {
+    .g12-strip.is-match .g12-dot.is-on {
       background: var(--success);
       border-color: var(--success);
     }
 
-    .bm-strip.is-wrong .bm-dot.is-on {
-      background: var(--danger);
-      border-color: var(--danger);
-    }
-
-    .bm-pat-group {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
-      gap: 6px;
-    }
-
-    .bm-pat-btn {
+    .g12-ctrl-btn {
+      width: 100%;
       min-height: 40px;
       padding: 6px 6px;
       border: 2px solid var(--border);
@@ -272,113 +360,99 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       line-height: 1.2;
-      text-align: center;
+      touch-action: manipulation;
     }
 
-    .bm-pat-btn.is-selected {
+    .g12-ctrl-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .g12-ctrl-btn.is-active {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
 
-    .bm-pat-btn:hover:not(:disabled):not(.is-selected) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+    .g12-ctrl-btn--pat {
+      background: var(--surface);
+      font-size: 0.75rem;
     }
 
-    .bm-pat-btn:disabled {
-      cursor: default;
-      opacity: 0.85;
-    }
-
-    .bm-strip__status {
-      font-size: 0.78rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .bm-strip.is-correct .bm-strip__status {
-      color: var(--success);
-    }
-
-    .bm-strip.is-wrong .bm-strip__status {
-      color: var(--danger);
-    }
-
-    .bm-feedback-list {
-      margin: 8px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.84rem;
-    }
-
-    .bm-submit-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .bm-submit-row .mt-btn--primary {
-      flex: 1 1 200px;
-    }
-
-    /* 自由ミキサー */
-    .bm-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
-
-    .bm-bpm-row {
-      display: flex;
-      flex-wrap: wrap;
+    .g12-kbd {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin: 6px 0 10px;
-    }
-
-    .bm-bpm-row input[type="range"] {
-      flex: 1 1 140px;
-      min-width: 120px;
-      accent-color: var(--primary);
-    }
-
-    .bm-result-extra {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      font-size: 0.7rem;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    /* 消えたパート当て（ステージ2）の役割カード */
+    .g12-band-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 8px;
     }
 
-    .bm-hint-line {
-      margin: 3px 0;
-      font-size: 0.86rem;
-      line-height: 1.45;
+    .g12-band-card {
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      min-width: 0;
     }
 
-    @media (max-width: 420px) {
-      .bm-transport .mt-btn {
-        min-width: 0;
-        font-size: 0.82rem;
-        padding: 8px 10px;
+    .g12-band-card__title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .g12-band-card__sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .g12-pads-host .mtg-pads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .g12-pads-host .mtg-pad {
+      min-width: 0;
+      padding: 10px 8px;
+    }
+
+    @media (max-width: 400px) {
+      .g12-strip {
+        padding: 6px;
       }
-      .bm-pat-btn {
-        font-size: 0.74rem;
+      .g12-ctrl-btn {
+        font-size: 0.73rem;
+        padding: 5px 4px;
         min-height: 38px;
       }
-      .bm-choices-wide .mt-choices {
-        grid-template-columns: 1fr 1fr;
+      .g12-beat-led {
+        width: 19px;
+        height: 19px;
+        font-size: 0.68rem;
       }
     }
   </style>
@@ -390,38 +464,21 @@
   </main>
 
   <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-game.js"></script>
   <script id="mt-game-logic">
-    /* 純粋関数群（DOM・Audio 非依存。tests/game-12.test.mjs からも検証） */
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-12.test.mjs から検証） */
     function createGame12Logic(MT) {
       'use strict';
 
       var T = MT.theory;
       var LESSON_NN = '12';
       var KEY_ROOT = 'C';
-      var DEFAULT_BPM = 116;
+      var DEFAULT_BPM = 112;
+      var BEATS_PER_BAR = 4;
       var TOTAL_BEATS = 8; // 2小節（4/4 × 2）
-      var TOTAL_ROUNDS = 10;
 
-      var DIFFICULTIES = [
-        {
-          id: 'easy',
-          label: 'やさしい',
-          desc: '鳴っていないパート当て（6問）＋ ON/OFF ミキサーでお題作り（4問）。まずは4つの役割を聴き分けよう！'
-        },
-        {
-          id: 'normal',
-          label: 'ふつう',
-          desc: '鳴っていないパート当て（4問）＋ セクション当て（3問）＋ パターン付きミキサー（3問）。'
-        },
-        {
-          id: 'hard',
-          label: 'むずかしい',
-          desc: '控えめな欠けパート当て（3問）＋ パターン聞き分け（3問）＋ 4パート耳コピ再現（4問）。'
-        }
-      ];
-
-      // 定番の王道進行（MT.theory.PROGRESSIONS から取得してキー C に展開）
-      function getProgressionChords() {
+      // 王道進行（IVM7 → V7 → IIIm7 → VIm）を MT.theory から展開
+      function buildProgressionChords() {
         var found = null;
         for (var i = 0; i < T.PROGRESSIONS.length; i++) {
           if (T.PROGRESSIONS[i].id === 'oudou') {
@@ -436,7 +493,7 @@
           var parsed = T.parseChord(name);
           var bassMidi = 36 + parsed.rootPc; // C2〜B2
           var fifthShift = parsed.intervals.indexOf(7) !== -1 ? 7 : 0;
-          var chordMidis = T.chordNotes(name, { octave: 3 }); // E3〜F4 付近
+          var chordMidis = T.chordNotes(name, { octave: 3 }); // E3〜F4 付近（低音と分離）
           var topMidis = chordMidis.map(function (m) {
             var n = m;
             while (n < 72) n += 12;
@@ -449,6 +506,8 @@
             name: name,
             display: T.pretty(name),
             startBeat: j * 2,
+            barIndex: Math.floor((j * 2) / BEATS_PER_BAR),
+            beatInBar: (j * 2) % BEATS_PER_BAR,
             parsed: parsed,
             bassMidi: bassMidi,
             fifthMidi: bassMidi + fifthShift,
@@ -460,15 +519,22 @@
         return chords;
       }
 
-      var CHORDS = getProgressionChords();
+      var CHORDS = buildProgressionChords();
 
-      // サビ用メロディ（C5〜G5。すべて各コードのコードトーンのみ使用）
+      // サビ用メロディ（C5〜G5。すべて各コードのコードトーンのみ）
       var LEAD_MELODY = [
         [{ o: 0.0, m: 72, l: 0.45 }, { o: 0.5, m: 76, l: 0.45 }, { o: 1.0, m: 77, l: 0.9 }], // Fmaj7: C5 E5 F5
         [{ o: 0.0, m: 74, l: 0.45 }, { o: 0.5, m: 77, l: 0.45 }, { o: 1.0, m: 79, l: 0.9 }], // G7:    D5 F5 G5
         [{ o: 0.0, m: 79, l: 0.45 }, { o: 0.5, m: 76, l: 0.45 }, { o: 1.0, m: 74, l: 0.9 }], // Em7:   G5 E5 D5
         [{ o: 0.0, m: 76, l: 0.45 }, { o: 0.5, m: 72, l: 0.45 }, { o: 1.0, m: 76, l: 0.9 }]  // Am:    E5 C5 E5
       ];
+
+      var PART_KEYS = {
+        drums: { toggle: 'Digit1', pattern: 'KeyQ', toggleLabel: '1', patternLabel: 'Q' },
+        bass:  { toggle: 'Digit2', pattern: 'KeyW', toggleLabel: '2', patternLabel: 'W' },
+        chord: { toggle: 'Digit3', pattern: 'KeyE', toggleLabel: '3', patternLabel: 'E' },
+        top:   { toggle: 'Digit4', pattern: 'KeyR', toggleLabel: '4', patternLabel: 'R' }
+      };
 
       // 4パート定義（音域・役割・3パターン＋OFF）
       var PARTS = [
@@ -477,15 +543,13 @@
           name: 'ドラム',
           icon: '🥁',
           role: 'リズム・推進力',
-          rangeLabel: '打楽器帯（キック〜ハット）',
+          rangeLabel: '打楽器（キック〜ハット）',
           defaultActive: 'full',
-          calmPattern: 'sparse',
-          highPattern: 'full',
           patterns: [
             { id: 'off',    label: 'OFF',      short: '休み',   desc: 'ドラムなし（無音）', dots: [0, 0, 0, 0, 0, 0, 0, 0] },
             { id: 'sparse', label: 'シンプル', short: '控えめ', desc: 'キックとリムの静かな4拍', dots: [1, 0, 1, 0, 1, 0, 1, 0] },
             { id: 'build',  label: 'ビルド',   short: '助走',   desc: '8分ハット＋後半スネア連打', dots: [1, 1, 1, 1, 1, 1, 1, 1] },
-            { id: 'full',   label: 'サビ全開', short: '全開',   desc: '力強い8ビート＋クラップ＋オープンハット', dots: [1, 1, 1, 1, 1, 1, 1, 1] }
+            { id: 'full',   label: 'サビ全開', short: '全開',   desc: '力強い8ビート＋クラップ', dots: [1, 1, 1, 1, 1, 1, 1, 1] }
           ]
         },
         {
@@ -495,12 +559,10 @@
           role: '低音の土台',
           rangeLabel: '低音 E2〜A2（MIDI 40〜45）',
           defaultActive: 'groove',
-          calmPattern: 'whole',
-          highPattern: 'groove',
           patterns: [
             { id: 'off',    label: 'OFF',        short: '休み', desc: 'ベースなし（無音）', dots: [0, 0, 0, 0, 0, 0, 0, 0] },
             { id: 'whole',  label: 'のばし',     short: '白玉', desc: '根音を2拍じっくり伸ばす', dots: [1, 0, 0, 0, 1, 0, 0, 0] },
-            { id: 'pulse',  label: 'きざみ',     short: '8分',  desc: '根音を8分音符で刻んで前進', dots: [1, 1, 1, 1, 1, 1, 1, 1] },
+            { id: 'pulse',  label: 'きざみ',     short: '8分',  desc: '根音を8分音符で刻む', dots: [1, 1, 1, 1, 1, 1, 1, 1] },
             { id: 'groove', label: 'オクターブ', short: '跳ね', desc: '根音・オクターブ・5度で跳ねる', dots: [1, 1, 1, 1, 1, 1, 1, 1] }
           ]
         },
@@ -511,8 +573,6 @@
           role: '和音・空気感',
           rangeLabel: '中音 E3〜F4（MIDI 52〜65）',
           defaultActive: 'comp',
-          calmPattern: 'pad',
-          highPattern: 'comp',
           patterns: [
             { id: 'off',    label: 'OFF',        short: '休み',   desc: 'コード楽器なし（無音）', dots: [0, 0, 0, 0, 0, 0, 0, 0] },
             { id: 'pad',    label: 'ふんわり',   short: '白玉',   desc: 'パッドで和音を長く包む', dots: [1, 0, 0, 0, 1, 0, 0, 0] },
@@ -527,94 +587,159 @@
           role: '主役・飾り',
           rangeLabel: '高音 C5〜B5（MIDI 72〜83）',
           defaultActive: 'lead',
-          calmPattern: 'sparkle',
-          highPattern: 'lead',
           patterns: [
             { id: 'off',     label: 'OFF',        short: '休み',   desc: '上モノなし（無音）', dots: [0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'sparkle', label: '飾り',       short: '控えめ', desc: '高いコードトーンをポロンと添える', dots: [0, 0, 1, 0, 0, 0, 1, 0] },
-            { id: 'counter', label: '合いの手',   short: '裏拍',   desc: '裏拍でうねるプラックフレーズ', dots: [0, 1, 0, 1, 0, 1, 0, 1] },
-            { id: 'lead',    label: '主役リード', short: 'リード', desc: '華やかなシンセリードの主旋律', dots: [1, 1, 1, 0, 1, 1, 1, 0] }
+            { id: 'sparkle', label: '飾り',       short: '控えめ', desc: '高いコードトーンを添える', dots: [0, 0, 1, 0, 0, 0, 1, 0] },
+            { id: 'counter', label: '合いの手',   short: '裏拍',   desc: '裏拍でうねるプラック', dots: [0, 1, 0, 1, 0, 1, 0, 1] },
+            { id: 'lead',    label: '主役リード', short: 'リード', desc: '華やかなシンセリード', dots: [1, 1, 1, 0, 1, 1, 1, 0] }
           ]
         }
       ];
 
       var PART_IDS = PARTS.map(function (p) { return p.id; });
 
-      // 8つのセクション／アレンジプリセット（すべて組み合わせが一意）
+      // 8つのアレンジプリセット（すべて組み合わせが一意）
       var SCENES = [
         {
           id: 'intro',
           label: 'イントロ',
           sub: '静かな入口',
-          desc: 'ドラムは抜き、ベースとふんわりパッドに飾り音を添えて空気をつかむ。',
-          state: { drums: 'off', bass: 'whole', chord: 'pad', top: 'sparkle' },
-          easyPool: true,
-          sectionQuiz: true
+          desc: 'ドラムは抜き、ベースとふんわり和音に飾りを添えて空気をつかむ。',
+          state: { drums: 'off', bass: 'whole', chord: 'pad', top: 'sparkle' }
         },
         {
           id: 'verse',
           label: 'Aメロ',
           sub: '歌を引き立てる土台',
-          desc: '控えめなリズムと分散和音。上モノを休ませて歌の居場所を空ける。',
-          state: { drums: 'sparse', bass: 'whole', chord: 'epiano', top: 'off' },
-          easyPool: true,
-          sectionQuiz: true
+          desc: '控えめなドラムと分散和音。上モノを休ませて歌の居場所を空ける。',
+          state: { drums: 'sparse', bass: 'whole', chord: 'epiano', top: 'off' }
         },
         {
           id: 'prechorus',
           label: 'Bメロ',
           sub: 'サビへの助走',
-          desc: 'ドラムのビルドアップと8分ベースで期待を高め、飾りの上モノを添える。',
-          state: { drums: 'build', bass: 'pulse', chord: 'pad', top: 'sparkle' },
-          easyPool: false,
-          sectionQuiz: true
+          desc: 'ビルドアップと8分ベースで期待を高め、ふんわり和音と飾りを添える。',
+          state: { drums: 'build', bass: 'pulse', chord: 'pad', top: 'sparkle' }
         },
         {
           id: 'chorus',
           label: 'サビ全開',
           sub: 'いちばん盛り上がる',
           desc: '4パートすべて全開！8ビート＋跳ねるベース＋刻む和音＋主役リード。',
-          state: { drums: 'full', bass: 'groove', chord: 'comp', top: 'lead' },
-          easyPool: true,
-          sectionQuiz: true
+          state: { drums: 'full', bass: 'groove', chord: 'comp', top: 'lead' }
         },
         {
           id: 'quiet_chorus',
           label: '落ちサビ',
           sub: '静かに溜める',
           desc: 'ドラム・ベース・上モノを思い切って抜き、ふんわり和音だけで余韻を作る。',
-          state: { drums: 'off', bass: 'off', chord: 'pad', top: 'off' },
-          easyPool: true,
-          sectionQuiz: true
+          state: { drums: 'off', bass: 'off', chord: 'pad', top: 'off' }
         },
         {
           id: 'rhythm_break',
           label: 'リズム隊ブレイク',
           sub: '低音とビートだけ',
           desc: '和音と上モノを抜き、力強いドラムと跳ねるベースだけでグルーヴを見せる。',
-          state: { drums: 'full', bass: 'groove', chord: 'off', top: 'off' },
-          easyPool: true,
-          sectionQuiz: false
+          state: { drums: 'full', bass: 'groove', chord: 'off', top: 'off' }
         },
         {
           id: 'floating',
           label: 'ドラム抜き',
           sub: '浮遊感のある展開',
           desc: 'ドラムだけ休ませて、低音・分散和音・リードでふわっと浮かせる。',
-          state: { drums: 'off', bass: 'whole', chord: 'epiano', top: 'lead' },
-          easyPool: false,
-          sectionQuiz: false
+          state: { drums: 'off', bass: 'whole', chord: 'epiano', top: 'lead' }
         },
         {
           id: 'hook_intro',
           label: '軽快フック',
           sub: '低音抜きの爽やか導入',
-          desc: 'ベースを抜き、軽めのドラム・刻む和音・裏拍の飾りで明るく始める。',
-          state: { drums: 'sparse', bass: 'off', chord: 'comp', top: 'counter' },
-          easyPool: true,
-          sectionQuiz: false
+          desc: 'ベースを抜き、シンプルドラム・刻む和音・裏拍の合いの手で明るく始める。',
+          state: { drums: 'sparse', bass: 'off', chord: 'comp', top: 'counter' }
         }
       ];
+
+      // 5ステージ構成（最後はボス）
+      var STAGES = [
+        {
+          id: 'onoff',
+          name: 'ステージ1：パート ON/OFF',
+          goal: '指令どおりに 1〜4 キーでパートを ON/OFF して小節頭で決めよう',
+          mode: 'mix',
+          allowPattern: false,
+          bpm: 112,
+          quickBpm: 320,
+          cueBars: 2,
+          count: 6,
+          quickCount: 3,
+          lives: 3,
+          hp: { maxHp: 100, missDamage: 20, healPerfect: 5, healGood: 3, healOk: 3 },
+          boss: false
+        },
+        {
+          id: 'missing',
+          name: 'ステージ2：消えたパート当て',
+          goal: '2小節以内に、鳴っていないパートを 1〜4 キーで早押ししよう',
+          mode: 'missing',
+          allowPattern: false,
+          bpm: 116,
+          quickBpm: 260,
+          cueBars: 2,
+          count: 8,
+          quickCount: 4,
+          lives: 3,
+          hp: { maxHp: 100, missDamage: 20, healPerfect: 5, healGood: 3, healOk: 3 },
+          boss: false
+        },
+        {
+          id: 'pattern',
+          name: 'ステージ3：パターン切替',
+          goal: 'Q/W/E/R で各パートのパターンを切り替えて小節頭で合わせよう',
+          mode: 'mix',
+          allowPattern: true,
+          bpm: 112,
+          quickBpm: 320,
+          cueBars: 2,
+          count: 6,
+          quickCount: 3,
+          lives: 3,
+          boss: false
+        },
+        {
+          id: 'section',
+          name: 'ステージ4：セクション設計',
+          goal: '1〜4 と Q/W/E/R でお題のセクション（Aメロ・Bメロ・サビ等）を作ろう',
+          mode: 'mix',
+          allowPattern: true,
+          bpm: 112,
+          quickBpm: 320,
+          cueBars: 2,
+          count: 6,
+          quickCount: 3,
+          lives: 3,
+          boss: false
+        },
+        {
+          id: 'boss',
+          name: 'ボス：1曲ライブミックス',
+          goal: 'イントロ→Aメロ→Bメロ→サビ→落ちサビ→ラスサビを止めずに連続ミックス！',
+          mode: 'boss',
+          allowPattern: true,
+          bpm: 116,
+          quickBpm: 320,
+          cueBars: 2,
+          count: 6,
+          quickCount: 4,
+          lives: 3,
+          boss: true
+        }
+      ];
+
+      function getStage(stageId) {
+        for (var i = 0; i < STAGES.length; i++) {
+          if (STAGES[i].id === stageId) return STAGES[i];
+        }
+        return STAGES[0];
+      }
 
       function getPart(partId) {
         for (var i = 0; i < PARTS.length; i++) {
@@ -639,7 +764,16 @@
         return SCENES[0];
       }
 
+      function emptyState() {
+        return { drums: 'off', bass: 'off', chord: 'off', top: 'off' };
+      }
+
+      function fullState() {
+        return { drums: 'full', bass: 'groove', chord: 'comp', top: 'lead' };
+      }
+
       function cloneState(st) {
+        st = st || {};
         return {
           drums: st.drums || 'off',
           bass: st.bass || 'off',
@@ -648,35 +782,141 @@
         };
       }
 
-      function emptyState() {
-        return { drums: 'off', bass: 'off', chord: 'off', top: 'off' };
+      function statesEqual(a, b, allowPattern) {
+        if (!a || !b) return false;
+        var exact = allowPattern !== false;
+        for (var i = 0; i < PART_IDS.length; i++) {
+          var pid = PART_IDS[i];
+          var va = a[pid] || 'off';
+          var vb = b[pid] || 'off';
+          if (exact) {
+            if (va !== vb) return false;
+          } else {
+            if ((va !== 'off') !== (vb !== 'off')) return false;
+          }
+        }
+        return true;
       }
 
-      function formatStateShort(st) {
+      function activePatternIds(partId) {
+        var part = getPart(partId);
+        if (!part) return [];
+        var out = [];
+        for (var i = 0; i < part.patterns.length; i++) {
+          if (part.patterns[i].id !== 'off') out.push(part.patterns[i].id);
+        }
+        return out;
+      }
+
+      function makeRemembered(initialState) {
+        var mem = {};
+        for (var i = 0; i < PARTS.length; i++) {
+          var p = PARTS[i];
+          var cur = initialState && initialState[p.id];
+          mem[p.id] = (cur && cur !== 'off') ? cur : p.defaultActive;
+        }
+        return mem;
+      }
+
+      // 1〜4 キー：ON / OFF 切替
+      function togglePart(state, partId, remembered) {
+        var next = cloneState(state);
+        var part = getPart(partId);
+        if (!part) return next;
+        if (next[partId] === 'off') {
+          var rec = remembered && remembered[partId];
+          next[partId] = (rec && rec !== 'off') ? rec : part.defaultActive;
+        } else {
+          if (remembered) remembered[partId] = next[partId];
+          next[partId] = 'off';
+        }
+        return next;
+      }
+
+      // Q/W/E/R キー：アクティブパターンを順に切替（OFF 中なら最初のパターンで ON）
+      function cyclePattern(state, partId, remembered) {
+        var next = cloneState(state);
+        var list = activePatternIds(partId);
+        if (!list.length) return next;
+        var cur = next[partId];
+        var idx = list.indexOf(cur);
+        var nextPat = idx === -1 ? list[0] : list[(idx + 1) % list.length];
+        next[partId] = nextPat;
+        if (remembered) remembered[partId] = nextPat;
+        return next;
+      }
+
+      // キーコードから操作（toggle / pattern）へ変換
+      function parseControlKey(code, allowPattern) {
+        for (var i = 0; i < PART_IDS.length; i++) {
+          var pid = PART_IDS[i];
+          var map = PART_KEYS[pid];
+          if (code === map.toggle) return { partId: pid, action: 'toggle', index: i };
+          if (allowPattern && code === map.pattern) return { partId: pid, action: 'pattern', index: i };
+        }
+        return null;
+      }
+
+      // 自動プレイ用：現在状態から目標状態へ近づく次のキーを1つ返す（一致なら null）
+      function getNextAutoKey(currentState, targetState, remembered, allowPattern) {
+        var cur = cloneState(currentState);
+        var tar = cloneState(targetState);
+        for (var i = 0; i < PART_IDS.length; i++) {
+          var pid = PART_IDS[i];
+          var map = PART_KEYS[pid];
+          var curVal = cur[pid];
+          var tarVal = tar[pid];
+
+          if (tarVal === 'off') {
+            if (curVal !== 'off') return map.toggle;
+            continue;
+          }
+
+          if (!allowPattern) {
+            if (curVal === 'off') return map.toggle;
+            continue;
+          }
+
+          if (curVal === 'off') {
+            var rec = remembered && remembered[pid];
+            var onByToggle = (rec && rec !== 'off') ? rec : getPart(pid).defaultActive;
+            if (onByToggle === tarVal) return map.toggle;
+            return map.pattern;
+          }
+
+          if (curVal !== tarVal) {
+            return map.pattern;
+          }
+        }
+        return null;
+      }
+
+      function formatStateShort(st, allowPattern) {
+        var exact = allowPattern !== false;
         var items = [];
         for (var i = 0; i < PARTS.length; i++) {
           var p = PARTS[i];
           var pat = getPattern(p.id, st[p.id]);
-          items.push(p.name + ':' + (pat ? pat.label : 'OFF'));
+          var label = exact ? (pat ? pat.label : 'OFF') : (st[p.id] !== 'off' ? 'ON' : 'OFF');
+          items.push(p.name + ':' + label);
         }
         return items.join(' ／ ');
       }
 
-      function formatStateDetailLines(st) {
-        var lines = [];
-        for (var i = 0; i < PARTS.length; i++) {
-          var p = PARTS[i];
-          var pat = getPattern(p.id, st[p.id]);
-          lines.push(p.icon + ' ' + p.name + '（' + p.rangeLabel + '）：' + pat.label + ' — ' + pat.desc);
+      function formatPartGoalText(partId, targetPatId, allowPattern) {
+        if (!allowPattern) {
+          return targetPatId === 'off' ? '目標：OFF' : '目標：ON';
         }
-        return lines;
+        var pat = getPattern(partId, targetPatId);
+        return '目標：' + (pat ? pat.label : 'OFF');
       }
 
-      // MT.audio.playSequence 用のイベント列を生成（純粋関数）
-      function buildEvents(mixState, opts) {
+      // 1小節分（beats 0..4）の MT.audio.playSequence 用イベント列を生成（純粋関数）
+      function buildBarEvents(mixState, barParity, opts) {
         opts = opts || {};
         var solo = opts.soloPart || null;
         var st = cloneState(mixState || emptyState());
+        var b = (barParity || 0) % 2;
         var events = [];
 
         function shouldPlay(partId) {
@@ -684,50 +924,49 @@
           return st[partId] && st[partId] !== 'off';
         }
 
-        // 1. ドラム
+        // 1. ドラム（1小節＝4拍）
         if (shouldPlay('drums')) {
           var dp = st.drums;
-          for (var b = 0; b < 2; b++) {
-            var off = b * 4;
-            if (dp === 'sparse') {
-              events.push({ beat: off + 0.0, drum: 'kick', vel: 0.78 });
-              events.push({ beat: off + 1.0, drum: 'rim',  vel: 0.56 });
-              events.push({ beat: off + 2.0, drum: 'kick', vel: 0.72 });
-              events.push({ beat: off + 3.0, drum: 'rim',  vel: 0.56 });
-            } else if (dp === 'build') {
-              for (var e = 0; e < 8; e++) {
-                events.push({ beat: off + e * 0.5, drum: 'hat', vel: e % 2 === 0 ? 0.5 : 0.34 });
-              }
-              events.push({ beat: off + 0.0, drum: 'kick', vel: 0.8 });
-              events.push({ beat: off + 2.0, drum: 'kick', vel: 0.8 });
-              events.push({ beat: off + 1.0, drum: 'snare', vel: 0.45 });
-              events.push({ beat: off + 3.0, drum: 'snare', vel: b === 1 ? 0.65 : 0.52 });
-              if (b === 1) {
-                events.push({ beat: off + 3.5, drum: 'snare', vel: 0.76 });
-              }
-            } else if (dp === 'full') {
-              for (var f = 0; f < 8; f++) {
-                if (b === 1 && f === 7) continue;
-                events.push({ beat: off + f * 0.5, drum: 'hat', vel: f % 2 === 0 ? 0.58 : 0.38 });
-              }
-              events.push({ beat: off + 0.0, drum: 'kick',  vel: 0.92 });
-              events.push({ beat: off + 2.0, drum: 'kick',  vel: 0.88 });
-              events.push({ beat: off + 2.5, drum: 'kick',  vel: 0.66 });
-              events.push({ beat: off + 1.0, drum: 'snare', vel: 0.82 });
-              events.push({ beat: off + 1.0, drum: 'clap',  vel: 0.6 });
-              events.push({ beat: off + 3.0, drum: 'snare', vel: 0.86 });
-              events.push({ beat: off + 3.0, drum: 'clap',  vel: 0.64 });
-              if (b === 1) {
-                events.push({ beat: off + 3.5, drum: 'openhat', vel: 0.72 });
-              }
+          if (dp === 'sparse') {
+            events.push({ beat: 0.0, drum: 'kick', vel: 0.78 });
+            events.push({ beat: 1.0, drum: 'rim',  vel: 0.56 });
+            events.push({ beat: 2.0, drum: 'kick', vel: 0.72 });
+            events.push({ beat: 3.0, drum: 'rim',  vel: 0.56 });
+          } else if (dp === 'build') {
+            for (var e = 0; e < 8; e++) {
+              events.push({ beat: e * 0.5, drum: 'hat', vel: e % 2 === 0 ? 0.5 : 0.34 });
+            }
+            events.push({ beat: 0.0, drum: 'kick', vel: 0.8 });
+            events.push({ beat: 2.0, drum: 'kick', vel: 0.8 });
+            events.push({ beat: 1.0, drum: 'snare', vel: 0.45 });
+            events.push({ beat: 3.0, drum: 'snare', vel: b === 1 ? 0.66 : 0.52 });
+            if (b === 1) {
+              events.push({ beat: 3.5, drum: 'snare', vel: 0.78 });
+            }
+          } else if (dp === 'full') {
+            for (var f = 0; f < 8; f++) {
+              if (b === 1 && f === 7) continue;
+              events.push({ beat: f * 0.5, drum: 'hat', vel: f % 2 === 0 ? 0.58 : 0.38 });
+            }
+            events.push({ beat: 0.0, drum: 'kick',  vel: 0.92 });
+            events.push({ beat: 2.0, drum: 'kick',  vel: 0.88 });
+            events.push({ beat: 2.5, drum: 'kick',  vel: 0.66 });
+            events.push({ beat: 1.0, drum: 'snare', vel: 0.82 });
+            events.push({ beat: 1.0, drum: 'clap',  vel: 0.6 });
+            events.push({ beat: 3.0, drum: 'snare', vel: 0.86 });
+            events.push({ beat: 3.0, drum: 'clap',  vel: 0.64 });
+            if (b === 1) {
+              events.push({ beat: 3.5, drum: 'openhat', vel: 0.72 });
             }
           }
         }
 
-        // 2. ベース / 3. コード楽器 / 4. 上モノ
-        for (var c = 0; c < CHORDS.length; c++) {
+        // 2. ベース / 3. コード楽器 / 4. 上モノ（この小節に属する2コード）
+        var startChordIdx = b * 2;
+        for (var offsetIdx = 0; offsetIdx < 2; offsetIdx++) {
+          var c = startChordIdx + offsetIdx;
           var ch = CHORDS[c];
-          var start = ch.startBeat;
+          var start = offsetIdx * 2;
 
           if (shouldPlay('bass')) {
             var bp = st.bass;
@@ -797,64 +1036,25 @@
           }
         }
 
-        events.sort(function (a, b) { return a.beat - b.beat; });
+        events.sort(function (a, bEv) { return a.beat - bEv.beat; });
         return events;
       }
 
-      function getAllowedPatternsForMix(diff, targetState) {
-        var allowed = {};
-        for (var i = 0; i < PARTS.length; i++) {
-          var p = PARTS[i];
-          var targetPat = targetState[p.id];
-          if (diff === 'easy') {
-            var onPat = targetPat !== 'off' ? targetPat : p.defaultActive;
-            allowed[p.id] = ['off', onPat];
-          } else if (diff === 'normal') {
-            var list = ['off', p.calmPattern, p.highPattern];
-            if (list.indexOf(targetPat) === -1) {
-              list[1] = targetPat;
-            }
-            allowed[p.id] = list;
-          } else {
-            allowed[p.id] = p.patterns.map(function (pt) { return pt.id; });
+      // 2小節分（beats 0..8）のイベント列
+      function buildEvents(mixState, opts) {
+        var bar0 = buildBarEvents(mixState, 0, opts);
+        var bar1 = buildBarEvents(mixState, 1, opts).map(function (ev) {
+          var copy = {};
+          for (var k in ev) {
+            if (Object.prototype.hasOwnProperty.call(ev, k)) copy[k] = ev[k];
           }
-        }
-        return allowed;
+          copy.beat = ev.beat + BEATS_PER_BAR;
+          return copy;
+        });
+        return bar0.concat(bar1);
       }
 
-      function makeInitialMixerState(allowed, targetState, rng) {
-        var rand = rng || Math.random;
-        var st = emptyState();
-        // 最初はすべて OFF（わかりやすくゼロから足せる）。ただしターゲットが全部 OFF にならないため必ず違いが出る
-        for (var i = 0; i < PARTS.length; i++) {
-          var pid = PARTS[i].id;
-          st[pid] = 'off';
-        }
-        // もし万一ターゲットと一致していたら先頭パートを変更
-        if (statesEqual(st, targetState)) {
-          var firstOpts = allowed[PART_IDS[0]];
-          st[PART_IDS[0]] = firstOpts.length > 1 ? firstOpts[1] : T.pick(firstOpts, rand);
-        }
-        return st;
-      }
-
-      function statesEqual(a, b) {
-        if (!a || !b) return false;
-        for (var i = 0; i < PART_IDS.length; i++) {
-          var pid = PART_IDS[i];
-          if ((a[pid] || 'off') !== (b[pid] || 'off')) return false;
-        }
-        return true;
-      }
-
-      function getDifficultyConfig(diffId) {
-        for (var i = 0; i < DIFFICULTIES.length; i++) {
-          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
-        }
-        return DIFFICULTIES[0];
-      }
-
-      function cycleFromPool(pool, count, rng) {
+      function cyclePool(pool, count, rng) {
         var out = [];
         var rand = rng || Math.random;
         while (out.length < count) {
@@ -871,307 +1071,351 @@
         return out;
       }
 
-      function makeDeck(difficulty, totalRounds, rng) {
+      // ステージごとの指令列を生成（純粋関数）
+      function makeStageCues(stageId, rng, opts) {
+        opts = opts || {};
         var rand = rng || Math.random;
-        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
-        var deck = [];
-        var easyScenes = SCENES.filter(function (s) { return s.easyPool; }).map(function (s) { return s.id; });
-        var sectionIds = SCENES.filter(function (s) { return s.sectionQuiz; }).map(function (s) { return s.id; });
-        var allSceneIds = SCENES.map(function (s) { return s.id; });
-        var i;
+        var stg = getStage(stageId);
+        var count = opts.quick ? stg.quickCount : stg.count;
 
-        if (difficulty === 'easy') {
-          var missParts = cycleFromPool(PART_IDS, 6, rand);
-          var mixScenes = cycleFromPool(easyScenes, 4, rand);
-          for (i = 0; i < missParts.length; i++) {
-            deck.push({ type: 'missing_part', missingPart: missParts[i] });
-          }
-          for (i = 0; i < mixScenes.length; i++) {
-            deck.push({ type: 'scene_mix', sceneId: mixScenes[i] });
-          }
-          // 交互気味に並べて飽きないようにする
-          return T.shuffle(deck, rand).slice(0, count);
+        if (stg.id === 'onoff') {
+          var templates = [
+            {
+              prompt: 'ベースだけ抜いてスッキリさせよう！',
+              detail: '2 キーでベースを OFF、ほか3パートは ON にしよう。',
+              targetState: { drums: 'full', bass: 'off', chord: 'comp', top: 'lead' },
+              explain: 'ベースを抜くと低音が軽くなり、次の展開でベースが戻ったときの迫力が際立ちます。'
+            },
+            {
+              prompt: 'ドラムとベースだけ（リズム隊ブレイク）！',
+              detail: '1・2 を ON、3（コード）・4（上モノ）を OFF にしよう。',
+              targetState: { drums: 'full', bass: 'groove', chord: 'off', top: 'off' },
+              explain: '和音と主役を引くことで、ビートと低音のグルーヴを前面に出せます。'
+            },
+            {
+              prompt: 'コード楽器だけ残して落ちサビ風に！',
+              detail: '3（コード）だけ ON、1・2・4 を OFF にしよう。',
+              targetState: { drums: 'off', bass: 'off', chord: 'comp', top: 'off' },
+              explain: '音を思い切って1パートまで減らす「引き算」で、ラスサビ前の溜めを作ります。'
+            },
+            {
+              prompt: '4パート全開でサビっぽく盛り上げよう！',
+              detail: '1・2・3・4 をすべて ON にしよう。',
+              targetState: { drums: 'full', bass: 'groove', chord: 'comp', top: 'lead' },
+              explain: '4つの役割がそろい、音域をすみ分けることでサビの開放感が生まれます。'
+            },
+            {
+              prompt: 'ドラムだけ抜いて浮遊感を出そう！',
+              detail: '1（ドラム）を OFF、2・3・4 を ON にしよう。',
+              targetState: { drums: 'off', bass: 'groove', chord: 'comp', top: 'lead' },
+              explain: 'ドラムを休ませるとリズムの輪郭がほどけ、ふわっと浮かぶ展開になります。'
+            },
+            {
+              prompt: '上モノを抜いて歌の居場所を空けよう！',
+              detail: '4（上モノ）を OFF、1・2・3 を ON にしよう。',
+              targetState: { drums: 'full', bass: 'groove', chord: 'comp', top: 'off' },
+              explain: 'Aメロなど歌を聴かせたい場面では、高音の上モノを休ませてぶつかりを防ぎます。'
+            }
+          ];
+          var picked = templates.slice(0, count);
+          return picked.map(function (item, idx) {
+            return {
+              index: idx,
+              id: 'onoff-' + idx,
+              mode: 'mix',
+              allowPattern: false,
+              cueBars: stg.cueBars,
+              prompt: item.prompt,
+              detail: item.detail,
+              targetState: cloneState(item.targetState),
+              explain: item.explain,
+              hintLines: [
+                '操作：1=ドラム / 2=ベース / 3=コード / 4=上モノ（ON/OFF 切替）',
+                '目標：' + formatStateShort(item.targetState, false)
+              ]
+            };
+          });
         }
 
-        if (difficulty === 'normal') {
-          var nMiss = cycleFromPool(PART_IDS, 4, rand);
-          var nSec = cycleFromPool(sectionIds, 3, rand);
-          var nMix = cycleFromPool(allSceneIds, 3, rand);
-          for (i = 0; i < nMiss.length; i++) deck.push({ type: 'missing_part', missingPart: nMiss[i] });
-          for (i = 0; i < nSec.length; i++) deck.push({ type: 'section_quiz', sceneId: nSec[i] });
-          for (i = 0; i < nMix.length; i++) deck.push({ type: 'scene_mix', sceneId: nMix[i] });
-          return T.shuffle(deck, rand).slice(0, count);
+        if (stg.id === 'missing') {
+          var missingList = cyclePool(PART_IDS, count, rand);
+          return missingList.map(function (missingId, idx) {
+            var missingPart = getPart(missingId);
+            var st = emptyState();
+            for (var i = 0; i < PARTS.length; i++) {
+              var p = PARTS[i];
+              if (p.id === missingId) {
+                st[p.id] = 'off';
+              } else {
+                var activePats = activePatternIds(p.id);
+                st[p.id] = idx < 4 ? p.defaultActive : T.pick(activePats, rand);
+              }
+            }
+            var ansIdx = PART_IDS.indexOf(missingId);
+            var hintLines = ['【音なしでもOK】いま鳴っている3パートの役割：'];
+            for (var h = 0; h < PARTS.length; h++) {
+              if (PARTS[h].id !== missingId) {
+                hintLines.push('・' + PARTS[h].icon + ' ' + PARTS[h].role + '（' + PARTS[h].rangeLabel + '）');
+              }
+            }
+            hintLines.push('→ 空いている役割・音域が消えたパートです！');
+            return {
+              index: idx,
+              id: 'missing-' + idx,
+              mode: 'missing',
+              allowPattern: false,
+              cueBars: stg.cueBars,
+              prompt: 'どのパートが消えた？（2小節以内に 1〜4）',
+              detail: '3パートだけが鳴っています。抜けている役割・音域を早押ししよう。',
+              targetState: st,
+              missingPart: missingId,
+              answerIndex: ansIdx,
+              answerCode: PART_KEYS[missingId].toggle,
+              answerLabel: missingPart.icon + ' ' + missingPart.name,
+              explain: '消えていたのは「' + missingPart.name + '（' + missingPart.role + '・' + missingPart.rangeLabel + '）」でした。',
+              hintLines: hintLines
+            };
+          });
         }
 
-        // hard
-        var hMiss = cycleFromPool(PART_IDS, 3, rand);
-        var hPatParts = cycleFromPool(PART_IDS, 3, rand);
-        var hCopy = cycleFromPool(allSceneIds, 4, rand);
-        for (i = 0; i < hMiss.length; i++) deck.push({ type: 'missing_part', missingPart: hMiss[i] });
-        for (i = 0; i < hPatParts.length; i++) deck.push({ type: 'pattern_quiz', focusPart: hPatParts[i] });
-        for (i = 0; i < hCopy.length; i++) deck.push({ type: 'copy_mix', sceneId: hCopy[i] });
-        return T.shuffle(deck, rand).slice(0, count);
+        if (stg.id === 'pattern') {
+          var patCues = [
+            {
+              prompt: 'ドラムを「シンプル」から「サビ全開」へ！',
+              detail: 'Q キーでドラムを「サビ全開」に切り替えよう。',
+              targetState: { drums: 'full', bass: 'whole', chord: 'pad', top: 'off' },
+              explain: '8ビート＋クラップに変えるだけで一気にサビの推進力が出ます。'
+            },
+            {
+              prompt: 'ベースを「8分きざみ」にして前進感を出そう！',
+              detail: 'W キーでベースを「きざみ」に切り替えよう。',
+              targetState: { drums: 'full', bass: 'pulse', chord: 'pad', top: 'off' },
+              explain: '根音を8分音符で刻むと、テンポ感がくっきりしてサビ前の助走に効きます。'
+            },
+            {
+              prompt: 'コード楽器を「分散（アルペジオ）」にしよう！',
+              detail: 'E キーでコード楽器を「分散」に切り替えよう。',
+              targetState: { drums: 'full', bass: 'pulse', chord: 'epiano', top: 'off' },
+              explain: '和音を1音ずつばらして弾くと、軽やかで空間のある伴奏になります。'
+            },
+            {
+              prompt: '上モノを ON にして「飾り」を添えよう！',
+              detail: '4 または R キーで上モノを「飾り」にしよう。',
+              targetState: { drums: 'full', bass: 'pulse', chord: 'epiano', top: 'sparkle' },
+              explain: '高音域のコードトーンを短く添えると、主旋律の邪魔をせず彩りを足せます。'
+            },
+            {
+              prompt: 'ベース「オクターブ」＋コード「リズミカル」に！',
+              detail: 'W でベースを「オクターブ」、E でコードを「リズミカル」にしよう。',
+              targetState: { drums: 'full', bass: 'groove', chord: 'comp', top: 'sparkle' },
+              explain: '跳ねるベースと刻むピアノを合わせると、サビらしい躍動感が生まれます。'
+            },
+            {
+              prompt: '上モノを「主役リード」にして全開フィニッシュ！',
+              detail: 'R キーで上モノを「主役リード」に切り替えよう。',
+              targetState: { drums: 'full', bass: 'groove', chord: 'comp', top: 'lead' },
+              explain: '高音域（C5〜G5）のリードが乗ることで、4パートの立体感が完成します。'
+            }
+          ];
+          return patCues.slice(0, count).map(function (item, idx) {
+            return {
+              index: idx,
+              id: 'pattern-' + idx,
+              mode: 'mix',
+              allowPattern: true,
+              cueBars: stg.cueBars,
+              prompt: item.prompt,
+              detail: item.detail,
+              targetState: cloneState(item.targetState),
+              explain: item.explain,
+              hintLines: [
+                '操作：1〜4 で ON/OFF、Q/W/E/R で各パートのパターン切替',
+                '目標：' + formatStateShort(item.targetState, true)
+              ]
+            };
+          });
+        }
+
+        if (stg.id === 'section') {
+          var secOrder = ['intro', 'verse', 'prechorus', 'chorus', 'quiet_chorus', 'rhythm_break'];
+          return secOrder.slice(0, count).map(function (sid, idx) {
+            var sc = getScene(sid);
+            return {
+              index: idx,
+              id: 'section-' + sid,
+              mode: 'mix',
+              allowPattern: true,
+              cueBars: stg.cueBars,
+              sceneId: sc.id,
+              sceneLabel: sc.label,
+              prompt: 'セクション指令：「' + sc.label + '」を作ろう！',
+              detail: sc.desc,
+              targetState: cloneState(sc.state),
+              explain: '「' + sc.label + '」の設計：' + formatStateShort(sc.state, true) + '。' + sc.desc,
+              hintLines: [
+                '各パートの「目標」ラベルに合わせて 1〜4 と Q/W/E/R を操作しよう',
+                '目標：' + formatStateShort(sc.state, true)
+              ]
+            };
+          });
+        }
+
+        // boss: 1曲の流れを連続ミックス
+        var bossFlow = opts.quick
+          ? [
+              { sceneId: 'intro',        title: 'イントロ' },
+              { sceneId: 'verse',        title: 'Aメロ' },
+              { sceneId: 'chorus',       title: 'サビ' },
+              { sceneId: 'quiet_chorus', title: '落ちサビ' }
+            ]
+          : [
+              { sceneId: 'intro',        title: 'イントロ' },
+              { sceneId: 'verse',        title: 'Aメロ' },
+              { sceneId: 'prechorus',    title: 'Bメロ' },
+              { sceneId: 'chorus',       title: 'サビ' },
+              { sceneId: 'quiet_chorus', title: '落ちサビ' },
+              { sceneId: 'chorus',       title: 'ラスサビ' }
+            ];
+
+        return bossFlow.map(function (step, idx) {
+          var sc = getScene(step.sceneId);
+          return {
+            index: idx,
+            id: 'boss-' + idx + '-' + step.sceneId,
+            mode: 'mix',
+            allowPattern: true,
+            cueBars: stg.cueBars,
+            sceneId: sc.id,
+            sectionName: step.title,
+            prompt: 'LIVE ' + (idx + 1) + '/' + bossFlow.length + '：「' + step.title + '」へ切り替えろ！',
+            detail: sc.desc,
+            targetState: cloneState(sc.state),
+            explain: step.title + '：' + formatStateShort(sc.state, true) + '。' + sc.desc,
+            hintLines: [
+              '曲は止まりません！次の判定小節頭までに目標パターンへ合わせよう',
+              '目標：' + formatStateShort(sc.state, true)
+            ]
+          };
+        });
       }
 
-      function makeRound(index, rng, difficulty, deckItem) {
-        var rand = rng || Math.random;
-        var diffCfg = getDifficultyConfig(difficulty);
-        var diff = diffCfg.id;
-        var qNum = 'Q' + (index + 1);
-        var spec = deckItem || { type: 'missing_part', missingPart: T.pick(PART_IDS, rand) };
-
-        if (spec.type === 'missing_part') {
-          var missingId = spec.missingPart || T.pick(PART_IDS, rand);
-          var missingPart = getPart(missingId);
-          var st = emptyState();
-          for (var i = 0; i < PARTS.length; i++) {
-            var p = PARTS[i];
-            if (p.id === missingId) {
-              st[p.id] = 'off';
-            } else if (diff === 'easy') {
-              st[p.id] = p.defaultActive;
-            } else if (diff === 'normal') {
-              st[p.id] = T.pick([p.calmPattern, p.highPattern], rand);
-            } else {
-              var activePats = p.patterns.filter(function (pt) { return pt.id !== 'off'; }).map(function (pt) { return pt.id; });
-              st[p.id] = T.pick(activePats, rand);
-            }
-          }
-
-          var options = PARTS.map(function (pt) {
-            return { value: pt.id, label: pt.icon + ' ' + pt.name, sub: pt.role };
-          });
-          var answerIndex = PART_IDS.indexOf(missingId);
-
-          var hintLines = ['【音なしでもOK】いま鳴っている音域・役割の目安：'];
-          for (var hi = 0; hi < PARTS.length; hi++) {
-            var hp = PARTS[hi];
-            if (hp.id !== missingId) {
-              hintLines.push('・' + hp.role + '（' + hp.rangeLabel + '）は鳴っています');
-            }
-          }
-          hintLines.push('→ 空いている役割・音域が答えです！');
-
-          return {
-            index: index,
-            difficulty: diff,
-            type: 'missing_part',
-            typeLabel: 'ミュート当て',
-            prompt: qNum + '：4パートのうち、鳴っていないのはどれ？',
-            briefTitle: '王道進行（IVM7→V7→IIIm7→VIm・キー C）',
-            briefDesc: '3パートだけが鳴っています。抜けている役割・音域を聞き分けよう。',
-            targetState: st,
-            soloPart: null,
-            options: options,
-            answerValue: missingId,
-            answerIndex: answerIndex,
-            answerLabel: missingPart.icon + ' ' + missingPart.name,
-            hintLines: hintLines,
-            explain: '鳴っていなかったのは「' + missingPart.name + '（' + missingPart.role + '・' + missingPart.rangeLabel + '）」です。ほかの3パート：' + formatStateShort(st)
-          };
+      // ステージ開始時の初期ミキサー状態
+      function getInitialMixState(stageId) {
+        if (stageId === 'onoff') {
+          return fullState();
         }
-
-        if (spec.type === 'section_quiz') {
-          var targetScene = getScene(spec.sceneId || 'chorus');
-          var secPool = SCENES.filter(function (s) { return s.sectionQuiz && s.id !== targetScene.id; });
-          var distractors = T.shuffle(secPool, rand).slice(0, 3);
-          var secChoices = T.shuffle([targetScene].concat(distractors), rand);
-          var secOptions = secChoices.map(function (s) {
-            return { value: s.id, label: s.label, sub: s.sub };
-          });
-          var secAnsIdx = -1;
-          for (var si = 0; si < secChoices.length; si++) {
-            if (secChoices[si].id === targetScene.id) { secAnsIdx = si; break; }
-          }
-
-          var activeCount = PART_IDS.filter(function (pid) { return targetScene.state[pid] !== 'off'; }).length;
-          var secHint = [
-            '【音なしでもOK】このアレンジで鳴っているパート数：' + activeCount + ' / 4 パート',
-            formatStateShort(targetScene.state),
-            '→ 第12回のセクション表（引き算・足し算）と比べてみよう！'
-          ];
-
-          return {
-            index: index,
-            difficulty: diff,
-            type: 'section_quiz',
-            typeLabel: 'セクション当て',
-            prompt: qNum + '：このアレンジはどのセクション風？',
-            briefTitle: '同じ王道進行でセクションの表情を聞き分けよう',
-            briefDesc: '鳴っているパート数とリズムのエネルギーに注目！',
-            targetState: cloneState(targetScene.state),
-            soloPart: null,
-            options: secOptions,
-            answerValue: targetScene.id,
-            answerIndex: secAnsIdx,
-            answerLabel: targetScene.label,
-            hintLines: secHint,
-            explain: '正解は「' + targetScene.label + '（' + targetScene.sub + '）」。' + targetScene.desc + '（' + formatStateShort(targetScene.state) + '）'
-          };
+        if (stageId === 'pattern') {
+          return { drums: 'sparse', bass: 'whole', chord: 'pad', top: 'off' };
         }
-
-        if (spec.type === 'pattern_quiz') {
-          var fId = spec.focusPart || T.pick(PART_IDS, rand);
-          var fPart = getPart(fId);
-          var activeList = fPart.patterns.filter(function (pt) { return pt.id !== 'off'; });
-          var ansPat = T.pick(activeList, rand);
-          var pState = emptyState();
-          pState[fId] = ansPat.id;
-
-          var patOptions = activeList.map(function (pt) {
-            return { value: pt.id, label: pt.label, sub: pt.desc };
-          });
-          var pAnsIdx = -1;
-          for (var pi = 0; pi < activeList.length; pi++) {
-            if (activeList[pi].id === ansPat.id) { pAnsIdx = pi; break; }
-          }
-
-          var dotVis = ansPat.dots.map(function (d) { return d ? '●' : '・'; }).join(' ');
-          var pHint = [
-            '【音なしでもOK】注目パート：' + fPart.icon + ' ' + fPart.name + '（' + fPart.rangeLabel + '）',
-            '1小節（8分音符×8）のリズム配置：' + dotVis,
-            'ヒント特徴：' + ansPat.desc
-          ];
-
-          return {
-            index: index,
-            difficulty: diff,
-            type: 'pattern_quiz',
-            typeLabel: 'パターン聞き分け',
-            prompt: qNum + '：いまソロで鳴っている「' + fPart.name + '」のパターンはどれ？',
-            briefTitle: '注目パート：' + fPart.icon + ' ' + fPart.name + '（' + fPart.role + '）',
-            briefDesc: '音数・リズムの細かさ・動きの幅を聞いて選ぼう。',
-            targetState: pState,
-            focusPart: fId,
-            soloPart: fId,
-            options: patOptions,
-            answerValue: ansPat.id,
-            answerIndex: pAnsIdx,
-            answerLabel: ansPat.label,
-            hintLines: pHint,
-            explain: fPart.name + 'の「' + ansPat.label + '」でした。特徴：' + ansPat.desc
-          };
+        if (stageId === 'section' || stageId === 'boss') {
+          return emptyState();
         }
-
-        // scene_mix または copy_mix（ミキサー操作問題）
-        var isCopy = spec.type === 'copy_mix';
-        var scene = getScene(spec.sceneId || 'chorus');
-        var tState = cloneState(scene.state);
-        var allowed = getAllowedPatternsForMix(diff, tState);
-        var initMix = makeInitialMixerState(allowed, tState, rand);
-
-        var mixHint;
-        if (isCopy) {
-          mixHint = ['【音なしでもOK】お手本のパート別・特徴メモ：'].concat(formatStateDetailLines(tState));
-        } else if (diff === 'easy') {
-          mixHint = ['【音なしでもOK】ON にするパートと役割：'];
-          for (var ei = 0; ei < PARTS.length; ei++) {
-            var ep = PARTS[ei];
-            var isOn = tState[ep.id] !== 'off';
-            mixHint.push('・' + ep.icon + ' ' + ep.name + '：' + (isOn ? 'ON（' + ep.role + '）' : 'OFF（休ませる）'));
-          }
-        } else {
-          mixHint = ['【音なしでもOK】目標アレンジ「' + scene.label + '」の設計図：'].concat(formatStateDetailLines(tState));
-        }
-
-        var promptText = isCopy
-          ? qNum + '：お手本と同じ4パートの組み合わせを再現しよう！'
-          : qNum + '：お題「' + scene.label + '」に合うミックスを作ろう！';
-
-        var briefTitle = isCopy
-          ? '耳コピ・ミッション（4パート × 4パターン）'
-          : 'お題：' + scene.label + '（' + scene.sub + '）';
-
-        var briefDesc = isCopy
-          ? '「▶ お手本を聞く」と「▶ 自分のミックス」を聞きくらべよう。各パートの「S」ボタンでソロ試聴もできます。'
-          : (diff === 'easy'
-              ? scene.desc + '（まずは ON / OFF のスイッチで組み立てよう）'
-              : '「▶ お手本を聞く」を参考に、各パートの OFF / 控えめ / 強め を合わせよう。');
-
-        return {
-          index: index,
-          difficulty: diff,
-          type: isCopy ? 'copy_mix' : 'scene_mix',
-          typeLabel: isCopy ? '耳コピ再現' : 'ミキサー作成',
-          prompt: promptText,
-          briefTitle: briefTitle,
-          briefDesc: briefDesc,
-          sceneId: scene.id,
-          sceneLabel: scene.label,
-          targetState: tState,
-          allowedPatterns: allowed,
-          initialState: initMix,
-          soloPart: null,
-          answerLabel: formatStateShort(tState),
-          hintLines: mixHint,
-          explain: '「' + scene.label + '」の正解は ' + formatStateShort(tState) + '。' + scene.desc
-        };
+        return fullState();
       }
 
-      function judgeAnswer(round, userAnswer) {
-        if (!round) return { ok: false, userLabel: '-', correctLabel: '-' };
-
-        if (round.type === 'missing_part' || round.type === 'section_quiz' || round.type === 'pattern_quiz') {
-          var pickedVal = userAnswer;
-          var ok = pickedVal === round.answerValue;
-          var userLabel = String(pickedVal);
-          for (var i = 0; i < round.options.length; i++) {
-            if (round.options[i].value === pickedVal) {
-              userLabel = round.options[i].label;
-              break;
-            }
-          }
-          return {
-            ok: ok,
-            userLabel: userLabel,
-            correctLabel: round.answerLabel
-          };
-        }
-
-        // scene_mix / copy_mix
-        var submitted = cloneState(userAnswer || emptyState());
+      // ミキサー状態の正誤判定
+      function judgeMixState(currentState, targetState, allowPattern) {
+        var cur = cloneState(currentState);
+        var tar = cloneState(targetState);
         var matches = {};
         var matchCount = 0;
-        for (var j = 0; j < PART_IDS.length; j++) {
-          var pid = PART_IDS[j];
-          var isSame = submitted[pid] === round.targetState[pid];
+        for (var i = 0; i < PART_IDS.length; i++) {
+          var pid = PART_IDS[i];
+          var isSame = allowPattern ? (cur[pid] === tar[pid]) : ((cur[pid] !== 'off') === (tar[pid] !== 'off'));
           matches[pid] = isSame;
           if (isSame) matchCount += 1;
         }
         return {
           ok: matchCount === PART_IDS.length,
-          matches: matches,
           matchCount: matchCount,
-          userLabel: formatStateShort(submitted),
-          correctLabel: round.answerLabel
+          matches: matches,
+          currentSummary: formatStateShort(cur, allowPattern),
+          targetSummary: formatStateShort(tar, allowPattern)
         };
+      }
+
+      // 小節頭でのタイミング評価（AudioContext 時刻・MTG.judgeTiming 基準）
+      function judgeTimingAtBar(lastEditAt, cueStartAt, judgeAt, offsetSec, judgeTimingFn) {
+        var off = Number(offsetSec) || 0;
+        var span = Math.max(0.1, judgeAt - cueStartAt);
+        var adjEdit = typeof lastEditAt === 'number' && isFinite(lastEditAt) ? (lastEditAt - off) : cueStartAt;
+
+        if (adjEdit <= judgeAt) {
+          var ratio = (adjEdit - cueStartAt) / span;
+          return ratio <= 0.78 ? 'perfect' : 'ok';
+        }
+        // 小節頭をわずかに過ぎた場合は judgeTiming の猶予窓（±0.12s）で判定
+        if (typeof judgeTimingFn === 'function') {
+          var tKind = judgeTimingFn(adjEdit - judgeAt);
+          if (tKind === 'perfect' || tKind === 'good') return 'good';
+        }
+        return 'miss';
+      }
+
+      // 消えたパート当て（2小節以内の早押し判定）
+      function judgeMissingTap(cue, partIndex, tapTime, cueStartAt, barSec, offsetSec) {
+        var off = Number(offsetSec) || 0;
+        var elapsed = (tapTime - off) - cueStartAt;
+        var pickedId = PART_IDS[partIndex];
+        if (!cue || pickedId !== cue.missingPart) {
+          return { ok: false, kind: 'miss', reason: 'wrong', elapsed: elapsed };
+        }
+        if (elapsed <= barSec) {
+          return { ok: true, kind: 'perfect', reason: 'fast', elapsed: elapsed };
+        }
+        if (elapsed <= barSec * 2 + 0.12) {
+          return { ok: true, kind: 'good', reason: 'intime', elapsed: elapsed };
+        }
+        return { ok: false, kind: 'miss', reason: 'late', elapsed: elapsed };
+      }
+
+      // MTG.createScore と完全一致する最大スコア計算（全問 perfect 連続）
+      function calcMaxScore(count) {
+        var total = 0;
+        for (var i = 0; i < count; i++) {
+          var mult = 1 + Math.min(i, 50) / 50;
+          total += Math.round(100 * mult);
+        }
+        return Math.max(100, total);
       }
 
       return {
         LESSON_NN: LESSON_NN,
         KEY_ROOT: KEY_ROOT,
         DEFAULT_BPM: DEFAULT_BPM,
+        BEATS_PER_BAR: BEATS_PER_BAR,
         TOTAL_BEATS: TOTAL_BEATS,
-        TOTAL_ROUNDS: TOTAL_ROUNDS,
-        DIFFICULTIES: DIFFICULTIES,
         CHORDS: CHORDS,
         LEAD_MELODY: LEAD_MELODY,
+        PART_KEYS: PART_KEYS,
         PARTS: PARTS,
         PART_IDS: PART_IDS,
         SCENES: SCENES,
-        getDifficultyConfig: getDifficultyConfig,
+        STAGES: STAGES,
+        getStage: getStage,
         getPart: getPart,
         getPattern: getPattern,
         getScene: getScene,
         emptyState: emptyState,
+        fullState: fullState,
         cloneState: cloneState,
         statesEqual: statesEqual,
+        activePatternIds: activePatternIds,
+        makeRemembered: makeRemembered,
+        togglePart: togglePart,
+        cyclePattern: cyclePattern,
+        parseControlKey: parseControlKey,
+        getNextAutoKey: getNextAutoKey,
         formatStateShort: formatStateShort,
+        formatPartGoalText: formatPartGoalText,
+        buildBarEvents: buildBarEvents,
         buildEvents: buildEvents,
-        getAllowedPatternsForMix: getAllowedPatternsForMix,
-        makeDeck: makeDeck,
-        makeRound: makeRound,
-        judgeAnswer: judgeAnswer
+        makeStageCues: makeStageCues,
+        getInitialMixState: getInitialMixState,
+        judgeMixState: judgeMixState,
+        judgeTimingAtBar: judgeTimingAtBar,
+        judgeMissingTap: judgeMissingTap,
+        calcMaxScore: calcMaxScore
       };
     }
   </script>
@@ -1181,7 +1425,6 @@
 
       var logic = createGame12Logic(MT);
       var root = document.getElementById('game-root');
-
       MT.ui.header(logic.LESSON_NN, { mode: 'game' });
 
       function el(tag, attrs, children) {
@@ -1209,507 +1452,51 @@
         return node;
       }
 
-      var state = {
-        difficulty: 'easy',
-        deck: [],
-        index: 0,
-        score: 0,
-        mistakes: [],
-        rng: Math.random,
-        activeSeq: null,
-        loopTimerId: null,
-        autoPlayId: null,
-        keyHandler: null,
-        isLooping: false,
-        playingTag: ''
-      };
+      MTG.run({
+        el: root,
+        nn: logic.LESSON_NN,
+        title: 'バンドミキサー',
+        howto: [
+          '王道進行（IVM7→V7→IIIm7→VIm）のループを聴きながら 4 パートをライブ操作！',
+          '1〜4 キーでパート ON/OFF、Q/W/E/R でパターン切替（タップでも同じ）。',
+          '次の判定小節頭までに指令どおりのミックスに仕上げよう。'
+        ],
+        controls: 'PC操作：1〜4（ON/OFF）／ Q・W・E・R（パターン切替）　スマホ：各パートボタンをタップ',
+        stages: logic.STAGES,
+        playStage: function (stage, api) {
+          var cues = logic.makeStageCues(stage.id, api.rng, { quick: api.quick });
+          var maxScore = logic.calcMaxScore(cues.length);
+          api.setMax(maxScore);
 
-      var playingBadgeEl = null;
-
-      function setPlayingStatus(tag) {
-        state.playingTag = tag || '';
-        if (!playingBadgeEl) return;
-        if (state.playingTag) {
-          playingBadgeEl.className = 'bm-playing-badge';
-          playingBadgeEl.textContent = '♪ 再生中：' + state.playingTag;
-        } else {
-          playingBadgeEl.className = 'bm-playing-badge is-idle';
-          playingBadgeEl.textContent = '■ 停止中';
-        }
-      }
-
-      function stopPlayback() {
-        state.isLooping = false;
-        if (state.autoPlayId !== null) {
-          clearTimeout(state.autoPlayId);
-          state.autoPlayId = null;
-        }
-        if (state.loopTimerId !== null) {
-          clearTimeout(state.loopTimerId);
-          state.loopTimerId = null;
-        }
-        if (state.activeSeq) {
-          state.activeSeq.stop();
-          state.activeSeq = null;
-        }
-        MT.audio.stopAll();
-        setPlayingStatus('');
-      }
-
-      function clearAsync() {
-        stopPlayback();
-        if (state.autoPlayId !== null) {
-          clearTimeout(state.autoPlayId);
-          state.autoPlayId = null;
-        }
-        if (state.keyHandler) {
-          document.removeEventListener('keydown', state.keyHandler);
-          state.keyHandler = null;
-        }
-      }
-
-      function playMix(mixState, opts) {
-        opts = opts || {};
-        MT.audio.unlock();
-        stopPlayback();
-        var bpm = opts.bpm || logic.DEFAULT_BPM;
-        var loop = !!opts.loop;
-        var tag = opts.tag || 'ミックス';
-        var events = logic.buildEvents(mixState, { soloPart: opts.soloPart || null });
-
-        if (!events.length) {
-          MT.ui.toast('ON になっているパートがありません');
-          setPlayingStatus('');
-          return;
-        }
-
-        var loopMs = (logic.TOTAL_BEATS * 60 / bpm) * 1000;
-        state.isLooping = loop;
-        setPlayingStatus(tag + (loop ? '（ループ）' : ''));
-
-        function trigger() {
-          if (state.activeSeq) {
-            state.activeSeq.stop();
-            state.activeSeq = null;
+          if (stage.mode === 'missing') {
+            runMissingStage(stage, cues, maxScore, api);
+          } else {
+            runLiveMixStage(stage, cues, maxScore, api);
           }
-          state.activeSeq = MT.audio.playSequence(events, { bpm: bpm });
-          state.loopTimerId = setTimeout(function () {
-            if (state.isLooping) {
-              trigger();
-            } else {
-              state.loopTimerId = null;
-              state.activeSeq = null;
-              setPlayingStatus('');
-            }
-          }, loopMs + 60);
         }
+      });
 
-        trigger();
-      }
+      /* =========================================================
+       * ステージ2：消えたパート当て（2小節以内に 1〜4 早押し）
+       * ========================================================= */
+      function runMissingStage(stage, cues, maxScore, api) {
+        var bpm = api.quick ? stage.quickBpm : stage.bpm;
+        var secPerBeat = 60 / bpm;
+        var barSec = secPerBeat * logic.BEATS_PER_BAR;
 
-      function renderStart() {
-        clearAsync();
-        playingBadgeEl = null;
+        var cueIdx = 0;
+        var finished = false;
+        var locked = false;
+        var cueStartAt = 0;
+        var scheduledBars = 0;
+        var activeSeqs = [];
+        var rafId = null;
+        var nextTimer = null;
 
-        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
-        var noteBox = el('p', { class: 'bm-diff-note', text: selectedCfg.desc });
-
-        var card = el('section', { class: 'mt-card mt-game-start' }, [
-          el('h1', { class: 'mt-game-title', text: 'バンドミキサー' }),
-          el('div', { class: 'mt-game-desc' }, [
-            el('p', { text: 'ドラム・ベース・コード楽器・上モノの4パートを聞き分けてみよう！' }),
-            el('p', { text: '「鳴っていないパート当て」と「お題ミキサー作成」の全' + logic.TOTAL_ROUNDS + '問。' }),
-            el('p', { text: '音が出ない環境でも「ヒント」の音域・リズム表示で遊べます。' })
-          ])
-        ]);
-
-        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
-        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
-          (function (df) {
-            var btn = el('button', {
-              type: 'button',
-              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
-              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
-              text: df.label,
-              onClick: function () {
-                state.difficulty = df.id;
-                var all = diffGroup.querySelectorAll('.mt-diff-btn');
-                for (var j = 0; j < all.length; j++) {
-                  all[j].classList.remove('is-selected');
-                  all[j].setAttribute('aria-pressed', 'false');
-                }
-                btn.classList.add('is-selected');
-                btn.setAttribute('aria-pressed', 'true');
-                noteBox.textContent = df.desc;
-              }
-            });
-            diffGroup.appendChild(btn);
-          })(logic.DIFFICULTIES[i]);
-        }
-
-        card.appendChild(diffGroup);
-        card.appendChild(noteBox);
-        card.appendChild(el('div', { class: 'mt-actions' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary mt-btn--lg',
-            text: 'スタート',
-            onClick: function () {
-              MT.audio.unlock();
-              startGame();
-            }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary',
-            text: '🎛 自由ミキサーで試聴',
-            onClick: function () {
-              MT.audio.unlock();
-              renderSandbox();
-            }
-          })
-        ]));
-
-        root.innerHTML = '';
-        root.appendChild(card);
-      }
-
-      // 共通：4パートのチャンネルストリップ描画
-      function buildMixerUI(opts) {
-        var allowed = opts.allowedPatterns;
-        var current = opts.currentState;
-        var locked = !!opts.locked;
-        var onChange = opts.onChange;
-        var onSolo = opts.onSolo;
-        var getBpm = opts.getBpm || function () { return logic.DEFAULT_BPM; };
-
-        var grid = el('div', { class: 'bm-mixer' });
-        var stripRefs = {};
-
-        for (var i = 0; i < logic.PARTS.length; i++) {
-          (function (part) {
-            var patIds = allowed[part.id];
-            var curPatId = current[part.id];
-            var curPat = logic.getPattern(part.id, curPatId);
-
-            var strip = el('div', { class: 'bm-strip' + (curPatId !== 'off' ? ' is-active' : '') });
-            var dotsRow = el('div', { class: 'bm-dots', 'aria-hidden': 'true' });
-            var statusEl = el('div', { class: 'bm-strip__status', hidden: true });
-            var patGroup = el('div', { class: 'bm-pat-group', role: 'group', 'aria-label': part.name + ' のパターン' });
-            var patBtns = {};
-
-            function syncDots(patObj) {
-              dotsRow.innerHTML = '';
-              for (var d = 0; d < 8; d++) {
-                dotsRow.appendChild(el('span', { class: 'bm-dot' + (patObj.dots[d] ? ' is-on' : '') }));
-              }
-            }
-
-            var soloBtn = el('button', {
-              type: 'button',
-              class: 'bm-solo-btn',
-              text: 'S ソロ',
-              'aria-label': part.name + ' だけ試聴する',
-              onClick: function () {
-                if (typeof onSolo === 'function') onSolo(part.id, getBpm());
-              }
-            });
-
-            strip.appendChild(el('div', { class: 'bm-strip__head' }, [
-              el('div', { class: 'bm-strip__meta' }, [
-                el('div', { class: 'bm-strip__name', text: part.icon + ' ' + part.name }),
-                el('div', { class: 'bm-strip__range', text: part.role + ' ／ ' + part.rangeLabel })
-              ]),
-              soloBtn
-            ]));
-
-            syncDots(curPat);
-            strip.appendChild(dotsRow);
-
-            for (var pIdx = 0; pIdx < patIds.length; pIdx++) {
-              (function (patId) {
-                var pat = logic.getPattern(part.id, patId);
-                var btnLabel = patIds.length === 2
-                  ? (patId === 'off' ? 'OFF' : 'ON（' + pat.label + '）')
-                  : pat.label;
-                var btn = el('button', {
-                  type: 'button',
-                  class: 'bm-pat-btn' + (patId === curPatId ? ' is-selected' : ''),
-                  'aria-pressed': patId === curPatId ? 'true' : 'false',
-                  disabled: locked,
-                  text: btnLabel,
-                  onClick: function () {
-                    if (locked) return;
-                    current[part.id] = patId;
-                    for (var key in patBtns) {
-                      if (!Object.prototype.hasOwnProperty.call(patBtns, key)) continue;
-                      var sel = key === patId;
-                      patBtns[key].classList.toggle('is-selected', sel);
-                      patBtns[key].setAttribute('aria-pressed', sel ? 'true' : 'false');
-                    }
-                    strip.classList.toggle('is-active', patId !== 'off');
-                    syncDots(pat);
-                    if (typeof onChange === 'function') onChange(part.id, patId);
-                  }
-                });
-                patBtns[patId] = btn;
-                patGroup.appendChild(btn);
-              })(patIds[pIdx]);
-            }
-
-            strip.appendChild(patGroup);
-            strip.appendChild(statusEl);
-            grid.appendChild(strip);
-
-            stripRefs[part.id] = {
-              strip: strip,
-              dotsRow: dotsRow,
-              patBtns: patBtns,
-              statusEl: statusEl,
-              soloBtn: soloBtn,
-              syncDots: syncDots
-            };
-          })(logic.PARTS[i]);
-        }
-
-        return {
-          el: grid,
-          setLocked: function (flag) {
-            locked = !!flag;
-            for (var pid in stripRefs) {
-              if (!Object.prototype.hasOwnProperty.call(stripRefs, pid)) continue;
-              var btns = stripRefs[pid].patBtns;
-              for (var k in btns) {
-                if (Object.prototype.hasOwnProperty.call(btns, k)) btns[k].disabled = locked;
-              }
-            }
-          },
-          applyState: function (newState) {
-            for (var i = 0; i < logic.PARTS.length; i++) {
-              var pid = logic.PARTS[i].id;
-              var val = newState[pid] || 'off';
-              current[pid] = val;
-              var ref = stripRefs[pid];
-              var pat = logic.getPattern(pid, val);
-              for (var k in ref.patBtns) {
-                if (!Object.prototype.hasOwnProperty.call(ref.patBtns, k)) continue;
-                var sel = k === val;
-                ref.patBtns[k].classList.toggle('is-selected', sel);
-                ref.patBtns[k].setAttribute('aria-pressed', sel ? 'true' : 'false');
-              }
-              ref.strip.classList.toggle('is-active', val !== 'off');
-              ref.syncDots(pat);
-            }
-          },
-          markResult: function (targetState, matches) {
-            for (var i = 0; i < logic.PARTS.length; i++) {
-              var part = logic.PARTS[i];
-              var ref = stripRefs[part.id];
-              var ok = !!matches[part.id];
-              var yours = logic.getPattern(part.id, current[part.id]).label;
-              var ans = logic.getPattern(part.id, targetState[part.id]).label;
-              ref.strip.classList.remove('is-active', 'is-correct', 'is-wrong');
-              ref.strip.classList.add(ok ? 'is-correct' : 'is-wrong');
-              ref.statusEl.hidden = false;
-              ref.statusEl.textContent = ok
-                ? '✓ 一致（' + ans + '）'
-                : '✗ あなた：' + yours + ' ／ 正解：' + ans;
-            }
-          }
-        };
-      }
-
-      // 自由ミキサー（採点なしの試聴サンドボックス）
-      function renderSandbox() {
-        clearAsync();
-        var sandState = logic.cloneState(logic.getScene('chorus').state);
-        var sandBpm = logic.DEFAULT_BPM;
-        var allAllowed = {};
-        for (var i = 0; i < logic.PARTS.length; i++) {
-          allAllowed[logic.PARTS[i].id] = logic.PARTS[i].patterns.map(function (pt) { return pt.id; });
-        }
-
-        var card = el('section', { class: 'mt-card' });
-        card.appendChild(el('div', { class: 'bm-hud' }, [
-          el('span', { class: 'bm-mode-pill', text: '🎛 自由ミキサー（採点なし）' }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '← ゲームに戻る',
-            onClick: renderStart
-          })
-        ]));
-        card.appendChild(el('h2', { class: 'mt-prompt', text: '4パートを自由に組み替えて聞きくらべよう' }));
-        card.appendChild(el('p', {
-          class: 'bm-brief__desc',
-          text: 'コード進行は王道進行（Fmaj7 → G7 → Em7 → Am・キー C）。音域のすみ分けと「引き算・足し算」を体感できます。'
-        }));
-
-        playingBadgeEl = el('span', { class: 'bm-playing-badge is-idle', text: '■ 停止中' });
-        var transport = el('div', { class: 'bm-transport' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary mt-btn--small',
-            text: '🔁 ループ再生',
-            onClick: function () { playMix(sandState, { bpm: sandBpm, loop: true, tag: '自由ミックス' }); }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '▶ 1回再生',
-            onClick: function () { playMix(sandState, { bpm: sandBpm, loop: false, tag: '自由ミックス' }); }
-          }),
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '■ 停止',
-            onClick: stopPlayback
-          }),
-          playingBadgeEl
-        ]);
-        card.appendChild(transport);
-
-        var bpmLabel = el('span', { text: 'BPM ' + sandBpm });
-        var bpmSlider = el('input', {
-          type: 'range',
-          min: 84,
-          max: 148,
-          step: 2,
-          value: sandBpm,
-          'aria-label': 'テンポ BPM',
-          onInput: function () {
-            sandBpm = Number(bpmSlider.value) || logic.DEFAULT_BPM;
-            bpmLabel.textContent = 'BPM ' + sandBpm;
-            if (state.isLooping) {
-              playMix(sandState, { bpm: sandBpm, loop: true, tag: '自由ミックス' });
-            }
-          }
-        });
-        card.appendChild(el('div', { class: 'bm-bpm-row' }, [bpmLabel, bpmSlider]));
-
-        var mixer = buildMixerUI({
-          allowedPatterns: allAllowed,
-          currentState: sandState,
-          locked: false,
-          getBpm: function () { return sandBpm; },
-          onChange: function () {
-            if (state.isLooping) {
-              playMix(sandState, { bpm: sandBpm, loop: true, tag: '自由ミックス' });
-            }
-          },
-          onSolo: function (partId, bpm) {
-            if (sandState[partId] === 'off') {
-              MT.ui.toast(logic.getPart(partId).name + ' は OFF です');
-              return;
-            }
-            playMix(sandState, { bpm: bpm, loop: false, soloPart: partId, tag: logic.getPart(partId).name + ' ソロ' });
-          }
-        });
-
-        var presetRow = el('div', { class: 'bm-presets' });
-        var presetIds = ['intro', 'verse', 'prechorus', 'chorus', 'quiet_chorus'];
-        for (var p = 0; p < presetIds.length; p++) {
-          (function (sid) {
-            var sc = logic.getScene(sid);
-            presetRow.appendChild(el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: sc.label,
-              onClick: function () {
-                mixer.applyState(sc.state);
-                playMix(sandState, { bpm: sandBpm, loop: true, tag: sc.label });
-              }
-            }));
-          })(presetIds[p]);
-        }
-        card.appendChild(presetRow);
-        card.appendChild(mixer.el);
-
-        root.innerHTML = '';
-        root.appendChild(card);
-        playMix(sandState, { bpm: sandBpm, loop: false, tag: 'サビ全開' });
-      }
-
-      function startGame() {
-        clearAsync();
-        state.index = 0;
-        state.score = 0;
-        state.mistakes = [];
-        state.rng = Math.random;
-        state.deck = logic.makeDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
-        renderRound();
-      }
-
-      function finishGame() {
-        clearAsync();
-        playingBadgeEl = null;
-
-        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
-        var diffCfg = logic.getDifficultyConfig(state.difficulty);
-
-        MT.ui.result({
-          el: root,
-          nn: logic.LESSON_NN,
-          score: state.score,
-          max: logic.TOTAL_ROUNDS,
-          review: state.mistakes,
-          gainedXp: res.gainedXp,
-          newBest: res.newBest,
-          cleared: res.cleared,
-          newBadges: res.newBadges,
-          onRetry: renderStart
-        });
-
-        var metaBox = root.querySelector('.mt-result__meta');
-        if (metaBox) {
-          metaBox.parentNode.insertBefore(el('div', { class: 'bm-result-extra' }, [
-            el('span', { class: 'mt-pill', text: '難易度：' + diffCfg.label }),
-            el('span', { class: 'mt-pill mt-pill--read', text: 'コード進行：王道進行（キー C）' })
-          ]), metaBox.nextSibling);
-        }
-      }
-
-      function renderRound() {
-        clearAsync();
-        if (state.index >= logic.TOTAL_ROUNDS) {
-          finishGame();
-          return;
-        }
-
-        var round = logic.makeRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
-        var isMix = round.type === 'scene_mix' || round.type === 'copy_mix';
-        var answered = false;
-
-        var card = el('section', { class: 'mt-card mt-game-play' });
-
-        card.appendChild(el('div', { class: 'bm-hud' }, [
-          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
-          el('div', { class: 'bm-hud__tags' }, [
-            el('span', { class: 'bm-mode-pill', text: round.typeLabel }),
-            el('span', { class: 'mt-pill mt-pill--best', text: 'スコア ' + state.score })
-          ])
-        ]));
-
-        card.appendChild(el('div', { class: 'mt-progress' }, [
-          el('div', {
-            class: 'mt-progress__bar',
-            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
-          })
-        ]));
-
-        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
-
-        card.appendChild(el('div', { class: 'bm-brief' }, [
-          el('div', { class: 'bm-brief__title', text: round.briefTitle }),
-          el('p', { class: 'bm-brief__desc', text: round.briefDesc })
-        ]));
-
-        playingBadgeEl = el('span', { class: 'bm-playing-badge is-idle', text: '■ 停止中' });
-
-        var hintBox = el('div', { class: 'mt-hint-box', hidden: true });
-        for (var h = 0; h < round.hintLines.length; h++) {
-          hintBox.appendChild(el('div', { class: 'bm-hint-line', text: round.hintLines[h] }));
-        }
+        var wrap = el('div', { class: 'g12-wrap' });
+        var progressEl = el('span', { text: '' });
+        var chordEl = el('span', { class: 'g12-chord-pill', text: 'Fmaj7' });
+        var hintBox = el('div', { class: 'g12-hint', hidden: true });
 
         var hintBtn = el('button', {
           type: 'button',
@@ -1718,248 +1505,610 @@
           onClick: function () { hintBox.hidden = !hintBox.hidden; }
         });
 
-        var feedback = el('div', { class: 'mt-feedback', hidden: true });
-        var nextBtn = null;
+        wrap.appendChild(el('div', { class: 'g12-top-bar' }, [
+          el('div', { class: 'g12-top-meta' }, [progressEl, chordEl]),
+          hintBtn
+        ]));
 
-        function showFeedback(judged, onAfter) {
-          answered = true;
-          stopPlayback();
-          if (judged.ok) {
-            state.score += 1;
-            var bestPill = card.querySelector('.mt-pill--best');
-            if (bestPill) bestPill.textContent = 'スコア ' + state.score;
-          } else {
-            state.mistakes.push({
-              prompt: round.prompt,
-              yours: judged.userLabel,
-              correct: judged.correctLabel,
-              explain: round.explain
-            });
-          }
+        var cueBadgeEl = el('span', { class: 'g12-cue__badge', text: '耳コピ早押し' });
+        var cueStatusEl = el('span', { class: 'g12-cue__status', text: '1小節以内で Perfect!' });
+        var cueTitleEl = el('h2', { class: 'g12-cue__title', text: '' });
+        var cueSubEl = el('p', { class: 'g12-cue__sub', text: '' });
 
-          if (typeof onAfter === 'function') onAfter(judged);
+        wrap.appendChild(el('div', { class: 'g12-cue' }, [
+          el('div', { class: 'g12-cue__head' }, [cueBadgeEl, cueStatusEl]),
+          cueTitleEl,
+          cueSubEl
+        ]));
 
-          feedback.hidden = false;
-          feedback.className = 'mt-feedback ' + (judged.ok ? 'is-correct' : 'is-wrong');
-          feedback.innerHTML = '';
+        // ビート＆残り小節バー
+        var beatLeds = [];
+        for (var b = 0; b < 4; b++) {
+          beatLeds.push(el('span', {
+            class: 'g12-beat-led' + (b === 0 ? ' is-head' : ''),
+            text: String(b + 1)
+          }));
+        }
+        var clockLabelEl = el('span', { text: '残り 2 小節' });
+        var barFillEl = el('div', { class: 'g12-bar-fill' });
+        wrap.appendChild(el('div', { class: 'g12-clock' }, [
+          el('div', { class: 'g12-clock__row' }, [
+            el('div', { class: 'g12-beats' }, beatLeds),
+            clockLabelEl
+          ]),
+          el('div', { class: 'g12-bar-track' }, [barFillEl])
+        ]));
 
-          var titleText = judged.ok
-            ? '✓ 正解！ ' + judged.correctLabel
-            : (isMix
-                ? '✗ 惜しい！（' + judged.matchCount + ' / 4 パート一致）'
-                : '✗ 残念… 正解：' + judged.correctLabel);
-          feedback.appendChild(el('div', { class: 'mt-feedback__title', text: titleText }));
-          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
+        wrap.appendChild(hintBox);
 
-          nextBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary',
-            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
-            onClick: function () {
-              stopPlayback();
-              state.index += 1;
-              renderRound();
-            }
-          });
-
-          feedback.appendChild(el('div', { class: 'mt-actions' }, [
-            nextBtn,
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: '▶ 正解を聞く',
-              onClick: function () {
-                playMix(round.targetState, { soloPart: round.soloPart, loop: false, tag: '正解ミックス' });
-              }
-            })
+        // 4パートの音域・役割リファレンス（ネタバレなし）
+        var bandGrid = el('div', { class: 'g12-band-grid' });
+        for (var p = 0; p < logic.PARTS.length; p++) {
+          var part = logic.PARTS[p];
+          bandGrid.appendChild(el('div', { class: 'g12-band-card' }, [
+            el('div', { class: 'g12-band-card__title', text: '[' + (p + 1) + '] ' + part.icon + ' ' + part.name }),
+            el('div', { class: 'g12-band-card__sub', text: part.role + ' / ' + part.rangeLabel })
           ]));
-          nextBtn.focus();
         }
+        wrap.appendChild(bandGrid);
 
-        if (!isMix) {
-          // 選択肢クイズ（missing_part / section_quiz / pattern_quiz）
-          var transport = el('div', { class: 'bm-transport' }, [
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: '▶ もう一度聞く',
-              onClick: function () {
-                playMix(round.targetState, { soloPart: round.soloPart, loop: false, tag: '問題' });
-              }
-            }),
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: '🔁 ループ再生',
-              onClick: function () {
-                playMix(round.targetState, { soloPart: round.soloPart, loop: true, tag: '問題' });
-              }
-            }),
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--ghost mt-btn--small',
-              text: '■ 停止',
-              onClick: stopPlayback
-            }),
-            hintBtn,
-            playingBadgeEl
-          ]);
-          card.appendChild(transport);
-          card.appendChild(hintBox);
+        // 4択早押しパッド（1〜4キー＋タップ）
+        var padsHost = el('div', { class: 'g12-pads-host' });
+        wrap.appendChild(padsHost);
+        api.stageEl.appendChild(wrap);
 
-          // 音域ガイド（ネタバレなし：鳴っている／いないは隠したまま役割だけ表示）
-          var mapEl = el('div', { class: 'bm-part-map', 'aria-label': '4パートの音域ガイド' });
-          for (var mp = 0; mp < logic.PARTS.length; mp++) {
-            var partObj = logic.PARTS[mp];
-            var isFocus = round.type === 'pattern_quiz' && round.focusPart === partObj.id;
-            mapEl.appendChild(el('div', { class: 'bm-part-chip' + (isFocus ? ' is-focus' : '') }, [
-              el('div', { class: 'bm-part-chip__name', text: partObj.icon + ' ' + partObj.name + (isFocus ? '（注目）' : '') }),
-              el('div', { class: 'bm-part-chip__range', text: partObj.rangeLabel })
-            ]));
+        var padItems = logic.PARTS.map(function (pt, i) {
+          return {
+            key: logic.PART_KEYS[pt.id].toggle,
+            label: pt.icon + ' ' + pt.name,
+            sub: pt.role
+          };
+        });
+
+        var pads = api.pads(padsHost, {
+          pads: padItems,
+          onPad: function (idx, tapTime) {
+            handlePick(idx, tapTime);
           }
-          card.appendChild(mapEl);
+        });
 
-          var choiceHost = el('div', { class: 'bm-choices-wide' });
-          card.appendChild(choiceHost);
-          var ch = MT.ui.choices(choiceHost, round.options, function (idx, value) {
-            if (answered) return;
-            var judged = logic.judgeAnswer(round, value);
-            ch.mark(idx, judged.ok);
-            if (!judged.ok) ch.mark(round.answerIndex, true);
-            ch.disable(true);
-            showFeedback(judged);
-          });
-
-          state.keyHandler = function (ev) {
-            if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-            var key = (ev.key || '').toLowerCase();
-            if (key === 'r') {
-              ev.preventDefault();
-              playMix(round.targetState, { soloPart: round.soloPart, loop: false, tag: '問題' });
-            } else if (key === 'h') {
-              ev.preventDefault();
-              hintBox.hidden = !hintBox.hidden;
-            } else if (answered && key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
-              ev.preventDefault();
-              if (nextBtn) nextBtn.click();
-            }
-          };
-        } else {
-          // ミキサー作成問題（scene_mix / copy_mix）
-          var userMix = logic.cloneState(round.initialState);
-
-          var mixTransport = el('div', { class: 'bm-transport' }, [
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--secondary mt-btn--small',
-              text: '▶ お手本を聞く',
-              onClick: function () {
-                playMix(round.targetState, { loop: false, tag: 'お手本' });
-              }
-            }),
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--primary mt-btn--small',
-              text: '▶ 自分のミックス',
-              onClick: function () {
-                playMix(userMix, { loop: false, tag: '自分' });
-              }
-            }),
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--ghost mt-btn--small',
-              text: '■ 停止',
-              onClick: stopPlayback
-            }),
-            hintBtn,
-            playingBadgeEl
-          ]);
-          card.appendChild(mixTransport);
-          card.appendChild(hintBox);
-
-          var mixer = buildMixerUI({
-            allowedPatterns: round.allowedPatterns,
-            currentState: userMix,
-            locked: false,
-            onChange: function () {
-              // 切り替え時に自動で短く鳴らす必要はなく、自分のミックスボタンで聴き比べられる
-            },
-            onSolo: function (partId) {
-              if (userMix[partId] === 'off') {
-                MT.ui.toast(logic.getPart(partId).name + ' は OFF です');
-                return;
-              }
-              playMix(userMix, { loop: false, soloPart: partId, tag: logic.getPart(partId).name + ' ソロ' });
-            }
-          });
-          card.appendChild(mixer.el);
-
-          var submitBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary mt-btn--lg',
-            text: '✓ このミックスで決定！',
-            onClick: function () {
-              if (answered) return;
-              var judged = logic.judgeAnswer(round, userMix);
-              submitBtn.disabled = true;
-              mixer.setLocked(true);
-              showFeedback(judged, function (j) {
-                mixer.markResult(round.targetState, j.matches);
-              });
-            }
-          });
-
-          var resetBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: 'すべて OFF に戻す',
-            onClick: function () {
-              if (answered) return;
-              stopPlayback();
-              mixer.applyState(logic.emptyState());
-            }
-          });
-
-          card.appendChild(el('div', { class: 'bm-submit-row' }, [submitBtn, resetBtn]));
-
-          state.keyHandler = function (ev) {
-            if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-            var key = (ev.key || '').toLowerCase();
-            if (key === 'r') {
-              ev.preventDefault();
-              playMix(round.targetState, { loop: false, tag: 'お手本' });
-            } else if (key === 'm') {
-              ev.preventDefault();
-              playMix(userMix, { loop: false, tag: '自分' });
-            } else if (key === 'h') {
-              ev.preventDefault();
-              hintBox.hidden = !hintBox.hidden;
-            } else if (answered && key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
-              ev.preventDefault();
-              if (nextBtn) nextBtn.click();
-            }
-          };
+        function stopAllSeqs() {
+          for (var i = 0; i < activeSeqs.length; i++) {
+            try { activeSeqs[i].stop(); } catch (e) {}
+          }
+          activeSeqs.length = 0;
+          MT.audio.stopAll();
         }
 
-        card.appendChild(feedback);
-        document.addEventListener('keydown', state.keyHandler);
+        function startCue(idx) {
+          if (finished) return;
+          if (idx >= cues.length) {
+            finished = true;
+            api.end({ max: maxScore });
+            return;
+          }
+          cueIdx = idx;
+          locked = false;
+          stopAllSeqs();
 
-        root.innerHTML = '';
-        root.appendChild(card);
+          var cue = cues[cueIdx];
+          api.hud.setMeta((cueIdx + 1) + ' / ' + cues.length);
+          progressEl.textContent = (cueIdx + 1) + ' / ' + cues.length + ' 問目';
+          cueTitleEl.textContent = cue.prompt;
+          cueSubEl.textContent = cue.detail;
+          cueStatusEl.textContent = '1小節以内で Perfect!';
+          hintBox.innerHTML = '';
+          for (var h = 0; h < cue.hintLines.length; h++) {
+            hintBox.appendChild(el('p', { text: cue.hintLines[h] }));
+          }
 
-        // 自動でお手本（または問題音）を1回再生
-        state.autoPlayId = setTimeout(function () {
-          state.autoPlayId = null;
-          playMix(round.targetState, {
-            soloPart: round.soloPart,
-            loop: false,
-            tag: isMix ? 'お手本' : '問題'
-          });
-        }, 180);
+          cueStartAt = api.now() + 0.04;
+          scheduledBars = 0;
+          scheduleDueBars(api.now());
+          api.expect({ pad: cue.answerIndex });
+        }
+
+        function scheduleDueBars(now) {
+          var cue = cues[cueIdx];
+          if (!cue) return;
+          while (scheduledBars < cue.cueBars) {
+            var barStart = cueStartAt + scheduledBars * barSec;
+            if (barStart > now + 0.14) break;
+            var evs = logic.buildBarEvents(cue.targetState, scheduledBars % 2);
+            var seq = MT.audio.playSequence(evs, {
+              bpm: bpm,
+              when: Math.max(0.01, barStart - now)
+            });
+            activeSeqs.push(seq);
+            scheduledBars += 1;
+          }
+        }
+
+        function advanceSoon() {
+          if (nextTimer) clearTimeout(nextTimer);
+          nextTimer = setTimeout(function () {
+            nextTimer = null;
+            if (!finished) startCue(cueIdx + 1);
+          }, api.quick ? 55 : 420);
+        }
+
+        function handlePick(partIdx, tapTime) {
+          if (finished || locked) return;
+          locked = true;
+          api.expect(null);
+
+          var cue = cues[cueIdx];
+          var res = logic.judgeMissingTap(cue, partIdx, tapTime, cueStartAt, barSec, api.offset());
+          if (res.ok) {
+            pads.mark(partIdx, 'ok');
+            cueStatusEl.textContent = res.kind === 'perfect' ? '✓ 1小節以内で正解！' : '✓ 2小節以内で正解！';
+            api.hit(res.kind);
+          } else {
+            pads.mark(partIdx, 'ng');
+            pads.mark(cue.answerIndex, 'ok');
+            var pickedPart = logic.PARTS[partIdx];
+            api.log({
+              q: 'Q' + (cueIdx + 1) + '：' + cue.prompt,
+              a: cue.answerLabel,
+              note: '選んだパート：' + (pickedPart ? pickedPart.name : '-') + '。' + cue.explain
+            });
+            cueStatusEl.textContent = '✗ 正解は ' + cue.answerLabel;
+            api.miss('正解：' + cue.answerLabel);
+            if (finished) return;
+          }
+          advanceSoon();
+        }
+
+        function tick() {
+          if (finished) return;
+          var now = api.now();
+          var cue = cues[cueIdx];
+          if (cue && !locked) {
+            scheduleDueBars(now);
+            var totalSec = cue.cueBars * barSec;
+            var elapsed = Math.max(0, now - cueStartAt);
+            var beatFloat = elapsed / secPerBeat;
+            var beatInBar = Math.floor(beatFloat) % 4;
+            var chordIdx = Math.floor(beatFloat / 2) % logic.CHORDS.length;
+            chordEl.textContent = 'コード：' + logic.CHORDS[chordIdx].display;
+
+            for (var i = 0; i < 4; i++) {
+              beatLeds[i].classList.toggle('is-now', i === beatInBar);
+            }
+            var pct = Math.min(100, (elapsed / totalSec) * 100);
+            barFillEl.style.width = pct.toFixed(1) + '%';
+            barFillEl.classList.toggle('is-soon', pct >= 70);
+            var remBars = Math.max(0, (totalSec - elapsed) / barSec);
+            clockLabelEl.textContent = '締切まで ' + remBars.toFixed(1) + ' 小節';
+
+            if (now >= cueStartAt + totalSec + MTG.DEFAULT_TIMING_WIN.good) {
+              locked = true;
+              api.expect(null);
+              pads.mark(cue.answerIndex, 'ok');
+              api.log({
+                q: 'Q' + (cueIdx + 1) + '：' + cue.prompt,
+                a: cue.answerLabel,
+                note: '2小節以内に答えられませんでした。' + cue.explain
+              });
+              api.miss('時間切れ！ ' + cue.answerLabel);
+              if (finished) return;
+              advanceSoon();
+            }
+          }
+
+          if (!finished) {
+            rafId = typeof requestAnimationFrame === 'function'
+              ? requestAnimationFrame(tick)
+              : setTimeout(tick, 16);
+          }
+        }
+
+        api.onCleanup(function () {
+          finished = true;
+          if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
+          stopAllSeqs();
+        });
+
+        startCue(0);
+        tick();
       }
 
-      window.addEventListener('beforeunload', clearAsync);
-      renderStart();
+      /* =========================================================
+       * ステージ1・3・4・5（ボス）：連続ループ・ライブミキサー
+       * ========================================================= */
+      function runLiveMixStage(stage, cues, maxScore, api) {
+        var bpm = api.quick ? stage.quickBpm : stage.bpm;
+        var secPerBeat = 60 / bpm;
+        var barSec = secPerBeat * logic.BEATS_PER_BAR;
+
+        var mixState = logic.getInitialMixState(stage.id);
+        var remembered = logic.makeRemembered(mixState);
+        var cueIdx = 0;
+        var finished = false;
+        var cueResolved = false;
+
+        var loopStartAt = api.now() + 0.06;
+        var nextAudioBar = 0;
+        var cueStartBar = 0;
+        var judgeBar = cues[0] ? cues[0].cueBars : 2;
+        var lastEditAt = loopStartAt;
+        var activeSeqs = [];
+        var rafId = null;
+
+        var wrap = el('div', { class: 'g12-wrap' });
+        var progressEl = el('span', { text: '' });
+        var chordEl = el('span', { class: 'g12-chord-pill', text: 'Fmaj7' });
+        var hintBox = el('div', { class: 'g12-hint', hidden: true });
+
+        var hintBtn = el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--ghost mt-btn--small',
+          text: '💡 ヒント',
+          onClick: function () { hintBox.hidden = !hintBox.hidden; }
+        });
+
+        wrap.appendChild(el('div', { class: 'g12-top-bar' }, [
+          el('div', { class: 'g12-top-meta' }, [progressEl, chordEl]),
+          hintBtn
+        ]));
+
+        // ボス用：曲構成フローバー
+        var flowNodes = [];
+        if (stage.boss) {
+          var flowBar = el('div', { class: 'g12-flow', 'aria-label': '曲の流れ' });
+          for (var f = 0; f < cues.length; f++) {
+            var stepEl = el('span', { class: 'g12-flow__step', text: cues[f].sectionName || ('#' + (f + 1)) });
+            flowNodes.push(stepEl);
+            flowBar.appendChild(stepEl);
+          }
+          wrap.appendChild(flowBar);
+        }
+
+        // 指令バナー
+        var cueBox = el('div', { class: 'g12-cue' });
+        var cueBadgeEl = el('span', { class: 'g12-cue__badge', text: 'LIVE 指令' });
+        var cueStatusEl = el('span', { class: 'g12-cue__status', text: '操作中…' });
+        var cueTitleEl = el('h2', { class: 'g12-cue__title', text: '' });
+        var cueSubEl = el('p', { class: 'g12-cue__sub', text: '' });
+        cueBox.appendChild(el('div', { class: 'g12-cue__head' }, [cueBadgeEl, cueStatusEl]));
+        cueBox.appendChild(cueTitleEl);
+        cueBox.appendChild(cueSubEl);
+        wrap.appendChild(cueBox);
+
+        // 小節頭タイミングバー＆拍 LED
+        var beatLeds = [];
+        for (var b = 0; b < 4; b++) {
+          beatLeds.push(el('span', {
+            class: 'g12-beat-led' + (b === 0 ? ' is-head' : ''),
+            text: String(b + 1)
+          }));
+        }
+        var clockLabelEl = el('span', { text: '判定小節頭まで 2.0 小節' });
+        var barFillEl = el('div', { class: 'g12-bar-fill' });
+        wrap.appendChild(el('div', { class: 'g12-clock' }, [
+          el('div', { class: 'g12-clock__row' }, [
+            el('div', { class: 'g12-beats' }, beatLeds),
+            clockLabelEl
+          ]),
+          el('div', { class: 'g12-bar-track' }, [barFillEl])
+        ]));
+
+        wrap.appendChild(hintBox);
+
+        // 4パート ミキサーパネル
+        var mixerGrid = el('div', { class: 'g12-mixer' });
+        var stripRefs = {};
+
+        for (var p = 0; p < logic.PARTS.length; p++) {
+          (function (part) {
+            var keyInfo = logic.PART_KEYS[part.id];
+            var statePill = el('span', { class: 'g12-strip__state', text: 'OFF' });
+            var goalPill = el('div', { class: 'g12-strip__goal', text: '目標：-' });
+            var dotsWrap = el('div', { class: 'g12-dots', 'aria-hidden': 'true' });
+            var dotEls = [];
+            for (var d = 0; d < 8; d++) {
+              var dot = el('span', { class: 'g12-dot' });
+              dotEls.push(dot);
+              dotsWrap.appendChild(dot);
+            }
+
+            var toggleLabelEl = el('span', { text: 'OFF' });
+            var toggleBtn = el('button', {
+              type: 'button',
+              class: 'g12-ctrl-btn',
+              'aria-label': part.name + ' ON/OFF（キー ' + keyInfo.toggleLabel + '）'
+            }, [
+              el('span', { class: 'g12-kbd', text: keyInfo.toggleLabel }),
+              toggleLabelEl
+            ]);
+            toggleBtn.addEventListener('pointerdown', function (ev) {
+              ev.preventDefault();
+              handleControlAction(part.id, 'toggle', api.now());
+            });
+
+            var patBtn = null;
+            var patLabelEl = null;
+            if (stage.allowPattern) {
+              patLabelEl = el('span', { text: 'パターン' });
+              patBtn = el('button', {
+                type: 'button',
+                class: 'g12-ctrl-btn g12-ctrl-btn--pat',
+                'aria-label': part.name + ' パターン切替（キー ' + keyInfo.patternLabel + '）'
+              }, [
+                el('span', { class: 'g12-kbd', text: keyInfo.patternLabel }),
+                patLabelEl
+              ]);
+              patBtn.addEventListener('pointerdown', function (ev) {
+                ev.preventDefault();
+                handleControlAction(part.id, 'pattern', api.now());
+              });
+            }
+
+            var stripEl = el('div', { class: 'g12-strip' }, [
+              el('div', { class: 'g12-strip__head' }, [
+                el('span', { class: 'g12-strip__name', text: part.icon + ' ' + part.name }),
+                statePill
+              ]),
+              el('div', { class: 'g12-strip__role', text: part.role }),
+              goalPill,
+              dotsWrap,
+              toggleBtn,
+              patBtn
+            ]);
+
+            stripRefs[part.id] = {
+              stripEl: stripEl,
+              statePill: statePill,
+              goalPill: goalPill,
+              dotEls: dotEls,
+              toggleBtn: toggleBtn,
+              toggleLabelEl: toggleLabelEl,
+              patBtn: patBtn,
+              patLabelEl: patLabelEl
+            };
+            mixerGrid.appendChild(stripEl);
+          })(logic.PARTS[p]);
+        }
+
+        wrap.appendChild(mixerGrid);
+        api.stageEl.appendChild(wrap);
+
+        function currentCue() {
+          return cues[cueIdx] || null;
+        }
+
+        function refreshUI() {
+          var cue = currentCue();
+          if (!cue) return;
+          var judge = logic.judgeMixState(mixState, cue.targetState, cue.allowPattern);
+
+          api.hud.setMeta((cueIdx + 1) + ' / ' + cues.length);
+          progressEl.textContent = (cueIdx + 1) + ' / ' + cues.length + ' 指令';
+          cueTitleEl.textContent = cue.prompt;
+          cueSubEl.textContent = cue.detail;
+          cueBox.classList.toggle('is-ready', judge.ok);
+          cueStatusEl.textContent = judge.ok
+            ? '✓ 準備OK！小節頭で自動判定'
+            : ('一致 ' + judge.matchCount + ' / 4 パート');
+
+          barFillEl.classList.toggle('is-ready', judge.ok);
+
+          if (flowNodes.length) {
+            for (var fi = 0; fi < flowNodes.length; fi++) {
+              flowNodes[fi].classList.toggle('is-done', fi < cueIdx);
+              flowNodes[fi].classList.toggle('is-now', fi === cueIdx);
+            }
+          }
+
+          for (var i = 0; i < logic.PARTS.length; i++) {
+            var part = logic.PARTS[i];
+            var ref = stripRefs[part.id];
+            var curPatId = mixState[part.id];
+            var pat = logic.getPattern(part.id, curPatId);
+            var isOn = curPatId !== 'off';
+            var isMatch = !!judge.matches[part.id];
+
+            ref.stripEl.classList.toggle('is-on', isOn);
+            ref.stripEl.classList.toggle('is-match', isMatch);
+            ref.statePill.textContent = isOn ? (cue.allowPattern ? pat.label : 'ON') : 'OFF';
+            ref.goalPill.textContent = (isMatch ? '✓ ' : '') + logic.formatPartGoalText(part.id, cue.targetState[part.id], cue.allowPattern);
+
+            ref.toggleBtn.classList.toggle('is-active', isOn);
+            ref.toggleLabelEl.textContent = isOn ? 'ON' : 'OFF';
+
+            if (ref.patBtn && ref.patLabelEl) {
+              ref.patLabelEl.textContent = isOn ? ('次へ：' + pat.label) : 'パターン切替';
+            }
+
+            for (var d = 0; d < 8; d++) {
+              ref.dotEls[d].classList.toggle('is-on', !!(pat && pat.dots[d]));
+            }
+          }
+        }
+
+        function updateHints() {
+          var cue = currentCue();
+          if (!cue) return;
+          hintBox.innerHTML = '';
+          for (var h = 0; h < cue.hintLines.length; h++) {
+            hintBox.appendChild(el('p', { text: cue.hintLines[h] }));
+          }
+        }
+
+        function syncExpect() {
+          if (finished || cueResolved) {
+            api.expect(null);
+            return;
+          }
+          var cue = currentCue();
+          if (!cue) {
+            api.expect(null);
+            return;
+          }
+          var nextCode = logic.getNextAutoKey(mixState, cue.targetState, remembered, cue.allowPattern);
+          if (nextCode) {
+            api.expect({ code: nextCode });
+          } else {
+            api.expect(null);
+          }
+        }
+
+        function scheduleAudioBars(now) {
+          while (loopStartAt + nextAudioBar * barSec <= now + 0.12) {
+            var barStart = loopStartAt + nextAudioBar * barSec;
+            var evs = logic.buildBarEvents(mixState, nextAudioBar % 2);
+            if (evs.length > 0) {
+              var seq = MT.audio.playSequence(evs, {
+                bpm: bpm,
+                when: Math.max(0.01, barStart - now)
+              });
+              activeSeqs.push(seq);
+              if (activeSeqs.length > 6) activeSeqs.shift();
+            }
+            nextAudioBar += 1;
+          }
+        }
+
+        function advanceCue(resolvedBar) {
+          cueIdx += 1;
+          if (cueIdx >= cues.length) {
+            finished = true;
+            api.expect(null);
+            api.end({ max: maxScore });
+            return;
+          }
+          cueResolved = false;
+          cueStartBar = resolvedBar;
+          judgeBar = cueStartBar + cues[cueIdx].cueBars;
+          lastEditAt = loopStartAt + cueStartBar * barSec;
+          updateHints();
+          refreshUI();
+          syncExpect();
+        }
+
+        function handleControlAction(partId, action, tapTime) {
+          if (finished) return;
+          var cue = currentCue();
+          if (!cue) return;
+
+          if (action === 'toggle') {
+            mixState = logic.togglePart(mixState, partId, remembered);
+          } else if (action === 'pattern' && cue.allowPattern) {
+            mixState = logic.cyclePattern(mixState, partId, remembered);
+          } else {
+            return;
+          }
+
+          lastEditAt = tapTime;
+          api.sfx('tick');
+          refreshUI();
+
+          // 小節頭直後の猶予窓（MTG.judgeTiming）内で完成した場合は即 Good 判定
+          var judgeAt = loopStartAt + judgeBar * barSec;
+          if (!cueResolved && tapTime >= judgeAt) {
+            var check = logic.judgeMixState(mixState, cue.targetState, cue.allowPattern);
+            if (check.ok) {
+              var tKind = MTG.judgeTiming((tapTime - api.offset()) - judgeAt);
+              if (tKind === 'perfect' || tKind === 'good') {
+                cueResolved = true;
+                api.hit('good');
+                advanceCue(judgeBar);
+                return;
+              }
+            }
+          }
+
+          syncExpect();
+        }
+
+        api.onKey(function (code, t) {
+          var cue = currentCue();
+          if (!cue) return;
+          var parsed = logic.parseControlKey(code, cue.allowPattern);
+          if (!parsed) return;
+          handleControlAction(parsed.partId, parsed.action, t);
+        });
+
+        function tick() {
+          if (finished) return;
+          var now = api.now();
+          scheduleAudioBars(now);
+
+          var cue = currentCue();
+          if (cue) {
+            var cueStartAt = loopStartAt + cueStartBar * barSec;
+            var judgeAt = loopStartAt + judgeBar * barSec;
+            var totalElapsed = Math.max(0, now - loopStartAt);
+            var beatFloat = totalElapsed / secPerBeat;
+            var beatInBar = Math.floor(beatFloat) % 4;
+            var chordIdx = Math.floor(beatFloat / 2) % logic.CHORDS.length;
+            chordEl.textContent = 'コード：' + logic.CHORDS[chordIdx].display;
+
+            for (var i = 0; i < 4; i++) {
+              beatLeds[i].classList.toggle('is-now', i === beatInBar);
+            }
+
+            var span = Math.max(0.1, judgeAt - cueStartAt);
+            var cueElapsed = Math.max(0, now - cueStartAt);
+            var pct = Math.min(100, (cueElapsed / span) * 100);
+            barFillEl.style.width = pct.toFixed(1) + '%';
+            barFillEl.classList.toggle('is-soon', pct >= 75);
+            var remBars = Math.max(0, (judgeAt - now) / barSec);
+            clockLabelEl.textContent = '小節頭判定まで ' + remBars.toFixed(1) + ' 小節';
+
+            if (!cueResolved && now >= judgeAt) {
+              var res = logic.judgeMixState(mixState, cue.targetState, cue.allowPattern);
+              if (res.ok) {
+                cueResolved = true;
+                var kind = logic.judgeTimingAtBar(lastEditAt, cueStartAt, judgeAt, api.offset(), MTG.judgeTiming);
+                api.hit(kind === 'miss' ? 'good' : kind);
+                advanceCue(judgeBar);
+              } else if (now >= judgeAt + MTG.DEFAULT_TIMING_WIN.good) {
+                cueResolved = true;
+                api.log({
+                  q: cue.prompt,
+                  a: res.targetSummary,
+                  note: '小節頭の設定：' + res.currentSummary + '。' + cue.explain
+                });
+                api.miss('小節頭に間に合わず');
+                if (finished) return;
+                advanceCue(judgeBar);
+              }
+            }
+          }
+
+          if (!finished) {
+            rafId = typeof requestAnimationFrame === 'function'
+              ? requestAnimationFrame(tick)
+              : setTimeout(tick, 16);
+          }
+        }
+
+        api.onCleanup(function () {
+          finished = true;
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
+          for (var i = 0; i < activeSeqs.length; i++) {
+            try { activeSeqs[i].stop(); } catch (e) {}
+          }
+          activeSeqs.length = 0;
+          MT.audio.stopAll();
+        });
+
+        updateHints();
+        refreshUI();
+        syncExpect();
+        scheduleAudioBars(api.now());
+        tick();
+      }
     })();
   </script>
 </body>

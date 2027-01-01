@@ -6,394 +6,420 @@
   <title>第10回 譜割りパズル｜作曲・編曲のための音楽理論講座</title>
   <link rel="stylesheet" href="../assets/common.css">
   <style>
-    /* 譜割りパズル専用スタイル（common.css の変数を使用し、ダークモード・360px 幅対応） */
-    .lp-diff-note {
-      margin: 10px auto 0;
-      max-width: 460px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .lp-hud {
+    /* 第10回 譜割りパズル (v2) 専用スタイル（クラスは g10- で統一・360px幅対応） */
+    .g10-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px 10px;
-      font-weight: 800;
-      font-size: 0.92rem;
+      justify-content: space-between;
+      gap: 6px 8px;
       margin-bottom: 8px;
     }
 
-    .lp-hud__right {
+    .g10-pills {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+      min-width: 0;
     }
 
-    .lp-type-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .lp-lyric-box {
-      margin: 12px 0;
-      padding: 14px 12px;
-      border-radius: var(--radius);
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      text-align: center;
-    }
-
-    .lp-lyric-main {
-      font-size: clamp(1.35rem, 6vw, 1.9rem);
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .lp-lyric-sub {
-      margin-top: 4px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .lp-mora-tokens {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 10px;
-    }
-
-    .lp-mora-chip {
+    .g10-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-width: 30px;
-      padding: 3px 7px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    /* 8分音符 8マスグリッド（360px では 4×2 の2行で押しやすく） */
-    .lp-grid-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px 10px;
-      margin: 10px 0 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .lp-count-badge {
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.82rem;
-    }
-
-    .lp-count-badge.is-ok {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .lp-count-badge.is-ng {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
-
-    .lp-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin: 8px 0 10px;
-    }
-
-    @media (min-width: 680px) {
-      .lp-grid {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-      }
-    }
-
-    .lp-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
       gap: 4px;
-      min-height: 76px;
-      padding: 7px 4px;
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--border);
-      background: var(--surface);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--surface-2);
       color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
-    }
-
-    .lp-slot:hover:not(:disabled) {
-      border-color: var(--primary);
-    }
-
-    .lp-slot:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .lp-slot:disabled {
-      cursor: default;
-    }
-
-    .lp-slot.is-strong {
-      border-top-width: 4px;
-      border-top-color: var(--primary);
-    }
-
-    .lp-slot.is-note {
-      background: var(--surface);
-    }
-
-    .lp-slot.is-sustain {
-      background: var(--try-bg);
-      border-color: var(--try);
-    }
-
-    .lp-slot.is-rest {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border-style: dashed;
-    }
-
-    .lp-slot.is-playing {
-      outline: 3px solid var(--accent);
-      outline-offset: 1px;
-    }
-
-    .lp-slot.is-correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .lp-slot.is-wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .lp-slot__beat {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      line-height: 1;
-    }
-
-    .lp-slot__char {
-      font-size: clamp(1rem, 4.4vw, 1.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .lp-slot__kind {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      line-height: 1;
-    }
-
-    .lp-legend {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-      margin: 4px 0 8px;
-      line-height: 1.45;
-    }
-
-    .lp-warn-inline {
-      margin: 6px 0 0;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--warn);
-      text-align: center;
-    }
-
-    /* アクセント比較カード */
-    .lp-accent-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 560px) {
-      .lp-accent-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .lp-accent-card {
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lp-accent-card.is-correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-    }
-
-    .lp-accent-card.is-wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-    }
-
-    .lp-accent-card__head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 800;
-    }
-
-    .lp-contour {
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 6px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-    }
-
-    .lp-contour__col {
-      flex: 1 1 0;
-      min-width: 0;
-      max-width: 64px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .lp-contour__track {
-      position: relative;
-      width: 100%;
-      height: 44px;
-      border-radius: 6px;
-      background: var(--surface);
       border: 1px solid var(--border);
-    }
-
-    .lp-contour__dot {
-      position: absolute;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-      line-height: 1.25;
       white-space: nowrap;
     }
 
-    .lp-contour__dot.is-high {
-      top: 26%;
-      background: var(--primary);
-      color: #fff;
+    .g10-pill--primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
-    .lp-contour__dot.is-low {
-      top: 74%;
-      background: var(--text-muted);
-      color: var(--surface);
+    .g10-pill--bpm {
+      background: var(--accent-soft);
+      color: var(--warn);
+      border-color: var(--accent);
+      font-family: var(--mono);
     }
 
-    .lp-contour__mora {
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
-
-    .lp-accent-card__actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .lp-answer-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .lp-mini-slot {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 34px;
-      padding: 4px 5px;
-      border-radius: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .lp-mini-slot span {
-      font-size: 0.65rem;
-      color: var(--text-muted);
-    }
-
-    .lp-mini-slot.is-sustain {
+    .g10-pill--rhyme {
       background: var(--try-bg);
+      color: var(--try);
       border-color: var(--try);
     }
 
-    .lp-mini-slot.is-rest {
+    .g10-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
       background: var(--surface-2);
-      border-style: dashed;
+      border: 1px solid var(--border);
+    }
+
+    .g10-banner__title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .g10-banner__sub {
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
-    .lp-result-extra {
+    .g10-banner.is-countin {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .g10-banner.is-countin .g10-banner__title {
+      color: var(--warn);
+    }
+
+    .g10-card {
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 2px solid var(--border);
+    }
+
+    .g10-lyric-main {
+      font-size: clamp(1.25rem, 5.2vw, 1.7rem);
+      font-weight: 900;
+      text-align: center;
+      color: var(--text);
+      line-height: 1.3;
+      margin: 4px 0;
+      word-break: keep-all;
+    }
+
+    .g10-lyric-read {
+      font-size: clamp(1.1rem, 4.6vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-align: center;
+      color: var(--primary);
+      margin: 6px 0 4px;
+      word-break: break-all;
+    }
+
+    .g10-lyric-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 2px 0 0;
+    }
+
+    .g10-mora-chips {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 4px;
       margin-top: 8px;
+      min-height: 28px;
     }
 
-    @media (max-width: 420px) {
-      .lp-slot {
-        min-height: 68px;
-        padding: 6px 3px;
+    .g10-mora-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .g10-mora-chip--special {
+      background: var(--accent-soft);
+      color: var(--warn);
+      border-color: var(--accent);
+    }
+
+    /* モーラ数早押し（3〜9の7キー） */
+    .g10-pads-mora .mtg-pads {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .g10-pads-mora .mtg-pad {
+      min-width: 0;
+      padding: 10px 4px;
+    }
+
+    /* カラオケ風8分音符パネル */
+    .g10-karaoke {
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+    }
+
+    .g10-karaoke__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 8px;
+      margin-bottom: 6px;
+    }
+
+    .g10-karaoke__phrase {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .g10-karaoke__chord {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--mono);
+    }
+
+    .g10-karaoke-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .g10-slot {
+      min-width: 0;
+      padding: 6px 2px 5px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      transition: background 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .g10-slot.is-strong {
+      border-color: var(--accent);
+    }
+
+    .g10-slot.is-rest {
+      background: var(--surface-2);
+      opacity: 0.65;
+    }
+
+    .g10-slot.is-sustain {
+      background: var(--try-bg);
+      border-style: dashed;
+      border-color: var(--try);
+    }
+
+    .g10-slot.is-passed {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .g10-slot.is-now {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .g10-slot.is-now .g10-slot__beat,
+    .g10-slot.is-now .g10-slot__char {
+      color: #ffffff;
+    }
+
+    .g10-slot__beat {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .g10-slot__char {
+      display: block;
+      font-size: clamp(0.76rem, 3.2vw, 1.02rem);
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .g10-hold-bar {
+      margin-top: 7px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .g10-hold-bar.is-holding {
+      background: var(--try-bg);
+      border-color: var(--try);
+      color: var(--try);
+    }
+
+    .g10-hold-meter {
+      flex: 1 1 80px;
+      max-width: 140px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .g10-hold-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--try);
+      transition: width 0.05s linear;
+    }
+
+    /* アクセント比較カード */
+    .g10-accent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .g10-contour-box {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      text-align: center;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .g10-contour-box.is-playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .g10-contour-box__head {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .g10-contour-bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      height: 54px;
+      margin-bottom: 4px;
+    }
+
+    .g10-contour-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      min-width: 28px;
+    }
+
+    .g10-contour-bar {
+      width: 22px;
+      border-radius: 5px;
+      background: var(--primary);
+    }
+
+    .g10-contour-bar--hi {
+      height: 30px;
+      background: var(--primary);
+    }
+
+    .g10-contour-bar--lo {
+      height: 13px;
+      background: var(--text-muted);
+    }
+
+    .g10-contour-txt {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .g10-contour-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .g10-feedback {
+      min-height: 2.4em;
+      padding: 6px 10px;
+      margin-top: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .g10-feedback.is-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .g10-feedback.is-ng {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    @media (max-width: 520px) {
+      .g10-pads-mora .mtg-pads {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
-      .lp-accent-card__actions {
-        grid-template-columns: 1fr;
+      .g10-karaoke-grid {
+        gap: 3px;
+      }
+      .g10-slot {
+        padding: 5px 1px 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .g10-slot.is-now {
+        transform: none;
       }
     }
   </style>
@@ -405,645 +431,594 @@
   </main>
 
   <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-game.js"></script>
   <script id="mt-game-logic">
-    /* 純粋関数群（DOM・Audio 非依存。tests/game-10.test.mjs からも検証） */
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-10.test.mjs から検証） */
     function createGame10Logic(MT) {
       'use strict';
 
       var T = MT.theory;
       var LESSON_NN = '10';
-      var TOTAL_ROUNDS = 10;
-      var GRID_LEN = 8;
-      var BEAT_LABELS = ['1', '+', '2', '+', '3', '+', '4', '+'];
-      var HIGH_MIDI = 67; // G4
-      var LOW_MIDI = 62;  // D4
+      var MORA_MIN = 3;
+      var MORA_MAX = 9;
 
-      var DIFFICULTIES = [
+      var STAGES = [
         {
-          id: 'easy',
-          label: 'やさしい',
-          desc: '4〜7モーラの短いフレーズ、基本の伸ばし・休み、雨／飴や箸／橋のアクセントに挑戦します。'
+          id: 'mora',
+          name: 'ステージ1：モーラ数早押し',
+          goal: '歌詞のモーラ数を、その数と同じ数字キー 3〜9 で素早く答えよう',
+          boss: false,
+          mode: 'mora',
+          rounds: 8,
+          quickRounds: 3,
+          timeSec: 50,
+          quickTimeSec: 15,
+          lives: 3
         },
         {
-          id: 'normal',
-          label: 'ふつう',
-          desc: '拗音（しゃ等）・促音（っ）・長音（ー）入り！6モーラ中心の譜割りパズルも増えます。'
+          id: 'eighth',
+          name: 'ステージ2：8分の譜割りリズム',
+          goal: 'カラオケ歌詞を見ながら、8分音符の拍に合わせて Space を叩こう',
+          boss: false,
+          mode: 'highway',
+          bpm: 104,
+          hp: { hp: 100, maxHp: 100, missDamage: 12, healPerfect: 3, healGood: 1 }
         },
         {
-          id: 'hard',
-          label: 'むずかしい',
-          desc: '長め・詰めぎみのフレーズやシンコペーション、3〜4モーラのアクセント聴き分けに挑戦！'
+          id: 'stretch',
+          name: 'ステージ3：伸ばしと詰め',
+          goal: '「ー」の伸ばしは Space 長押し、詰めは連続タップでリズムよく歌おう',
+          boss: false,
+          mode: 'highway',
+          bpm: 108,
+          hp: { hp: 100, maxHp: 100, missDamage: 12, healPerfect: 3, healGood: 1 }
+        },
+        {
+          id: 'accent',
+          name: 'ステージ4：アクセント早押し',
+          goal: '2つの歌い方（音の高低）を聞き比べ、自然な方を ← / → で早押ししよう',
+          boss: false,
+          mode: 'accent',
+          rounds: 6,
+          quickRounds: 3,
+          timeSec: 50,
+          quickTimeSec: 15,
+          lives: 3
+        },
+        {
+          id: 'boss',
+          name: 'ボス：サビ1フレーズ通し',
+          goal: '自作サビ（4小節）をカラオケに合わせて通し演奏！伸ばし・詰め・韻を決めよう',
+          boss: true,
+          mode: 'highway',
+          bpm: 112,
+          hp: { hp: 100, maxHp: 100, missDamage: 10, healPerfect: 3, healGood: 1 }
         }
       ];
 
-      /* すべて自作の短い歌詞フレーズ（モーラ判定は常に MT.theory.moraCount(item.reading) で行う） */
-      var MORA_ITEMS = {
-        easy: [
-          { text: '春風',         reading: 'はるかぜ',       note: 'ふつうの仮名だけで4モーラ。' },
-          { text: '海まで',       reading: 'うみまで',       note: 'ふつうの仮名だけで4モーラ。' },
-          { text: '青い空',       reading: 'あおいそら',     note: '「あ・お・い・そ・ら」の5モーラ。' },
-          { text: '君の声',       reading: 'きみのこえ',     note: '「き・み・の・こ・え」の5モーラ。' },
-          { text: '朝の風',       reading: 'あさのかぜ',     note: '「あ・さ・の・か・ぜ」の5モーラ。' },
-          { text: '風を切って',   reading: 'かぜをきって',   note: '「っ」は単独で1モーラ。' },
-          { text: '夜のベンチ',   reading: 'よるのべんち',   note: '「ん」は単独で1モーラ。' },
-          { text: '遠いページ',   reading: 'とおいぺーじ',   note: '「ー」は単独で1モーラ。' },
-          { text: '明日をさがす', reading: 'あしたをさがす', note: '漢字「明日」は読み「あした」で数えます。' },
-          { text: '星のステージ', reading: 'ほしのすてーじ', note: '「ー」は1モーラとして数えます。' }
-        ],
-        normal: [
-          { text: '写真をとる',         reading: 'しゃしんをとる',     note: '「しゃ」は1モーラ、「ん」も1モーラ。' },
-          { text: '夜のチャイム',       reading: 'よるのちゃいむ',     note: '「ちゃ」は前と合わせて1モーラ。' },
-          { text: 'きっと会える',       reading: 'きっとあえる',       note: '「っ」は単独で1モーラ。' },
-          { text: 'きょうも走る',       reading: 'きょうもはしる',     note: '「きょ」は1モーラ、「う」は別で1モーラ。' },
-          { text: '青いシャツで',       reading: 'あおいしゃつで',     note: '「しゃ」は1モーラです。' },
-          { text: '電車を待って',       reading: 'でんしゃをまって',   note: '「ん」「しゃ」「っ」に注意して数えましょう。' },
-          { text: '未来へジャンプ',     reading: 'みらいへじゃんぷ',   note: '「じゃ」で1モーラ、「ん」で1モーラ。' },
-          { text: 'みんなでにっこり',   reading: 'みんなでにっこり',   note: '「ん」と「っ」をそれぞれ1モーラで数えます。' },
-          { text: 'しゅわっとはじける', reading: 'しゅわっとはじける', note: '「しゅ」は1モーラ、「っ」も1モーラ。' },
-          { text: 'きらきらジューシー', reading: 'きらきらじゅーしー', note: '「じゅ」は1モーラ、「ー」が2つあります。' }
-        ],
-        hard: [
-          { text: '今日のニュースを',           reading: 'きょうのにゅーすを',         note: '「きょ」1、「にゅ」1、「ー」1に注意。' },
-          { text: '出発のベルが鳴る',         reading: 'しゅっぱつのべるがなる',     note: '「しゅ」1、「っ」1で数えます。' },
-          { text: 'ちょっとだけジャンプして',   reading: 'ちょっとだけじゃんぷして',   note: '「ちょ」「っ」「じゃ」「ん」がポイント。' },
-          { text: 'りゅうせいぐんが光る',       reading: 'りゅうせいぐんがひかる',     note: '「りゅ」は1モーラ、「ん」も1モーラ。' },
-          { text: 'まっすぐシュート決めた',     reading: 'まっすぐしゅーときめた',     note: '「っ」「しゅ」「ー」をそれぞれ確認。' },
-          { text: '順番待ちのホーム',           reading: 'じゅんばんまちのほーむ',     note: '「じゅ」1、「ん」2つ、「ー」1つ。' },
-          { text: 'ちっちゃなポケットから',     reading: 'ちっちゃなぽけっとから',     note: '「っ」の後ろの「ちゃ」はまとめて1モーラ。' },
-          { text: '夜空のシャッター押して',     reading: 'よぞらのしゃったーおして',   note: '「しゃ」「っ」「ー」が混ざったフレーズ。' },
-          { text: 'ぎゅっと抱いたミュージック', reading: 'ぎゅっとだいたみゅーじっく', note: '「ぎゅ」「っ」「みゅ」「ー」「っ」に注目。' },
-          { text: 'そっとリボンを結んだ',       reading: 'そっとりぼんをむすんだ',     note: '「っ」が1つ、「ん」が2つ入っています。' }
-        ]
-      };
-
-      /* 8分音符 8マスの譜割りパズル（'n'＝発音・'s'＝伸ばし・'r'＝休み） */
-      var FURI_ITEMS = {
-        easy: [
-          {
-            text: '青い空', reading: 'あおいそら',
-            pattern: ['n', 'n', 'n', 's', 'n', 'n', 's', 'r'],
-            notes: [64, 67, 69, 67, 64],
-            bpm: 108,
-            feel: '伸ばし2か所＋休み',
-            explain: '「い」と「ら」を8分音符2つ分ずつ伸ばし、最後に息継ぎの休みを置く基本形です。'
-          },
-          {
-            text: '君の声', reading: 'きみのこえ',
-            pattern: ['n', 'n', 'n', 'r', 'n', 'n', 's', 's'],
-            notes: [67, 64, 62, 64, 60],
-            bpm: 108,
-            feel: '息継ぎ＋ロングトーン',
-            explain: '2拍裏で軽く区切って「こえー」と3マス（付点4分音符）長く伸ばしています。'
-          },
-          {
-            text: '朝の風', reading: 'あさのかぜ',
-            pattern: ['n', 'n', 's', 'n', 'n', 'n', 's', 'r'],
-            notes: [64, 62, 64, 67, 64],
-            bpm: 108,
-            feel: '途中の伸ばし＋休み',
-            explain: '「さ」を伸ばしてから「のかぜー」につなげ、最後に休みを入れる自然な形です。'
-          },
-          {
-            text: '虹の橋', reading: 'にじのはし',
-            pattern: ['n', 'n', 'n', 'r', 'n', 'n', 's', 'r'],
-            notes: [64, 67, 64, 62, 67],
-            bpm: 106,
-            feel: '言葉ごとの区切り',
-            explain: '「にじの」のあとに休みを入れ、3拍目から「はしー」と始めるわかりやすい譜割りです。'
-          }
-        ],
-        normal: [
-          {
-            text: '春の雨', reading: 'はるのあめ',
-            pattern: ['n', 's', 'n', 'n', 'n', 'n', 's', 'r'],
-            notes: [67, 64, 62, 67, 64],
-            bpm: 110,
-            feel: '語頭の伸ばし',
-            explain: '1拍目の「は」を伸ばしてゆったり始め、語尾の「め」も1拍伸ばして締めます。'
-          },
-          {
-            text: '光る海へ', reading: 'ひかるうみへ',
-            pattern: ['n', 'n', 'n', 'r', 'n', 'n', 'n', 's'],
-            notes: [62, 64, 67, 69, 67, 64],
-            bpm: 112,
-            feel: '区切り＋語尾伸ばし',
-            explain: '2拍裏の休みで「ひかる」と「うみへ」を分け、最後の「へ」を伸ばします。'
-          },
-          {
-            text: '空へ飛んで', reading: 'そらへとんで',
-            pattern: ['n', 'n', 'n', 's', 'n', 'n', 'n', 'r'],
-            notes: [67, 64, 64, 67, 69, 67],
-            bpm: 112,
-            feel: '前半伸ばし＋後半休み',
-            explain: '「そらへー」と2拍目をまたいで伸ばし、3拍目から「とんで」と進みます。'
-          },
-          {
-            text: '夢のつづき', reading: 'ゆめのつづき',
-            pattern: ['n', 'n', 's', 'n', 'n', 'n', 'n', 'r'],
-            notes: [64, 67, 64, 62, 64, 67],
-            bpm: 112,
-            feel: '伸ばしからの詰め',
-            explain: '「ゆめー」と伸ばしてから「のつづき」を8分音符でテンポよくつなげます。'
-          }
-        ],
-        hard: [
-          {
-            text: '星を数えて', reading: 'ほしをかぞえて',
-            pattern: ['n', 'n', 'n', 'r', 'n', 'n', 'n', 'n'],
-            notes: [60, 62, 64, 67, 69, 67, 64],
-            bpm: 116,
-            feel: '区切り＋後半4音詰め',
-            explain: '2拍裏にだけ休みを置き、3〜4拍目に「かぞえて」を8分音符4つで詰めたリズムです。'
-          },
-          {
-            text: 'きっと会える', reading: 'きっとあえる',
-            pattern: ['n', 'n', 'n', 'r', 'n', 'n', 'n', 's'],
-            notes: [67, 67, 64, 64, 67, 69],
-            bpm: 116,
-            feel: '促音入り＋伸ばし',
-            explain: '「きっと」のあとに2拍裏の休みを入れると、「あえるー」が3拍目の頭からスッキリ入ります。'
-          },
-          {
-            text: '電車を待って', reading: 'でんしゃをまって',
-            pattern: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 's'],
-            notes: [64, 64, 67, 64, 69, 69, 67],
-            bpm: 118,
-            feel: '7モーラ連続＋語尾伸ばし',
-            explain: '7モーラを途切れなく並べて、最後の「て」だけ1拍分伸ばす疾走感のある譜割りです。'
-          },
-          {
-            text: '未来へジャンプ', reading: 'みらいへじゃんぷ',
-            pattern: ['n', 'n', 'n', 'n', 'r', 'n', 'n', 'n'],
-            notes: [60, 64, 67, 64, 69, 69, 72],
-            bpm: 118,
-            feel: '3拍目の休み（食い）',
-            explain: '3拍目の頭に休みを置いて裏拍から「じゃんぷ」と飛び込むシンコペーション風の譜割りです。'
-          }
-        ]
-      };
-
-      /* 東京式アクセント（標準語）に基づく自然な高低 vs 不自然な高低 */
-      var ACCENT_ITEMS = {
-        easy: [
-          {
-            text: '雨（あめ）が', reading: 'あめが',
-            good: ['H', 'L', 'L'], bad: ['L', 'H', 'H'],
-            explain: '「雨（あめ）が」は頭高（高→低→低）。低→高→高だと「飴が」に聞こえます。'
-          },
-          {
-            text: '飴（あめ）を', reading: 'あめを',
-            good: ['L', 'H', 'H'], bad: ['H', 'L', 'L'],
-            explain: '「飴（あめ）を」は平板（低→高→高）。高→低→低だと「雨を」に聞こえます。'
-          },
-          {
-            text: '箸（はし）を', reading: 'はしを',
-            good: ['H', 'L', 'L'], bad: ['L', 'H', 'L'],
-            explain: '「箸（はし）を」は頭高（高→低→低）。低→高→低だと「橋を」に聞こえます。'
-          },
-          {
-            text: '橋（はし）を', reading: 'はしを',
-            good: ['L', 'H', 'L'], bad: ['H', 'L', 'L'],
-            explain: '「橋（はし）を」は尾高（低→高→低）。高→低→低だと「箸を」に聞こえます。'
-          }
-        ],
-        normal: [
-          {
-            text: '空（そら）を', reading: 'そらを',
-            good: ['H', 'L', 'L'], bad: ['L', 'H', 'H'],
-            explain: '「空（そら）を」は頭高（高→低→低）。「そ」を高く始めると自然に伝わります。'
-          },
-          {
-            text: '海（うみ）へ', reading: 'うみへ',
-            good: ['H', 'L', 'L'], bad: ['L', 'H', 'H'],
-            explain: '「海（うみ）へ」は頭高（高→低→低）。「う」から下げると海らしく聞こえます。'
-          },
-          {
-            text: '風（かぜ）が', reading: 'かぜが',
-            good: ['L', 'H', 'H'], bad: ['H', 'L', 'L'],
-            explain: '「風（かぜ）が」は平板（低→高→高）。2音目の「ぜ」から上がってそのまま保ちます。'
-          },
-          {
-            text: '花（はな）が', reading: 'はなが',
-            good: ['L', 'H', 'L'], bad: ['H', 'L', 'L'],
-            explain: '「花（はな）が」は尾高（低→高→低）。助詞の「が」で下がると自然です。'
-          }
-        ],
-        hard: [
-          {
-            text: '心（こころ）が', reading: 'こころが',
-            good: ['L', 'H', 'L', 'L'], bad: ['H', 'L', 'H', 'L'],
-            explain: '「心（こころ）が」は中高（低→高→低→低）。2音目の「こ」だけが高く響きます。'
-          },
-          {
-            text: '光（ひかり）を', reading: 'ひかりを',
-            good: ['L', 'H', 'H', 'L'], bad: ['H', 'L', 'L', 'H'],
-            explain: '「光（ひかり）を」は尾高（低→高→高→低）。「か・り」を高く保って「を」で下げます。'
-          },
-          {
-            text: '夢（ゆめ）を', reading: 'ゆめを',
-            good: ['L', 'H', 'L'], bad: ['H', 'L', 'L'],
-            explain: '「夢（ゆめ）を」は尾高（低→高→低）。「め」を高くして「を」で下がります。'
-          },
-          {
-            text: '朝（あさ）が', reading: 'あさが',
-            good: ['H', 'L', 'L'], bad: ['L', 'H', 'H'],
-            explain: '「朝（あさ）が」は頭高（高→低→低）。1音目の「あ」を高く置くのが自然です。'
-          }
-        ]
-      };
-
-      function getDifficultyConfig(diffId) {
-        for (var i = 0; i < DIFFICULTIES.length; i++) {
-          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
+      /* ステージ1：モーラ数早押し（すべて自作・3〜9モーラ） */
+      var MORA_ITEMS = [
+        {
+          text: 'キャット',
+          reading: 'きゃっと',
+          explain: '拗音「きゃ」は合わせて1モーラ、促音「っ」は単独で1モーラ（きゃ・っ・と＝3）。'
+        },
+        {
+          text: '散歩',
+          reading: 'さんぽ',
+          explain: '撥音「ん」は単独で1モーラ（さ・ん・ぽ＝3）。'
+        },
+        {
+          text: '青空',
+          reading: 'あおぞら',
+          explain: 'ふつうの仮名1文字が1モーラ（あ・お・ぞ・ら＝4）。'
+        },
+        {
+          text: 'ステージ',
+          reading: 'すてーじ',
+          explain: '長音「ー」も単独で1モーラと数える（す・て・ー・じ＝4）。'
+        },
+        {
+          text: '写真館',
+          reading: 'しゃしんかん',
+          explain: '「しゃ」は拗音で1、「ん」は2つとも単独で1モーラ（しゃ・し・ん・か・ん＝5）。'
+        },
+        {
+          text: '青い空',
+          reading: 'あおいそら',
+          explain: '5文字すべて1モーラずつ（あ・お・い・そ・ら＝5）。'
+        },
+        {
+          text: '今日も走る',
+          reading: 'きょうもはしる',
+          explain: '「きょ」は拗音で1、伸ばす「う」は別で1モーラ（きょ・う・も・は・し・る＝6）。'
+        },
+        {
+          text: 'ちょっと待って',
+          reading: 'ちょっとまって',
+          explain: '「ちょ」は1モーラ、2つの促音「っ」はそれぞれ1モーラ（ちょ・っ・と・ま・っ・て＝6）。'
+        },
+        {
+          text: '未来へジャンプ',
+          reading: 'みらいへじゃんぷ',
+          explain: '「じゃ」は拗音で1、「ん」は単独で1モーラ（み・ら・い・へ・じゃ・ん・ぷ＝7）。'
+        },
+        {
+          text: '星のステージ',
+          reading: 'ほしのすてーじ',
+          explain: '長音「ー」も1モーラ（ほ・し・の・す・て・ー・じ＝7）。'
+        },
+        {
+          text: '電車を待って',
+          reading: 'でんしゃをまって',
+          explain: '「ん」「っ」はそれぞれ1、「しゃ」はまとめて1モーラ（で・ん・しゃ・を・ま・っ・て＝7）。'
+        },
+        {
+          text: 'リズムに乗ってく',
+          reading: 'りずむにのってく',
+          explain: '促音「っ」を忘れず1モーラと数える（り・ず・む・に・の・っ・て・く＝8）。'
+        },
+        {
+          text: 'シャイニングスター',
+          reading: 'しゃいにんぐすたー',
+          explain: '「しゃ」=1、「ん」=1、「ー」=1（しゃ・い・に・ん・ぐ・す・た・ー＝8）。'
+        },
+        {
+          text: '夜空に光る星',
+          reading: 'よぞらにひかるほし',
+          explain: 'すべて基本の仮名1文字で9モーラ（よ・ぞ・ら・に・ひ・か・る・ほ・し＝9）。'
+        },
+        {
+          text: 'まっすぐ未来まで',
+          reading: 'まっすぐみらいまで',
+          explain: '促音「っ」も含めて9モーラ（ま・っ・す・ぐ・み・ら・い・ま・で＝9）。'
         }
-        return DIFFICULTIES[0];
+      ];
+
+      /* ステージ2：8分の譜割りリズム（4/4拍子・8分音符8マス×4小節） */
+      var EIGHTH_PHRASES = [
+        {
+          id: 'e1',
+          text: '青い空（軽快な8分）',
+          reading: 'あおいそら',
+          chordDegree: 'I',
+          slots: ['あ', 'お', 'い', '休', 'そ', 'ら', '休', '休'],
+          pitches: [64, 67, 64, 0, 69, 64, 0, 0],
+          explain: '1拍目「あ」・3拍目「そ」に言葉の頭を置き、休符で軽快に区切る譜割り。'
+        },
+        {
+          id: 'e2',
+          text: '春の風（表拍の区切り）',
+          reading: 'はるのかぜ',
+          chordDegree: 'VIm',
+          slots: ['は', 'る', 'の', '休', 'か', 'ぜ', '休', '休'],
+          pitches: [60, 62, 64, 0, 67, 64, 0, 0],
+          explain: '「はるの」と「かぜ」を強拍（1・3拍目）にそろえると聞き取りやすい。'
+        },
+        {
+          id: 'e3',
+          text: '夢をつなぐ（6モーラ）',
+          reading: 'ゆめをつなぐ',
+          chordDegree: 'IV',
+          slots: ['ゆ', 'め', 'を', '休', 'つ', 'な', 'ぐ', '休'],
+          pitches: [64, 67, 69, 0, 67, 64, 62, 0],
+          explain: '前半3モーラ＋休符、後半3モーラ＋休符のバランスのよい8分譜割り。'
+        },
+        {
+          id: 'e4',
+          text: '星を見るよ（6連8分）',
+          reading: 'ほしをみるよ',
+          chordDegree: 'V',
+          slots: ['ほ', 'し', 'を', 'み', 'る', 'よ', '休', '休'],
+          pitches: [67, 69, 72, 69, 67, 64, 0, 0],
+          explain: '8分音符を6つ並べて最後に1拍休む、フレーズ終わりの定番リズム。'
+        }
+      ];
+
+      /* ステージ3：伸ばし（長押し）と詰め・シンコペーション */
+      var STRETCH_PHRASES = [
+        {
+          id: 's1',
+          text: '青い空（伸ばし型）',
+          reading: 'あおいそら',
+          chordDegree: 'I',
+          slots: ['あ', 'お', 'い', 'ー', 'そ', 'ら', 'ー', '休'],
+          pitches: [64, 67, 64, 0, 69, 64, 0, 0],
+          explain: '「いー」「らー」を1マスずつ伸ばすと、ゆったり歌いやすい譜割りになる。'
+        },
+        {
+          id: 's2',
+          text: '未来へジャンプ（シンコペーション）',
+          reading: 'みらいへじゃんぷ',
+          chordDegree: 'IVM7',
+          slots: ['み', 'ら', 'い', 'へ', 'ー', 'じゃ', 'ん', 'ぷ'],
+          pitches: [67, 64, 62, 60, 0, 69, 67, 64],
+          explain: '「へ」が3拍目の頭をまたいで伸びる（シンコペーション）ことで跳ねる勢いが出る。'
+        },
+        {
+          id: 's3',
+          text: '夜空に歌う（伸ばし＋詰め）',
+          reading: 'よぞらにうたう',
+          chordDegree: 'V7',
+          slots: ['よ', 'ぞ', 'ら', 'ー', 'に', 'う', 'た', 'う'],
+          pitches: [67, 69, 71, 0, 69, 67, 65, 67],
+          explain: '「らー」で伸ばしてから後半を8分音符で詰めるとメリハリがつく。'
+        },
+        {
+          id: 's4',
+          text: '光をつかめ（伸ばし＋詰め）',
+          reading: 'ひかりをつかめ',
+          chordDegree: 'VIm7',
+          slots: ['ひ', 'か', 'り', 'ー', 'を', 'つ', 'か', 'め'],
+          pitches: [69, 67, 64, 0, 67, 69, 72, 71],
+          explain: 'キーワードの語尾「りー」を伸ばし、後ろを詰めて勢いよく次へつなぐ。'
+        }
+      ];
+
+      /* ステージ4：アクセント早押し（東京式アクセント基準） */
+      var ACCENT_ITEMS = [
+        {
+          word: '雨（あめ）が',
+          reading: 'あめが',
+          meaning: '空から降る「雨」',
+          goodContour: [1, 0, 0],
+          badContour: [0, 1, 1],
+          goodMidis: [67, 62, 62],
+          badMidis: [62, 67, 67],
+          explain: '「雨」は頭が高い（高→低→低）。後ろが高いと「飴」に聞こえる。'
+        },
+        {
+          word: '飴（あめ）を',
+          reading: 'あめを',
+          meaning: '甘いお菓子の「飴」',
+          goodContour: [0, 1, 1],
+          badContour: [1, 0, 0],
+          goodMidis: [62, 67, 67],
+          badMidis: [67, 62, 62],
+          explain: '「飴」は「あ↓・め↑・を↑」と後ろが高い平板型。'
+        },
+        {
+          word: '箸（はし）を',
+          reading: 'はしを',
+          meaning: 'ごはんを食べる「箸」',
+          goodContour: [1, 0, 0],
+          badContour: [0, 1, 0],
+          goodMidis: [67, 62, 62],
+          badMidis: [62, 67, 62],
+          explain: '「箸」は頭が高い（高→低→低）。「は↓・し↑・を↓」だと「橋」になる。'
+        },
+        {
+          word: '橋（はし）を',
+          reading: 'はしを',
+          meaning: '川を渡る「橋」',
+          goodContour: [0, 1, 0],
+          badContour: [1, 0, 0],
+          goodMidis: [62, 67, 62],
+          badMidis: [67, 62, 62],
+          explain: '「橋」は「は↓・し↑・を↓」（尾高型）。助詞で下がるのが自然。'
+        },
+        {
+          word: '花（はな）が',
+          reading: 'はなが',
+          meaning: 'きれいに咲く「花」',
+          goodContour: [0, 1, 0],
+          badContour: [0, 1, 1],
+          goodMidis: [62, 67, 62],
+          badMidis: [62, 67, 67],
+          explain: '「花」は助詞「が」で下がる（低→高→低）。下がらないと「鼻」に聞こえる。'
+        },
+        {
+          word: '雲（くも）が',
+          reading: 'くもが',
+          meaning: '空に浮かぶ「雲」',
+          goodContour: [1, 0, 0],
+          badContour: [0, 1, 0],
+          goodMidis: [67, 62, 62],
+          badMidis: [62, 67, 62],
+          explain: '「雲」は頭が高い（高→低→低）。「く↓・も↑・が↓」は生き物の「蜘蛛」。'
+        },
+        {
+          word: '空（そら）へ',
+          reading: 'そらへ',
+          meaning: '見上げる「空」',
+          goodContour: [1, 0, 0],
+          badContour: [0, 1, 1],
+          goodMidis: [69, 64, 64],
+          badMidis: [64, 69, 69],
+          explain: '「空」は頭が高い（高→低→低）。サビ頭で自然に入りやすい。'
+        },
+        {
+          word: '海（うみ）へ',
+          reading: 'うみへ',
+          meaning: '広がる「海」',
+          goodContour: [1, 0, 0],
+          badContour: [0, 1, 1],
+          goodMidis: [69, 64, 64],
+          badMidis: [64, 69, 69],
+          explain: '「海」も「う↑・み↓・へ↓」と頭が高いアクセント。'
+        }
+      ];
+
+      /* ボス：自作サビ4小節通し（王道進行 IVM7 → V7 → IIIm7 → VIm、韻：みらい / ひかり） */
+      var BOSS_KEY = 'C';
+      var BOSS_RHYME_PAIR = ['みらい', 'ひかり'];
+      var BOSS_BARS = [
+        {
+          id: 'b1',
+          text: '走る 未来へ（韻 i-a-i）',
+          reading: 'はしるみらいへ',
+          chordDegree: 'IVM7',
+          slots: ['は', 'し', 'る', '休', 'み', 'ら', 'い', 'へ'],
+          pitches: [65, 67, 69, 0, 72, 69, 67, 69],
+          explain: '1小節目（IVM7＝Fmaj7）：強拍の頭「は」「み」をそろえて勢いよく入る。'
+        },
+        {
+          id: 'b2',
+          text: '飛び出そうー（長押し）',
+          reading: 'とびだそう',
+          chordDegree: 'V7',
+          slots: ['と', 'び', 'だ', 'そ', 'う', 'ー', 'ー', '休'],
+          pitches: [71, 69, 67, 69, 71, 0, 0, 0],
+          explain: '2小節目（V7＝G7）：語尾「うーー」を長く伸ばしてサビの広がりを出す。'
+        },
+        {
+          id: 'b3',
+          text: 'つなぐ 光を（韻 i-a-i）',
+          reading: 'つなぐひかりを',
+          chordDegree: 'IIIm7',
+          slots: ['つ', 'な', 'ぐ', '休', 'ひ', 'か', 'り', 'を'],
+          pitches: [64, 67, 71, 0, 74, 71, 67, 64],
+          explain: '3小節目（IIIm7＝Em7）：「みらい」と「ひかり」で母音 i-a-i の韻をそろえる。'
+        },
+        {
+          id: 'b4',
+          text: '抱きしめてー（最高音フィニッシュ）',
+          reading: 'だきしめて',
+          chordDegree: 'VIm7',
+          slots: ['だ', 'き', 'し', 'め', 'て', 'ー', 'ー', '休'],
+          pitches: [69, 67, 69, 72, 76, 0, 0, 0],
+          explain: '4小節目（VIm7＝Am7）：最高音 E5 の「てーー」を長押しして決めよう。'
+        }
+      ];
+
+      function split(text) {
+        return T.splitMora(text);
       }
 
-      function countPatternNotes(pattern) {
-        if (!Array.isArray(pattern)) return 0;
-        var n = 0;
-        for (var i = 0; i < pattern.length; i++) {
-          if (pattern[i] === 'n') n++;
-        }
-        return n;
+      function countMora(text) {
+        return T.moraCount(text);
       }
 
-      function isValidFuriPattern(pattern) {
-        if (!Array.isArray(pattern) || pattern.length !== GRID_LEN) return false;
-        for (var i = 0; i < pattern.length; i++) {
-          var v = pattern[i];
-          if (v !== 'n' && v !== 's' && v !== 'r') return false;
-          if (v === 's' && (i === 0 || pattern[i - 1] === 'r')) return false;
-        }
-        return true;
-      }
+      /* かなモーラ列から母音（a/i/u/e/o）を抽出（拗音・長音対応） */
+      var VOWEL_MAP = {
+        あ: 'a', か: 'a', さ: 'a', た: 'a', な: 'a', は: 'a', ま: 'a', や: 'a', ら: 'a', わ: 'a',
+        が: 'a', ざ: 'a', だ: 'a', ば: 'a', ぱ: 'a', ぁ: 'a', ゃ: 'a', ゎ: 'a',
+        ア: 'a', カ: 'a', サ: 'a', タ: 'a', ナ: 'a', ハ: 'a', マ: 'a', ヤ: 'a', ラ: 'a', ワ: 'a',
+        ガ: 'a', ザ: 'a', ダ: 'a', バ: 'a', パ: 'a', ァ: 'a', ャ: 'a', ヮ: 'a',
+        い: 'i', き: 'i', し: 'i', ち: 'i', に: 'i', ひ: 'i', み: 'i', り: 'i',
+        ぎ: 'i', じ: 'i', ぢ: 'i', び: 'i', ぴ: 'i', ぃ: 'i',
+        イ: 'i', キ: 'i', シ: 'i', チ: 'i', ニ: 'i', ヒ: 'i', ミ: 'i', リ: 'i',
+        ギ: 'i', ジ: 'i', ヂ: 'i', ビ: 'i', ピ: 'i', ィ: 'i',
+        う: 'u', く: 'u', す: 'u', つ: 'u', ぬ: 'u', ふ: 'u', む: 'u', ゆ: 'u', る: 'u',
+        ぐ: 'u', ず: 'u', づ: 'u', ぶ: 'u', ぷ: 'u', ぅ: 'u', ゅ: 'u',
+        ウ: 'u', ク: 'u', ス: 'u', ツ: 'u', ヌ: 'u', フ: 'u', ム: 'u', ユ: 'u', ル: 'u',
+        グ: 'u', ズ: 'u', ヅ: 'u', ブ: 'u', プ: 'u', ゥ: 'u', ュ: 'u',
+        え: 'e', け: 'e', せ: 'e', て: 'e', ね: 'e', へ: 'e', め: 'e', れ: 'e',
+        げ: 'e', ぜ: 'e', で: 'e', べ: 'e', ぺ: 'e', ぇ: 'e',
+        エ: 'e', ケ: 'e', セ: 'e', テ: 'e', ネ: 'e', ヘ: 'e', メ: 'e', レ: 'e',
+        ゲ: 'e', ゼ: 'e', デ: 'e', ベ: 'e', ペ: 'e', ェ: 'e',
+        お: 'o', こ: 'o', そ: 'o', と: 'o', の: 'o', ほ: 'o', も: 'o', よ: 'o', ろ: 'o', を: 'o',
+        ご: 'o', ぞ: 'o', ど: 'o', ぼ: 'o', ぽ: 'o', ぉ: 'o', ょ: 'o',
+        オ: 'o', コ: 'o', ソ: 'o', ト: 'o', ノ: 'o', ホ: 'o', モ: 'o', ヨ: 'o', ロ: 'o', ヲ: 'o',
+        ゴ: 'o', ゾ: 'o', ド: 'o', ボ: 'o', ポ: 'o', ォ: 'o', ョ: 'o'
+      };
 
-      function makeInitialFuriPattern(moraLen) {
-        var count = Math.max(0, Math.min(GRID_LEN, moraLen || 0));
+      function vowelSeq(word) {
+        var moras = split(word);
         var out = [];
-        for (var i = 0; i < GRID_LEN; i++) {
-          out.push(i < count ? 'n' : 'r');
-        }
-        return out;
-      }
-
-      function cycleSlotValue(pattern, idx) {
-        var out = pattern.slice();
-        if (idx < 0 || idx >= GRID_LEN) return out;
-        var cur = out[idx];
-        var canSustain = idx > 0 && out[idx - 1] !== 'r';
-        var next;
-        if (cur === 'n') next = canSustain ? 's' : 'r';
-        else if (cur === 's') next = 'r';
-        else next = 'n';
-        out[idx] = next;
-
-        // 休み（r）に変えた直後に続く伸ばし（s）は休みにそろえる
-        if (next === 'r') {
-          for (var j = idx + 1; j < GRID_LEN && out[j] === 's'; j++) {
-            out[j] = 'r';
+        for (var i = 0; i < moras.length; i++) {
+          var m = moras[i];
+          if (m === 'ー') {
+            if (out.length > 0) out.push(out[out.length - 1]);
+            continue;
           }
+          if (m === 'ん' || m === 'ン' || m === 'っ' || m === 'ッ') continue;
+          var lastChar = m.charAt(m.length - 1);
+          var v = VOWEL_MAP[lastChar] || VOWEL_MAP[m.charAt(0)] || '';
+          if (v) out.push(v);
         }
         return out;
       }
 
-      function slotsFromPattern(reading, pattern) {
-        var moras = T.splitMora(reading);
+      function isRhyme(a, b) {
+        var va = vowelSeq(a);
+        var vb = vowelSeq(b);
+        return va.length > 0 && va.length === vb.length && va.join('') === vb.join('');
+      }
+
+      /* ステージ1：モーラ問題の出題リスト生成 */
+      function buildMoraRounds(count, rng) {
+        var pool = T.shuffle(MORA_ITEMS, rng);
         var out = [];
-        var mIdx = 0;
-        for (var i = 0; i < GRID_LEN; i++) {
-          var kind = pattern[i] || 'r';
-          var label, usedIdx = null;
-          if (kind === 'n') {
-            if (mIdx < moras.length) {
-              label = moras[mIdx];
-              usedIdx = mIdx;
-            } else {
-              label = '？';
-            }
-            mIdx++;
-          } else if (kind === 's') {
-            label = 'ー';
-          } else {
-            label = '休';
-          }
-          out.push({
-            index: i,
-            beatLabel: BEAT_LABELS[i],
-            isStrong: i % 2 === 0,
-            kind: kind,
-            label: label,
-            moraIndex: usedIdx
-          });
-        }
-        return out;
-      }
-
-      function formatPatternText(reading, pattern) {
-        var slots = slotsFromPattern(reading, pattern);
-        var parts = [];
-        for (var i = 0; i < slots.length; i++) {
-          parts.push('[' + slots[i].label + ']');
-        }
-        return parts.join('');
-      }
-
-      function describePatternHint(pattern) {
-        var noteBeats = [];
-        var sustainBeats = [];
-        var restBeats = [];
-        for (var i = 0; i < pattern.length; i++) {
-          if (pattern[i] === 'n') noteBeats.push(BEAT_LABELS[i]);
-          else if (pattern[i] === 's') sustainBeats.push(BEAT_LABELS[i]);
-          else restBeats.push(BEAT_LABELS[i]);
-        }
-        var parts = ['音を出す拍：' + (noteBeats.length ? noteBeats.join(' ') : 'なし')];
-        parts.push('伸ばす拍（ー）：' + (sustainBeats.length ? sustainBeats.join(' ') : 'なし'));
-        parts.push('休む拍（休）：' + (restBeats.length ? restBeats.join(' ') : 'なし'));
-        return parts.join(' ／ ');
-      }
-
-      function buildMoraOptions(answer, rng) {
-        var rand = rng || Math.random;
-        var pool = [];
-        for (var d = -3; d <= 3; d++) {
-          if (d === 0) continue;
-          var v = answer + d;
-          if (v >= 2 && v <= 15) pool.push(v);
-        }
-        var picked = T.shuffle(pool, rand).slice(0, 3);
-        picked.push(answer);
-        picked.sort(function (a, b) { return a - b; });
-        return picked;
-      }
-
-      function buildFuriPlaybackEvents(pattern, notes) {
-        var events = [
-          { beat: 0, drum: 'kick', vel: 0.72 },
-          { beat: 2, drum: 'kick', vel: 0.62 }
-        ];
-        var noteIdx = 0;
-        for (var i = 0; i < pattern.length; i++) {
-          if (pattern[i] !== 'n') continue;
-          var lenSlots = 1;
-          for (var j = i + 1; j < pattern.length && pattern[j] === 's'; j++) {
-            lenSlots++;
-          }
-          var midi = (notes && noteIdx < notes.length) ? notes[noteIdx] : 64;
-          noteIdx++;
-          events.push({
-            beat: i * 0.5,
-            notes: [midi],
-            len: lenSlots * 0.5,
-            inst: 'piano',
-            vel: 0.85
-          });
-        }
-        return events;
-      }
-
-      function buildMoraPlaybackEvents(reading) {
-        var count = T.moraCount(reading);
-        var events = [];
         for (var i = 0; i < count; i++) {
-          events.push({
-            beat: i * 0.5,
-            notes: [i === 0 ? 67 : 64],
-            len: 0.36,
-            inst: 'pluck',
-            vel: i === 0 ? 0.85 : 0.72
-          });
-        }
-        return events;
-      }
-
-      function buildAccentPlaybackEvents(contour) {
-        var events = [];
-        for (var i = 0; i < contour.length; i++) {
-          var isLast = i === contour.length - 1;
-          events.push({
-            beat: i * 0.5,
-            notes: [contour[i] === 'H' ? HIGH_MIDI : LOW_MIDI],
-            len: isLast ? 0.9 : 0.44,
-            inst: 'piano',
-            vel: 0.84
-          });
-        }
-        return events;
-      }
-
-      function takeFromPool(pool, count, rand) {
-        var out = [];
-        while (out.length < count) {
-          var batch = T.shuffle(pool, rand);
-          for (var i = 0; i < batch.length && out.length < count; i++) {
-            out.push(batch[i]);
-          }
-        }
-        return out;
-      }
-
-      function makeDeck(difficulty, totalRounds, rng) {
-        var rand = rng || Math.random;
-        var diffCfg = getDifficultyConfig(difficulty);
-        var diff = diffCfg.id;
-        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
-
-        var schedule;
-        if (diff === 'easy') {
-          schedule = ['mora', 'furi', 'accent', 'mora', 'furi', 'accent', 'mora', 'furi', 'accent', 'mora'];
-        } else {
-          schedule = ['mora', 'furi', 'accent', 'furi', 'mora', 'accent', 'furi', 'mora', 'accent', 'furi'];
-        }
-        while (schedule.length < count) {
-          schedule.push(schedule[schedule.length % 3]);
-        }
-        schedule = schedule.slice(0, count);
-
-        var need = { mora: 0, furi: 0, accent: 0 };
-        for (var i = 0; i < schedule.length; i++) need[schedule[i]]++;
-
-        var picks = {
-          mora: takeFromPool(MORA_ITEMS[diff], need.mora, rand),
-          furi: takeFromPool(FURI_ITEMS[diff], need.furi, rand),
-          accent: takeFromPool(ACCENT_ITEMS[diff], need.accent, rand)
-        };
-        var cursors = { mora: 0, furi: 0, accent: 0 };
-
-        var deck = [];
-        for (var j = 0; j < schedule.length; j++) {
-          var kind = schedule[j];
-          deck.push({ type: kind, item: picks[kind][cursors[kind]++] });
-        }
-        return deck;
-      }
-
-      function makeRound(index, rng, difficulty, deckItem) {
-        var rand = rng || Math.random;
-        var diffCfg = getDifficultyConfig(difficulty);
-        var diff = diffCfg.id;
-        var qNum = 'Q' + (index + 1);
-
-        var type, item;
-        if (deckItem && deckItem.type && deckItem.item) {
-          type = deckItem.type;
-          item = deckItem.item;
-        } else {
-          var types = ['mora', 'furi', 'accent'];
-          type = types[index % types.length];
-          if (type === 'mora') item = T.pick(MORA_ITEMS[diff], rand);
-          else if (type === 'furi') item = T.pick(FURI_ITEMS[diff], rand);
-          else item = T.pick(ACCENT_ITEMS[diff], rand);
-        }
-
-        if (type === 'mora') {
-          var moras = T.splitMora(item.reading);
-          var count = T.moraCount(item.reading);
-          var optionNums = buildMoraOptions(count, rand);
-          var options = [];
-          var answerIndex = -1;
-          for (var i = 0; i < optionNums.length; i++) {
-            options.push({ label: optionNums[i] + ' モーラ', value: optionNums[i] });
-            if (optionNums[i] === count) answerIndex = i;
-          }
-          return {
-            index: index,
-            type: 'mora',
-            typeLabel: 'モーラ数当て',
-            difficulty: diff,
+          var item = pool[i % pool.length];
+          var moras = split(item.reading);
+          out.push({
             text: item.text,
             reading: item.reading,
             moras: moras,
-            bpm: 112,
-            prompt: qNum + '：このフレーズは何モーラ？',
-            options: options,
-            answer: count,
-            answerIndex: answerIndex,
-            answerLabel: count + ' モーラ（' + moras.join('・') + '）',
-            hint: 'ヒント：読みは「' + item.reading + '」。拗音（しゃ等）は1、「っ・ん・ー」は各1で数えよう。',
-            explain: '「' + item.reading + '」は ' + moras.join('・') + ' の ' + count + ' モーラです。' + item.note
-          };
+            answer: moras.length,
+            explain: item.explain
+          });
         }
+        return out;
+      }
 
-        if (type === 'furi') {
-          var fMoras = T.splitMora(item.reading);
-          var targetPattern = item.pattern.slice();
-          var initPattern = makeInitialFuriPattern(T.moraCount(item.reading));
-          return {
-            index: index,
-            type: 'furi',
-            typeLabel: '8分音符・譜割りパズル',
-            difficulty: diff,
-            text: item.text,
-            reading: item.reading,
-            moras: fMoras,
-            moraCount: T.moraCount(item.reading),
-            pattern: targetPattern,
-            initialPattern: initPattern,
-            notes: item.notes.slice(),
-            bpm: item.bpm,
-            feel: item.feel,
-            prompt: qNum + '：聴いたリズムに合わせて8マスに譜割りをしよう',
-            answer: targetPattern,
-            answerLabel: formatPatternText(item.reading, targetPattern),
-            hint: 'ヒント（音なしでもOK）：' + describePatternHint(targetPattern) + '（特徴：' + item.feel + '）',
-            explain: item.explain + ' 正解：' + formatPatternText(item.reading, targetPattern)
-          };
-        }
-
-        // accent
-        var aMoras = T.splitMora(item.reading);
-        var goodFirst = rand() < 0.5;
-        var patternA = goodFirst ? item.good.slice() : item.bad.slice();
-        var patternB = goodFirst ? item.bad.slice() : item.good.slice();
-        var answerIdx = goodFirst ? 0 : 1;
-        var answerKey = goodFirst ? 'A' : 'B';
-
+      /* モーラ数判定（3〜9の数字そのものを受け取る） */
+      function judgeMora(question, pressedNumber) {
+        var num = Number(pressedNumber);
         return {
-          index: index,
-          type: 'accent',
-          typeLabel: 'アクセント聴き比べ',
-          difficulty: diff,
-          text: item.text,
-          reading: item.reading,
-          moras: aMoras,
-          bpm: 100,
-          options: [
-            { key: 'A', label: 'A のメロディ', contour: patternA },
-            { key: 'B', label: 'B のメロディ', contour: patternB }
-          ],
-          answer: answerIdx,
-          answerKey: answerKey,
-          answerLabel: answerKey + ' のメロディ（' + item.good.map(function (c) { return c === 'H' ? '高' : '低'; }).join('→') + '）',
-          prompt: qNum + '：東京式アクセント（標準語）で自然な方はどっち？',
-          hint: 'ヒント（音なしでもOK）：A は「' + patternA.map(function (c) { return c === 'H' ? '高' : '低'; }).join('→') + '」、B は「' + patternB.map(function (c) { return c === 'H' ? '高' : '低'; }).join('→') + '」。',
-          explain: item.explain
+          ok: num === question.answer,
+          answer: question.answer,
+          pressed: num,
+          moras: question.moras
         };
       }
 
-      function judgeAnswer(round, response) {
-        if (!round) return { ok: false, yoursLabel: '-' };
-
-        if (round.type === 'mora') {
-          var val = Number(response);
-          var ok = isFinite(val) && val === round.answer;
-          return {
-            ok: ok,
-            yoursLabel: isFinite(val) ? (val + ' モーラ') : '-'
-          };
+      /* ステージ4：アクセント問題の出題リスト生成（左右をシャッフル） */
+      function buildAccentRounds(count, rng) {
+        var r = rng || Math.random;
+        var pool = T.shuffle(ACCENT_ITEMS, r);
+        var out = [];
+        for (var i = 0; i < count; i++) {
+          var item = pool[i % pool.length];
+          var goodOnRight = r() >= 0.5 ? 1 : 0;
+          var moras = split(item.reading);
+          var left = goodOnRight === 0
+            ? { contour: item.goodContour, midis: item.goodMidis, isGood: true }
+            : { contour: item.badContour, midis: item.badMidis, isGood: false };
+          var right = goodOnRight === 1
+            ? { contour: item.goodContour, midis: item.goodMidis, isGood: true }
+            : { contour: item.badContour, midis: item.badMidis, isGood: false };
+          out.push({
+            word: item.word,
+            reading: item.reading,
+            meaning: item.meaning,
+            moras: moras,
+            options: [left, right],
+            answerIndex: goodOnRight,
+            explain: item.explain
+          });
         }
+        return out;
+      }
 
-        if (round.type === 'furi') {
-          if (!Array.isArray(response) || response.length !== GRID_LEN) {
-            return { ok: false, yoursLabel: '-' };
-          }
-          var valid = isValidFuriPattern(response) &&
-                      countPatternNotes(response) === round.moraCount;
-          var same = true;
-          for (var i = 0; i < GRID_LEN; i++) {
-            if (response[i] !== round.pattern[i]) { same = false; break; }
-          }
-          return {
-            ok: !!(valid && same),
-            yoursLabel: formatPatternText(round.reading, response)
-          };
-        }
-
-        // accent
-        var idx = Number(response);
-        var okA = (idx === 0 || idx === 1) && idx === round.answer;
-        var opt = (idx === 0 || idx === 1) ? round.options[idx] : null;
+      function judgeAccent(question, pickedIndex) {
         return {
-          ok: okA,
-          yoursLabel: opt ? (opt.key + ' のメロディ（' + opt.contour.map(function (c) { return c === 'H' ? '高' : '低'; }).join('→') + '）') : '-'
+          ok: Number(pickedIndex) === question.answerIndex,
+          answerIndex: question.answerIndex,
+          answerSide: question.answerIndex === 0 ? '← パターンA' : '→ パターンB'
         };
+      }
+
+      /* 8分音符8マス×複数小節から highway ノーツと伴奏データを生成 */
+      function getBarChordInfo(degree, key) {
+        var k = key || BOSS_KEY;
+        var chordName = T.degreeToChord(k, degree || 'I') || 'C';
+        var notes = T.chordNotes(chordName, { octave: 3 }) || [48, 52, 55];
+        return {
+          degree: degree || 'I',
+          chordName: chordName,
+          prettyName: T.pretty(chordName),
+          notes: notes
+        };
+      }
+
+      function getStageBars(stageId, quick) {
+        if (stageId === 'eighth') {
+          return quick ? EIGHTH_PHRASES.slice(0, 1) : EIGHTH_PHRASES.slice();
+        }
+        if (stageId === 'stretch') {
+          return quick ? STRETCH_PHRASES.slice(0, 1) : STRETCH_PHRASES.slice();
+        }
+        if (stageId === 'boss') {
+          return quick ? BOSS_BARS.slice(0, 2) : BOSS_BARS.slice();
+        }
+        return [];
+      }
+
+      function buildHighwayChart(bars, startSec, bpm) {
+        var beatSec = 60 / bpm;
+        var eighthSec = beatSec / 2;
+        var barSec = beatSec * 4;
+        var notes = [];
+        var barMetas = [];
+
+        for (var b = 0; b < bars.length; b++) {
+          var bar = bars[b];
+          var barStart = startSec + b * barSec;
+          var chordInfo = getBarChordInfo(bar.chordDegree, BOSS_KEY);
+          barMetas.push({
+            barIndex: b,
+            startSec: barStart,
+            endSec: barStart + barSec,
+            text: bar.text,
+            reading: bar.reading,
+            slots: bar.slots,
+            pitches: bar.pitches,
+            explain: bar.explain,
+            chord: chordInfo
+          });
+
+          for (var s = 0; s < bar.slots.length; s++) {
+            var ch = bar.slots[s];
+            if (!ch || ch === '休' || ch === 'ー') continue;
+            var sustainSlots = 0;
+            while (s + 1 + sustainSlots < bar.slots.length && bar.slots[s + 1 + sustainSlots] === 'ー') {
+              sustainSlots += 1;
+            }
+            var t = barStart + s * eighthSec;
+            var len = sustainSlots > 0 ? sustainSlots * eighthSec : 0;
+            notes.push({
+              t: t,
+              lane: 0,
+              label: sustainSlots > 0 ? (ch + 'ー') : ch,
+              char: ch,
+              barIndex: b,
+              slotIndex: s,
+              midi: (bar.pitches && bar.pitches[s]) ? bar.pitches[s] : 64,
+              len: len,
+              isHold: sustainSlots > 0,
+              sustainSlots: sustainSlots,
+              durSec: (1 + sustainSlots) * eighthSec * 0.92,
+              explain: bar.explain
+            });
+          }
+        }
+
+        return {
+          bpm: bpm,
+          beatSec: beatSec,
+          eighthSec: eighthSec,
+          barSec: barSec,
+          totalSec: bars.length * barSec,
+          notes: notes,
+          bars: barMetas
+        };
+      }
+
+      /* ステージの理論上の基準満点（全問正解／全ノーツ Perfect で 100% 以上になる値） */
+      function stageMaxScore(stageId, count) {
+        if (stageId === 'mora' || stageId === 'accent') {
+          return Math.max(1, count) * 90;
+        }
+        return Math.max(1, count) * 100;
       }
 
       return {
         LESSON_NN: LESSON_NN,
-        TOTAL_ROUNDS: TOTAL_ROUNDS,
-        GRID_LEN: GRID_LEN,
-        BEAT_LABELS: BEAT_LABELS,
-        HIGH_MIDI: HIGH_MIDI,
-        LOW_MIDI: LOW_MIDI,
-        DIFFICULTIES: DIFFICULTIES,
+        MORA_MIN: MORA_MIN,
+        MORA_MAX: MORA_MAX,
+        STAGES: STAGES,
         MORA_ITEMS: MORA_ITEMS,
-        FURI_ITEMS: FURI_ITEMS,
+        EIGHTH_PHRASES: EIGHTH_PHRASES,
+        STRETCH_PHRASES: STRETCH_PHRASES,
         ACCENT_ITEMS: ACCENT_ITEMS,
-        getDifficultyConfig: getDifficultyConfig,
-        countPatternNotes: countPatternNotes,
-        isValidFuriPattern: isValidFuriPattern,
-        makeInitialFuriPattern: makeInitialFuriPattern,
-        cycleSlotValue: cycleSlotValue,
-        slotsFromPattern: slotsFromPattern,
-        formatPatternText: formatPatternText,
-        buildMoraOptions: buildMoraOptions,
-        buildFuriPlaybackEvents: buildFuriPlaybackEvents,
-        buildMoraPlaybackEvents: buildMoraPlaybackEvents,
-        buildAccentPlaybackEvents: buildAccentPlaybackEvents,
-        makeDeck: makeDeck,
-        makeRound: makeRound,
-        judgeAnswer: judgeAnswer
+        BOSS_KEY: BOSS_KEY,
+        BOSS_RHYME_PAIR: BOSS_RHYME_PAIR,
+        BOSS_BARS: BOSS_BARS,
+        split: split,
+        countMora: countMora,
+        vowelSeq: vowelSeq,
+        isRhyme: isRhyme,
+        buildMoraRounds: buildMoraRounds,
+        judgeMora: judgeMora,
+        buildAccentRounds: buildAccentRounds,
+        judgeAccent: judgeAccent,
+        getBarChordInfo: getBarChordInfo,
+        getStageBars: getStageBars,
+        buildHighwayChart: buildHighwayChart,
+        stageMaxScore: stageMaxScore
       };
     }
   </script>
@@ -1052,555 +1027,738 @@
       'use strict';
 
       var logic = createGame10Logic(MT);
-      var root = document.getElementById('game-root');
+      MT.ui.header(logic.LESSON_NN);
 
-      MT.ui.header(logic.LESSON_NN, { mode: 'game' });
-
-      function el(tag, attrs, children) {
+      function el(tag, cls, text) {
         var node = document.createElement(tag);
-        if (attrs) {
-          for (var k in attrs) {
-            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
-            var v = attrs[k];
-            if (k === 'class') node.className = v;
-            else if (k === 'text') node.textContent = v;
-            else if (k.indexOf('on') === 0 && typeof v === 'function') {
-              node.addEventListener(k.slice(2).toLowerCase(), v);
-            } else if (v !== null && v !== undefined && v !== false) {
-              node.setAttribute(k, v === true ? '' : String(v));
-            }
-          }
-        }
-        if (children) {
-          for (var i = 0; i < children.length; i++) {
-            var c = children[i];
-            if (c == null) continue;
-            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
-          }
-        }
+        if (cls) node.className = cls;
+        if (text !== undefined && text !== null) node.textContent = String(text);
         return node;
       }
 
-      var state = {
-        difficulty: 'easy',
-        deck: [],
-        index: 0,
-        score: 0,
-        mistakes: [],
-        rng: Math.random,
-        activeSeq: null,
-        timers: []
-      };
-
-      function clearAsync() {
-        for (var i = 0; i < state.timers.length; i++) {
-          clearTimeout(state.timers[i]);
-        }
-        state.timers = [];
-        if (state.activeSeq) {
-          state.activeSeq.stop();
-          state.activeSeq = null;
-        }
-        MT.audio.stopAll();
+      function contourText(arr) {
+        return arr.map(function (v) { return v ? '高' : '低'; }).join('→');
       }
 
-      function scheduleUi(fn, ms) {
-        var id = setTimeout(fn, ms);
-        state.timers.push(id);
-        return id;
+      function isSpecialMora(m) {
+        return m.length >= 2 || m === 'っ' || m === 'ッ' || m === 'ん' || m === 'ン' || m === 'ー';
       }
 
-      function playEvents(events, bpm) {
-        clearAsync();
-        MT.audio.unlock();
-        state.activeSeq = MT.audio.playSequence(events, { bpm: bpm || 110 });
-      }
+      /* =========================================================
+       * ステージ1：モーラ数早押し（数字キー 3〜9）
+       * ========================================================= */
+      function runMoraStage(stage, api) {
+        var roundsCount = api.quick ? stage.quickRounds : stage.rounds;
+        var timeSec = api.quick ? stage.quickTimeSec : stage.timeSec;
+        var questions = logic.buildMoraRounds(roundsCount, api.rng);
+        var maxScore = logic.stageMaxScore('mora', roundsCount);
+        api.setMax(maxScore);
+        api.setTimer(timeSec);
 
-      function renderStart() {
-        clearAsync();
-        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
-        var noteBox = el('p', { class: 'lp-diff-note', text: selectedCfg.desc });
+        var idx = 0;
+        var locked = false;
+        var ended = false;
+        var shownAt = 0;
+        var timers = [];
 
-        var card = el('section', { class: 'mt-card mt-game-start' }, [
-          el('h1', { class: 'mt-game-title', text: '譜割りパズル' }),
-          el('div', { class: 'mt-game-desc' }, [
-            el('p', { text: '①モーラ数当て ②8分音符8マスの譜割りパズル ③アクセント聴き比べの3種ミックス！' }),
-            el('p', { text: '全' + logic.TOTAL_ROUNDS + '問。歌詞はすべて自作の短文で、音と文字の両方で確かめられます。' }),
-            el('p', { text: '音が出ない環境でも「ヒント」を押せば解けます。' })
-          ])
-        ]);
-
-        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
-        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
-          (function (df) {
-            var btn = el('button', {
-              type: 'button',
-              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
-              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
-              text: df.label,
-              onClick: function () {
-                state.difficulty = df.id;
-                var all = diffGroup.querySelectorAll('.mt-diff-btn');
-                for (var j = 0; j < all.length; j++) {
-                  all[j].classList.remove('is-selected');
-                  all[j].setAttribute('aria-pressed', 'false');
-                }
-                btn.classList.add('is-selected');
-                btn.setAttribute('aria-pressed', 'true');
-                noteBox.textContent = df.desc;
-              }
-            });
-            diffGroup.appendChild(btn);
-          })(logic.DIFFICULTIES[i]);
+        function addTimer(fn, ms) {
+          var id = setTimeout(fn, ms);
+          timers.push(id);
+          return id;
         }
 
-        card.appendChild(diffGroup);
-        card.appendChild(noteBox);
-        card.appendChild(el('div', { class: 'mt-actions' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary mt-btn--lg',
-            text: 'スタート',
-            onClick: function () {
-              MT.audio.unlock();
-              startGame();
+        var topBar = el('div', 'g10-top');
+        var pills = el('div', 'g10-pills');
+        var countPill = el('span', 'g10-pill g10-pill--primary', '1 / ' + roundsCount);
+        var keyPill = el('span', 'g10-pill', '操作：数字キー 3〜9');
+        pills.appendChild(countPill);
+        pills.appendChild(keyPill);
+
+        var replayBtn = el('button', 'mt-btn mt-btn--ghost mt-btn--small', 'もう一度聞く（R）');
+        replayBtn.type = 'button';
+        topBar.appendChild(pills);
+        topBar.appendChild(replayBtn);
+
+        var card = el('section', 'g10-card');
+        var lyricMain = el('div', 'g10-lyric-main', '');
+        var lyricRead = el('div', 'g10-lyric-read', '');
+        var lyricSub = el('p', 'g10-lyric-sub', 'モーラ数と同じ数字キー（3〜9）を素早く押そう');
+        var chipsHost = el('div', 'g10-mora-chips');
+        card.appendChild(lyricMain);
+        card.appendChild(lyricRead);
+        card.appendChild(lyricSub);
+        card.appendChild(chipsHost);
+
+        var padsWrap = el('div', 'g10-pads-mora');
+        var feedback = el('div', 'g10-feedback', '拗音（きゃ・しゃ等）は1つ、「っ・ん・ー」もそれぞれ1モーラです。');
+
+        api.stageEl.appendChild(topBar);
+        api.stageEl.appendChild(card);
+        api.stageEl.appendChild(padsWrap);
+        api.stageEl.appendChild(feedback);
+
+        function playMoraGuide(q) {
+          if (!MT.audio || !MT.audio.isSupported()) return;
+          MT.audio.stopAll();
+          var step = 0.17;
+          for (var i = 0; i < q.moras.length; i++) {
+            var midi = i === 0 ? 67 : (i === q.moras.length - 1 ? 64 : 62);
+            MT.audio.playNote(midi, { when: i * step, dur: 0.13, vel: 0.55, inst: 'pluck' });
+          }
+        }
+
+        function renderChips(moras) {
+          chipsHost.innerHTML = '';
+          for (var i = 0; i < moras.length; i++) {
+            var cls = isSpecialMora(moras[i]) ? 'g10-mora-chip g10-mora-chip--special' : 'g10-mora-chip';
+            chipsHost.appendChild(el('span', cls, moras[i]));
+          }
+        }
+
+        var padItems = [];
+        for (var n = logic.MORA_MIN; n <= logic.MORA_MAX; n++) {
+          padItems.push({ key: 'Digit' + n, label: String(n), sub: 'モーラ' });
+        }
+
+        var pads = api.pads(padsWrap, {
+          pads: padItems,
+          onPad: function (padIdx) {
+            if (locked || ended) return;
+            locked = true;
+            var q = questions[idx];
+            var pressedNum = logic.MORA_MIN + padIdx;
+            var res = logic.judgeMora(q, pressedNum);
+            var elapsed = Math.max(0, api.now() - shownAt);
+
+            renderChips(q.moras);
+
+            if (res.ok) {
+              pads.mark(padIdx, 'ok');
+              var kind = elapsed <= 3.2 ? 'perfect' : 'ok';
+              api.hit(kind);
+              feedback.className = 'g10-feedback is-ok';
+              feedback.textContent = '✓ 正解！ ' + q.moras.join('・') + ' ＝ ' + q.answer + ' モーラ。' + q.explain;
+            } else {
+              pads.mark(padIdx, 'ng');
+              pads.mark(q.answer - logic.MORA_MIN, 'ok');
+              api.log({
+                q: 'モーラ数：「' + q.text + '（' + q.reading + '）」',
+                a: q.answer + ' モーラ（' + q.moras.join('・') + '）',
+                note: '選んだ数：' + pressedNum + '。' + q.explain
+              });
+              api.miss('正解 ' + q.answer);
+              feedback.className = 'g10-feedback is-ng';
+              feedback.textContent = '✗ 正解は ' + q.answer + ' モーラ（' + q.moras.join('・') + '）。' + q.explain;
             }
-          })
-        ]));
 
-        root.innerHTML = '';
-        root.appendChild(card);
-      }
+            if (api.score.state().over) {
+              ended = true;
+              return;
+            }
 
-      function startGame() {
-        clearAsync();
-        state.index = 0;
-        state.score = 0;
-        state.mistakes = [];
-        state.rng = Math.random;
-        state.deck = logic.makeDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
-        renderRound();
-      }
-
-      function finishGame() {
-        clearAsync();
-        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
-        var diffCfg = logic.getDifficultyConfig(state.difficulty);
-
-        MT.ui.result({
-          el: root,
-          nn: logic.LESSON_NN,
-          score: state.score,
-          max: logic.TOTAL_ROUNDS,
-          review: state.mistakes,
-          gainedXp: res.gainedXp,
-          newBest: res.newBest,
-          cleared: res.cleared,
-          newBadges: res.newBadges,
-          onRetry: renderStart
+            idx += 1;
+            if (idx >= roundsCount) {
+              addTimer(function () {
+                if (!ended) {
+                  ended = true;
+                  api.end({ max: maxScore });
+                }
+              }, api.quick ? 70 : 620);
+            } else {
+              addTimer(showQuestion, api.quick ? 80 : 780);
+            }
+          }
         });
 
-        var metaBox = root.querySelector('.mt-result__meta');
-        if (metaBox) {
-          var extra = el('div', { class: 'lp-result-extra' }, [
-            el('span', { class: 'mt-pill', text: '難易度：' + diffCfg.label })
-          ]);
-          metaBox.parentNode.insertBefore(extra, metaBox.nextSibling);
+        function showQuestion() {
+          if (ended) return;
+          locked = false;
+          var q = questions[idx];
+          api.hud.setMeta((idx + 1) + ' / ' + roundsCount);
+          countPill.textContent = (idx + 1) + ' / ' + roundsCount;
+          lyricMain.textContent = q.text;
+          lyricRead.textContent = q.reading;
+          chipsHost.innerHTML = '';
+          feedback.className = 'g10-feedback';
+          feedback.textContent = '数字キー ' + logic.MORA_MIN + '〜' + logic.MORA_MAX + '（または下のボタン）でモーラ数を選ぼう。';
+          shownAt = api.now();
+          if (!api.quick) playMoraGuide(q);
+          api.expect({ pad: q.answer - logic.MORA_MIN });
         }
+
+        replayBtn.addEventListener('click', function () {
+          if (!ended && questions[idx]) playMoraGuide(questions[idx]);
+        });
+
+        api.onKey(function (code) {
+          if (!ended && code === 'KeyR' && questions[idx]) {
+            playMoraGuide(questions[idx]);
+          }
+        });
+
+        api.onCleanup(function () {
+          ended = true;
+          for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+          timers.length = 0;
+        });
+
+        showQuestion();
       }
 
-      function buildMiniPatternRow(reading, pattern) {
-        var slots = logic.slotsFromPattern(reading, pattern);
-        var row = el('div', { class: 'lp-answer-row' });
-        for (var i = 0; i < slots.length; i++) {
-          var s = slots[i];
-          var cls = 'lp-mini-slot';
-          if (s.kind === 's') cls += ' is-sustain';
-          else if (s.kind === 'r') cls += ' is-rest';
-          row.appendChild(el('div', { class: cls }, [
-            el('span', { text: s.beatLabel }),
-            document.createTextNode(s.label)
-          ]));
+      /* =========================================================
+       * ステージ4：アクセント早押し（← / →）
+       * ========================================================= */
+      function runAccentStage(stage, api) {
+        var roundsCount = api.quick ? stage.quickRounds : stage.rounds;
+        var timeSec = api.quick ? stage.quickTimeSec : stage.timeSec;
+        var questions = logic.buildAccentRounds(roundsCount, api.rng);
+        var maxScore = logic.stageMaxScore('accent', roundsCount);
+        api.setMax(maxScore);
+        api.setTimer(timeSec);
+
+        var idx = 0;
+        var locked = false;
+        var ended = false;
+        var shownAt = 0;
+        var timers = [];
+
+        function addTimer(fn, ms) {
+          var id = setTimeout(fn, ms);
+          timers.push(id);
+          return id;
         }
-        return row;
-      }
 
-      function renderRound() {
-        clearAsync();
-        if (state.index >= logic.TOTAL_ROUNDS) {
-          finishGame();
-          return;
+        function clearTimers() {
+          for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+          timers.length = 0;
         }
 
-        var round = logic.makeRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
-        var answered = false;
+        var topBar = el('div', 'g10-top');
+        var pills = el('div', 'g10-pills');
+        var countPill = el('span', 'g10-pill g10-pill--primary', '1 / ' + roundsCount);
+        var keyPill = el('span', 'g10-pill', '操作：←（A） / →（B）');
+        pills.appendChild(countPill);
+        pills.appendChild(keyPill);
 
-        var card = el('section', { class: 'mt-card mt-game-play' });
-        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: '正解 ' + state.score });
-        card.appendChild(el('div', { class: 'lp-hud' }, [
-          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
-          el('div', { class: 'lp-hud__right' }, [
-            el('span', { class: 'lp-type-pill', text: round.typeLabel }),
-            scorePill
-          ])
-        ]));
+        var replayBtn = el('button', 'mt-btn mt-btn--ghost mt-btn--small', 'もう一度聞く（R）');
+        replayBtn.type = 'button';
+        topBar.appendChild(pills);
+        topBar.appendChild(replayBtn);
 
-        card.appendChild(el('div', { class: 'mt-progress' }, [
-          el('div', {
-            class: 'mt-progress__bar',
-            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
-          })
-        ]));
+        var card = el('section', 'g10-card');
+        var wordEl = el('div', 'g10-lyric-main', '');
+        var meanEl = el('p', 'g10-lyric-sub', '');
+        var compareGrid = el('div', 'g10-accent-grid');
+        var boxA = el('div', 'g10-contour-box');
+        var boxB = el('div', 'g10-contour-box');
+        compareGrid.appendChild(boxA);
+        compareGrid.appendChild(boxB);
+        card.appendChild(wordEl);
+        card.appendChild(meanEl);
+        card.appendChild(compareGrid);
 
-        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
+        var padsWrap = el('div', '');
+        var feedback = el('div', 'g10-feedback', '自然な高低の歌い方を ← / → で選ぼう（再生中でも早押しできます）。');
 
-        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
-        var toolsRow = el('div', { class: 'mt-game-tools' });
-        var area = el('div', { class: 'mt-game-area' });
-        var feedback = el('div', { class: 'mt-feedback', hidden: true });
+        api.stageEl.appendChild(topBar);
+        api.stageEl.appendChild(card);
+        api.stageEl.appendChild(padsWrap);
+        api.stageEl.appendChild(feedback);
 
-        function showFeedback(ok, yoursLabel, extraNode) {
-          if (answered) return;
-          answered = true;
-          if (ok) {
-            state.score += 1;
-            scorePill.textContent = '正解 ' + state.score;
-          } else {
-            state.mistakes.push({
-              prompt: round.prompt + '（' + round.text + '）',
-              yours: yoursLabel,
-              correct: round.answerLabel,
-              explain: round.explain
+        function renderContourBox(box, title, moras, contour) {
+          box.innerHTML = '';
+          box.appendChild(el('div', 'g10-contour-box__head', title));
+          var bars = el('div', 'g10-contour-bars');
+          for (var i = 0; i < moras.length; i++) {
+            var col = el('div', 'g10-contour-col');
+            var bar = el('div', 'g10-contour-bar ' + (contour[i] ? 'g10-contour-bar--hi' : 'g10-contour-bar--lo'));
+            col.appendChild(bar);
+            col.appendChild(el('span', 'g10-contour-txt', moras[i]));
+            bars.appendChild(col);
+          }
+          box.appendChild(bars);
+          box.appendChild(el('div', 'g10-contour-label', contourText(contour)));
+        }
+
+        function playPair(q) {
+          if (!MT.audio || !MT.audio.isSupported()) return;
+          MT.audio.stopAll();
+          boxA.classList.remove('is-playing');
+          boxB.classList.remove('is-playing');
+
+          var step = 0.24;
+          var gap = 0.45;
+          var aDur = q.options[0].midis.length * step;
+
+          boxA.classList.add('is-playing');
+          for (var i = 0; i < q.options[0].midis.length; i++) {
+            MT.audio.playNote(q.options[0].midis[i], {
+              when: i * step,
+              dur: 0.2,
+              vel: 0.72,
+              inst: 'piano'
             });
           }
 
-          feedback.hidden = false;
-          feedback.className = 'mt-feedback ' + (ok ? 'is-correct' : 'is-wrong');
-          feedback.innerHTML = '';
-          feedback.appendChild(el('div', {
-            class: 'mt-feedback__title',
-            text: ok ? '✓ 正解！' : '✗ 残念… 正解：' + round.answerLabel
-          }));
-          if (round.explain) {
-            feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
+          var bStart = aDur + gap;
+          addTimer(function () {
+            if (ended || locked) return;
+            boxA.classList.remove('is-playing');
+            boxB.classList.add('is-playing');
+          }, Math.round(bStart * 1000));
+
+          for (var j = 0; j < q.options[1].midis.length; j++) {
+            MT.audio.playNote(q.options[1].midis[j], {
+              when: bStart + j * step,
+              dur: 0.2,
+              vel: 0.72,
+              inst: 'piano'
+            });
           }
-          if (extraNode) feedback.appendChild(extraNode);
-          feedback.appendChild(el('div', { class: 'mt-actions' }, [
-            el('button', {
-              type: 'button',
-              class: 'mt-btn mt-btn--primary',
-              text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次へ →',
-              onClick: function () {
-                clearAsync();
-                state.index += 1;
-                renderRound();
-              }
-            })
-          ]));
+
+          addTimer(function () {
+            boxA.classList.remove('is-playing');
+            boxB.classList.remove('is-playing');
+          }, Math.round((bStart + q.options[1].midis.length * step + 0.1) * 1000));
         }
 
-        function addHintBtn() {
-          toolsRow.appendChild(el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: '💡 ヒント',
-            onClick: function () { hintBox.hidden = !hintBox.hidden; }
-          }));
-        }
+        var pads = api.pads(padsWrap, {
+          pads: [
+            { key: 'ArrowLeft', label: 'パターン A', sub: '← キー' },
+            { key: 'ArrowRight', label: 'パターン B', sub: '→ キー' }
+          ],
+          onPad: function (padIdx) {
+            if (locked || ended) return;
+            locked = true;
+            clearTimers();
+            boxA.classList.remove('is-playing');
+            boxB.classList.remove('is-playing');
 
-        if (round.type === 'mora') {
-          var playMora = function () {
-            playEvents(logic.buildMoraPlaybackEvents(round.reading), round.bpm);
-          };
-          toolsRow.appendChild(el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '▶ 拍を聞く（もう一度）',
-            onClick: playMora
-          }));
-          addHintBtn();
+            var q = questions[idx];
+            var res = logic.judgeAccent(q, padIdx);
+            var elapsed = Math.max(0, api.now() - shownAt);
 
-          var tokenRow = el('div', { class: 'lp-mora-tokens', hidden: true });
-          for (var t = 0; t < round.moras.length; t++) {
-            tokenRow.appendChild(el('span', { class: 'lp-mora-chip', text: round.moras[t] }));
-          }
-          area.appendChild(el('div', { class: 'lp-lyric-box' }, [
-            el('div', { class: 'lp-lyric-main', text: round.text }),
-            el('div', { class: 'lp-lyric-sub', text: 'よみ：' + round.reading }),
-            tokenRow
-          ]));
-
-          var choiceWrap = el('div');
-          area.appendChild(choiceWrap);
-          var ch = MT.ui.choices(choiceWrap, round.options, function (idx, val) {
-            if (answered) return;
-            var res = logic.judgeAnswer(round, val);
-            ch.mark(idx, res.ok);
-            if (!res.ok) ch.mark(round.answerIndex, true);
-            ch.disable(true);
-            tokenRow.hidden = false;
-            showFeedback(res.ok, res.yoursLabel);
-          });
-
-          scheduleUi(playMora, 150);
-        } else if (round.type === 'furi') {
-          var currentPattern = round.initialPattern.slice();
-          var slotButtons = [];
-          var playTarget = function () {
-            var evs = logic.buildFuriPlaybackEvents(round.pattern, round.notes);
-            playEvents(evs, round.bpm);
-          };
-          var highlightStep = function (stepIdx) {
-            for (var s = 0; s < slotButtons.length; s++) {
-              slotButtons[s].classList.toggle('is-playing', s === stepIdx);
-            }
-          };
-          var playWithVisual = function (patternToPlay) {
-            var evs = logic.buildFuriPlaybackEvents(patternToPlay, round.notes);
-            playEvents(evs, round.bpm);
-            var stepMs = (60 / round.bpm) * 500;
-            for (var i = 0; i < logic.GRID_LEN; i++) {
-              (function (idx) {
-                scheduleUi(function () { highlightStep(idx); }, Math.round(idx * stepMs));
-              })(i);
-            }
-            scheduleUi(function () { highlightStep(-1); }, Math.round(logic.GRID_LEN * stepMs + 80));
-          };
-
-          toolsRow.appendChild(el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '▶ お題メロディを聞く',
-            onClick: playTarget
-          }));
-          toolsRow.appendChild(el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '♪ 自分の譜割りを聞く',
-            onClick: function () { playWithVisual(currentPattern); }
-          }));
-          addHintBtn();
-
-          area.appendChild(el('div', { class: 'lp-lyric-box' }, [
-            el('div', { class: 'lp-lyric-main', text: round.text }),
-            el('div', { class: 'lp-lyric-sub', text: 'よみ：' + round.reading + '（' + round.moraCount + 'モーラ）' })
-          ]));
-
-          var countBadge = el('span', { class: 'lp-count-badge is-ok' });
-          var grid = el('div', { class: 'lp-grid', role: 'group', 'aria-label': '8分音符8マスの譜割り' });
-          var warnMsg = el('p', { class: 'lp-warn-inline', hidden: true });
-          var submitBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary',
-            text: 'この譜割りで決定！'
-          });
-          var resetBtn = el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--ghost mt-btn--small',
-            text: 'リセット'
-          });
-
-          function kindLabel(k) {
-            if (k === 'n') return '文字';
-            if (k === 's') return '伸ばす';
-            return '休み';
-          }
-
-          function renderGrid() {
-            var slots = logic.slotsFromPattern(round.reading, currentPattern);
-            var nCount = logic.countPatternNotes(currentPattern);
-            var matchCount = nCount === round.moraCount;
-            countBadge.textContent = '文字マス ' + nCount + ' / ' + round.moraCount + (matchCount ? ' ✓' : '');
-            countBadge.className = 'lp-count-badge ' + (matchCount ? 'is-ok' : 'is-ng');
-            submitBtn.disabled = answered || !matchCount;
-            if (!matchCount && !answered) {
-              warnMsg.hidden = false;
-              warnMsg.textContent = '文字マス（発音）を ' + round.moraCount + ' 個にそろえてから決定してください。';
+            if (res.ok) {
+              pads.mark(padIdx, 'ok');
+              var kind = elapsed <= 3.5 ? 'perfect' : 'ok';
+              api.hit(kind);
+              feedback.className = 'g10-feedback is-ok';
+              feedback.textContent = '✓ 正解！ ' + res.answerSide + ' が自然。' + q.explain;
             } else {
-              warnMsg.hidden = true;
+              pads.mark(padIdx, 'ng');
+              pads.mark(q.answerIndex, 'ok');
+              api.log({
+                q: 'アクセント：「' + q.word + '」（' + q.meaning + '）',
+                a: res.answerSide + '（' + contourText(q.options[q.answerIndex].contour) + '）',
+                note: q.explain
+              });
+              api.miss('正解 ' + res.answerSide);
+              feedback.className = 'g10-feedback is-ng';
+              feedback.textContent = '✗ 正解は ' + res.answerSide + '。' + q.explain;
             }
 
-            grid.innerHTML = '';
-            slotButtons = [];
-            for (var i = 0; i < slots.length; i++) {
-              (function (slot) {
-                var cls = 'lp-slot';
-                if (slot.isStrong) cls += ' is-strong';
-                if (slot.kind === 'n') cls += ' is-note';
-                else if (slot.kind === 's') cls += ' is-sustain';
-                else cls += ' is-rest';
+            if (api.score.state().over) {
+              ended = true;
+              return;
+            }
 
-                var btn = el('button', {
-                  type: 'button',
-                  class: cls,
-                  disabled: answered,
-                  'aria-label': slot.beatLabel + '拍目：' + kindLabel(slot.kind) + '（' + slot.label + '）タップして切り替え',
-                  onClick: function () {
-                    if (answered) return;
-                    currentPattern = logic.cycleSlotValue(currentPattern, slot.index);
-                    renderGrid();
-                  }
-                }, [
-                  el('span', { class: 'lp-slot__beat', text: slot.beatLabel }),
-                  el('span', { class: 'lp-slot__char', text: slot.label }),
-                  el('span', { class: 'lp-slot__kind', text: kindLabel(slot.kind) })
-                ]);
-                slotButtons.push(btn);
-                grid.appendChild(btn);
-              })(slots[i]);
+            idx += 1;
+            if (idx >= roundsCount) {
+              addTimer(function () {
+                if (!ended) {
+                  ended = true;
+                  api.end({ max: maxScore });
+                }
+              }, api.quick ? 70 : 650);
+            } else {
+              addTimer(showQuestion, api.quick ? 80 : 850);
             }
           }
+        });
 
-          area.appendChild(el('div', { class: 'lp-grid-meta' }, [
-            el('span', { text: '上段：1 + 2 + ／ 下段：3 + 4 +' }),
-            countBadge
-          ]));
-          area.appendChild(grid);
-          area.appendChild(el('p', {
-            class: 'lp-legend',
-            text: 'マスをタップすると「文字 → 伸ばす(ー) → 休み(休)」が切り替わります（先頭と休みの直後は伸ばせません）。'
-          }));
-          area.appendChild(warnMsg);
-          area.appendChild(el('div', { class: 'mt-actions', style: 'justify-content:center;' }, [
-            resetBtn,
-            submitBtn
-          ]));
-
-          resetBtn.addEventListener('click', function () {
-            if (answered) return;
-            currentPattern = round.initialPattern.slice();
-            renderGrid();
-          });
-
-          submitBtn.addEventListener('click', function () {
-            if (answered) return;
-            var res = logic.judgeAnswer(round, currentPattern);
-            renderGrid();
-            for (var i = 0; i < slotButtons.length; i++) {
-              var slotOk = currentPattern[i] === round.pattern[i];
-              slotButtons[i].disabled = true;
-              slotButtons[i].classList.add(slotOk ? 'is-correct' : 'is-wrong');
-              var kSpan = slotButtons[i].querySelector('.lp-slot__kind');
-              if (kSpan) kSpan.textContent = (slotOk ? '✓ ' : '✗ ') + kSpan.textContent;
-            }
-            submitBtn.disabled = true;
-            resetBtn.disabled = true;
-            showFeedback(res.ok, res.yoursLabel, buildMiniPatternRow(round.reading, round.pattern));
-          });
-
-          renderGrid();
-          scheduleUi(playTarget, 180);
-        } else {
-          // accent
-          toolsRow.appendChild(el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--secondary mt-btn--small',
-            text: '▶ A と B を続けて聞く',
-            onClick: function () {
-              var evA = logic.buildAccentPlaybackEvents(round.options[0].contour);
-              var evB = logic.buildAccentPlaybackEvents(round.options[1].contour);
-              var gap = round.moras.length * 0.5 + 1.4;
-              var combined = evA.slice();
-              for (var b = 0; b < evB.length; b++) {
-                combined.push({
-                  beat: evB[b].beat + gap,
-                  notes: evB[b].notes,
-                  len: evB[b].len,
-                  inst: evB[b].inst,
-                  vel: evB[b].vel
-                });
-              }
-              playEvents(combined, round.bpm);
-            }
-          }));
-          addHintBtn();
-
-          area.appendChild(el('div', { class: 'lp-lyric-box' }, [
-            el('div', { class: 'lp-lyric-main', text: round.text }),
-            el('div', { class: 'lp-lyric-sub', text: 'よみ：' + round.reading + '（高低の図と音を見比べよう）' })
-          ]));
-
-          var accGrid = el('div', { class: 'lp-accent-grid' });
-          var accCards = [];
-          var pickBtns = [];
-          var accHeadLabels = [];
-
-          for (var oi = 0; oi < round.options.length; oi++) {
-            (function (opt, optIdx) {
-              var contourBox = el('div', { class: 'lp-contour' });
-              for (var m = 0; m < round.moras.length; m++) {
-                var isHigh = opt.contour[m] === 'H';
-                contourBox.appendChild(el('div', { class: 'lp-contour__col' }, [
-                  el('div', { class: 'lp-contour__track' }, [
-                    el('span', {
-                      class: 'lp-contour__dot ' + (isHigh ? 'is-high' : 'is-low'),
-                      text: isHigh ? '高' : '低'
-                    })
-                  ]),
-                  el('span', { class: 'lp-contour__mora', text: round.moras[m] })
-                ]));
-              }
-
-              var listenBtn = el('button', {
-                type: 'button',
-                class: 'mt-btn mt-btn--secondary mt-btn--small',
-                text: '▶ ' + opt.key + ' を聞く',
-                onClick: function () {
-                  playEvents(logic.buildAccentPlaybackEvents(opt.contour), round.bpm);
-                }
-              });
-
-              var headLabel = el('span', { text: opt.label });
-              var pickBtn = el('button', {
-                type: 'button',
-                class: 'mt-btn mt-btn--primary mt-btn--small',
-                text: opt.key + ' が自然！',
-                onClick: function () {
-                  if (answered) return;
-                  var res = logic.judgeAnswer(round, optIdx);
-                  accCards[optIdx].classList.add(res.ok ? 'is-correct' : 'is-wrong');
-                  accHeadLabels[optIdx].textContent = (res.ok ? '✓ ' : '✗ ') + round.options[optIdx].label;
-                  if (!res.ok) {
-                    accCards[round.answer].classList.add('is-correct');
-                    accHeadLabels[round.answer].textContent = '✓ ' + round.options[round.answer].label;
-                  }
-                  for (var k = 0; k < pickBtns.length; k++) pickBtns[k].disabled = true;
-                  showFeedback(res.ok, res.yoursLabel);
-                }
-              });
-
-              var cardEl = el('div', { class: 'lp-accent-card' }, [
-                el('div', { class: 'lp-accent-card__head' }, [
-                  headLabel,
-                  el('span', {
-                    class: 'mt-pill',
-                    text: opt.contour.map(function (c) { return c === 'H' ? '高' : '低'; }).join('→')
-                  })
-                ]),
-                contourBox,
-                el('div', { class: 'lp-accent-card__actions' }, [listenBtn, pickBtn])
-              ]);
-
-              accCards.push(cardEl);
-              pickBtns.push(pickBtn);
-              accHeadLabels.push(headLabel);
-              accGrid.appendChild(cardEl);
-            })(round.options[oi], oi);
-          }
-
-          area.appendChild(accGrid);
+        function showQuestion() {
+          if (ended) return;
+          locked = false;
+          var q = questions[idx];
+          api.hud.setMeta((idx + 1) + ' / ' + roundsCount);
+          countPill.textContent = (idx + 1) + ' / ' + roundsCount;
+          wordEl.textContent = q.word;
+          meanEl.textContent = '意味：' + q.meaning;
+          renderContourBox(boxA, '← パターン A', q.moras, q.options[0].contour);
+          renderContourBox(boxB, '→ パターン B', q.moras, q.options[1].contour);
+          feedback.className = 'g10-feedback';
+          feedback.textContent = '自然な高低の歌い方を ←（A） / →（B）で早押ししよう。';
+          shownAt = api.now();
+          if (!api.quick) playPair(q);
+          api.expect({ pad: q.answerIndex });
         }
 
-        if (toolsRow.childNodes.length > 0) card.appendChild(toolsRow);
-        card.appendChild(hintBox);
-        card.appendChild(area);
-        card.appendChild(feedback);
+        replayBtn.addEventListener('click', function () {
+          if (!ended && !locked && questions[idx]) playPair(questions[idx]);
+        });
 
-        root.innerHTML = '';
-        root.appendChild(card);
+        api.onKey(function (code) {
+          if (!ended && !locked && code === 'KeyR' && questions[idx]) {
+            playPair(questions[idx]);
+          }
+        });
+
+        api.onCleanup(function () {
+          ended = true;
+          clearTimers();
+        });
+
+        showQuestion();
       }
 
-      renderStart();
+      /* =========================================================
+       * ステージ2・3・5：カラオケ譜割りリズム（MTG.highway + 長押しボーナス）
+       * ========================================================= */
+      function runHighwayStage(stage, api) {
+        var bpm = stage.bpm || 108;
+        var bars = logic.getStageBars(stage.id, api.quick);
+        var countInBeats = api.quick ? 2 : 4;
+        var beatSec = 60 / bpm;
+        var leadSec = countInBeats * beatSec + (api.quick ? 0.18 : 0.35);
+        var startAbs = api.now() + leadSec;
+
+        var chart = logic.buildHighwayChart(bars, startAbs, bpm);
+        var totalNotes = chart.notes.length;
+        var maxScore = logic.stageMaxScore(stage.id, totalNotes);
+        api.setMax(maxScore);
+
+        var judgedCount = 0;
+        var ended = false;
+        var rafId = null;
+        var timers = [];
+        var activeBarIdx = 0;
+
+        /* 伸ばし長押しトラッキング（エンジンに長押し判定がないためゲーム内で補助実装） */
+        var spaceDown = false;
+        var activeHold = null;
+
+        function addTimer(fn, ms) {
+          var id = setTimeout(fn, ms);
+          timers.push(id);
+          return id;
+        }
+
+        var topBar = el('div', 'g10-top');
+        var pills = el('div', 'g10-pills');
+        pills.appendChild(el('span', 'g10-pill g10-pill--bpm', 'BPM ' + bpm));
+        var progPill = el('span', 'g10-pill g10-pill--primary', '1 / ' + bars.length + ' 小節');
+        pills.appendChild(progPill);
+        if (stage.id === 'boss') {
+          pills.appendChild(el('span', 'g10-pill g10-pill--rhyme', '韻：みらい / ひかり (i-a-i)'));
+        } else if (stage.id === 'stretch') {
+          pills.appendChild(el('span', 'g10-pill g10-pill--rhyme', '「ー」は Space 長押しボーナス'));
+        }
+        topBar.appendChild(pills);
+
+        var banner = el('div', 'g10-banner is-countin');
+        var bannerTitle = el('span', 'g10-banner__title', 'カウントイン… 拍に合わせて準備しよう');
+        var bannerSub = el('span', 'g10-banner__sub', 'Space キー / 下のボタン');
+        banner.appendChild(bannerTitle);
+        banner.appendChild(bannerSub);
+
+        /* カラオケ風8分音符パネル */
+        var karaoke = el('section', 'g10-karaoke');
+        var kHead = el('div', 'g10-karaoke__head');
+        var kPhrase = el('span', 'g10-karaoke__phrase', '');
+        var kChord = el('span', 'g10-karaoke__chord', '');
+        kHead.appendChild(kPhrase);
+        kHead.appendChild(kChord);
+        var kGrid = el('div', 'g10-karaoke-grid');
+        var holdBar = el('div', 'g10-hold-bar');
+        var holdText = el('span', '', stage.id === 'eighth'
+          ? '休符「休」は叩かず、言葉のモーラだけ Space で叩こう'
+          : '「ー」が付いたモーラは Space 長押しで +20 ボーナス！');
+        var holdMeter = el('div', 'g10-hold-meter');
+        var holdFill = el('div', 'g10-hold-fill');
+        holdMeter.appendChild(holdFill);
+        holdBar.appendChild(holdText);
+        if (stage.id !== 'eighth') holdBar.appendChild(holdMeter);
+
+        karaoke.appendChild(kHead);
+        karaoke.appendChild(kGrid);
+        karaoke.appendChild(holdBar);
+
+        var hwHost = el('div', '');
+
+        api.stageEl.appendChild(topBar);
+        api.stageEl.appendChild(banner);
+        api.stageEl.appendChild(karaoke);
+        api.stageEl.appendChild(hwHost);
+
+        var slotEls = [];
+
+        function renderBar(barIndex) {
+          var meta = chart.bars[barIndex];
+          if (!meta) return;
+          activeBarIdx = barIndex;
+          api.hud.setMeta((barIndex + 1) + ' / ' + chart.bars.length + ' 小節');
+          progPill.textContent = (barIndex + 1) + ' / ' + chart.bars.length + ' 小節';
+          kPhrase.textContent = meta.text;
+          kChord.textContent = meta.chord.degree + ' (' + meta.chord.prettyName + ')';
+
+          kGrid.innerHTML = '';
+          slotEls = [];
+          for (var s = 0; s < meta.slots.length; s++) {
+            var ch = meta.slots[s];
+            var cls = 'g10-slot';
+            if (s === 0 || s === 4) cls += ' is-strong';
+            if (ch === '休') cls += ' is-rest';
+            else if (ch === 'ー') cls += ' is-sustain';
+
+            var cell = el('div', cls);
+            var beatLabel = String(Math.floor(s / 2) + 1) + (s % 2 ? '+' : '');
+            cell.appendChild(el('span', 'g10-slot__beat', beatLabel));
+            cell.appendChild(el('span', 'g10-slot__char', ch));
+            kGrid.appendChild(cell);
+            slotEls.push(cell);
+          }
+        }
+
+        renderBar(0);
+
+        /* AudioContext 時刻でカウントイン・伴奏・メロディを予約再生 */
+        function scheduleBackingAudio() {
+          if (!MT.audio || !MT.audio.isSupported()) return;
+          MT.audio.stopAll();
+          var nowAbs = api.now();
+
+          // カウントインクリック
+          for (var c = 0; c < countInBeats; c++) {
+            var ct = startAbs - (countInBeats - c) * beatSec;
+            var relC = Math.max(0, ct - nowAbs);
+            MT.audio.drum(c === 0 ? 'rim' : 'hat', { when: relC, vel: c === 0 ? 0.85 : 0.55 });
+          }
+
+          // 小節ごとの伴奏コード＋ドラム
+          for (var b = 0; b < chart.bars.length; b++) {
+            var bm = chart.bars[b];
+            var relBar = Math.max(0, bm.startSec - nowAbs);
+            MT.audio.playChord(bm.chord.notes, {
+              when: relBar,
+              dur: chart.barSec * 0.94,
+              vel: 0.34,
+              inst: 'epiano'
+            });
+            for (var beat = 0; beat < 4; beat++) {
+              var relBeat = Math.max(0, bm.startSec + beat * beatSec - nowAbs);
+              if (beat === 0 || beat === 2) {
+                MT.audio.drum('kick', { when: relBeat, vel: 0.55 });
+              } else {
+                MT.audio.drum('snare', { when: relBeat, vel: 0.42 });
+              }
+              MT.audio.drum('hat', { when: relBeat, vel: 0.25 });
+              MT.audio.drum('hat', { when: relBeat + chart.eighthSec, vel: 0.18 });
+            }
+          }
+
+          // ガイドメロディ（各モーラの音高）
+          for (var n = 0; n < chart.notes.length; n++) {
+            var nt = chart.notes[n];
+            var relN = Math.max(0, nt.t - nowAbs);
+            MT.audio.playNote(nt.midi, {
+              when: relN,
+              dur: nt.durSec,
+              vel: 0.62,
+              inst: 'lead'
+            });
+          }
+        }
+
+        function finishStage() {
+          if (ended) return;
+          ended = true;
+          api.end({ max: maxScore });
+        }
+
+        function checkComplete() {
+          if (ended) return;
+          if (judgedCount >= totalNotes) {
+            addTimer(finishStage, api.quick ? 140 : 850);
+          }
+        }
+
+        /* 長押しキー状態監視 */
+        function onWindowKeyDown(ev) {
+          if (ev.code === 'Space') spaceDown = true;
+        }
+        function onWindowKeyUp(ev) {
+          if (ev.code === 'Space') {
+            spaceDown = false;
+            if (activeHold && !activeHold.awarded) {
+              activeHold = null;
+              holdBar.classList.remove('is-holding');
+              holdFill.style.width = '0%';
+            }
+          }
+        }
+        window.addEventListener('keydown', onWindowKeyDown);
+        window.addEventListener('keyup', onWindowKeyUp);
+
+        var hw = api.highway(hwHost, {
+          lanes: [{ key: 'Space', label: stage.id === 'eighth' ? '歌う（タップ）' : '歌う（伸ばしは長押し）' }],
+          speed: api.quick ? 0.9 : 1.5,
+          notes: chart.notes,
+          onJudge: function (kind, note) {
+            if (ended) return;
+            judgedCount += 1;
+
+            if (kind === 'perfect' || kind === 'good') {
+              api.hit(kind);
+              if (note.isHold && stage.id !== 'eighth') {
+                activeHold = {
+                  startSec: api.now(),
+                  targetDur: Math.max(0.18, note.len * 0.6),
+                  label: note.label,
+                  awarded: false
+                };
+              }
+            } else {
+              var barMeta = chart.bars[note.barIndex];
+              api.log({
+                q: (barMeta ? barMeta.text : stage.name) + ' の「' + note.label + '」',
+                a: '拍 ' + (Math.floor(note.slotIndex / 2) + 1) + (note.slotIndex % 2 ? 'うら(+)' : 'おもて') + ' で Space',
+                note: note.explain || '8分音符のマスを見ながら拍に合わせて叩こう。'
+              });
+              api.miss('「' + note.label + '」ミス');
+            }
+
+            if (api.score.state().over) {
+              ended = true;
+              return;
+            }
+            checkComplete();
+          }
+        });
+
+        /* スマホボタン長押しにも対応 */
+        var hwBtn = hwHost.querySelector('.mtg-highway__btn');
+        function onBtnPtrDown() { spaceDown = true; }
+        function onBtnPtrUp() {
+          spaceDown = false;
+          if (activeHold && !activeHold.awarded) {
+            activeHold = null;
+            holdBar.classList.remove('is-holding');
+            holdFill.style.width = '0%';
+          }
+        }
+        if (hwBtn) {
+          hwBtn.addEventListener('pointerdown', onBtnPtrDown);
+          window.addEventListener('pointerup', onBtnPtrUp);
+          window.addEventListener('pointercancel', onBtnPtrUp);
+        }
+
+        scheduleBackingAudio();
+
+        /* カラオケ進行＋長押し進捗の描画ループ */
+        function tick() {
+          if (ended) return;
+          var now = api.now() - api.offset();
+
+          if (now < startAbs) {
+            var remBeats = Math.ceil((startAbs - now) / beatSec);
+            banner.className = 'g10-banner is-countin';
+            bannerTitle.textContent = 'カウントイン：' + Math.max(1, remBeats);
+          } else {
+            banner.className = 'g10-banner';
+            var elapsed = now - startAbs;
+            var curBar = Math.min(chart.bars.length - 1, Math.floor(elapsed / chart.barSec));
+            if (curBar !== activeBarIdx) {
+              renderBar(curBar);
+            }
+            var barElapsed = elapsed - curBar * chart.barSec;
+            var curSlot = Math.floor(barElapsed / chart.eighthSec);
+
+            bannerTitle.textContent = '演奏中：' + chart.bars[curBar].text;
+
+            for (var s = 0; s < slotEls.length; s++) {
+              slotEls[s].classList.toggle('is-now', s === curSlot && elapsed < chart.totalSec);
+              slotEls[s].classList.toggle('is-passed', s < curSlot);
+            }
+          }
+
+          // 長押しボーナス進捗
+          if (activeHold && !activeHold.awarded) {
+            if (spaceDown) {
+              var held = Math.max(0, api.now() - activeHold.startSec);
+              var ratio = Math.min(1, held / activeHold.targetDur);
+              holdBar.classList.add('is-holding');
+              holdText.textContent = '伸ばし中：「' + activeHold.label + '」キープ！';
+              holdFill.style.width = Math.round(ratio * 100) + '%';
+              if (ratio >= 1) {
+                activeHold.awarded = true;
+                api.score.bonus(20);
+                api.hud.update();
+                api.fx.pop('伸ばし +20', null, null, 'perfect');
+                holdBar.classList.remove('is-holding');
+                holdText.textContent = '✓ 伸ばしボーナス +20！';
+                holdFill.style.width = '100%';
+                activeHold = null;
+              }
+            }
+          }
+
+          if (typeof requestAnimationFrame === 'function') {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = setTimeout(tick, 16);
+          }
+        }
+
+        // 安全終了タイマー（万一通過が遅れた場合でも確実に終了）
+        var safetyMs = Math.round((leadSec + chart.totalSec + (api.quick ? 0.9 : 1.8)) * 1000);
+        addTimer(finishStage, safetyMs);
+
+        api.onCleanup(function () {
+          ended = true;
+          if (rafId !== null) {
+            if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+            else clearTimeout(rafId);
+            rafId = null;
+          }
+          for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+          timers.length = 0;
+          window.removeEventListener('keydown', onWindowKeyDown);
+          window.removeEventListener('keyup', onWindowKeyUp);
+          if (hwBtn) {
+            hwBtn.removeEventListener('pointerdown', onBtnPtrDown);
+            window.removeEventListener('pointerup', onBtnPtrUp);
+            window.removeEventListener('pointercancel', onBtnPtrUp);
+          }
+          if (hw && typeof hw.stop === 'function') hw.stop();
+        });
+
+        tick();
+      }
+
+      /* =========================================================
+       * MTG.run 起動
+       * ========================================================= */
+      MTG.run({
+        el: document.getElementById('game-root'),
+        nn: logic.LESSON_NN,
+        title: '譜割りパズル',
+        howto: [
+          'ステージ1はモーラ数そのものの数字キー（3〜9）で早押ししよう。',
+          'リズムステージはカラオケ歌詞に合わせて Space を叩こう（「ー」は長押しでボーナス）。',
+          'アクセントは ← / → で自然な高低を選択。スマホは下のボタンをタップで同じ操作！'
+        ],
+        controls: '数字 3〜9・Space（長押し）・← / →・R（もう一度聞く）',
+        stages: logic.STAGES,
+        playStage: function (stage, api) {
+          if (stage.mode === 'mora') {
+            runMoraStage(stage, api);
+          } else if (stage.mode === 'accent') {
+            runAccentStage(stage, api);
+          } else {
+            runHighwayStage(stage, api);
+          }
+        }
+      });
     })();
   </script>
 </body>
