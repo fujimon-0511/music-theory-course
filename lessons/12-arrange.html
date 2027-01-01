@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12回 編曲の基本｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <article class="mt-card mt-lesson">
+<h1 id="第12回編曲の基本">第12回：編曲の基本</h1>
+<p>第11回で曲の構成が決まったら、次はそこに楽器と音色を当てはめていく <strong>編曲（アレンジ）</strong> の出番です。同じコード進行でも、楽器の組み合わせや音の並べ方を変えるだけで、静かな Aメロ にも華やかな サビ にも変身します。ここでは、初心者でも迷わず使える「4つの役割」「音域のすみ分け」「ボイシング」の基本を身につけましょう。</p>
+<h2 id="この回でできるようになること">この回でできるようになること</h2>
+<ul><li>ドラム・ベース・コード楽器・上モノの4つの役割と、音域のすみ分けを説明できる</li><li>ボイシング（コードの音の並べ方）を工夫して、濁らず滑らかにつながる和音を作れる</li><li>セクションごとに音を増やしたり減らしたりして、曲にメリハリを付けられる</li></ul>
+<hr>
+<h2 id="1-編曲の基本は4つの役割の組み合わせ">1. 編曲の基本は「4つの役割」の組み合わせ</h2>
+<p>DTM（パソコンでの音楽制作）では何十ものトラック（音の通り道）を使うこともありますが、土台の考え方はとてもシンプルです。どんな曲も、まずは <strong>4つの役割</strong> に分けて考えます。</p>
+<div class="mt-table-wrap"><table><thead><tr><th>パート</th><th>主な楽器の例</th><th>役割（ひとことで）</th><th>主な音域の目安（MIDI 番号）</th></tr></thead><tbody><tr><td><strong>ドラム</strong></td><td>キック・スネア・ハイハット・クラップ</td><td>リズムと推進力を作る</td><td>低〜高の打楽器（音程なし）</td></tr><tr><td><strong>ベース</strong></td><td>エレキベース・シンセベース</td><td>コードの根音（ルート）と低音の土台</td><td>E1〜B2（28〜47）中心</td></tr><tr><td><strong>コード楽器</strong></td><td>ピアノ・エレピ・ギター・シンセパッド</td><td>和音で空気感と響きを作る</td><td>C3〜C5（48〜72）中心</td></tr><tr><td><strong>上モノ</strong></td><td>ボーカル・リードシンセ・飾りフレーズ</td><td>主役のメロディや合いの手で惹きつける</td><td>C4〜C6（60〜84）中心</td></tr></tbody></table></div>
+<p>王道進行（<code>IVM7 → V7 → IIIm7 → VIm</code>）の前半 <code>IVM7 → V7</code>（キー C の F → G）に、パートを1つずつ重ねて聴き比べてみましょう。</p>
+<ul><li><strong>1. ドラムだけ</strong>（リズムの骨組み）</li></ul>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="kick:0.5 hat:0.5 snare+hat:0.5 hat:0.5 kick:0.5 hat:0.5 snare+hat:0.5 openhat:0.5" data-mt-bpm="116">♪ リズムを聴く（BPM 116）</button></span></p>
+<ul><li><strong>2. ドラム＋ベース</strong>（低音の土台が加わる）</li></ul>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="kick+F2:0.5 hat:0.5 snare+hat+F2:0.5 hat:0.5 kick+G2:0.5 hat:0.5 snare+hat+G2:0.5 openhat:0.5" data-mt-bpm="116">♪ リズムを聴く（BPM 116）</button></span></p>
+<ul><li><strong>3. ＋コード楽器</strong>（和音の広がりが加わる）</li></ul>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="kick+F2+A3+C4+E4:0.5 hat:0.5 snare+hat+F2:0.5 hat+A3+C4+E4:0.5 kick+G2+B3+D4+F4:0.5 hat:0.5 snare+hat+G2:0.5 openhat+B3+D4+F4:0.5" data-mt-bpm="116">♪ リズムを聴く（BPM 116）</button></span></p>
+<ul><li><strong>4. ＋上モノ</strong>（主役が乗って一気に曲らしくなる）</li></ul>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="kick+F2+A3+C4+E4+C5:0.5 hat+E5:0.5 snare+hat+F2+F5:0.5 hat+A3+C4+E4:0.5 kick+G2+B3+D4+F4+D5:0.5 hat+F5:0.5 snare+hat+G2+G5:0.5 openhat+B3+D4+F4:0.5" data-mt-bpm="116">♪ リズムを聴く（BPM 116）</button></span></p>
+<p>パートが1つ増えるごとに、「リズム → 土台 → 響き → 主役」と曲の立体感がはっきりしていきますね。</p>
+<aside class="callout callout-tip"><div class="callout__title">ヒント</div><p><strong>最初に作るのはこの4トラックだけでOK。</strong> 曲の良しあしの8割は、この4パートの組み合わせとリズムで決まります。いきなり楽器を10個以上並べる前に、まずは4パートだけで「サビっぽい！」と聞こえる骨組みを作りましょう。</p></aside>
+<hr>
+<h2 id="2-音域のすみ分け音がぶつからない配置">2. 音域のすみ分け（音がぶつからない配置）</h2>
+<p>「なんだか音がごちゃごちゃして聴きにくい…」というときのいちばん多い原因は、<strong>複数の楽器が同じ高さ（音域）に集まっていること</strong> です。</p>
+<p>音が重なって聞き取りにくくなる現象を <strong>マスキング</strong> と呼びます。対策の基本は、マンションの階を分けるように <strong>音域をすみ分ける</strong> ことです。</p>
+<pre><code>高い  C5〜C6 (72〜84)  | [ 上モノ・リード・高い飾り ]   ← 抜けて聞こえる特等席
+中高  C4〜C5 (60〜72)  | [ ボーカル・主旋律 ]           ← 歌の邪魔をしないように空ける
+中低  C3〜B3 (48〜59)  | [ コード楽器（和音の下側） ]   ← あたたかい響きのゾーン
+低い  C1〜B2 (24〜47)  | [ ベース・キック ]             ← 単音でスッキリ支える</code></pre>
+<h3 id="なぜ低い和音は濁って聞こえるの">なぜ「低い和音」は濁って聞こえるの？</h3>
+<p>低い音ほど波がゆっくり大きく揺れるため、近い高さの音を同時に鳴らすと「ウワンウワン」とぶつかりやすくなります。聴き比べてみましょう。</p>
+<ul><li><strong>低い音域で密集させた C コード</strong>（C2＋E2＋G2）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C2 E2 G2">▶ 再生：C2 E2 G2</button></span></li><li><strong>音域をすみ分けた C コード</strong>（低音 C2＋中高音 G3＋C4＋E4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C2 G3 C4 E4">▶ 再生：C2 G3 C4 E4</button></span></li></ul>
+<p>1つ目はモコモコと重たく濁るのに、2つ目は低音がズシンと安定し、上の響きもクリアに聞こえます。</p>
+<blockquote><p><strong>実戦のルール：</strong> 低音域（おおよそ C3＝MIDI 48 より下）は、<strong>ベースとキックに譲る</strong> のが基本です。ピアノの左手やギターの低い弦の音を少し上げる（または削る）だけで、全体の抜けが一気に良くなります。</p></blockquote>
+<h3 id="同じ音域どうしがぶつかったときの逃がし方">同じ音域どうしがぶつかったときの逃がし方</h3>
+<p>たとえば、ボーカルが C4〜C5 で歌っているときに、ピアノやギターも同じ音域でジャカジャカ鳴らすと主役が埋もれます。そんなときは次の3つから1つを試します。</p>
+<ul><li>コード楽器を <strong>1オクターブ下げる</strong> か、逆に高めのキラキラした帯域へ <strong>上げる</strong></li><li>歌が細かいリズムで動いている間は、コード楽器を <strong>長い音（白玉）</strong> にして引く</li><li>音量を上げる前に、<strong>そもそも鳴らす音の本数を減らす</strong></li></ul>
+<hr>
+<h2 id="3-ボイシングコードの音の並べ方">3. ボイシング（コードの音の並べ方）</h2>
+<p>第5回で、コードは「根音＋3度＋5度（＋7度）」の積み重ねだと学びました。同じ <code>C</code> や <code>Fmaj7</code> というコードでも、<strong>音をどの高さ・距離・順番で並べるか</strong> によって響きが大きく変わります。この並べ方の工夫を <strong>ボイシング</strong> と呼びます。</p>
+<h3 id="クローズド密集とオープン開離">クローズド（密集）とオープン（開離）</h3>
+<p>ボイシングには大きく2つの型があります。</p>
+<ul><li><strong>クローズド・ボイシング（密集配置）</strong>：構成音を1オクターブ以内にギュッと集めた形。まとまりが良く、軽快な伴奏に向きます。</li><li><strong>オープン・ボイシング（開離配置）</strong>：真ん中の音を1オクターブ上に逃がすなど、音の間を広く取った形。広がりが出て、壮大なサビやバラードに映えます。</li></ul>
+<p><code>Cmaj7</code> で聴き比べてみましょう。</p>
+<ul><li>クローズド（C4＋E4＋G4＋B4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 E4 G4 B4">▶ 再生：C4 E4 G4 B4</button></span></li><li>オープン（C3＋B3＋E4＋G4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C3 B3 E4 G4">▶ 再生：C3 B3 E4 G4</button></span></li></ul>
+<p>どちらも同じ <code>Cmaj7</code> ですが、オープンのほうが空気が通って、大人っぽく広がって聞こえます。</p>
+<h3 id="滑らかにつなぐボイスリーディング">滑らかにつなぐ「ボイスリーディング」</h3>
+<p>コード進行（<code>C → G → Am → F</code>）をすべて基本形で弾くと、音が階段のように大きく跳び回って落ち着かなくなります。第5回で学んだ <strong>転回形</strong> を使って、<strong>前のコードと同じ音を残し、動く音だけ最小の距離で動かす</strong> と、とても滑らかに聞こえます。このつなぎ方を <strong>ボイスリーディング（声部連結）</strong> と呼びます。</p>
+<p>トップノート（いちばん高い音）の動きに注目して聴き比べてみましょう。</p>
+<ul><li><strong>全部基本形（音が大きく跳ぶ）</strong>：C（C4 E4 G4）→ G（G4 B4 D5）→ Am（A4 C5 E5）→ F（F4 A4 C5）</li></ul>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="C2+C4+E4+G4:2 G2+G4+B4+D5:2 A2+A4+C5+E5:2 F2+F4+A4+C5:2" data-mt-bpm="96">♪ リズムを聴く（BPM 96）</button></span></p>
+<ul><li><strong>滑らかなボイシング（最小の動き）</strong>：C（C4 E4 G4）→ G（B3 D4 G4）→ Am（C4 E4 A4）→ F（C4 F4 A4）</li></ul>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="C2+C4+E4+G4:2 G2+B3+D4+G4:2 A2+C4+E4+A4:2 F2+C4+F4+A4:2" data-mt-bpm="96">♪ リズムを聴く（BPM 96）</button></span></p>
+<p>2つ目のトップノートは <code>G4 → G4 → A4 → A4</code> と、ほとんど動いていません。さらにベースは根音（<code>C2 → G2 → A2 → F2</code>）をしっかり支えているので、コード感はそのままに聴き心地がぐっと洗練されます。</p>
+<h3 id="音をあえて抜くボイシング">音を「あえて抜く」ボイシング</h3>
+<p>4つも5つも音を重ねなくても、コードの色は十分伝わります。</p>
+<ul><li><strong>5度を省略する</strong>：完全5度（<code>C</code> なら <code>G</code>）は響きを強く支えるものの、性格（明るい・暗い）を決めるのは <strong>3度</strong> や <strong>7度</strong> です。音が重いときは5度を抜くとスッキリします。</li><li><strong>パワーコード（根音＋5度だけ）</strong>：逆に3度を抜いた2音の形（例：<code>C3＋G3</code>）です。歪んだエレキギターなどで鳴らしても濁らず、力強い音になります。</li></ul>
+<ul><li>5度あり（C4＋E4＋G4＋B4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 E4 G4 B4">▶ 再生：C4 E4 G4 B4</button></span></li><li>5度抜き（C4＋E4＋B4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 E4 B4">▶ 再生：C4 E4 B4</button></span></li><li>パワーコード（C3＋G3）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C3 G3">▶ 再生：C3 G3</button></span></li></ul>
+<aside class="callout callout-try"><div class="callout__title">やってみよう</div><p><strong>実験してみよう：</strong> ギターやピアノの打ち込みで、コード楽器がいちばん低い音（ルート）を弾かずに <strong>ベースに任せる</strong> だけでも、和音がふわっと軽くなります。第10回までで作った自分の進行でも一度試してみてください。</p></aside>
+<hr>
+<h2 id="4-セクションごとの引き算と足し算">4. セクションごとの「引き算」と「足し算」</h2>
+<p>第11回で学んだ「エネルギーの波」を音で実現するのが、編曲の <strong>引き算（音を抜く）</strong> と <strong>足し算（音を足す）</strong> です。ずっと4パート全部が全力だと、サビの迫力が消えてしまいます。</p>
+<div class="mt-table-wrap"><table><thead><tr><th>セクション</th><th>ドラム</th><th>ベース</th><th>コード楽器</th><th>上モノ</th><th>狙い</th></tr></thead><tbody><tr><td><strong>イントロ</strong></td><td>なし／控えめ</td><td>のばし</td><td>ふんわり</td><td>飾りフレーズ</td><td>空気をつかむ</td></tr><tr><td><strong>Aメロ</strong></td><td>シンプル</td><td>のばし</td><td>アルペジオ</td><td>なし（歌に譲る）</td><td>落ち着いて伝える</td></tr><tr><td><strong>Bメロ</strong></td><td>盛り上げ役</td><td>8分きざみ</td><td>アルペジオ／白玉</td><td>合いの手</td><td>サビへの助走</td></tr><tr><td><strong>サビ</strong></td><td>全開（8ビート強め）</td><td>動きあり</td><td>リズミカルに刻む</td><td>主役リード</td><td>最高潮の開放感</td></tr><tr><td><strong>落ちサビ</strong></td><td>なし</td><td>なし</td><td>ふんわり（静か）</td><td>なし（歌だけ）</td><td>溜めを作る</td></tr><tr><td><strong>ラスサビ</strong></td><td>全開＋クラップ</td><td>動きあり＋高め</td><td>広くオープン</td><td>主役＋ハモリ</td><td>最大のクライマックス</td></tr></tbody></table></div>
+<h3 id="aメロ風とサビ風の対比を聴く">「Aメロ風」と「サビ風」の対比を聴く</h3>
+<p>まったく同じコード進行（<code>Fmaj7 → G7</code> の2コード・BPM 116）で、<strong>前半を Aメロ風（引き算）</strong>、<strong>後半をサビ風（足し算）</strong> にしてみます。</p>
+<p><span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="kick+F2+A3+C4+E4:0.5 r:0.5 rim+F2:0.5 C4:0.5 kick+G2+B3+D4+F4:0.5 r:0.5 rim+G2:0.5 D4:0.5 kick+F2+A3+C4+E4+F5:0.5 hat+F3+E5:0.5 snare+clap+hat+F2+A3+C4+E4+C5:0.5 hat+C3+E5:0.5 kick+G2+B3+D4+F4+D5:0.5 hat+G3+F5:0.5 snare+clap+hat+G2+B3+D4+F4+G5:0.5 openhat+D3+G5:0.5" data-mt-bpm="116">♪ リズムを聴く（BPM 116）</button></span></p>
+<p>コードは変えていないのに、<strong>ドラムの強さ・ベースの跳ね・コードの刻み・上モノの有無</strong> の4つを変えただけで、まったく別の景色が開けますね。</p>
+<h3 id="切り替わりを伝えるキメとフィルイン">切り替わりを伝える「キメ」と「フィルイン」</h3>
+<p>セクションの境目では、直前の1〜2拍にちょっとした合図を入れます。</p>
+<ul><li><strong>フィルイン（おかず）</strong>：小節の終わりでドラムが少し手数を増やすフレーズ。「次で切り替わるよ！」という予告になります。</li><li><strong>ブレイク（音を止める）</strong>：サビの直前の1〜2拍だけ、全パート（またはドラム）をスッと止めます。無音の「溜め」があることで、次の頭がいちばん大きく響きます。</li></ul>
+<hr>
+<h2 id="今どきの使いどころdtm・ボカロ・歌もの・ショート動画">今どきの使いどころ：DTM・ボカロ・歌もの・ショート動画</h2>
+<ul><li><strong>DTM のトラック整理</strong>：「音がこもる」と感じたら、EQ（イコライザー＝音の高さごとの音量調整）をいじる前に、<strong>まず音域のすみ分けとボイシングを見直す</strong> のが近道です。同じ音域のぶつかりをなくすだけで、プロっぽくクリアに近づきます。</li><li><strong>ボカロ・歌もの制作</strong>：歌声は「上モノの王様」です。歌が主役の場面では、似た高さのシンセやギターを <strong>引く（音量を下げる・オクターブを変える・白玉にする）</strong> ことで、歌詞がスッと耳に入ります。</li><li><strong>ショート動画の冒頭設計</strong>：再生してすぐ世界観を伝えたいときは、イントロを4パート全部で始めるか、印象的な上モノ＋ドラムの2パートだけにして1小節目からフック（耳に残るフレーズ）を鳴らす手法がよく使われます。</li></ul>
+<p>なお、<strong>ジャンルごとに定番の BPM・リズム・コード・音色</strong> をどう選ぶかは、次の第13回でくわしく学びます。</p>
+<aside class="callout callout-warn"><div class="callout__title">注意</div><p><strong>注意：「音を重ねれば重ねるほど豪華になる」は落とし穴です。</strong> 楽器を増やしすぎると、1つひとつの音が聞こえなくなり、かえって迫力が下がります。編曲は「足す技術」以上に、<strong>勇気を持って「引く技術」</strong> が効きます。</p></aside>
+<hr>
+<h2 id="よくあるつまずき">よくあるつまずき</h2>
+<ul><li><strong>低音で和音をジャーンと弾いてしまう</strong>：C3 より下で3音以上を重ねると濁ります。低音域はベースとキックに任せ、和音は中高域へ上げましょう。</li><li><strong>全部のセクションで4パート全開</strong>：ずっと最高潮だと耳が慣れてしまい、サビが小さく聞こえます。Aメロや落ちサビで思い切って1〜2パート抜いてみましょう。</li><li><strong>コードの基本形だけを並べて跳び回る</strong>：転回形とボイスリーディングで「共通音を残す」だけで、プロっぽい滑らかな伴奏に変わります。</li><li><strong>メロディと同じ音域に派手な楽器を置く</strong>：ボーカルやリードが埋もれたら、まず周りの上モノの音域を離すか音数を減らします。</li></ul>
+<hr>
+<h2 id="まとめ">まとめ</h2>
+<ul><li>編曲の土台は <strong>ドラム（リズム）・ベース（低音）・コード楽器（和音）・上モノ（主役／飾り）</strong> の4パート。</li><li>音がぶつかる <strong>マスキング</strong> を防ぐため、低い方から「ベース → コード → ボーカル／上モノ」と <strong>音域をすみ分ける</strong>。</li><li><strong>ボイシング</strong>（密集／開離・5度抜き・パワーコード）と <strong>ボイスリーディング</strong>（最小の動きでつなぐ）で、響きと滑らかさが大きく変わる。</li><li>ずっと全力ではなく、セクションごとに <strong>引き算と足し算</strong> をしてエネルギーの波を作る。</li><li>境目に <strong>フィルイン</strong> や <strong>ブレイク（無音の溜め）</strong> を置くと、サビに入った瞬間がぐっと際立つ。</li></ul>
+<hr>
+<h2 id="練習課題">練習課題</h2>
+<ol><li>次の説明にあてはまる役割を、<strong>ドラム／ベース／コード楽器／上モノ</strong> から1つずつ選びましょう。</li></ol>
+<ul><li>（ア）コードの根音を中心に、いちばん低い帯域で曲の土台を支える</li><li>（イ）キックやスネアでリズムと推進力を作り、セクションの境目で合図を出す</li><li>（ウ）和音を鳴らして曲の明るさ・暗さや空気感を作る</li><li>（エ）いちばん高い・目立つ帯域で、メロディや飾りフレーズを届ける</li></ul>
+<ol><li>次のうち、低音が濁りにくい <strong>C コードのボイシング</strong> はどちらですか？（a）<code>C2 + E2 + G2</code> ／（b）<code>C2 + G3 + C4 + E4</code>。また、その理由もひとことで説明しましょう。</li><li><strong>作ってみる</strong>：キー C の定番進行 <code>C → G → Am → F</code> で、「<strong>Aメロ風（引き算）</strong>」と「<strong>サビ風（足し算）</strong>」のそれぞれについて、4パート（ドラム・ベース・コード楽器・上モノ）がどう動くか <strong>編曲メモ（表や箇条書き）</strong> を作ってみましょう。</li></ol>
+<h3 id="解答例">解答例</h3>
+<ol><li>（ア）<strong>ベース</strong> ／（イ）<strong>ドラム</strong> ／（ウ）<strong>コード楽器</strong> ／（エ）<strong>上モノ</strong></li><li>濁りにくいのは <strong>（b）<code>C2 + G3 + C4 + E4</code></strong> です。低音域（C3 より下）を根音の C2 だけにして、残りの音を中高域（G3〜E4）に広げているため、低い音の波どうしがぶつかりにくく、ベースも和音もスッキリ聞こえます。</li><li>たとえば次のような編曲メモが作れます。</li></ol>
+<div class="mt-table-wrap"><table><thead><tr><th>パート</th><th>Aメロ風（引き算）</th><th>サビ風（足し算）</th></tr></thead><tbody><tr><td><strong>ドラム</strong></td><td>控えめなキックとリムショットだけ</td><td>力強い8ビート（キック・スネア・クラップ・オープンハット）</td></tr><tr><td><strong>ベース</strong></td><td>根音（C2→G2→A2→F2）を長くのばす</td><td>8分音符で根音とオクターブを跳ねて推進力を出す</td></tr><tr><td><strong>コード楽器</strong></td><td>滑らかなボイシングのアルペジオ／パッド</td><td>広めのオープンボイシングでリズミカルに刻む</td></tr><tr><td><strong>上モノ</strong></td><td>休ませる（ボーカルを主役にする）</td><td>高い帯域（C5〜G5）でキャッチーなリードを足す</td></tr></tbody></table></div>
+<div class="mt-game-cta"><a class="mt-btn mt-btn--primary mt-btn--lg" href="../games/12-arrange.html">🎮 第12回ミニゲーム「バンドミキサー」に挑戦する</a></div>
+      <footer class="mt-lesson-footer">
+        <div style="text-align:center;">
+          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="12">この回を読了にする（+20 XP）</button>
+        </div>
+        <nav class="mt-lesson-nav" aria-label="前後の回">
+          <a class="mt-btn mt-btn--secondary mt-btn--small" href="11-structure.html">← 第11回</a>
+          <a class="mt-btn mt-btn--primary mt-btn--small" href="../games/12-arrange.html">🎮 ゲームへ</a>
+          <a class="mt-btn mt-btn--secondary mt-btn--small" href="13-genres.html">第13回 →</a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var nn = "12";
+      if (nn) MT.ui.header(nn, { mode: 'lesson' });
+
+      function parseNotesSpec(spec) {
+        var tokens = spec.split(/[\s,]+/).filter(Boolean);
+        var midis = [];
+        for (var i = 0; i < tokens.length; i++) {
+          var m = MT.theory.noteToMidi(tokens[i]);
+          if (m !== null) {
+            midis.push(m);
+          } else {
+            var cn = MT.theory.chordNotes(tokens[i], { octave: 4 });
+            for (var j = 0; j < cn.length; j++) midis.push(cn[j]);
+          }
+        }
+        return midis;
+      }
+
+      var activeSeq = null;
+      function stopCurrent() {
+        if (activeSeq) { activeSeq.stop(); activeSeq = null; }
+        MT.audio.stopAll();
+      }
+
+      var playBtns = document.querySelectorAll('[data-mt-play]');
+      for (var p = 0; p < playBtns.length; p++) {
+        playBtns[p].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var midis = parseNotesSpec(this.getAttribute('data-mt-play') || '');
+          if (midis.length === 1) MT.audio.playNote(midis[0], { dur: 0.7, inst: 'piano' });
+          else MT.audio.playChord(midis, { dur: 1.0, inst: 'piano' });
+        });
+      }
+
+      var arpBtns = document.querySelectorAll('[data-mt-arp]');
+      for (var a = 0; a < arpBtns.length; a++) {
+        arpBtns[a].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var midis = parseNotesSpec(this.getAttribute('data-mt-arp') || '');
+          MT.audio.playArp(midis, { step: 0.22, dur: 0.55, inst: 'piano' });
+        });
+      }
+
+      var progBtns = document.querySelectorAll('[data-mt-prog]');
+      for (var g = 0; g < progBtns.length; g++) {
+        progBtns[g].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var raw = this.getAttribute('data-mt-prog') || '';
+          var bpm = Number(this.getAttribute('data-mt-bpm')) || 90;
+          var chords = raw.split(/[\s→,]+/).filter(function (t) { return t && t !== '->'; });
+          var events = [];
+          var prevBass = null;
+          for (var c = 0; c < chords.length; c++) {
+            var notes = MT.theory.chordNotes(chords[c], { octave: 4 });
+            if (!notes.length) continue;
+            var beat = c * 2;
+            events.push({ beat: beat, notes: notes, len: 1.9, inst: 'piano', vel: 0.75 });
+            var parsed = MT.theory.parseChord(chords[c]);
+            if (parsed) {
+              var bassPc = parsed.bass !== null ? parsed.bassPc : parsed.rootPc;
+              // ベースは前の音にいちばん近いオクターブを選ぶ（C G/B Am のように下がる動きが聞こえる）
+              var bassMidi = 36 + bassPc;
+              if (prevBass !== null) {
+                [bassMidi - 12, bassMidi + 12].forEach(function (m) {
+                  if (m >= 28 && m <= 52 && Math.abs(m - prevBass) < Math.abs(bassMidi - prevBass)) bassMidi = m;
+                });
+              }
+              prevBass = bassMidi;
+              events.push({ beat: beat, notes: [bassMidi], len: 1.9, inst: 'bass', vel: 0.65 });
+            }
+          }
+          if (events.length) activeSeq = MT.audio.playSequence(events, { bpm: bpm });
+        });
+      }
+
+      var SEQ_DRUMS = { kick: 1, snare: 1, hat: 1, openhat: 1, clap: 1, rim: 1 };
+      var seqBtns = document.querySelectorAll('[data-mt-seq]');
+      for (var s = 0; s < seqBtns.length; s++) {
+        seqBtns[s].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var raw = this.getAttribute('data-mt-seq') || '';
+          var bpm = Number(this.getAttribute('data-mt-bpm')) || 90;
+          var secPerBeat = 60 / bpm;
+          var tokens = raw.split(/[\s,]+/).filter(Boolean);
+          var curBeat = 0;
+          var startOffset = 0.03;
+          for (var i = 0; i < tokens.length; i++) {
+            var tok = tokens[i];
+            var colon = tok.indexOf(':');
+            var item = colon >= 0 ? tok.slice(0, colon) : tok;
+            var lenStr = colon >= 0 ? tok.slice(colon + 1) : '1';
+            var len;
+            var frac = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(lenStr);
+            if (frac) {
+              var den = Number(frac[2]);
+              len = den > 0 ? Number(frac[1]) / den : NaN;
+            } else {
+              len = Number(lenStr);
+            }
+            if (!isFinite(len) || len <= 0) continue;
+
+            var when = startOffset + curBeat * secPerBeat;
+            var dur = Math.max(0.04, len * secPerBeat * 0.9);
+            var voices = item.split('+').filter(Boolean);
+            var noteMidis = [];
+            for (var v = 0; v < voices.length; v++) {
+              var voice = voices[v];
+              var lower = voice.toLowerCase();
+              if (lower === 'r' || lower === 'rest') {
+                continue;
+              } else if (Object.prototype.hasOwnProperty.call(SEQ_DRUMS, lower)) {
+                MT.audio.drum(lower, { when: when, vel: 0.85 });
+              } else {
+                var midi = MT.theory.noteToMidi(voice);
+                if (midi !== null) noteMidis.push(midi);
+              }
+            }
+            if (noteMidis.length > 0) {
+              var vel = 0.8 / Math.sqrt(Math.max(1, noteMidis.length * 0.75));
+              for (var n = 0; n < noteMidis.length; n++) {
+                MT.audio.playNote(noteMidis[n], { when: when, dur: dur, vel: vel, inst: 'piano' });
+              }
+            }
+            curBeat += len;
+          }
+        });
+      }
+
+      var readBtn = document.getElementById('mt-read-btn');
+      if (readBtn && nn) {
+        function syncReadBtn() {
+          var st = MT.progress.get();
+          var rec = st.lessons[nn];
+          if (rec && rec.read) {
+            readBtn.textContent = '✓ 読了済み';
+            readBtn.disabled = true;
+            readBtn.className = 'mt-btn mt-btn--secondary';
+          }
+        }
+        syncReadBtn();
+        readBtn.addEventListener('click', function () {
+          var res = MT.progress.markRead(nn);
+          syncReadBtn();
+          var xpNodes = document.querySelectorAll('[data-mt-xp]');
+          var info = MT.progress.levelInfo(MT.progress.get().xp);
+          for (var i = 0; i < xpNodes.length; i++) {
+            xpNodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
+          }
+          if (res.gainedXp > 0) MT.ui.toast('読了しました！ +' + res.gainedXp + ' XP');
+          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

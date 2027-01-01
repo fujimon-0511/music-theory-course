@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13回 ジャンル当てDJ｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* ジャンル当てDJ専用スタイル（common.css の変数を使用し、ダークモード・360px幅対応） */
+    .dj-diff-note {
+      margin: 10px auto 0;
+      max-width: 460px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .dj-deck {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+    }
+
+    .dj-vinyl-wrap {
+      flex: 0 0 auto;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dj-vinyl {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--surface) 0 8px, var(--primary) 8px 24px, #1e2433 24px 26px, #2b3246 26px 28px, #1e2433 28px 34px, #353e56 34px 36px, #151926 36px 100%);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dj-vinyl::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 4px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: translateX(-50%);
+    }
+
+    .dj-vinyl.is-spinning {
+      animation: dj-spin 1.8s linear infinite;
+    }
+
+    @keyframes dj-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .dj-deck__info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .dj-deck__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .dj-bpm-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .dj-key-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .dj-beat-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .dj-beat-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+
+    .dj-beat-dot.is-accent {
+      width: 14px;
+      height: 14px;
+    }
+
+    .dj-beat-dot.is-on {
+      background: var(--accent);
+      transform: scale(1.22);
+    }
+
+    .dj-deck__status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dj-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dj-traits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .dj-trait-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+    }
+
+    .dj-trait-card.is-hidden-card {
+      border-style: dashed;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .dj-trait-card__label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .dj-trait-card__value {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .dj-shortcut-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .dj-breakdown {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .dj-breakdown div + div {
+      margin-top: 2px;
+    }
+
+    .dj-result-extra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dj-sampler {
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .dj-sampler h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .dj-sampler p {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .dj-sampler-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .dj-sampler-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .dj-sampler-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dj-sampler-btn.is-playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .dj-sampler-btn__sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dj-choices-wrap .mt-choices {
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    }
+
+    @media (max-width: 420px) {
+      .dj-deck {
+        gap: 10px;
+        padding: 12px;
+      }
+      .dj-vinyl-wrap {
+        width: 62px;
+        height: 62px;
+      }
+      .dj-vinyl {
+        width: 60px;
+        height: 60px;
+        background:
+          radial-gradient(circle at center, var(--surface) 0 6px, var(--primary) 6px 19px, #1e2433 19px 21px, #2b3246 21px 23px, #1e2433 23px 27px, #353e56 27px 29px, #151926 29px 100%);
+      }
+      .dj-vinyl::after {
+        top: 8px;
+        height: 11px;
+      }
+      .dj-traits {
+        grid-template-columns: 1fr;
+      }
+      .dj-sampler-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dj-vinyl.is-spinning {
+        animation: none;
+      }
+      .dj-beat-dot {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../assets/mt-core.js"></script>
+  <script id="mt-game-logic">
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-13.test.mjs からも検証） */
+    function createGame13Logic(MT) {
+      'use strict';
+
+      var T = MT.theory;
+      var LESSON_NN = '13';
+      var TOTAL_ROUNDS = 10;
+
+      var DIFFICULTIES = [
+        {
+          id: 'easy',
+          label: 'やさしい',
+          choicesCount: 3,
+          mode: 'audio',
+          showBpm: true,
+          desc: '3択・BPM表示つき。合成ループの速さとドラムのノリから当てよう！'
+        },
+        {
+          id: 'normal',
+          label: 'ふつう',
+          choicesCount: 4,
+          mode: 'audio',
+          showBpm: false,
+          desc: '4択・BPMは最初はひみつ。音色・コード・ドラムの違いを聴き分けよう！'
+        },
+        {
+          id: 'hard',
+          label: 'むずかしい',
+          choicesCount: 4,
+          mode: 'card',
+          showBpm: false,
+          desc: '特徴カード（BPM・リズム・コード・音色）からジャンルを推理しよう！'
+        }
+      ];
+
+      /* 7ジャンル定義（実在のアーティスト名・曲名は使わず、一般的な傾向で記述） */
+      var GENRES = [
+        {
+          id: 'vocaloid',
+          name: 'ボカロ',
+          group: 'fast',
+          bpmRange: '130〜180',
+          bpms: [162, 152],
+          keys: ['C', 'D', 'F', 'G'],
+          progressions: [
+            ['IVM7', 'V7', 'IIIm7', 'VIm'],
+            ['VIm', 'IV', 'V', 'I']
+          ],
+          progNames: ['王道進行', '小室進行'],
+          traits: {
+            bpm: '速め（130〜180 前後）の疾走感',
+            drum: '速い8〜16ビート、裏拍や食い込みが多い',
+            chord: '展開の速い王道・小室進行、セブンスや転調',
+            timbre: '明るいピアノ連打・ギター・高音のシンセアルペジオ'
+          },
+          summary: 'BPM 130〜180前後の速い展開、密度の高いピアノとシンセ、疾走する8ビートが特徴的です。'
+        },
+        {
+          id: 'citypop',
+          name: 'シティポップ',
+          group: 'groove',
+          bpmRange: '100〜125',
+          bpms: [114, 108],
+          keys: ['C', 'F', 'Eb', 'Bb'],
+          progressions: [
+            ['IVM7', 'III7', 'VIm7', 'Vm7'],
+            ['IVM7', 'V7', 'IIIm7', 'VIm7']
+          ],
+          progNames: ['丸サ系の響き', 'セブンス王道'],
+          traits: {
+            bpm: 'ミドルテンポ（100〜125 前後）の軽やかな速さ',
+            drum: '16ビートの軽快なノリ、タイトな2・4拍スネア',
+            chord: 'maj7・m7・9th など都会的で洗練された和音',
+            timbre: '柔らかなエレピ、短いカッティング刻み、うねるベース'
+          },
+          summary: 'BPM 100〜125前後の軽快な16ビートに、エレピのセブンス和音とうねるベースが都会的な空気を作ります。'
+        },
+        {
+          id: 'lofi',
+          name: 'Lo-fi',
+          group: 'calm',
+          bpmRange: '70〜90',
+          bpms: [78, 82],
+          keys: ['C', 'F', 'Bb', 'G'],
+          progressions: [
+            ['IIm7', 'V7', 'IM7', 'VIm7'],
+            ['IIm9', 'V7', 'IM7', 'IVM7']
+          ],
+          progNames: ['ツーファイブ系ループ', 'テンション反復'],
+          traits: {
+            bpm: 'ゆったり（70〜90 前後）の落ち着いたテンポ',
+            drum: 'わずかに揺れるスウィング気味の柔らかいビート',
+            chord: 'm7・maj7・m9 を使った短い2〜4コード反復',
+            timbre: '高域を削ったこもった鍵盤、引き算された少ない音数'
+          },
+          summary: 'BPM 70〜90前後で少し揺れるビートに、こもったエレピの m7 / m9 ループを重ねたリラックス空間です。'
+        },
+        {
+          id: 'kpop',
+          name: 'K-POP',
+          group: 'groove',
+          bpmRange: '105〜135',
+          bpms: [122, 112],
+          keys: ['C', 'D', 'F', 'G'],
+          progressions: [
+            ['VIm7', 'IVM7', 'IIm7', 'III7'],
+            ['VIm7', 'Vm7', 'IVM7', 'III7']
+          ],
+          progNames: ['マイナー循環', 'クールな短調ループ'],
+          traits: {
+            bpm: 'ダンス向き（105〜135 前後）で緩急が大きい',
+            drum: 'キレのあるクラップ、シンコペーション、16分ハット連打',
+            chord: '短調寄りのクールな4コード反復と切れ目の演出',
+            timbre: '太い低域ベース、短く弾くプラック、音の抜き差し（ブレイク）'
+          },
+          summary: 'キレのあるクラップと16分ハット、シンコペーション、短調寄りの洗練された音数の抜き差しが持ち味です。'
+        },
+        {
+          id: 'edm',
+          name: 'EDM',
+          group: 'fast',
+          bpmRange: '120〜140',
+          bpms: [128, 132],
+          keys: ['C', 'G', 'F', 'A'],
+          progressions: [
+            ['VIm', 'IV', 'V', 'I'],
+            ['I', 'V', 'VIm', 'IV']
+          ],
+          progNames: ['小室進行', '4コード定番'],
+          traits: {
+            bpm: 'ダンスの定番（120〜140 前後、中心は128前後）',
+            drum: '1〜4拍すべてにキックの「四つ打ち」＋裏拍オープンハット',
+            chord: 'シンプルで力強い4コードループ（小室系など）',
+            timbre: '厚みのあるシンセ和音、盛り上げ（ビルドアップ）と解放（ドロップ）'
+          },
+          summary: 'BPM 128前後の四つ打ちキック＋裏拍オープンハイハット、厚みのあるシンセ和音がダンス感を生み出します。'
+        },
+        {
+          id: 'rock',
+          name: 'ロック',
+          group: 'fast',
+          bpmRange: '110〜160',
+          bpms: [138, 148],
+          keys: ['C', 'G', 'D', 'A'],
+          progressions: [
+            ['I', '♭VII', 'IV', 'I'],
+            ['VIm', 'IV', 'I', 'V']
+          ],
+          progNames: ['借用♭VII入り進行', '力強い4コード'],
+          traits: {
+            bpm: 'ミドル〜アップ（110〜160 前後）のバンド勢い',
+            drum: '2・4拍スネアが芯になる王道8ビート、小節末フィルイン',
+            chord: '三和音やパワーコード、借用和音（♭VII）の太い響き',
+            timbre: '歪みのあるギター系の刻み、直球のベース、迫力あるドラム'
+          },
+          summary: '芯のある8ビートと小節末のフィルイン、パワーコードや ♭VII を含む太い刻みがバンドの勢いを作ります。'
+        },
+        {
+          id: 'ballad',
+          name: 'バラード',
+          group: 'calm',
+          bpmRange: '60〜85',
+          bpms: [68, 74],
+          keys: ['C', 'F', 'G', 'Eb'],
+          progressions: [
+            ['I', 'V/VII', 'VIm', 'IV'],
+            ['IVM7', 'V7', 'IIIm7', 'VIm']
+          ],
+          progNames: ['ベース下降の分数進行', 'ゆったり王道進行'],
+          traits: {
+            bpm: 'スロー（60〜85 前後）でじっくり聴かせる速さ',
+            drum: '前半は控えめ、リムや少なめのキックで余白を活かす',
+            chord: '分数コードでベースが滑らかに動く進行や王道・カノン',
+            timbre: 'ピアノの分散和音（アルペジオ）、長いパッド、広い強弱差'
+          },
+          summary: 'BPM 60〜85前後の余白ある拍運びに、ピアノの分散和音・持続パッド・滑らかなベースラインが寄り添います。'
+        }
+      ];
+
+      var GENRE_MAP = {};
+      for (var gi = 0; gi < GENRES.length; gi++) {
+        GENRE_MAP[GENRES[gi].id] = GENRES[gi];
+      }
+
+      function getGenre(id) {
+        return GENRE_MAP[id] || null;
+      }
+
+      function getDifficultyConfig(diffId) {
+        for (var i = 0; i < DIFFICULTIES.length; i++) {
+          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
+        }
+        return DIFFICULTIES[0];
+      }
+
+      function resolveChordNames(keyRoot, degrees) {
+        var out = [];
+        for (var i = 0; i < degrees.length; i++) {
+          var cname = T.degreeToChord(keyRoot, degrees[i]);
+          if (cname) out.push(cname);
+        }
+        return out;
+      }
+
+      function upperVoicing(chordName, octave) {
+        var parsed = T.parseChord(chordName);
+        if (!parsed) return [];
+        var notes = T.chordNotes(chordName, { octave: octave === undefined ? 4 : octave });
+        // 分数コードは bass トラック側で鳴らすので、コード楽器側は内声だけを返す
+        if (parsed.bass !== null && notes.length > 1) {
+          return notes.slice(1);
+        }
+        return notes;
+      }
+
+      function chooseBassMidi(chordName, prevBass) {
+        var parsed = T.parseChord(chordName);
+        if (!parsed) return null;
+        var bassPc = parsed.bass !== null ? parsed.bassPc : parsed.rootPc;
+        var candidate = 36 + bassPc; // C2〜B2
+        if (candidate < 33) candidate += 12;
+        if (prevBass !== null) {
+          var options = [candidate - 12, candidate, candidate + 12];
+          var best = candidate;
+          var bestDist = Math.abs(candidate - prevBass);
+          for (var i = 0; i < options.length; i++) {
+            var m = options[i];
+            if (m >= 31 && m <= 52 && Math.abs(m - prevBass) < bestDist) {
+              best = m;
+              bestDist = Math.abs(m - prevBass);
+            }
+          }
+          candidate = best;
+        }
+        return candidate;
+      }
+
+      /* 2小節（8拍）の合成ループイベントを生成（純粋関数・MT.theory のみ利用） */
+      function buildGenreLoop(genreId, opts) {
+        opts = opts || {};
+        var genre = getGenre(genreId);
+        if (!genre) return null;
+
+        var variantIdx = (opts.variant || 0) % genre.progressions.length;
+        var keyRoot = opts.key || genre.keys[0];
+        var bpm = opts.bpm || genre.bpms[variantIdx % genre.bpms.length];
+        var degrees = genre.progressions[variantIdx];
+        var progName = genre.progNames[variantIdx];
+        var chordNames = resolveChordNames(keyRoot, degrees);
+        var events = [];
+        var beats = 8; // 2小節 × 4拍
+        var chordLen = 2; // 4コード × 2拍 = 8拍
+        var prevBass = null;
+        var i, b, beat, cname, upper, bass, p, fifth;
+
+        if (genreId === 'vocaloid') {
+          // 速い8ビート + 明るいピアノ連打 + 駆動ベース + 高音アルペジオ
+          for (b = 0; b < beats; b++) {
+            events.push({ beat: b, drum: 'hat', vel: 0.62 });
+            events.push({ beat: b + 0.5, drum: (b === 3 || b === 7) ? 'openhat' : 'hat', vel: 0.54 });
+            if (b === 0 || b === 2 || b === 4 || b === 6) {
+              events.push({ beat: b, drum: 'kick', vel: 0.88 });
+            }
+            if (b % 2 === 1) {
+              events.push({ beat: b, drum: 'snare', vel: 0.84 });
+            }
+          }
+          events.push({ beat: 1.5, drum: 'kick', vel: 0.78 });
+          events.push({ beat: 3.5, drum: 'snare', vel: 0.52 });
+          events.push({ beat: 5.5, drum: 'kick', vel: 0.8 });
+          events.push({ beat: 7.5, drum: 'snare', vel: 0.62 });
+          events.push({ beat: 7.75, drum: 'snare', vel: 0.7 });
+
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            upper = upperVoicing(cname, 4);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            // ピアノ8分アクセント
+            events.push({ beat: beat, notes: upper, len: 0.45, inst: 'piano', vel: 0.78 });
+            events.push({ beat: beat + 0.5, notes: upper, len: 0.4, inst: 'piano', vel: 0.64 });
+            events.push({ beat: beat + 1, notes: upper, len: 0.45, inst: 'piano', vel: 0.72 });
+            events.push({ beat: beat + 1.5, notes: upper, len: 0.4, inst: 'piano', vel: 0.68 });
+            // きらびやかなシンセ・アルペジオ
+            if (upper.length >= 3) {
+              events.push({ beat: beat, notes: [upper[0] + 12], len: 0.38, inst: 'lead', vel: 0.44 });
+              events.push({ beat: beat + 0.5, notes: [upper[1] + 12], len: 0.38, inst: 'lead', vel: 0.42 });
+              events.push({ beat: beat + 1, notes: [upper[2] + 12], len: 0.38, inst: 'lead', vel: 0.46 });
+              events.push({ beat: beat + 1.5, notes: [upper[1] + 12], len: 0.38, inst: 'lead', vel: 0.42 });
+            }
+            if (bass !== null) {
+              for (var vb = 0; vb < 4; vb++) {
+                events.push({ beat: beat + vb * 0.5, notes: [bass + (vb === 3 ? 12 : 0)], len: 0.42, inst: 'bass', vel: vb % 2 === 0 ? 0.76 : 0.62 });
+              }
+            }
+          }
+        } else if (genreId === 'citypop') {
+          // 16ビート軽快ドラム + エレピ7th + カッティング + うねるベース
+          var cpKicks = [0, 1.75, 2.25, 4, 5.75, 6.5];
+          for (i = 0; i < cpKicks.length; i++) {
+            events.push({ beat: cpKicks[i], drum: 'kick', vel: 0.8 });
+          }
+          for (b = 0; b < beats; b++) {
+            if (b % 2 === 1) events.push({ beat: b, drum: 'snare', vel: 0.74 });
+            events.push({ beat: b, drum: 'hat', vel: 0.48 });
+            events.push({ beat: b + 0.5, drum: (b === 3 || b === 7) ? 'openhat' : 'hat', vel: 0.44 });
+            if (b % 2 === 0) events.push({ beat: b + 0.75, drum: 'hat', vel: 0.28 });
+          }
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            upper = upperVoicing(cname, 4);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            // エレピ持続和音
+            events.push({ beat: beat, notes: upper, len: 1.35, inst: 'epiano', vel: 0.72 });
+            events.push({ beat: beat + 1.5, notes: upper, len: 0.42, inst: 'epiano', vel: 0.58 });
+            // カッティング風短音
+            events.push({ beat: beat + 0.5, notes: upper, len: 0.16, inst: 'pluck', vel: 0.5 });
+            events.push({ beat: beat + 1.25, notes: upper, len: 0.15, inst: 'pluck', vel: 0.44 });
+            events.push({ beat: beat + 1.75, notes: upper, len: 0.15, inst: 'pluck', vel: 0.46 });
+            // うねるオクターブベース
+            if (bass !== null) {
+              events.push({ beat: beat, notes: [bass], len: 0.42, inst: 'bass', vel: 0.76 });
+              events.push({ beat: beat + 0.5, notes: [bass + 12], len: 0.24, inst: 'bass', vel: 0.55 });
+              events.push({ beat: beat + 0.75, notes: [bass + 7], len: 0.24, inst: 'bass', vel: 0.58 });
+              events.push({ beat: beat + 1.25, notes: [bass], len: 0.35, inst: 'bass', vel: 0.72 });
+              events.push({ beat: beat + 1.75, notes: [bass + 10], len: 0.22, inst: 'bass', vel: 0.58 });
+            }
+          }
+        } else if (genreId === 'lofi') {
+          // 少し揺れるゆったりビート + 柔らかなエレピ + 少ない音数
+          var lfKicks = [0, 2.1, 4, 5.62, 6.1];
+          for (i = 0; i < lfKicks.length; i++) {
+            events.push({ beat: lfKicks[i], drum: 'kick', vel: 0.7 });
+          }
+          var lfSnares = [1.05, 3.05, 5.05, 7.05];
+          for (i = 0; i < lfSnares.length; i++) {
+            events.push({ beat: lfSnares[i], drum: 'snare', vel: 0.48 });
+          }
+          events.push({ beat: 2.6, drum: 'rim', vel: 0.32 });
+          events.push({ beat: 6.62, drum: 'rim', vel: 0.28 });
+          for (b = 0; b < beats; b++) {
+            events.push({ beat: b, drum: 'hat', vel: 0.28 });
+            events.push({ beat: b + 0.6, drum: 'hat', vel: 0.22 }); // 少し後ろに遅らせた揺れ感
+          }
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            upper = upperVoicing(cname, 4);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            events.push({ beat: beat, notes: upper, len: 1.85, inst: 'epiano', vel: 0.6 });
+            events.push({ beat: beat + 1.0, notes: upper.slice(0, 3), len: 0.7, inst: 'pad', vel: 0.24 });
+            if (bass !== null) {
+              events.push({ beat: beat, notes: [bass], len: 1.8, inst: 'bass', vel: 0.56 });
+            }
+            if (i === 0 || i === 2) {
+              events.push({ beat: beat + 0.6, notes: [upper[upper.length - 1]], len: 0.55, inst: 'pluck', vel: 0.32 });
+            }
+          }
+        } else if (genreId === 'kpop') {
+          // キレのあるクラップ + シンコペキック + 16分ハット連打 + クールなプラック
+          var kpKicks = [0, 0.75, 2.5, 4, 4.75, 6.25];
+          for (i = 0; i < kpKicks.length; i++) {
+            events.push({ beat: kpKicks[i], drum: 'kick', vel: 0.9 });
+          }
+          for (b = 0; b < beats; b++) {
+            if (b % 2 === 1) {
+              events.push({ beat: b, drum: 'clap', vel: 0.82 });
+              events.push({ beat: b, drum: 'snare', vel: 0.45 });
+            }
+            if (b !== 3 && b !== 7) {
+              events.push({ beat: b, drum: 'hat', vel: 0.44 });
+              events.push({ beat: b + 0.5, drum: 'hat', vel: 0.38 });
+            }
+          }
+          // 16分ハットロール（小節末のアクセント）
+          var rolls = [3.0, 3.25, 3.5, 3.75, 7.25, 7.5, 7.75];
+          for (i = 0; i < rolls.length; i++) {
+            events.push({ beat: rolls[i], drum: 'hat', vel: i % 2 === 0 ? 0.56 : 0.42 });
+          }
+          events.push({ beat: 7.0, drum: 'openhat', vel: 0.46 });
+
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            upper = upperVoicing(cname, 4);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            events.push({ beat: beat, notes: upper, len: 0.32, inst: 'pluck', vel: 0.78 });
+            events.push({ beat: beat + 0.75, notes: upper, len: 0.28, inst: 'pluck', vel: 0.7 });
+            events.push({ beat: beat + 1.5, notes: upper, len: 0.22, inst: 'pluck', vel: 0.52 });
+            if (i === 0 || i === 2) {
+              events.push({ beat: beat, notes: upper, len: 0.55, inst: 'synth', vel: 0.46 });
+            }
+            if (bass !== null) {
+              events.push({ beat: beat, notes: [bass], len: 0.45, inst: 'bass', vel: 0.86 });
+              events.push({ beat: beat + 0.75, notes: [bass], len: 0.35, inst: 'bass', vel: 0.78 });
+              events.push({ beat: beat + 1.5, notes: [bass + 12], len: 0.22, inst: 'bass', vel: 0.54 });
+            }
+          }
+        } else if (genreId === 'edm') {
+          // 王道四つ打ち + 裏拍オープンハット + 厚みのあるシンセうねり
+          for (b = 0; b < beats; b++) {
+            events.push({ beat: b, drum: 'kick', vel: 0.94 });
+            events.push({ beat: b, drum: 'hat', vel: 0.3 });
+            events.push({ beat: b + 0.5, drum: 'openhat', vel: 0.62 });
+            if (b % 2 === 1) {
+              events.push({ beat: b, drum: 'clap', vel: 0.78 });
+            }
+          }
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            upper = upperVoicing(cname, 4);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            // キックの裏で持ち上がるシンセコード
+            events.push({ beat: beat + 0.3, notes: upper, len: 0.62, inst: 'synth', vel: 0.72 });
+            events.push({ beat: beat + 1.3, notes: upper, len: 0.62, inst: 'synth', vel: 0.7 });
+            // 裏拍ベース
+            if (bass !== null) {
+              events.push({ beat: beat + 0.5, notes: [bass], len: 0.4, inst: 'bass', vel: 0.82 });
+              events.push({ beat: beat + 1.5, notes: [bass], len: 0.4, inst: 'bass', vel: 0.82 });
+            }
+            if (upper.length >= 2) {
+              events.push({ beat: beat + 0.5, notes: [upper[Math.min(2, upper.length - 1)] + 12], len: 0.32, inst: 'lead', vel: 0.42 });
+              events.push({ beat: beat + 1.5, notes: [upper[0] + 12], len: 0.32, inst: 'lead', vel: 0.42 });
+            }
+          }
+        } else if (genreId === 'rock') {
+          // 直球8ビート + 小節末フィル + パワーコード刻み
+          var rkKicks = [0, 2, 2.5, 4, 6, 6.5];
+          for (i = 0; i < rkKicks.length; i++) {
+            events.push({ beat: rkKicks[i], drum: 'kick', vel: 0.9 });
+          }
+          for (b = 0; b < beats; b++) {
+            events.push({ beat: b, drum: (b === 0 || b === 4) ? 'openhat' : 'hat', vel: 0.56 });
+            events.push({ beat: b + 0.5, drum: 'hat', vel: 0.5 });
+            if (b % 2 === 1) events.push({ beat: b, drum: 'snare', vel: 0.9 });
+          }
+          // 2小節目最後のロックフィル
+          events.push({ beat: 7.25, drum: 'snare', vel: 0.78 });
+          events.push({ beat: 7.5, drum: 'snare', vel: 0.86 });
+          events.push({ beat: 7.75, drum: 'kick', vel: 0.9 });
+
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            p = T.parseChord(cname);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            if (p) {
+              var rootM = 48 + p.rootPc; // C3〜B3 の太いパワーコード
+              fifth = rootM + 7;
+              var power = [rootM, fifth, rootM + 12];
+              for (var step = 0; step < 4; step++) {
+                events.push({ beat: beat + step * 0.5, notes: power, len: 0.42, inst: 'synth', vel: step === 0 ? 0.72 : 0.62 });
+              }
+            }
+            if (bass !== null) {
+              for (var rb = 0; rb < 4; rb++) {
+                events.push({ beat: beat + rb * 0.5, notes: [bass], len: 0.44, inst: 'bass', vel: rb % 2 === 0 ? 0.78 : 0.66 });
+              }
+            }
+          }
+        } else {
+          // ballad: 静かな余白ドラム + ピアノ分散和音 + 長いパッド
+          events.push({ beat: 0, drum: 'kick', vel: 0.62 });
+          events.push({ beat: 2, drum: 'rim', vel: 0.42 });
+          events.push({ beat: 4, drum: 'kick', vel: 0.66 });
+          events.push({ beat: 6, drum: 'rim', vel: 0.44 });
+          events.push({ beat: 6.5, drum: 'kick', vel: 0.52 });
+          for (b = 0; b < beats; b++) {
+            events.push({ beat: b, drum: 'hat', vel: 0.24 });
+          }
+
+          for (i = 0; i < chordNames.length; i++) {
+            beat = i * chordLen;
+            cname = chordNames[i];
+            upper = upperVoicing(cname, 4);
+            bass = chooseBassMidi(cname, prevBass);
+            prevBass = bass;
+            events.push({ beat: beat, notes: upper, len: 1.95, inst: 'pad', vel: 0.46 });
+            if (upper.length >= 3) {
+              events.push({ beat: beat, notes: [upper[0]], len: 1.4, inst: 'piano', vel: 0.7 });
+              events.push({ beat: beat + 0.5, notes: [upper[1]], len: 1.0, inst: 'piano', vel: 0.62 });
+              events.push({ beat: beat + 1.0, notes: [upper[2]], len: 0.9, inst: 'piano', vel: 0.68 });
+              events.push({ beat: beat + 1.5, notes: [upper[1]], len: 0.5, inst: 'piano', vel: 0.56 });
+            }
+            if (bass !== null) {
+              events.push({ beat: beat, notes: [bass], len: 1.92, inst: 'bass', vel: 0.62 });
+            }
+          }
+        }
+
+        return {
+          genreId: genre.id,
+          genreName: genre.name,
+          key: keyRoot,
+          bpm: bpm,
+          bars: 2,
+          beats: beats,
+          degrees: degrees.slice(),
+          progName: progName,
+          chordNames: chordNames,
+          chordDisplay: chordNames.map(function (c) { return T.pretty(c); }).join(' → '),
+          events: events
+        };
+      }
+
+      function buildChoices(correctGenreId, choicesCount, rng) {
+        var rand = rng || Math.random;
+        var correct = getGenre(correctGenreId);
+        if (!correct) return [];
+        var count = Math.max(2, Math.min(GENRES.length, choicesCount || 4));
+        var chosen = [correct];
+        var used = {};
+        used[correct.id] = true;
+
+        var sameGroup = [];
+        var diffGroup = [];
+        for (var i = 0; i < GENRES.length; i++) {
+          var g = GENRES[i];
+          if (g.id === correct.id) continue;
+          if (g.group === correct.group) sameGroup.push(g);
+          else diffGroup.push(g);
+        }
+        sameGroup = T.shuffle(sameGroup, rand);
+        diffGroup = T.shuffle(diffGroup, rand);
+
+        if (count <= 3) {
+          // やさしい：別グループの対照的なジャンルを優先して選びやすくする
+          var pickedGroups = {};
+          pickedGroups[correct.group] = true;
+          for (var d = 0; d < diffGroup.length && chosen.length < count; d++) {
+            if (!pickedGroups[diffGroup[d].group]) {
+              pickedGroups[diffGroup[d].group] = true;
+              chosen.push(diffGroup[d]);
+              used[diffGroup[d].id] = true;
+            }
+          }
+          var fallback = T.shuffle(diffGroup.concat(sameGroup), rand);
+          for (var f = 0; f < fallback.length && chosen.length < count; f++) {
+            if (!used[fallback[f].id]) {
+              chosen.push(fallback[f]);
+              used[fallback[f].id] = true;
+            }
+          }
+        } else {
+          // ふつう・むずかしい：似た雰囲気を1つ混ぜて聴き分け・推理を楽しくする
+          if (sameGroup.length > 0 && chosen.length < count) {
+            chosen.push(sameGroup[0]);
+            used[sameGroup[0].id] = true;
+          }
+          var rest = T.shuffle(diffGroup.concat(sameGroup.slice(1)), rand);
+          for (var r = 0; r < rest.length && chosen.length < count; r++) {
+            if (!used[rest[r].id]) {
+              chosen.push(rest[r]);
+              used[rest[r].id] = true;
+            }
+          }
+        }
+
+        return T.shuffle(chosen, rand).map(function (g) {
+          return {
+            value: g.id,
+            label: g.name,
+            sub: count <= 3 ? ('BPM ' + g.bpmRange) : null
+          };
+        });
+      }
+
+      function separateConsecutiveIds(items) {
+        var out = items.slice();
+        for (var i = 1; i < out.length; i++) {
+          if (out[i].genreId !== out[i - 1].genreId) continue;
+          for (var j = 0; j < out.length; j++) {
+            if (j === i || j === i - 1 || out[j].genreId === out[i].genreId) continue;
+            var okPrev = (j === 0 || out[j - 1].genreId !== out[i].genreId);
+            var okNext = (j === out.length - 1 || out[j + 1].genreId !== out[i].genreId);
+            var iPrev = (out[i - 1].genreId !== out[j].genreId);
+            var iNext = (i === out.length - 1 || out[i + 1].genreId !== out[j].genreId);
+            if (okPrev && okNext && iPrev && iNext) {
+              var tmp = out[i];
+              out[i] = out[j];
+              out[j] = tmp;
+              break;
+            }
+          }
+        }
+        return out;
+      }
+
+      function makeDeck(difficulty, totalRounds, rng) {
+        var rand = rng || Math.random;
+        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
+        var ids = [];
+        var i, pool;
+        while (ids.length < count) {
+          pool = T.shuffle(GENRES.map(function (g) { return g.id; }), rand);
+          for (i = 0; i < pool.length && ids.length < count; i++) {
+            ids.push(pool[i]);
+          }
+        }
+        var deck = ids.map(function (id, idx) {
+          var g = getGenre(id);
+          var variant = Math.floor(rand() * g.progressions.length);
+          var key = T.pick(g.keys, rand);
+          var bpm = g.bpms[variant % g.bpms.length];
+          return {
+            index: idx,
+            genreId: id,
+            variant: variant,
+            key: key,
+            bpm: bpm
+          };
+        });
+        return separateConsecutiveIds(deck);
+      }
+
+      function buildCardsForHard(genre, rng) {
+        var rand = rng || Math.random;
+        var all = [
+          { key: 'bpm', label: 'BPM の目安', value: genre.traits.bpm },
+          { key: 'drum', label: 'リズム・ドラム', value: genre.traits.drum },
+          { key: 'chord', label: 'コードの傾向', value: genre.traits.chord },
+          { key: 'timbre', label: '音色・編曲', value: genre.traits.timbre }
+        ];
+        // 4枚のうち3枚を最初から表示、残り1枚はヒントで開く
+        var shuffled = T.shuffle(all, rand);
+        return {
+          visible: shuffled.slice(0, 3),
+          hidden: shuffled[3],
+          all: all
+        };
+      }
+
+      function makeRound(index, rng, difficulty, deckItem) {
+        var rand = rng || Math.random;
+        var diffCfg = getDifficultyConfig(difficulty);
+        var genreId = deckItem ? deckItem.genreId : T.pick(GENRES, rand).id;
+        var genre = getGenre(genreId);
+        var variant = deckItem ? deckItem.variant : Math.floor(rand() * genre.progressions.length);
+        var key = deckItem ? deckItem.key : T.pick(genre.keys, rand);
+        var bpm = deckItem ? deckItem.bpm : genre.bpms[variant % genre.bpms.length];
+
+        var loop = buildGenreLoop(genreId, { variant: variant, key: key, bpm: bpm });
+        var options = buildChoices(genreId, diffCfg.choicesCount, rand);
+        var answerIndex = -1;
+        for (var i = 0; i < options.length; i++) {
+          if (options[i].value === genreId) {
+            answerIndex = i;
+            break;
+          }
+        }
+
+        var isCardMode = diffCfg.mode === 'card';
+        var cards = isCardMode ? buildCardsForHard(genre, rand) : null;
+        var qNum = 'Q' + (index + 1);
+        var prompt = isCardMode
+          ? (qNum + '：次の特徴カードに当てはまるジャンルはどれ？')
+          : (qNum + '：いま流れたループはどのジャンル？');
+
+        var hint;
+        if (isCardMode) {
+          hint = 'ヒント（4枚目：' + cards.hidden.label + '）：' + cards.hidden.value;
+        } else {
+          hint = 'ヒント：BPM ' + loop.bpm + ' ／ ドラム：' + genre.traits.drum + ' ／ コード：' + genre.traits.chord;
+        }
+
+        return {
+          index: index,
+          difficulty: diffCfg.id,
+          mode: diffCfg.mode,
+          showBpm: diffCfg.showBpm,
+          genreId: genre.id,
+          genre: genre,
+          loop: loop,
+          prompt: prompt,
+          options: options,
+          answerId: genre.id,
+          answerIndex: answerIndex,
+          answerLabel: genre.name,
+          cards: cards,
+          hint: hint,
+          explain: genre.summary + '（この問題：キー ' + T.pretty(loop.key) + '・BPM ' + loop.bpm + '・' + loop.progName + '：' + loop.chordDisplay + '）'
+        };
+      }
+
+      function judgeAnswer(round, pickedGenreId) {
+        if (!round || typeof pickedGenreId !== 'string') {
+          return { ok: false, pickedId: null, pickedLabel: '-' };
+        }
+        var picked = getGenre(pickedGenreId);
+        return {
+          ok: pickedGenreId === round.answerId,
+          pickedId: pickedGenreId,
+          pickedLabel: picked ? picked.name : pickedGenreId
+        };
+      }
+
+      return {
+        LESSON_NN: LESSON_NN,
+        TOTAL_ROUNDS: TOTAL_ROUNDS,
+        DIFFICULTIES: DIFFICULTIES,
+        GENRES: GENRES,
+        getGenre: getGenre,
+        getDifficultyConfig: getDifficultyConfig,
+        buildGenreLoop: buildGenreLoop,
+        buildChoices: buildChoices,
+        makeDeck: makeDeck,
+        makeRound: makeRound,
+        judgeAnswer: judgeAnswer
+      };
+    }
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var logic = createGame13Logic(MT);
+      var root = document.getElementById('game-root');
+
+      MT.ui.header(logic.LESSON_NN, { mode: 'game' });
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+            var v = attrs[k];
+            if (k === 'class') node.className = v;
+            else if (k === 'text') node.textContent = v;
+            else if (k.indexOf('on') === 0 && typeof v === 'function') {
+              node.addEventListener(k.slice(2).toLowerCase(), v);
+            } else if (v !== null && v !== undefined && v !== false) {
+              node.setAttribute(k, v === true ? '' : String(v));
+            }
+          }
+        }
+        if (children) {
+          for (var i = 0; i < children.length; i++) {
+            var c = children[i];
+            if (c == null) continue;
+            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      var state = {
+        difficulty: 'easy',
+        deck: [],
+        index: 0,
+        score: 0,
+        mistakes: [],
+        activeSeq: null,
+        beatTimers: [],
+        autoPlayId: null,
+        keyHandler: null,
+        rng: Math.random,
+        onStopVisual: null
+      };
+
+      function stopAudioAndVisual() {
+        if (state.activeSeq) {
+          state.activeSeq.stop();
+          state.activeSeq = null;
+        }
+        for (var i = 0; i < state.beatTimers.length; i++) {
+          clearTimeout(state.beatTimers[i]);
+        }
+        state.beatTimers.length = 0;
+        MT.audio.stopAll();
+        if (typeof state.onStopVisual === 'function') {
+          state.onStopVisual();
+        }
+      }
+
+      function clearAsync() {
+        stopAudioAndVisual();
+        state.onStopVisual = null;
+        if (state.autoPlayId !== null) {
+          clearTimeout(state.autoPlayId);
+          state.autoPlayId = null;
+        }
+        if (state.keyHandler) {
+          document.removeEventListener('keydown', state.keyHandler);
+          state.keyHandler = null;
+        }
+      }
+
+      function playLoop(loop, visualOpts) {
+        visualOpts = visualOpts || {};
+        MT.audio.unlock();
+        stopAudioAndVisual();
+
+        var repeats = loop.bpm >= 135 ? 2 : 1;
+        var expanded = [];
+        for (var r = 0; r < repeats; r++) {
+          var offset = r * loop.beats;
+          for (var i = 0; i < loop.events.length; i++) {
+            var ev = loop.events[i];
+            var copy = {};
+            for (var k in ev) {
+              if (Object.prototype.hasOwnProperty.call(ev, k)) copy[k] = ev[k];
+            }
+            copy.beat = (ev.beat || 0) + offset;
+            expanded.push(copy);
+          }
+        }
+        var totalBeats = loop.beats * repeats;
+        var secPerBeat = 60 / loop.bpm;
+        var totalMs = Math.ceil(totalBeats * secPerBeat * 1000) + 120;
+
+        state.activeSeq = MT.audio.playSequence(expanded, { bpm: loop.bpm });
+
+        if (typeof visualOpts.onStart === 'function') visualOpts.onStart();
+        if (typeof visualOpts.onBeat === 'function') {
+          for (var b = 0; b < totalBeats; b++) {
+            (function (beatIdx) {
+              var tid = setTimeout(function () {
+                visualOpts.onBeat(beatIdx % 4);
+              }, Math.round(beatIdx * secPerBeat * 1000) + 20);
+              state.beatTimers.push(tid);
+            })(b);
+          }
+        }
+        var endTid = setTimeout(function () {
+          state.activeSeq = null;
+          if (typeof visualOpts.onEnd === 'function') visualOpts.onEnd();
+        }, totalMs);
+        state.beatTimers.push(endTid);
+      }
+
+      function renderStart() {
+        clearAsync();
+        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
+        var noteBox = el('p', { class: 'dj-diff-note', text: selectedCfg.desc });
+
+        var card = el('section', { class: 'mt-card mt-game-start' }, [
+          el('h1', { class: 'mt-game-title', text: 'ジャンル当てDJ' }),
+          el('div', { class: 'mt-game-desc' }, [
+            el('p', { text: '流れるループ（むずかしいは特徴カード）から、7つのジャンルを当てよう！' }),
+            el('p', { text: '全' + logic.TOTAL_ROUNDS + '問。BPM・ドラム・コード・音色の組み合わせがヒントになります。' }),
+            el('p', { text: '音が出ない環境でも「ヒント」で特徴を確認して遊べます。' })
+          ])
+        ]);
+
+        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
+        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
+          (function (df) {
+            var btn = el('button', {
+              type: 'button',
+              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
+              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
+              text: df.label,
+              onClick: function () {
+                state.difficulty = df.id;
+                var all = diffGroup.querySelectorAll('.mt-diff-btn');
+                for (var j = 0; j < all.length; j++) {
+                  all[j].classList.remove('is-selected');
+                  all[j].setAttribute('aria-pressed', 'false');
+                }
+                btn.classList.add('is-selected');
+                btn.setAttribute('aria-pressed', 'true');
+                noteBox.textContent = df.desc;
+              }
+            });
+            diffGroup.appendChild(btn);
+          })(logic.DIFFICULTIES[i]);
+        }
+
+        card.appendChild(diffGroup);
+        card.appendChild(noteBox);
+        card.appendChild(el('div', { class: 'mt-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--lg',
+            text: 'スタート',
+            onClick: function () {
+              MT.audio.unlock();
+              startGame();
+            }
+          })
+        ]));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      function startGame() {
+        clearAsync();
+        state.index = 0;
+        state.score = 0;
+        state.mistakes = [];
+        state.rng = Math.random;
+        state.deck = logic.makeDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
+        renderRound();
+      }
+
+      function finishGame() {
+        clearAsync();
+        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
+        var diffCfg = logic.getDifficultyConfig(state.difficulty);
+
+        MT.ui.result({
+          el: root,
+          nn: logic.LESSON_NN,
+          score: state.score,
+          max: logic.TOTAL_ROUNDS,
+          review: state.mistakes,
+          gainedXp: res.gainedXp,
+          newBest: res.newBest,
+          cleared: res.cleared,
+          newBadges: res.newBadges,
+          onRetry: renderStart
+        });
+
+        var metaBox = root.querySelector('.mt-result__meta');
+        if (metaBox) {
+          var extra = el('div', { class: 'dj-result-extra' }, [
+            el('span', { class: 'mt-pill', text: '難易度：' + diffCfg.label }),
+            el('span', { class: 'mt-pill mt-pill--read', text: '全7ジャンル出題' })
+          ]);
+          metaBox.parentNode.insertBefore(extra, metaBox.nextSibling);
+        }
+
+        // 結果画面のおまけ：7ジャンル聴き比べデッキ
+        var samplerCard = el('section', { class: 'mt-card dj-sampler' }, [
+          el('h3', { text: '7ジャンル聴き比べデッキ' }),
+          el('p', { text: '気になったジャンルをタップすると、このゲームのループ音をいつでも聞き比べられます。' })
+        ]);
+        var grid = el('div', { class: 'dj-sampler-grid' });
+        var samplerBtns = [];
+        for (var i = 0; i < logic.GENRES.length; i++) {
+          (function (g) {
+            var btn = el('button', {
+              type: 'button',
+              class: 'dj-sampler-btn',
+              onClick: function () {
+                var loop = logic.buildGenreLoop(g.id, { variant: 0, key: g.keys[0], bpm: g.bpms[0] });
+                for (var k = 0; k < samplerBtns.length; k++) samplerBtns[k].classList.remove('is-playing');
+                playLoop(loop, {
+                  onStart: function () { btn.classList.add('is-playing'); },
+                  onEnd: function () { btn.classList.remove('is-playing'); }
+                });
+              }
+            }, [
+              el('span', { text: '▶ ' + g.name }),
+              el('span', { class: 'dj-sampler-btn__sub', text: 'BPM ' + g.bpmRange })
+            ]);
+            samplerBtns.push(btn);
+            grid.appendChild(btn);
+          })(logic.GENRES[i]);
+        }
+        state.onStopVisual = function () {
+          for (var k = 0; k < samplerBtns.length; k++) samplerBtns[k].classList.remove('is-playing');
+        };
+        samplerCard.appendChild(grid);
+        samplerCard.appendChild(el('div', { class: 'mt-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '■ 再生を止める',
+            onClick: stopAudioAndVisual
+          })
+        ]));
+        root.appendChild(samplerCard);
+      }
+
+      function renderRound() {
+        clearAsync();
+        if (state.index >= logic.TOTAL_ROUNDS) {
+          finishGame();
+          return;
+        }
+
+        var round = logic.makeRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
+        var answered = false;
+        var isCardMode = round.mode === 'card';
+        var revealHiddenCard = false;
+
+        var card = el('section', { class: 'mt-card mt-game-play' });
+        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: '正解 ' + state.score });
+        card.appendChild(el('div', { class: 'mt-hud' }, [
+          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
+          scorePill
+        ]));
+        card.appendChild(el('div', { class: 'mt-progress' }, [
+          el('div', {
+            class: 'mt-progress__bar',
+            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
+          })
+        ]));
+
+        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
+
+        // DJ デッキ表示
+        var vinyl = el('div', { class: 'dj-vinyl', 'aria-hidden': 'true' });
+        var bpmBadge = el('span', {
+          class: 'dj-bpm-badge',
+          text: round.showBpm ? ('BPM ' + round.loop.bpm) : 'BPM ???'
+        });
+        var keyBadge = el('span', {
+          class: 'dj-key-badge',
+          text: round.showBpm ? ('キー ' + MT.theory.pretty(round.loop.key)) : 'キー ???'
+        });
+        var beatDots = [];
+        var dotsWrap = el('div', { class: 'dj-beat-dots', 'aria-hidden': 'true' });
+        for (var d = 0; d < 4; d++) {
+          var dot = el('span', { class: 'dj-beat-dot' + (d === 0 ? ' is-accent' : '') });
+          beatDots.push(dot);
+          dotsWrap.appendChild(dot);
+        }
+        var deckStatus = el('div', {
+          class: 'dj-deck__status',
+          text: isCardMode ? 'カードを見て推理しよう（音も確認できます）' : 'ループを聞いて選ぼう'
+        });
+
+        state.onStopVisual = function () {
+          vinyl.classList.remove('is-spinning');
+          for (var j = 0; j < beatDots.length; j++) beatDots[j].classList.remove('is-on');
+        };
+
+        var deckEl = el('div', { class: 'dj-deck' }, [
+          el('div', { class: 'dj-vinyl-wrap' }, [vinyl]),
+          el('div', { class: 'dj-deck__info' }, [
+            el('div', { class: 'dj-deck__meta' }, [bpmBadge, keyBadge]),
+            dotsWrap,
+            deckStatus
+          ])
+        ]);
+        card.appendChild(deckEl);
+
+        // 再生・停止・ヒントボタン
+        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
+        function triggerPlay() {
+          playLoop(round.loop, {
+            onStart: function () {
+              vinyl.classList.add('is-spinning');
+              deckStatus.textContent = '♪ 再生中…（BPM ' + (round.showBpm || answered ? round.loop.bpm : '???') + '）';
+            },
+            onBeat: function (idx) {
+              for (var j = 0; j < beatDots.length; j++) {
+                beatDots[j].classList.toggle('is-on', j === idx);
+              }
+            },
+            onEnd: function () {
+              vinyl.classList.remove('is-spinning');
+              for (var j = 0; j < beatDots.length; j++) beatDots[j].classList.remove('is-on');
+              deckStatus.textContent = answered ? 'もう一度クリックで聞き直せます' : 'どのジャンルか選ぼう！';
+            }
+          });
+        }
+
+        // 特徴カード（むずかしい）
+        var traitsGrid = null;
+        var hiddenCardSlot = null;
+        if (isCardMode && round.cards) {
+          traitsGrid = el('div', { class: 'dj-traits' });
+          for (var c = 0; c < round.cards.visible.length; c++) {
+            var tc = round.cards.visible[c];
+            traitsGrid.appendChild(el('div', { class: 'dj-trait-card' }, [
+              el('div', { class: 'dj-trait-card__label', text: tc.label }),
+              el('div', { class: 'dj-trait-card__value', text: tc.value })
+            ]));
+          }
+          hiddenCardSlot = el('div', { class: 'dj-trait-card is-hidden-card', text: '？ ヒントボタンで4枚目をめくる' });
+          traitsGrid.appendChild(hiddenCardSlot);
+        }
+
+        function revealFourthCard() {
+          if (!isCardMode || !hiddenCardSlot || revealHiddenCard || !round.cards) return;
+          revealHiddenCard = true;
+          hiddenCardSlot.classList.remove('is-hidden-card');
+          hiddenCardSlot.innerHTML = '';
+          hiddenCardSlot.appendChild(el('div', { class: 'dj-trait-card__label', text: round.cards.hidden.label }));
+          hiddenCardSlot.appendChild(el('div', { class: 'dj-trait-card__value', text: round.cards.hidden.value }));
+        }
+
+        var controls = el('div', { class: 'dj-controls' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: isCardMode ? '♪ 参考ループを聴く' : '▶ もう一度聞く',
+            onClick: triggerPlay
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '■ 停止',
+            onClick: function () {
+              stopAudioAndVisual();
+              deckStatus.textContent = '停止しました';
+            }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: isCardMode ? '💡 4枚目のヒント' : '💡 ヒント',
+            onClick: function () {
+              if (isCardMode) {
+                revealFourthCard();
+                hintBox.hidden = true;
+              } else {
+                hintBox.hidden = !hintBox.hidden;
+                if (!hintBox.hidden) bpmBadge.textContent = 'BPM ' + round.loop.bpm;
+              }
+            }
+          })
+        ]);
+        card.appendChild(controls);
+        card.appendChild(hintBox);
+        if (traitsGrid) card.appendChild(traitsGrid);
+
+        // 選択肢
+        var choicesWrap = el('div', { class: 'dj-choices-wrap' });
+        card.appendChild(choicesWrap);
+
+        var feedback = el('div', { class: 'mt-feedback', hidden: true });
+        card.appendChild(feedback);
+
+        card.appendChild(el('div', {
+          class: 'dj-shortcut-note',
+          text: 'キー操作：1〜' + round.options.length + 'で回答 ／ Rで再生 ／ Sで停止 ／ Hでヒント'
+        }));
+
+        var nextBtn = null;
+        var ch = MT.ui.choices(choicesWrap, round.options, function (idx, value) {
+          if (answered) return;
+          answered = true;
+          stopAudioAndVisual();
+
+          var judged = logic.judgeAnswer(round, value);
+          ch.mark(idx, judged.ok);
+          if (!judged.ok && round.answerIndex >= 0) {
+            ch.mark(round.answerIndex, true);
+          }
+          ch.disable(true);
+
+          bpmBadge.textContent = 'BPM ' + round.loop.bpm;
+          keyBadge.textContent = 'キー ' + MT.theory.pretty(round.loop.key);
+          if (isCardMode) revealFourthCard();
+
+          if (judged.ok) {
+            state.score += 1;
+            scorePill.textContent = '正解 ' + state.score;
+          } else {
+            state.mistakes.push({
+              prompt: round.prompt,
+              yours: judged.pickedLabel,
+              correct: round.answerLabel,
+              explain: round.explain
+            });
+          }
+
+          feedback.hidden = false;
+          feedback.className = 'mt-feedback ' + (judged.ok ? 'is-correct' : 'is-wrong');
+          feedback.innerHTML = '';
+          feedback.appendChild(el('div', {
+            class: 'mt-feedback__title',
+            text: judged.ok ? '✓ 正解！ ' + round.answerLabel : '✗ 残念… 正解：' + round.answerLabel
+          }));
+          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.genre.summary }));
+
+          var breakdown = el('div', { class: 'dj-breakdown' }, [
+            el('div', { text: '・BPM：' + round.loop.bpm + '（目安 ' + round.genre.bpmRange + '）' }),
+            el('div', { text: '・ドラム：' + round.genre.traits.drum }),
+            el('div', { text: '・コード（キー ' + MT.theory.pretty(round.loop.key) + '）：' + round.loop.chordDisplay + '（' + round.loop.progName + '）' }),
+            el('div', { text: '・音色：' + round.genre.traits.timbre })
+          ]);
+          feedback.appendChild(breakdown);
+
+          nextBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary',
+            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
+            onClick: function () {
+              stopAudioAndVisual();
+              state.index += 1;
+              renderRound();
+            }
+          });
+          feedback.appendChild(el('div', { class: 'mt-actions' }, [
+            nextBtn,
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '♪ もう一度聞く',
+              onClick: triggerPlay
+            })
+          ]));
+          nextBtn.focus();
+        });
+
+        state.keyHandler = function (ev) {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var key = (ev.key || '').toLowerCase();
+          if (key === 'r') {
+            ev.preventDefault();
+            triggerPlay();
+          } else if (key === 's') {
+            ev.preventDefault();
+            stopAudioAndVisual();
+            deckStatus.textContent = '停止しました';
+          } else if (key === 'h') {
+            ev.preventDefault();
+            if (isCardMode) revealFourthCard();
+            else {
+              hintBox.hidden = !hintBox.hidden;
+              if (!hintBox.hidden) bpmBadge.textContent = 'BPM ' + round.loop.bpm;
+            }
+          } else if (!answered && key >= '1' && key <= String(round.options.length)) {
+            var btns = ch.getButtons();
+            var idx = parseInt(key, 10) - 1;
+            if (btns[idx]) {
+              ev.preventDefault();
+              btns[idx].click();
+            }
+          } else if (answered && key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
+            ev.preventDefault();
+            if (nextBtn) nextBtn.click();
+          }
+        };
+        document.addEventListener('keydown', state.keyHandler);
+
+        root.innerHTML = '';
+        root.appendChild(card);
+
+        if (!isCardMode) {
+          state.autoPlayId = setTimeout(function () {
+            state.autoPlayId = null;
+            if (!answered) triggerPlay();
+          }, 160);
+        }
+      }
+
+      window.addEventListener('beforeunload', clearAsync);
+      renderStart();
+    })();
+  </script>
+</body>
+</html>

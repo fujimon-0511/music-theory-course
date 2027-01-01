@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第09回 コードトーン・ラン｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* コードトーン・ラン専用スタイル（common.css の変数を使用し、360px & ダークモード対応） */
+    .ctr-mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+
+    .ctr-mode-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctr-mode-btn.is-selected {
+      border-color: var(--try);
+      background: var(--try-bg);
+      color: var(--try);
+    }
+
+    .ctr-diff-note {
+      margin: 10px auto 0;
+      max-width: 480px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .ctr-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .ctr-hud__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ctr-now {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .ctr-now__main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ctr-chord-big {
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .ctr-chord-deg {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .ctr-now__side {
+      text-align: right;
+      min-width: 0;
+    }
+
+    .ctr-next-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ctr-tones {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .ctr-countdown {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(79, 70, 229, 0.92);
+      color: #fff;
+      font-size: clamp(1.8rem, 8vw, 2.6rem);
+      font-weight: 800;
+      border-radius: calc(var(--radius) - 2px);
+      z-index: 5;
+      letter-spacing: 0.04em;
+    }
+
+    .ctr-countdown[hidden] {
+      display: none;
+    }
+
+    /* 8小節タイムライン（4ブロック×各2小節） */
+    .ctr-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .ctr-block {
+      min-width: 0;
+      padding: 6px 4px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ctr-block.is-current {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .ctr-block__name {
+      font-weight: 800;
+      font-size: clamp(0.76rem, 2.8vw, 0.95rem);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ctr-block__bars {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .ctr-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+      pointer-events: none;
+      transform: translateX(-50%);
+      left: 0;
+      z-index: 3;
+    }
+
+    /* 拍ドット */
+    .ctr-beat-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ctr-beats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctr-beat-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .ctr-beat-dot.is-target {
+      border-style: dashed;
+      border-color: var(--primary);
+    }
+
+    .ctr-beat-dot.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      border-style: solid;
+      color: #1f2433;
+      transform: scale(1.1);
+    }
+
+    .ctr-beat-dot.is-active.is-target {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* 16ターゲット結果ストリップ */
+    .ctr-slots {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+
+    .ctr-slot {
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .ctr-slot.is-next {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .ctr-slot.is-chord {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .ctr-slot.is-scale {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .ctr-slot.is-out,
+    .ctr-slot.is-miss {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ライブ判定表示 */
+    .ctr-judge {
+      min-height: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .ctr-judge.is-chord {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .ctr-judge.is-scale {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .ctr-judge.is-out,
+    .ctr-judge.is-miss {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* 鍵盤ガイド・ヒット表現 */
+    .ctr-kbd-wrap .mt-kbd {
+      height: 162px;
+    }
+
+    .ctr-kbd-wrap .mt-key.is-guide-ct {
+      box-shadow: inset 0 -4px 0 var(--primary);
+    }
+
+    .ctr-kbd-wrap .mt-key--white.is-guide-ct {
+      background: var(--primary-soft);
+    }
+
+    .ctr-kbd-wrap .mt-key--black.is-guide-ct {
+      background: #4338ca;
+      box-shadow: inset 0 -4px 0 var(--accent);
+    }
+
+    .ctr-kbd-wrap .mt-key.is-scale-hit {
+      background: var(--accent);
+      color: #1f2433;
+    }
+
+    .ctr-kbd-wrap .mt-key.is-correct {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .ctr-kbd-wrap .mt-key.is-wrong {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .ctr-kbd-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .ctr-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 結果画面：追加統計・自分のメロディ再生・ミニピアノロール */
+    .ctr-result-extra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .ctr-replay-panel {
+      margin: 14px 0;
+      padding: 14px 12px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .ctr-replay-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ctr-replay-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .ctr-replay-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctr-roll-wrap {
+      position: relative;
+      width: 100%;
+      height: 122px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .ctr-roll-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+    }
+
+    .ctr-roll-bg > div {
+      border-right: 1px dashed var(--border);
+    }
+
+    .ctr-roll-bg > div:last-child {
+      border-right: none;
+    }
+
+    .ctr-roll-note {
+      position: absolute;
+      height: 10px;
+      min-width: 7px;
+      border-radius: 999px;
+      transform: translateY(-50%);
+      background: var(--primary);
+      pointer-events: none;
+    }
+
+    .ctr-roll-note.is-chord {
+      background: var(--success);
+    }
+
+    .ctr-roll-note.is-scale {
+      background: var(--accent);
+    }
+
+    .ctr-roll-note.is-out {
+      background: var(--danger);
+    }
+
+    .ctr-roll-head {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--primary);
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ctr-roll-head.is-playing {
+      opacity: 1;
+    }
+
+    .ctr-roll-chords {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 4px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .ctr-roll-empty {
+      margin: 6px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .ctr-abort-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .ctr-slots {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+      .ctr-kbd-wrap .mt-kbd {
+        height: 146px;
+      }
+      .ctr-now {
+        padding: 10px 12px;
+      }
+      .ctr-now__side {
+        text-align: left;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../assets/mt-core.js"></script>
+  <script id="mt-game-logic">
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-09.test.mjs からも検証） */
+    function createGame09Logic(MT) {
+      'use strict';
+
+      var T = MT.theory;
+      var LESSON_NN = '09';
+      var KEY_FROM = 60; // C4（中央のド）
+      var KEY_TO = 72;   // C5（1オクターブ上のド）
+
+      var BARS_PER_CHORD = 2;
+      var BEATS_PER_BAR = 4;
+      var CHORDS_PER_RUN = 4;
+      var TOTAL_BARS = BARS_PER_CHORD * CHORDS_PER_RUN; // 8小節
+      var TOTAL_BEATS = TOTAL_BARS * BEATS_PER_BAR;     // 32拍
+      var TARGET_OFFSETS_IN_BAR = [0, 2];               // 強拍（1拍目・3拍目）
+
+      var SCORE_CHORD = 100;
+      var SCORE_SCALE = 40;
+      var SCORE_MISS = 0;
+      var HIT_WINDOW_BEATS = 0.85;
+
+      var TARGET_BEATS = [];
+      for (var tbBar = 0; tbBar < TOTAL_BARS; tbBar++) {
+        for (var tbOff = 0; tbOff < TARGET_OFFSETS_IN_BAR.length; tbOff++) {
+          TARGET_BEATS.push(tbBar * BEATS_PER_BAR + TARGET_OFFSETS_IN_BAR[tbOff]);
+        }
+      }
+      var MAX_SCORE = TARGET_BEATS.length * SCORE_CHORD; // 1600
+
+      var DIFFICULTIES = [
+        {
+          id: 'easy',
+          label: 'やさしい',
+          bpm: 68,
+          showGuideDefault: true,
+          showToneTextDefault: true,
+          desc: 'キーC・三和音のみ。鍵盤ガイドを見ながら、2小節ごとに変わるコードの構成音を強拍で狙おう！'
+        },
+        {
+          id: 'normal',
+          label: 'ふつう',
+          bpm: 80,
+          showGuideDefault: false,
+          showToneTextDefault: true,
+          desc: 'キーG／F・一部セブンスあり。構成音の表示をたよりに、コードトーンを弾きわけよう！'
+        },
+        {
+          id: 'hard',
+          label: 'むずかしい',
+          bpm: 92,
+          showGuideDefault: false,
+          showToneTextDefault: false,
+          desc: 'キーD／B♭／Am・セブンス中心。コード名から構成音を考えてメロディを走らせよう！'
+        }
+      ];
+
+      var PROGRESSIONS_BY_DIFF = {
+        easy: [
+          { id: 'easy-pop',    name: 'ポップ定番（I→V→VIm→IV）',       keyRoot: 'C', scale: 'major', chords: ['C', 'G', 'Am', 'F'] },
+          { id: 'easy-oudou',  name: '王道進行（IV→V→IIIm→VIm）',     keyRoot: 'C', scale: 'major', chords: ['F', 'G', 'Em', 'Am'] },
+          { id: 'easy-komuro', name: '小室進行（VIm→IV→V→I）',        keyRoot: 'C', scale: 'major', chords: ['Am', 'F', 'G', 'C'] },
+          { id: 'easy-1625',   name: 'イチロクニーゴー（I→VIm→IIm→V）', keyRoot: 'C', scale: 'major', chords: ['C', 'Am', 'Dm', 'G'] }
+        ],
+        normal: [
+          { id: 'norm-g-pop',   name: 'ポップ定番（キーG）',        keyRoot: 'G', scale: 'major', chords: ['G', 'D', 'Em', 'C'] },
+          { id: 'norm-g-oudou', name: '王道進行（キーG）',          keyRoot: 'G', scale: 'major', chords: ['C', 'D', 'Bm', 'Em'] },
+          { id: 'norm-f-pop',   name: 'ポップ定番（キーF）',        keyRoot: 'F', scale: 'major', chords: ['F', 'C', 'Dm', 'Bb'] },
+          { id: 'norm-f-1625',  name: 'イチロクニーゴー（キーF）',   keyRoot: 'F', scale: 'major', chords: ['F', 'Dm', 'Gm', 'C7'] }
+        ],
+        hard: [
+          { id: 'hard-d-oudou',  name: '王道セブンス（キーD）',      keyRoot: 'D',  scale: 'major', chords: ['Gmaj7', 'A7', 'F#m7', 'Bm7'] },
+          { id: 'hard-d-1625',   name: 'イチロクニーゴー7（キーD）', keyRoot: 'D',  scale: 'major', chords: ['Dmaj7', 'Bm7', 'Em7', 'A7'] },
+          { id: 'hard-bb-oudou', name: '王道セブンス（キーB♭）',     keyRoot: 'Bb', scale: 'major', chords: ['Ebmaj7', 'F7', 'Dm7', 'Gm7'] },
+          { id: 'hard-am-loop',  name: 'マイナー切ない系（キーAm）', keyRoot: 'A',  scale: 'minor', chords: ['Fmaj7', 'G7', 'Em7', 'Am7'] }
+        ]
+      };
+
+      function getDifficultyConfig(diffId) {
+        for (var i = 0; i < DIFFICULTIES.length; i++) {
+          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
+        }
+        return DIFFICULTIES[0];
+      }
+
+      function getProgressions(diffId) {
+        return PROGRESSIONS_BY_DIFF[getDifficultyConfig(diffId).id] || PROGRESSIONS_BY_DIFF.easy;
+      }
+
+      function buildKeyPcNameMap(keyRoot, scaleName) {
+        var names = T.scaleNoteNames(keyRoot, scaleName);
+        var midis = T.scaleNotes(keyRoot, scaleName, 4);
+        var map = {};
+        for (var i = 0; i < midis.length; i++) {
+          map[T.pc(midis[i])] = names[i];
+        }
+        return map;
+      }
+
+      function spellPitchClass(pcVal, keyRoot, scaleName, pcMap) {
+        if (pcMap && Object.prototype.hasOwnProperty.call(pcMap, pcVal)) {
+          return pcMap[pcVal];
+        }
+        var flat = keyRoot && (keyRoot.indexOf('b') !== -1 || (keyRoot === 'F' && scaleName === 'major'));
+        return (flat ? T.NOTE_NAMES_FLAT : T.NOTE_NAMES_SHARP)[pcVal];
+      }
+
+      function uniquePcs(midis) {
+        var seen = {};
+        var out = [];
+        for (var i = 0; i < midis.length; i++) {
+          var p = T.pc(midis[i]);
+          if (!seen[p]) {
+            seen[p] = true;
+            out.push(p);
+          }
+        }
+        return out;
+      }
+
+      function midisInKeyboardForPcs(pcs) {
+        var set = {};
+        for (var i = 0; i < pcs.length; i++) set[pcs[i]] = true;
+        var out = [];
+        for (var m = KEY_FROM; m <= KEY_TO; m++) {
+          if (set[T.pc(m)]) out.push(m);
+        }
+        return out;
+      }
+
+      function buildChordBlock(chordName, index, keyRoot, scaleName, pcMap, scalePcs, scaleMidis) {
+        var cNotes = T.chordNotes(chordName, { octave: 4 });
+        var cPcs = uniquePcs(cNotes);
+        var toneNames = [];
+        for (var i = 0; i < cPcs.length; i++) {
+          toneNames.push(T.pretty(spellPitchClass(cPcs[i], keyRoot, scaleName, pcMap)));
+        }
+        var startBar = index * BARS_PER_CHORD;
+        var deg = T.chordToDegree(keyRoot, chordName) || '';
+        return {
+          index: index,
+          chordName: chordName,
+          prettyName: T.pretty(chordName),
+          degree: deg,
+          startBar: startBar,
+          endBar: startBar + BARS_PER_CHORD - 1,
+          startBeat: startBar * BEATS_PER_BAR,
+          endBeat: (startBar + BARS_PER_CHORD) * BEATS_PER_BAR,
+          chordPcs: cPcs,
+          scalePcs: scalePcs.slice(),
+          chordToneNames: toneNames,
+          chordToneMidis: midisInKeyboardForPcs(cPcs),
+          scaleMidis: scaleMidis.slice()
+        };
+      }
+
+      function createSession(diffId, prog, rng) {
+        var cfg = getDifficultyConfig(diffId);
+        var chosen = prog || T.pick(getProgressions(cfg.id), rng || Math.random);
+        var keyRoot = chosen.keyRoot;
+        var scaleName = chosen.scale;
+        var pcMap = buildKeyPcNameMap(keyRoot, scaleName);
+        var scaleMidisAll = T.scaleNotes(keyRoot, scaleName, 4);
+        var scalePcs = uniquePcs(scaleMidisAll);
+        var scaleMidisKbd = midisInKeyboardForPcs(scalePcs);
+        var scaleNamePretty = T.scaleNoteNames(keyRoot, scaleName).map(function (n) { return T.pretty(n); });
+        var keyLabel = T.pretty(keyRoot) + (scaleName === 'minor' ? ' マイナー' : ' メジャー');
+
+        var chordBlocks = [];
+        for (var c = 0; c < chosen.chords.length; c++) {
+          chordBlocks.push(buildChordBlock(chosen.chords[c], c, keyRoot, scaleName, pcMap, scalePcs, scaleMidisKbd));
+        }
+
+        var slots = [];
+        for (var i = 0; i < TARGET_BEATS.length; i++) {
+          var beat = TARGET_BEATS[i];
+          var bar = Math.floor(beat / BEATS_PER_BAR);
+          var beatInBar = beat % BEATS_PER_BAR;
+          var chordIdx = Math.floor(bar / BARS_PER_CHORD);
+          var block = chordBlocks[chordIdx];
+          slots.push({
+            index: i,
+            beat: beat,
+            bar: bar,
+            beatInBar: beatInBar,
+            chordIndex: chordIdx,
+            chordName: block.chordName,
+            prettyName: block.prettyName,
+            degree: block.degree,
+            keyRoot: keyRoot,
+            scale: scaleName,
+            chordPcs: block.chordPcs.slice(),
+            scalePcs: block.scalePcs.slice(),
+            chordToneNames: block.chordToneNames.slice(),
+            chordToneMidis: block.chordToneMidis.slice(),
+            scaleMidis: block.scaleMidis.slice()
+          });
+        }
+
+        return {
+          diff: cfg.id,
+          diffLabel: cfg.label,
+          bpm: cfg.bpm,
+          showGuideDefault: cfg.showGuideDefault,
+          showToneTextDefault: cfg.showToneTextDefault,
+          progId: chosen.id,
+          progName: chosen.name,
+          keyRoot: keyRoot,
+          scale: scaleName,
+          keyLabel: keyLabel,
+          scaleNoteNames: scaleNamePretty,
+          pcMap: pcMap,
+          chordBlocks: chordBlocks,
+          slots: slots,
+          totalBars: TOTAL_BARS,
+          totalBeats: TOTAL_BEATS,
+          maxScore: MAX_SCORE
+        };
+      }
+
+      function pickSession(diffId, rng) {
+        return createSession(diffId, null, rng);
+      }
+
+      function getChordBlockAtBeat(session, beatPos) {
+        if (!session || !session.chordBlocks.length) return null;
+        var b = Math.max(0, Math.min(session.totalBeats - 0.001, beatPos));
+        var idx = Math.floor(b / (BARS_PER_CHORD * BEATS_PER_BAR));
+        if (idx < 0) idx = 0;
+        if (idx >= session.chordBlocks.length) idx = session.chordBlocks.length - 1;
+        return session.chordBlocks[idx];
+      }
+
+      function classifyMidi(ctxObj, midi) {
+        var n = Math.round(midi);
+        var p = T.pc(n);
+        var chordName = ctxObj.chordName;
+        var keyRoot = ctxObj.keyRoot;
+        var scaleName = ctxObj.scale;
+        var pcMap = ctxObj.pcMap || buildKeyPcNameMap(keyRoot, scaleName);
+
+        var cPcs = uniquePcs(T.chordNotes(chordName, { octave: 4 }));
+        var sPcs = uniquePcs(T.scaleNotes(keyRoot, scaleName, 4));
+        var oct = Math.floor(n / 12) - 1;
+        var noteName = T.pretty(spellPitchClass(p, keyRoot, scaleName, pcMap) + oct);
+
+        if (cPcs.indexOf(p) !== -1) {
+          return {
+            kind: 'chord',
+            shortMark: '◎',
+            label: 'コードトーン',
+            points: SCORE_CHORD,
+            midi: n,
+            noteName: noteName
+          };
+        }
+        if (sPcs.indexOf(p) !== -1) {
+          return {
+            kind: 'scale',
+            shortMark: '△',
+            label: 'スケール内（経過音）',
+            points: SCORE_SCALE,
+            midi: n,
+            noteName: noteName
+          };
+        }
+        return {
+          kind: 'out',
+          shortMark: '✗',
+          label: 'スケール外',
+          points: SCORE_MISS,
+          midi: n,
+          noteName: noteName
+        };
+      }
+
+      function findTargetSlotIndex(beatPos, slots, slotResults) {
+        var bestIdx = -1;
+        var bestDist = HIT_WINDOW_BEATS + 0.0001;
+        for (var i = 0; i < slots.length; i++) {
+          if (slotResults && slotResults[i]) continue;
+          var dist = Math.abs(beatPos - slots[i].beat);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
+
+      function judgeTiming(diffBeats, bpm) {
+        var secPerBeat = 60 / Math.max(40, Number(bpm) || 80);
+        var absSec = Math.abs(diffBeats) * secPerBeat;
+        if (absSec <= 0.22) {
+          return { grade: 'perfect', label: 'ジャスト！' };
+        }
+        if (absSec <= 0.48) {
+          return { grade: 'good', label: 'グッド！' };
+        }
+        return {
+          grade: 'ok',
+          label: diffBeats < 0 ? 'ちょい早め' : 'ちょい遅め'
+        };
+      }
+
+      function summarizeRun(session, slotResults) {
+        var score = 0;
+        var chordCount = 0;
+        var scaleCount = 0;
+        var outCount = 0;
+        var missCount = 0;
+        var combo = 0;
+        var maxCombo = 0;
+        var review = [];
+
+        for (var i = 0; i < session.slots.length; i++) {
+          var slot = session.slots[i];
+          var r = slotResults[i];
+          if (!r || r.kind === 'miss') {
+            missCount += 1;
+            combo = 0;
+            review.push({
+              prompt: (slot.bar + 1) + '小節目・' + (slot.beatInBar + 1) + '拍目（コード：' + slot.prettyName + '）',
+              yours: '未入力（パス）',
+              correct: 'コードトーン：' + slot.chordToneNames.join('・'),
+              explain: slot.prettyName + ' の構成音は ' + slot.chordToneNames.join('・') + ' です。強拍でこの音を狙うと安定します。'
+            });
+          } else if (r.kind === 'chord') {
+            score += SCORE_CHORD;
+            chordCount += 1;
+            combo += 1;
+            if (combo > maxCombo) maxCombo = combo;
+          } else if (r.kind === 'scale') {
+            score += SCORE_SCALE;
+            scaleCount += 1;
+            combo += 1;
+            if (combo > maxCombo) maxCombo = combo;
+          } else {
+            outCount += 1;
+            combo = 0;
+            review.push({
+              prompt: (slot.bar + 1) + '小節目・' + (slot.beatInBar + 1) + '拍目（コード：' + slot.prettyName + '）',
+              yours: (r.noteName || '-') + '（スケール外）',
+              correct: 'コードトーン：' + slot.chordToneNames.join('・'),
+              explain: slot.prettyName + ' の構成音は ' + slot.chordToneNames.join('・') + ' です。迷ったらキーのスケール音から選びましょう。'
+            });
+          }
+        }
+
+        var maxScore = session.maxScore || MAX_SCORE;
+        var score10 = (score >= maxScore) ? 10 : Math.floor((score * 10) / maxScore);
+        var rate = Math.round((score / maxScore) * 100);
+
+        return {
+          score: score,
+          maxScore: maxScore,
+          score10: score10,
+          rate: rate,
+          chordCount: chordCount,
+          scaleCount: scaleCount,
+          outCount: outCount,
+          missCount: missCount,
+          maxCombo: maxCombo,
+          review: review
+        };
+      }
+
+      function wrapChordLow(chordName) {
+        var raw = T.chordNotes(chordName, { octave: 3 });
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          var n = raw[i];
+          while (n >= 60) n -= 12;
+          while (n < 48) n += 12;
+          out.push(n);
+        }
+        out.sort(function (a, b) { return a - b; });
+        return out;
+      }
+
+      function buildBackingEvents(session) {
+        var events = [];
+        for (var b = 0; b < session.chordBlocks.length; b++) {
+          var block = session.chordBlocks[b];
+          var chordLow = wrapChordLow(block.chordName);
+          var parsed = T.parseChord(block.chordName);
+          var bassMidi = parsed ? (36 + parsed.rootPc) : 36;
+
+          for (var barOff = 0; barOff < BARS_PER_CHORD; barOff++) {
+            var barStart = block.startBeat + barOff * BEATS_PER_BAR;
+            // コード伴奏（メロディ域 C4..C5 の下に収める）
+            events.push({ beat: barStart,     notes: chordLow, len: 1.9, inst: 'piano', vel: 0.42 });
+            events.push({ beat: barStart + 2, notes: chordLow, len: 1.9, inst: 'piano', vel: 0.36 });
+            // ベース
+            events.push({ beat: barStart,     notes: [bassMidi], len: 1.85, inst: 'bass', vel: 0.5 });
+            events.push({ beat: barStart + 2, notes: [bassMidi], len: 1.85, inst: 'bass', vel: 0.45 });
+            // 拍がわかりやすい控えめなリズム
+            events.push({ beat: barStart,     drum: 'kick', vel: 0.45 });
+            events.push({ beat: barStart + 1, drum: 'hat',  vel: 0.25 });
+            events.push({ beat: barStart + 2, drum: 'kick', vel: 0.38 });
+            events.push({ beat: barStart + 3, drum: 'hat',  vel: 0.25 });
+          }
+        }
+        return events;
+      }
+
+      function buildPlaybackEvents(session, recordedNotes) {
+        var events = buildBackingEvents(session);
+        var list = Array.isArray(recordedNotes) ? recordedNotes : [];
+        for (var i = 0; i < list.length; i++) {
+          var rn = list[i];
+          if (!rn || typeof rn.midi !== 'number') continue;
+          events.push({
+            beat: Math.max(0, rn.beat),
+            notes: [rn.midi],
+            len: rn.len || 0.9,
+            inst: 'pluck',
+            vel: 0.88
+          });
+        }
+        return events;
+      }
+
+      return {
+        LESSON_NN: LESSON_NN,
+        KEY_FROM: KEY_FROM,
+        KEY_TO: KEY_TO,
+        BARS_PER_CHORD: BARS_PER_CHORD,
+        BEATS_PER_BAR: BEATS_PER_BAR,
+        CHORDS_PER_RUN: CHORDS_PER_RUN,
+        TOTAL_BARS: TOTAL_BARS,
+        TOTAL_BEATS: TOTAL_BEATS,
+        TARGET_OFFSETS_IN_BAR: TARGET_OFFSETS_IN_BAR,
+        TARGET_BEATS: TARGET_BEATS,
+        SCORE_CHORD: SCORE_CHORD,
+        SCORE_SCALE: SCORE_SCALE,
+        SCORE_MISS: SCORE_MISS,
+        HIT_WINDOW_BEATS: HIT_WINDOW_BEATS,
+        MAX_SCORE: MAX_SCORE,
+        DIFFICULTIES: DIFFICULTIES,
+        PROGRESSIONS_BY_DIFF: PROGRESSIONS_BY_DIFF,
+        getDifficultyConfig: getDifficultyConfig,
+        getProgressions: getProgressions,
+        createSession: createSession,
+        pickSession: pickSession,
+        getChordBlockAtBeat: getChordBlockAtBeat,
+        classifyMidi: classifyMidi,
+        findTargetSlotIndex: findTargetSlotIndex,
+        judgeTiming: judgeTiming,
+        summarizeRun: summarizeRun,
+        buildBackingEvents: buildBackingEvents,
+        buildPlaybackEvents: buildPlaybackEvents
+      };
+    }
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var logic = createGame09Logic(MT);
+      var root = document.getElementById('game-root');
+
+      MT.ui.header(logic.LESSON_NN, { mode: 'game' });
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+            var v = attrs[k];
+            if (k === 'class') node.className = v;
+            else if (k === 'text') node.textContent = v;
+            else if (k.indexOf('on') === 0 && typeof v === 'function') {
+              node.addEventListener(k.slice(2).toLowerCase(), v);
+            } else if (v !== null && v !== undefined && v !== false) {
+              node.setAttribute(k, v === true ? '' : String(v));
+            }
+          }
+        }
+        if (children) {
+          for (var i = 0; i < children.length; i++) {
+            var c = children[i];
+            if (c == null) continue;
+            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      function nowMs() {
+        return (typeof performance !== 'undefined' && typeof performance.now === 'function')
+          ? performance.now()
+          : Date.now();
+      }
+
+      // PC キーボード → MIDI（C4〜C5）
+      var PC_KEY_MAP = {
+        a: 60, w: 61, s: 62, e: 63, d: 64,
+        f: 65, t: 66, g: 67, y: 68, h: 69,
+        u: 70, j: 71, k: 72
+      };
+
+      var state = {
+        difficulty: 'easy',
+        mode: 'run', // 'run' | 'step'
+        session: null,
+        slotResults: [],
+        recordedNotes: [],
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        rafId: null,
+        timeoutId: null,
+        activeSeq: null,
+        keyHandler: null,
+        finished: false,
+        replayRafId: null
+      };
+
+      function stopAllAsync() {
+        if (state.rafId !== null) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        if (state.replayRafId !== null) {
+          cancelAnimationFrame(state.replayRafId);
+          state.replayRafId = null;
+        }
+        if (state.timeoutId !== null) {
+          clearTimeout(state.timeoutId);
+          state.timeoutId = null;
+        }
+        if (state.activeSeq) {
+          state.activeSeq.stop();
+          state.activeSeq = null;
+        }
+        if (state.keyHandler) {
+          document.removeEventListener('keydown', state.keyHandler);
+          state.keyHandler = null;
+        }
+        MT.audio.stopAll();
+      }
+
+      function renderStart() {
+        stopAllAsync();
+
+        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
+        var noteBox = el('p', { class: 'ctr-diff-note', text: selectedCfg.desc });
+
+        var card = el('section', { class: 'mt-card mt-game-start' }, [
+          el('h1', { class: 'mt-game-title', text: 'コードトーン・ラン' }),
+          el('div', { class: 'mt-game-desc' }, [
+            el('p', { text: '2小節ごとに変わるコードに合わせて、コードトーンの鍵盤をタップしよう！' }),
+            el('p', { text: 'コードトーン＝100点 ／ スケール内＝40点 ／ 外＝0点（ミス）。全16拍で挑戦！' }),
+            el('p', { text: '最後に、あなたが弾いたメロディを伴奏つきで再生できます。' })
+          ])
+        ]);
+
+        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
+        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
+          (function (df) {
+            var btn = el('button', {
+              type: 'button',
+              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
+              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
+              text: df.label,
+              onClick: function () {
+                state.difficulty = df.id;
+                var all = diffGroup.querySelectorAll('.mt-diff-btn');
+                for (var j = 0; j < all.length; j++) {
+                  all[j].classList.remove('is-selected');
+                  all[j].setAttribute('aria-pressed', 'false');
+                }
+                btn.classList.add('is-selected');
+                btn.setAttribute('aria-pressed', 'true');
+                noteBox.textContent = df.desc;
+              }
+            });
+            diffGroup.appendChild(btn);
+          })(logic.DIFFICULTIES[i]);
+        }
+        card.appendChild(diffGroup);
+        card.appendChild(noteBox);
+
+        var modeNote = el('p', {
+          class: 'ctr-kbd-caption',
+          text: state.mode === 'run'
+            ? 'ランモード：メトロノームと伴奏に合わせて、1拍目・3拍目でタップします。'
+            : 'ステップモード：音なし環境でも安心！自分のペースで1拍ずつ選べます。'
+        });
+
+        var modeRow = el('div', { class: 'ctr-mode-row', role: 'radiogroup', 'aria-label': '遊び方モード' });
+        var modeDefs = [
+          { id: 'run',  label: '▶ ラン（テンポあり）',   note: 'ランモード：メトロノームと伴奏に合わせて、1拍目・3拍目でタップします。' },
+          { id: 'step', label: '♪ ステップ（自分のペース）', note: 'ステップモード：音なし環境でも安心！自分のペースで1拍ずつ選べます。' }
+        ];
+        for (var md = 0; md < modeDefs.length; md++) {
+          (function (def) {
+            var mBtn = el('button', {
+              type: 'button',
+              class: 'ctr-mode-btn' + (def.id === state.mode ? ' is-selected' : ''),
+              'aria-pressed': def.id === state.mode ? 'true' : 'false',
+              text: def.label,
+              onClick: function () {
+                state.mode = def.id;
+                var allM = modeRow.querySelectorAll('.ctr-mode-btn');
+                for (var j = 0; j < allM.length; j++) {
+                  allM[j].classList.remove('is-selected');
+                  allM[j].setAttribute('aria-pressed', 'false');
+                }
+                mBtn.classList.add('is-selected');
+                mBtn.setAttribute('aria-pressed', 'true');
+                modeNote.textContent = def.note;
+              }
+            });
+            modeRow.appendChild(mBtn);
+          })(modeDefs[md]);
+        }
+        card.appendChild(modeRow);
+        card.appendChild(modeNote);
+
+        card.appendChild(el('div', { class: 'mt-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--lg',
+            text: 'スタート',
+            onClick: function () {
+              MT.audio.unlock();
+              startGame();
+            }
+          })
+        ]));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      function startGame() {
+        stopAllAsync();
+        state.session = logic.pickSession(state.difficulty, Math.random);
+        state.slotResults = new Array(state.session.slots.length);
+        for (var i = 0; i < state.slotResults.length; i++) state.slotResults[i] = null;
+        state.recordedNotes = [];
+        state.score = 0;
+        state.combo = 0;
+        state.maxCombo = 0;
+        state.finished = false;
+
+        renderPlay();
+      }
+
+      function renderPlay() {
+        var session = state.session;
+        var isRun = state.mode === 'run';
+        var showGuide = session.showGuideDefault;
+        var showToneText = session.showToneTextDefault;
+        var secPerBeat = 60 / session.bpm;
+
+        var card = el('section', { class: 'mt-card mt-game-play' });
+
+        // HUD
+        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: 'スコア 0 / ' + session.maxScore });
+        var comboPill = el('span', { class: 'mt-pill mt-pill--xp', text: 'コンボ 0' });
+        var hud = el('div', { class: 'ctr-hud' }, [
+          el('span', { text: 'キー：' + session.keyLabel + '（BPM ' + session.bpm + '）' }),
+          el('div', { class: 'ctr-hud__stats' }, [scorePill, comboPill])
+        ]);
+        card.appendChild(hud);
+
+        // 現在コードカード
+        var chordBig = el('span', { class: 'ctr-chord-big', text: session.chordBlocks[0].prettyName });
+        var chordDeg = el('span', { class: 'ctr-chord-deg', text: session.chordBlocks[0].degree });
+        var nextLabel = el('div', { class: 'ctr-next-label', text: '次：' + session.chordBlocks[1].prettyName });
+        var tonesText = el('div', {
+          class: 'ctr-tones',
+          text: showToneText
+            ? '構成音：' + session.chordBlocks[0].chordToneNames.join('・')
+            : '構成音：ヒントで表示'
+        });
+        var countdownEl = el('div', { class: 'ctr-countdown', hidden: !isRun, text: isRun ? '4' : '' });
+
+        var nowBox = el('div', { class: 'ctr-now' }, [
+          el('div', { class: 'ctr-now__main' }, [chordBig, chordDeg]),
+          el('div', { class: 'ctr-now__side' }, [nextLabel, tonesText]),
+          countdownEl
+        ]);
+        card.appendChild(nowBox);
+
+        // 8小節タイムライン
+        var playhead = el('div', { class: 'ctr-playhead', style: 'left:0%;' });
+        var blockEls = [];
+        var timeline = el('div', { class: 'ctr-timeline', 'aria-label': '8小節コード進行' });
+        for (var b = 0; b < session.chordBlocks.length; b++) {
+          var blk = session.chordBlocks[b];
+          var bEl = el('div', { class: 'ctr-block' + (b === 0 ? ' is-current' : '') }, [
+            el('div', { class: 'ctr-block__name', text: blk.prettyName }),
+            el('div', { class: 'ctr-block__bars', text: (blk.startBar + 1) + '–' + (blk.endBar + 1) + '小節' })
+          ]);
+          blockEls.push(bEl);
+          timeline.appendChild(bEl);
+        }
+        timeline.appendChild(playhead);
+        card.appendChild(timeline);
+
+        // 小節・拍ドット
+        var barLabel = el('span', { text: '1 / ' + session.totalBars + ' 小節目 · ' + session.progName });
+        var beatDots = [];
+        var beatsWrap = el('div', { class: 'ctr-beats', 'aria-label': '拍インジケーター' });
+        for (var bd = 0; bd < logic.BEATS_PER_BAR; bd++) {
+          var isTgt = logic.TARGET_OFFSETS_IN_BAR.indexOf(bd) !== -1;
+          var dot = el('span', {
+            class: 'ctr-beat-dot' + (isTgt ? ' is-target' : ''),
+            text: String(bd + 1)
+          });
+          beatDots.push(dot);
+          beatsWrap.appendChild(dot);
+        }
+        card.appendChild(el('div', { class: 'ctr-beat-row' }, [barLabel, beatsWrap]));
+
+        // 16ターゲット結果ストリップ
+        var slotEls = [];
+        var slotsWrap = el('div', { class: 'ctr-slots', 'aria-label': '16拍の判定結果' });
+        for (var s = 0; s < session.slots.length; s++) {
+          var sEl = el('div', { class: 'ctr-slot', text: '・' });
+          slotEls.push(sEl);
+          slotsWrap.appendChild(sEl);
+        }
+        card.appendChild(slotsWrap);
+
+        // ライブ判定バー
+        var judgeBox = el('div', {
+          class: 'ctr-judge',
+          role: 'status',
+          'aria-live': 'polite',
+          text: isRun ? 'カウントイン中… 1・3拍目の点線マークでタップ！' : '1小節目・1拍目：コード「' + session.chordBlocks[0].prettyName + '」の構成音を押そう！'
+        });
+        card.appendChild(judgeBox);
+
+        // ツールバー（ヒント＆ガイド＆音試聴）
+        var hintBox = el('div', { class: 'mt-hint-box', hidden: true });
+        var guideBtn = el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--ghost mt-btn--small',
+          text: showGuide ? '● ガイド表示：ON' : '○ ガイド表示：OFF'
+        });
+        var tools = el('div', { class: 'mt-game-tools' }, [guideBtn]);
+        if (!isRun) {
+          tools.appendChild(el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '♪ 今のコードを聞く',
+            onClick: function () {
+              MT.audio.unlock();
+              var blk = session.chordBlocks[currentChordIdx];
+              if (blk) {
+                var notes = MT.theory.chordNotes(blk.chordName, { octave: 3 });
+                MT.audio.playChord(notes, { dur: 0.9, vel: 0.72, inst: 'piano' });
+              }
+            }
+          }));
+        }
+        tools.appendChild(el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--ghost mt-btn--small',
+          text: '💡 ヒント',
+          onClick: function () {
+            hintBox.hidden = !hintBox.hidden;
+            if (!hintBox.hidden) {
+              showToneText = true;
+              updateChordUi(currentChordIdx);
+            }
+          }
+        }));
+        card.appendChild(tools);
+        card.appendChild(hintBox);
+
+        // 鍵盤
+        var kbdHost = el('div', { class: 'ctr-kbd-wrap' });
+        card.appendChild(kbdHost);
+
+        card.appendChild(el('div', { class: 'ctr-legend' }, [
+          el('span', { text: '◎ コードトーン +100' }),
+          el('span', { text: '△ スケール内 +40' }),
+          el('span', { text: '✗ スケール外／パス 0' })
+        ]));
+        card.appendChild(el('div', {
+          class: 'ctr-kbd-caption',
+          text: '鍵盤をタップ（PCは A〜K / W,E,T,Y,U キーでも演奏できます）'
+        }));
+
+        card.appendChild(el('div', { class: 'ctr-abort-row' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '中断してタイトルへ',
+            onClick: renderStart
+          })
+        ]));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+
+        var kbd = MT.ui.keyboard(kbdHost, {
+          from: logic.KEY_FROM,
+          to: logic.KEY_TO,
+          labels: 'name',
+          playSound: false,
+          onPress: function (midi) {
+            MT.audio.unlock();
+            handleKeyPress(midi);
+          }
+        });
+
+        var currentChordIdx = 0;
+        var stepIdx = 0;
+        var flashTimer = null;
+        var useAudioClock = false;
+        var musicStartAudio = 0;
+        var musicStartPerf = 0;
+
+        function getBeatPos() {
+          if (!isRun) {
+            return stepIdx < session.slots.length ? session.slots[stepIdx].beat : session.totalBeats;
+          }
+          var sec = useAudioClock
+            ? (MT.audio.now() - musicStartAudio)
+            : ((nowMs() - musicStartPerf) / 1000);
+          return sec / secPerBeat;
+        }
+
+        function updateChordUi(chordIdx) {
+          currentChordIdx = chordIdx;
+          var blk = session.chordBlocks[chordIdx];
+          if (!blk) return;
+
+          chordBig.textContent = blk.prettyName;
+          chordDeg.textContent = blk.degree;
+          var nextBlk = session.chordBlocks[chordIdx + 1];
+          nextLabel.textContent = nextBlk ? ('次：' + nextBlk.prettyName) : '最後のコード！';
+          tonesText.textContent = showToneText
+            ? ('構成音：' + blk.chordToneNames.join('・'))
+            : '構成音：ヒントで表示';
+          hintBox.textContent =
+            'この曲のスケール（' + session.keyLabel + '）：' + session.scaleNoteNames.join('・') +
+            ' ／ いまのコード「' + blk.prettyName + '」の構成音：' + blk.chordToneNames.join('・');
+
+          for (var i = 0; i < blockEls.length; i++) {
+            blockEls[i].classList.toggle('is-current', i === chordIdx);
+          }
+
+          kbd.clear('is-guide-ct');
+          if (showGuide) {
+            kbd.highlight(blk.chordToneMidis, 'is-guide-ct');
+          }
+        }
+
+        function updateSlotUi(idx, res) {
+          var node = slotEls[idx];
+          if (!node) return;
+          node.className = 'ctr-slot';
+          if (!res) {
+            node.textContent = '・';
+          } else {
+            node.classList.add('is-' + res.kind);
+            node.textContent = res.shortMark;
+          }
+        }
+
+        function markNextSlot(idx) {
+          for (var i = 0; i < slotEls.length; i++) {
+            slotEls[i].classList.toggle('is-next', i === idx && !state.slotResults[i]);
+          }
+        }
+
+        function setJudge(cls, text) {
+          judgeBox.className = 'ctr-judge' + (cls ? (' ' + cls) : '');
+          judgeBox.textContent = text;
+        }
+
+        function flashKey(midi, kind) {
+          if (flashTimer) clearTimeout(flashTimer);
+          kbd.clear('is-correct');
+          kbd.clear('is-scale-hit');
+          kbd.clear('is-wrong');
+          var cls = kind === 'chord' ? 'is-correct' : (kind === 'scale' ? 'is-scale-hit' : 'is-wrong');
+          kbd.highlight(midi, cls);
+          flashTimer = setTimeout(function () {
+            kbd.clear('is-correct');
+            kbd.clear('is-scale-hit');
+            kbd.clear('is-wrong');
+          }, 240);
+        }
+
+        function updateHud() {
+          scorePill.textContent = 'スコア ' + state.score + ' / ' + session.maxScore;
+          comboPill.textContent = 'コンボ ' + state.combo;
+        }
+
+        guideBtn.addEventListener('click', function () {
+          showGuide = !showGuide;
+          guideBtn.textContent = showGuide ? '● ガイド表示：ON' : '○ ガイド表示：OFF';
+          updateChordUi(currentChordIdx);
+        });
+
+        function handleKeyPress(midi) {
+          if (state.finished) return;
+          // プレイヤーのメロディ音は常に鳴らす
+          MT.audio.playNote(midi, { dur: 0.42, vel: 0.85, inst: 'pluck' });
+
+          if (!isRun) {
+            if (stepIdx >= session.slots.length) return;
+            var sSlot = session.slots[stepIdx];
+            var sRes = logic.classifyMidi({
+              chordName: sSlot.chordName,
+              keyRoot: sSlot.keyRoot,
+              scale: sSlot.scale,
+              pcMap: session.pcMap
+            }, midi);
+            state.slotResults[stepIdx] = sRes;
+            state.recordedNotes.push({ beat: sSlot.beat, midi: midi, len: 1.8, kind: sRes.kind });
+            state.score += sRes.points;
+            if (sRes.kind === 'chord' || sRes.kind === 'scale') {
+              state.combo += 1;
+              if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+            } else {
+              state.combo = 0;
+            }
+            flashKey(midi, sRes.kind);
+            updateSlotUi(stepIdx, sRes);
+            updateHud();
+            setJudge('is-' + sRes.kind, sRes.shortMark + ' ' + sRes.label + '（' + sRes.noteName + '） +' + sRes.points + 'pt');
+
+            stepIdx += 1;
+            if (stepIdx >= session.slots.length) {
+              state.finished = true;
+              state.timeoutId = setTimeout(function () {
+                state.timeoutId = null;
+                finishGame();
+              }, 360);
+              return;
+            }
+            var nextSlot = session.slots[stepIdx];
+            var prevChordIdx = currentChordIdx;
+            if (nextSlot.chordIndex !== prevChordIdx) {
+              updateChordUi(nextSlot.chordIndex);
+              var nNotes = MT.theory.chordNotes(nextSlot.chordName, { octave: 3 });
+              MT.audio.playChord(nNotes, { when: 0.14, dur: 0.9, vel: 0.55, inst: 'piano' });
+            }
+            barLabel.textContent = (nextSlot.bar + 1) + ' / ' + session.totalBars + ' 小節目 · ' + session.progName;
+            for (var d = 0; d < beatDots.length; d++) {
+              beatDots[d].classList.toggle('is-active', d === nextSlot.beatInBar);
+            }
+            playhead.style.left = ((nextSlot.beat / session.totalBeats) * 100).toFixed(2) + '%';
+            markNextSlot(stepIdx);
+            return;
+          }
+
+          // ランモード
+          var beatPos = getBeatPos();
+          if (beatPos < -logic.HIT_WINDOW_BEATS) {
+            // カウントイン中の試し弾き
+            var warmBlk = session.chordBlocks[0];
+            var warmRes = logic.classifyMidi({
+              chordName: warmBlk.chordName,
+              keyRoot: session.keyRoot,
+              scale: session.scale,
+              pcMap: session.pcMap
+            }, midi);
+            flashKey(midi, warmRes.kind);
+            return;
+          }
+
+          var curBlk = logic.getChordBlockAtBeat(session, Math.max(0, beatPos));
+          var slotIdx = logic.findTargetSlotIndex(beatPos, session.slots, state.slotResults);
+
+          if (slotIdx !== -1) {
+            var slot = session.slots[slotIdx];
+            var res = logic.classifyMidi({
+              chordName: slot.chordName,
+              keyRoot: slot.keyRoot,
+              scale: slot.scale,
+              pcMap: session.pcMap
+            }, midi);
+            var timing = logic.judgeTiming(beatPos - slot.beat, session.bpm);
+            res.timingLabel = timing.label;
+            state.slotResults[slotIdx] = res;
+            var snapBeat = Math.abs(beatPos - slot.beat) <= 0.35
+              ? slot.beat
+              : Math.max(0, Math.min(session.totalBeats - 0.5, Math.round(beatPos * 2) / 2));
+            state.recordedNotes.push({ beat: snapBeat, midi: midi, len: 0.95, kind: res.kind });
+            state.score += res.points;
+            if (res.kind === 'chord' || res.kind === 'scale') {
+              state.combo += 1;
+              if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+            } else {
+              state.combo = 0;
+            }
+            flashKey(midi, res.kind);
+            updateSlotUi(slotIdx, res);
+            updateHud();
+            setJudge(
+              'is-' + res.kind,
+              res.shortMark + ' ' + res.label + '（' + res.noteName + '）+' + res.points + 'pt · ' + timing.label
+            );
+          } else {
+            // ターゲット拍のあいだの自由ノート（経過音などとしてメロディ再生に残る）
+            var freeRes = logic.classifyMidi({
+              chordName: curBlk.chordName,
+              keyRoot: session.keyRoot,
+              scale: session.scale,
+              pcMap: session.pcMap
+            }, midi);
+            var freeBeat = Math.max(0, Math.min(session.totalBeats - 0.5, Math.round(beatPos * 2) / 2));
+            state.recordedNotes.push({ beat: freeBeat, midi: midi, len: 0.55, kind: freeRes.kind });
+            flashKey(midi, freeRes.kind);
+            setJudge(
+              'is-' + freeRes.kind,
+              '＋ 自由ノート：' + freeRes.noteName + '（' + freeRes.label + '）'
+            );
+          }
+        }
+
+        // PC キーボード操作
+        state.keyHandler = function (ev) {
+          if (ev.repeat || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var k = (ev.key || '').toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(PC_KEY_MAP, k)) {
+            ev.preventDefault();
+            MT.audio.unlock();
+            handleKeyPress(PC_KEY_MAP[k]);
+          } else if (k === 'h') {
+            ev.preventDefault();
+            hintBox.hidden = !hintBox.hidden;
+            if (!hintBox.hidden) {
+              showToneText = true;
+              updateChordUi(currentChordIdx);
+            }
+          }
+        };
+        document.addEventListener('keydown', state.keyHandler);
+
+        updateChordUi(0);
+        markNextSlot(0);
+
+        if (!isRun) {
+          // ステップモード：最初のコードを鳴らす
+          beatDots[0].classList.add('is-active');
+          state.timeoutId = setTimeout(function () {
+            state.timeoutId = null;
+            var firstNotes = MT.theory.chordNotes(session.chordBlocks[0].chordName, { octave: 3 });
+            MT.audio.playChord(firstNotes, { dur: 0.9, vel: 0.55, inst: 'piano' });
+          }, 160);
+          return;
+        }
+
+        // ランモード：4拍カウントイン＋8小節伴奏を AudioContext 時刻でスケジュール
+        var leadInSec = 0.1;
+        var audioSupported = MT.audio.isSupported();
+        var runStartedPerf = nowMs();
+        if (audioSupported) {
+          var countInStart = MT.audio.metronome({ bpm: session.bpm, beats: 4, bars: 1, accent: true, when: leadInSec });
+          musicStartAudio = countInStart + 4 * secPerBeat;
+          var backingEvents = logic.buildBackingEvents(session);
+          state.activeSeq = MT.audio.playSequence(backingEvents, { bpm: session.bpm, absTime: musicStartAudio });
+          useAudioClock = MT.audio.now() > 0 || countInStart > 0;
+          musicStartPerf = runStartedPerf + (leadInSec + 4 * secPerBeat) * 1000;
+        } else {
+          useAudioClock = false;
+          musicStartPerf = runStartedPerf + (leadInSec + 4 * secPerBeat) * 1000;
+        }
+
+        var lastBeatInt = -999;
+
+        function tick() {
+          if (state.finished) return;
+          // もし AudioContext がまだ 0 のまま 0.5 秒経過したら Perf 時刻にフォールバック
+          if (useAudioClock && MT.audio.now() === 0 && (nowMs() - runStartedPerf) > 500) {
+            useAudioClock = false;
+          }
+          var beatPos = getBeatPos();
+
+          if (beatPos < 0) {
+            var countNum = Math.ceil(-beatPos);
+            countdownEl.hidden = false;
+            countdownEl.textContent = countNum >= 1 ? String(Math.min(4, countNum)) : 'GO!';
+            playhead.style.left = '0%';
+          } else {
+            countdownEl.hidden = true;
+            var pct = Math.max(0, Math.min(100, (beatPos / session.totalBeats) * 100));
+            playhead.style.left = pct.toFixed(2) + '%';
+
+            var beatInt = Math.floor(beatPos);
+            if (beatInt !== lastBeatInt) {
+              lastBeatInt = beatInt;
+              var curBar = Math.min(session.totalBars - 1, Math.floor(beatPos / logic.BEATS_PER_BAR));
+              var curBeatInBar = Math.floor(beatPos) % logic.BEATS_PER_BAR;
+              barLabel.textContent = (curBar + 1) + ' / ' + session.totalBars + ' 小節目 · ' + session.progName;
+              for (var d = 0; d < beatDots.length; d++) {
+                beatDots[d].classList.toggle('is-active', d === curBeatInBar);
+              }
+            }
+
+            var blk = logic.getChordBlockAtBeat(session, beatPos);
+            if (blk && blk.index !== currentChordIdx) {
+              updateChordUi(blk.index);
+            }
+
+            // 入力ウィンドウを過ぎた未入力スロットをミス判定
+            for (var i = 0; i < session.slots.length; i++) {
+              if (!state.slotResults[i] && beatPos > session.slots[i].beat + logic.HIT_WINDOW_BEATS) {
+                var missRes = {
+                  kind: 'miss',
+                  shortMark: '✗',
+                  label: 'ミス（パス）',
+                  points: 0,
+                  midi: null,
+                  noteName: '-',
+                  timingLabel: '-'
+                };
+                state.slotResults[i] = missRes;
+                state.combo = 0;
+                updateSlotUi(i, missRes);
+                updateHud();
+                setJudge('is-miss', '✗ 見逃し（次へ！）');
+              }
+            }
+
+            // 次の未判定スロットを強調
+            var nextUnfilled = -1;
+            for (var nf = 0; nf < session.slots.length; nf++) {
+              if (!state.slotResults[nf]) { nextUnfilled = nf; break; }
+            }
+            markNextSlot(nextUnfilled);
+          }
+
+          if (beatPos >= session.totalBeats) {
+            state.finished = true;
+            finishGame();
+            return;
+          }
+
+          state.rafId = requestAnimationFrame(tick);
+        }
+
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      function finishGame() {
+        stopAllAsync();
+        var session = state.session;
+        var summary = logic.summarizeRun(session, state.slotResults);
+        var res = MT.progress.recordGame(logic.LESSON_NN, summary.score10, 10);
+
+        MT.ui.result({
+          el: root,
+          nn: logic.LESSON_NN,
+          score: summary.score,
+          max: summary.maxScore,
+          review: summary.review,
+          gainedXp: res.gainedXp,
+          newBest: res.newBest,
+          cleared: res.cleared,
+          newBadges: res.newBadges,
+          onRetry: renderStart
+        });
+
+        var metaBox = root.querySelector('.mt-result__meta');
+        if (metaBox) {
+          var extra = el('div', { class: 'ctr-result-extra' }, [
+            el('span', { class: 'mt-pill', text: '難易度：' + session.diffLabel }),
+            el('span', { class: 'mt-pill', text: session.progName }),
+            el('span', { class: 'mt-pill mt-pill--best', text: '◎ コードトーン ' + summary.chordCount }),
+            el('span', { class: 'mt-pill mt-pill--xp', text: '△ スケール内 ' + summary.scaleCount }),
+            el('span', { class: 'mt-pill', text: '✗ ミス ' + (summary.outCount + summary.missCount) }),
+            el('span', { class: 'mt-pill mt-pill--read', text: '最大コンボ ' + summary.maxCombo }),
+            el('span', { class: 'mt-pill', text: '評価 ' + summary.score10 + ' / 10' })
+          ]);
+          metaBox.parentNode.insertBefore(extra, metaBox.nextSibling);
+
+          // 自分のメロディ再生パネル＋ミニピアノロール
+          var replayPanel = el('div', { class: 'ctr-replay-panel' });
+          var playBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--small',
+            text: '▶ 自分のメロディを再生'
+          });
+          var stopBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '■ 停止'
+          });
+          replayPanel.appendChild(el('div', { class: 'ctr-replay-head' }, [
+            el('h3', { text: '♪ あなたが作った8小節メロディ（' + state.recordedNotes.length + '音）' }),
+            el('div', { class: 'ctr-replay-btns' }, [playBtn, stopBtn])
+          ]));
+
+          var rollHead = el('div', { class: 'ctr-roll-head' });
+          var rollBg = el('div', { class: 'ctr-roll-bg' }, [
+            el('div'), el('div'), el('div'), el('div')
+          ]);
+          var rollWrap = el('div', { class: 'ctr-roll-wrap', 'aria-label': '演奏したメロディのピアノロール図' }, [rollBg]);
+
+          for (var n = 0; n < state.recordedNotes.length; n++) {
+            var rn = state.recordedNotes[n];
+            var leftPct = (rn.beat / session.totalBeats) * 100;
+            var widthPct = Math.max(2.2, ((rn.len || 0.8) / session.totalBeats) * 100);
+            var pitchRatio = (rn.midi - logic.KEY_FROM) / (logic.KEY_TO - logic.KEY_FROM);
+            var topPct = 90 - Math.max(0, Math.min(1, pitchRatio)) * 80;
+            rollWrap.appendChild(el('div', {
+              class: 'ctr-roll-note is-' + (rn.kind || 'chord'),
+              style: 'left:' + leftPct.toFixed(2) + '%;width:' + widthPct.toFixed(2) + '%;top:' + topPct.toFixed(1) + '%;'
+            }));
+          }
+          rollWrap.appendChild(rollHead);
+          replayPanel.appendChild(rollWrap);
+
+          var rollChords = el('div', { class: 'ctr-roll-chords' });
+          for (var c = 0; c < session.chordBlocks.length; c++) {
+            rollChords.appendChild(el('span', { text: session.chordBlocks[c].prettyName }));
+          }
+          replayPanel.appendChild(rollChords);
+
+          if (state.recordedNotes.length === 0) {
+            replayPanel.appendChild(el('p', {
+              class: 'ctr-roll-empty',
+              text: '記録された音がありませんでした。次は鍵盤をタップしてメロディを残してみよう！'
+            }));
+          } else {
+            replayPanel.appendChild(el('p', {
+              class: 'ctr-roll-empty',
+              text: '緑＝コードトーン ／ 黄＝スケール内（経過音） ／ 赤＝スケール外'
+            }));
+          }
+
+          function stopReplay() {
+            if (state.replayRafId !== null) {
+              cancelAnimationFrame(state.replayRafId);
+              state.replayRafId = null;
+            }
+            if (state.activeSeq) {
+              state.activeSeq.stop();
+              state.activeSeq = null;
+            }
+            MT.audio.stopAll();
+            rollHead.classList.remove('is-playing');
+            rollHead.style.left = '0%';
+          }
+
+          playBtn.addEventListener('click', function () {
+            MT.audio.unlock();
+            stopReplay();
+            var events = logic.buildPlaybackEvents(session, state.recordedNotes);
+            var secPerBeat = 60 / session.bpm;
+            var totalSec = session.totalBeats * secPerBeat;
+            var startAudio = MT.audio.now() + 0.06;
+            var startPerf = nowMs() + 60;
+            var useAudio = MT.audio.isSupported() && MT.audio.now() > 0;
+            state.activeSeq = MT.audio.playSequence(events, { bpm: session.bpm, when: 0.06 });
+            rollHead.classList.add('is-playing');
+
+            function replayTick() {
+              var elapsed = useAudio ? (MT.audio.now() - startAudio) : ((nowMs() - startPerf) / 1000);
+              if (elapsed >= totalSec + 0.25) {
+                stopReplay();
+                return;
+              }
+              var p = Math.max(0, Math.min(100, (elapsed / totalSec) * 100));
+              rollHead.style.left = p.toFixed(2) + '%';
+              state.replayRafId = requestAnimationFrame(replayTick);
+            }
+            state.replayRafId = requestAnimationFrame(replayTick);
+          });
+
+          stopBtn.addEventListener('click', stopReplay);
+
+          extra.parentNode.insertBefore(replayPanel, extra.nextSibling);
+        }
+      }
+
+      window.addEventListener('beforeunload', stopAllAsync);
+      renderStart();
+    })();
+  </script>
+</body>
+</html>

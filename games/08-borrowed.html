@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第08回 借りものコードをさがせ｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* 借りものコードをさがせ専用スタイル（common.css の変数を使用、ダークモード・360px幅対応） */
+    .bc-diff-note {
+      margin: 10px auto 0;
+      max-width: 460px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .bc-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .bc-hud__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .bc-mode-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .bc-mode-badge.is-mod {
+      background: var(--try-bg);
+      color: var(--try);
+    }
+
+    .bc-key-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin: 8px 0 4px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bc-key-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .bc-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 6px;
+    }
+
+    .bc-step-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .bc-step-pill.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .bc-step-pill.is-done {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .bc-step-pill.is-miss {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .bc-prog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .bc-chord-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 70px;
+      padding: 8px 4px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .bc-chord-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .bc-chord-btn:disabled {
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .bc-chord-btn.is-playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .bc-chord-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .bc-chord-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .bc-chord-btn.is-target {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .bc-chord-btn__pos {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .bc-chord-btn__name {
+      font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .bc-chord-btn__sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.15;
+    }
+
+    .bc-chord-btn.is-wrong .bc-chord-btn__sub {
+      color: var(--danger);
+    }
+
+    .bc-chord-btn.is-correct .bc-chord-btn__sub {
+      color: var(--success);
+    }
+
+    .bc-notice {
+      margin: 8px 0 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .bc-notice.is-warn {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .bc-notice.is-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .bc-step2 {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bc-step2__title {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    /* 転調セクション */
+    .bc-mod-part {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .bc-mod-part.is-after {
+      border-style: dashed;
+      border-color: var(--try);
+    }
+
+    .bc-mod-part__label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .bc-mod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .bc-mod-card {
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      min-width: 0;
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .bc-mod-card.is-playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .bc-mod-card.is-masked {
+      color: var(--try);
+      border-color: var(--try);
+    }
+
+    .bc-mod-card__num {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .bc-mod-card__name {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .bc-mod-card__deg {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.15;
+    }
+
+    .bc-mod-arrow {
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--try);
+      margin: 2px 0;
+    }
+
+    .bc-diatonic-ref {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .bc-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .bc-result-extra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .bc-prog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bc-mod-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .bc-mod-card {
+        padding: 6px 2px;
+      }
+      .bc-mod-card__name {
+        font-size: 0.82rem;
+      }
+      .mt-choices {
+        grid-template-columns: 1fr 1fr;
+      }
+      .mt-choice {
+        padding: 9px 6px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../assets/mt-core.js"></script>
+  <script id="mt-game-logic">
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-08.test.mjs からも検証） */
+    function createGame08Logic(MT) {
+      'use strict';
+
+      var T = MT.theory;
+      var LESSON_NN = '08';
+      var TOTAL_ROUNDS = 10;
+
+      var DIFFICULTIES = [
+        {
+          id: 'easy',
+          label: 'やさしい',
+          desc: 'キー C の4コード進行からキー外のコードを1つ探し、定番5種の正体（IVm・♭VI・♭VII・V/V・V/VIm）を当てます。'
+        },
+        {
+          id: 'normal',
+          label: 'ふつう',
+          desc: 'キー C・G・F に広がり、借用和音（♭III含む）とセカンダリードミナント全8種が登場します！'
+        },
+        {
+          id: 'hard',
+          label: 'むずかしい',
+          desc: 'いろいろなキーの「借りもの探し（5問）」と、転調後のキーを聞き当てる問題（5問）に挑戦！'
+        }
+      ];
+
+      var KEYS_EASY = ['C'];
+      var KEYS_NORMAL = ['C', 'G', 'F'];
+      var KEYS_HARD = ['C', 'G', 'F', 'D', 'Bb', 'A'];
+
+      // ピッチクラス 0..11 からわかりやすいキー名（Cb・Fb・E# を避ける）
+      var MAJOR_KEY_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+      var MINOR_KEY_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
+      var ROLE_DEFS = [
+        {
+          id: 'ivm',
+          label: 'IVm（SDM）',
+          sub: 'サブドミナントマイナー',
+          category: '借用和音',
+          degreeHint: '同主短調から借りた IVm',
+          soundHint: 'IV がマイナーに変わり、6番目の音が半音下がって切なく I へ着地します。',
+          explain: '同主短調（同じ主音のマイナー）から借りた IVm（サブドミナントマイナー）です。6番目の音が半音下がる切ない響きが特徴です。',
+          templates: [
+            { degrees: ['I', 'IV', 'IVm', 'I'], targetIdx: 2 },
+            { degrees: ['I', 'VIm', 'IVm', 'I'], targetIdx: 2 }
+          ]
+        },
+        {
+          id: 'bVI',
+          label: '♭VI（借用）',
+          sub: '借用和音・同主短調',
+          category: '借用和音',
+          degreeHint: '同主短調から借りた ♭VI',
+          soundHint: 'ドラマチックで幻想的に広がるメジャーコード（6番目の音が半音下）です。',
+          explain: '同主短調から借りた ♭VI の借用和音です。壮大でドラマチックな広がりがあり、V や ♭VII へよく進みます。',
+          templates: [
+            { degrees: ['I', 'VIm', '♭VI', 'V'], targetIdx: 2 },
+            { degrees: ['I', 'IV', '♭VI', 'V'], targetIdx: 2 }
+          ]
+        },
+        {
+          id: 'bVII',
+          label: '♭VII（借用）',
+          sub: '借用和音・同主短調',
+          category: '借用和音',
+          degreeHint: '同主短調から借りた ♭VII',
+          soundHint: 'ロックや元気なポップスでよく聞く、カラッとした抜けのあるメジャーコードです。',
+          explain: '同主短調から借りた ♭VII の借用和音です。力強く爽やかな抜け感があり、IV や I へ気持ちよくつながります。',
+          templates: [
+            { degrees: ['I', '♭VII', 'IV', 'I'], targetIdx: 1 },
+            { degrees: ['I', 'IV', '♭VII', 'I'], targetIdx: 2 }
+          ]
+        },
+        {
+          id: 'bIII',
+          label: '♭III（借用）',
+          sub: '借用和音・同主短調',
+          category: '借用和音',
+          degreeHint: '同主短調から借りた ♭III',
+          soundHint: 'メジャーの I から急にワイルドで都会的な空気へ飛び出すメジャーコードです。',
+          explain: '同主短調から借りた ♭III の借用和音です。少しワイルドで都会的な色づけになり、IV や V へよくつながります。',
+          templates: [
+            { degrees: ['I', '♭III', 'IV', 'I'], targetIdx: 1 },
+            { degrees: ['I', 'VIm', '♭III', 'V'], targetIdx: 2 }
+          ]
+        },
+        {
+          id: 'V/V',
+          label: 'V/V（II7）',
+          sub: 'Vへ向かう副属七',
+          category: 'セカンダリードミナント',
+          degreeHint: 'V の完全5度上のセブンス（II7）',
+          soundHint: '次の V へぐいっと強く引っ張るセブンスコードです。',
+          explain: 'V（ドミナント）へ向かうセカンダリードミナント V/V（II7）です。V の完全5度上のセブンスで、サビ前などの期待感を高めます。',
+          templates: [
+            { degrees: ['I', 'II7', 'V', 'I'], targetIdx: 1 },
+            { degrees: ['I', 'IV', 'II7', 'V'], targetIdx: 2 }
+          ]
+        },
+        {
+          id: 'V/VIm',
+          label: 'V/VIm（III7）',
+          sub: 'VImへ向かう副属七',
+          category: 'セカンダリードミナント',
+          degreeHint: 'VIm の完全5度上のセブンス（III7）',
+          soundHint: '次の VIm へ切なくドラマチックに吸い寄せられるセブンスコードです。',
+          explain: 'VIm へ向かうセカンダリードミナント V/VIm（III7）です。丸サ進行にも使われる、切なく大人っぽい響きです。',
+          templates: [
+            { degrees: ['I', 'III7', 'VIm', 'IV'], targetIdx: 1 },
+            { degrees: ['IVM7', 'III7', 'VIm7', 'I'], targetIdx: 1 }
+          ]
+        },
+        {
+          id: 'V/IV',
+          label: 'V/IV（I7）',
+          sub: 'IVへ向かう副属七',
+          category: 'セカンダリードミナント',
+          degreeHint: 'IV の完全5度上のセブンス（I7）',
+          soundHint: 'キー内の IM7 とちがい短7度が付いたセブンスで、次の IV へ明るく飛び出します。',
+          explain: 'IV へ向かうセカンダリードミナント V/IV（I7）です。ダイアトニックの IM7（長7度）とちがい、短7度が付いて IV へ進みたがります。',
+          templates: [
+            { degrees: ['I', 'I7', 'IV', 'V'], targetIdx: 1 },
+            { degrees: ['IM7', 'I7', 'IVM7', 'V7'], targetIdx: 1 }
+          ]
+        },
+        {
+          id: 'V/IIm',
+          label: 'V/IIm（VI7）',
+          sub: 'IImへ向かう副属七',
+          category: 'セカンダリードミナント',
+          degreeHint: 'IIm の完全5度上のセブンス（VI7）',
+          soundHint: '次の IIm（または IIm7）へ滑らかにつながる都会的なセブンスコードです。',
+          explain: 'IIm へ向かうセカンダリードミナント V/IIm（VI7）です。シティポップやジャズで、ツーファイブへ滑らかに進むときによく使われます。',
+          templates: [
+            { degrees: ['I', 'VI7', 'IIm', 'V'], targetIdx: 1 },
+            { degrees: ['IM7', 'VI7', 'IIm7', 'V7'], targetIdx: 1 }
+          ]
+        }
+      ];
+
+      var ROLE_MAP = {};
+      for (var ri = 0; ri < ROLE_DEFS.length; ri++) {
+        ROLE_MAP[ROLE_DEFS[ri].id] = ROLE_DEFS[ri];
+      }
+
+      var EASY_ROLE_IDS = ['ivm', 'bVI', 'bVII', 'V/V', 'V/VIm'];
+      var ALL_ROLE_IDS = ROLE_DEFS.map(function (r) { return r.id; });
+
+      var MOD_TYPES = [
+        {
+          id: 'half_up',
+          name: '半音上（＋1）転調',
+          shift: 1,
+          toMode: 'major',
+          partA: ['I', 'IV', 'V', 'I'],
+          partB: ['I', 'IV', 'V', 'I'],
+          relation: '半音1つ上へダイレクト転調（ラストサビ定番）',
+          explain: 'もとのキーから半音1つ上（＋1）へ一気に上がるダイレクト転調です。テンションをグッと上げたいラストサビの定番です。'
+        },
+        {
+          id: 'whole_up',
+          name: '全音上（＋2）転調',
+          shift: 2,
+          toMode: 'major',
+          partA: ['I', 'IV', 'V', 'I'],
+          partB: ['I', 'IV', 'V', 'I'],
+          relation: '全音1つ（半音2つ）上へダイレクト転調',
+          explain: 'もとのキーから全音1つ上（＋2）へ上がるダイレクト転調です。明るく力強い盛り上がりが出ます。'
+        },
+        {
+          id: 'fifth_up',
+          name: '近親調（5度上・属調）転調',
+          shift: 7,
+          toMode: 'major',
+          partA: ['I', 'IV', 'V', 'I'],
+          partB: ['V7', 'I', 'IV', 'I'],
+          relation: '完全5度上（属調・調号♯1個分）へ転調',
+          explain: '完全5度上の近親調（属調）への転調です。調号が1つしか変わらないため、新キーの V7 → I でとても自然につながります。'
+        },
+        {
+          id: 'fifth_down',
+          name: '近親調（5度下・下属調）転調',
+          shift: 5,
+          toMode: 'major',
+          partA: ['I', 'IV', 'V', 'I'],
+          partB: ['V7', 'I', 'IV', 'I'],
+          relation: '完全5度下（下属調・調号♭1個分）へ転調',
+          explain: '完全5度下の近親調（下属調）への転調です。少し落ち着いた、やさしい広がりのあるキー変化になります。'
+        },
+        {
+          id: 'parallel',
+          name: '同主調（パラレルキー）転調',
+          shift: 0,
+          toMode: 'minor',
+          partA: ['I', 'IV', 'V', 'I'],
+          partB: ['Im', 'IVm', 'V7', 'Im'],
+          relation: '主音は同じままメジャー → マイナーへ切替',
+          explain: '同じ主音（ルート）のままメジャーからマイナーへ切り替わる同主調転調です。曲の雰囲気が一気にシリアスに反転します。'
+        },
+        {
+          id: 'relative',
+          name: '平行調（レラティブキー）転調',
+          shift: 9,
+          toMode: 'minor',
+          partA: ['I', 'IV', 'V', 'I'],
+          partB: ['Im', 'IVm', 'V7', 'Im'],
+          relation: '調号が同じマイナーキー（6度の音）へ転調',
+          explain: '使う音（調号）がまったく同じ平行調マイナーへの転調です。滑らかに明るさから切なさへ切り替わります。'
+        }
+      ];
+
+      var MOD_TYPE_MAP = {};
+      for (var mi = 0; mi < MOD_TYPES.length; mi++) {
+        MOD_TYPE_MAP[MOD_TYPES[mi].id] = MOD_TYPES[mi];
+      }
+
+      function getDifficultyConfig(diffId) {
+        for (var i = 0; i < DIFFICULTIES.length; i++) {
+          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
+        }
+        return DIFFICULTIES[0];
+      }
+
+      function getKeyLabel(root, mode) {
+        return T.pretty(root) + (mode === 'minor' ? 'マイナー' : 'メジャー');
+      }
+
+      function makeKeyId(root, mode) {
+        return root + ':' + mode;
+      }
+
+      function isDiatonicChord(keyRoot, chordName) {
+        var parsed = T.parseChord(chordName);
+        if (!parsed) return false;
+        var triads = T.diatonicChords(keyRoot, 'major', { seventh: false });
+        var sevenths = T.diatonicChords(keyRoot, 'major', { seventh: true });
+        var all = triads.concat(sevenths);
+        for (var i = 0; i < all.length; i++) {
+          var dp = T.parseChord(all[i].name);
+          if (dp && dp.rootPc === parsed.rootPc && dp.type === parsed.type) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function getDiatonicSummary(keyRoot) {
+        var triads = T.diatonicChords(keyRoot, 'major', { seventh: false });
+        return triads.map(function (c) {
+          return {
+            degree: c.degree,
+            degreePretty: T.pretty(c.degree),
+            name: c.name,
+            namePretty: T.pretty(c.name)
+          };
+        });
+      }
+
+      function expandChordObj(keyRoot, degree, index) {
+        var chord = T.degreeToChord(keyRoot, degree);
+        var notes = chord ? T.chordNotes(chord, { octave: 4 }) : [];
+        var parsed = chord ? T.parseChord(chord) : null;
+        return {
+          index: index,
+          degree: degree,
+          degreePretty: T.pretty(degree),
+          chord: chord || degree,
+          chordPretty: T.pretty(chord || degree),
+          isDiatonic: chord ? isDiatonicChord(keyRoot, chord) : false,
+          notes: notes,
+          bassMidi: parsed ? (36 + (parsed.bass !== null ? parsed.bassPc : parsed.rootPc)) : null
+        };
+      }
+
+      function computeModTarget(fromKey, modTypeId) {
+        var parsed = T.parseChord(fromKey);
+        var mod = MOD_TYPE_MAP[modTypeId];
+        if (!parsed || !mod) return null;
+        var targetPc = T.pc(parsed.rootPc + mod.shift);
+        var toRoot = mod.toMode === 'minor' ? MINOR_KEY_NAMES[targetPc] : MAJOR_KEY_NAMES[targetPc];
+        return {
+          root: toRoot,
+          mode: mod.toMode,
+          keyId: makeKeyId(toRoot, mod.toMode),
+          label: getKeyLabel(toRoot, mod.toMode),
+          modType: mod
+        };
+      }
+
+      function formatChordLine(chords) {
+        return chords.map(function (c) { return c.chordPretty; }).join(' → ');
+      }
+
+      function drawFromPool(pool, count, rng) {
+        var out = [];
+        while (out.length < count) {
+          var batch = T.shuffle(pool, rng);
+          if (out.length > 0 && batch[0] === out[out.length - 1] && batch.length > 1) {
+            var tmp = batch[0];
+            batch[0] = batch[1];
+            batch[1] = tmp;
+          }
+          for (var i = 0; i < batch.length && out.length < count; i++) {
+            out.push(batch[i]);
+          }
+        }
+        return out;
+      }
+
+      function makeDeck(difficulty, totalRounds, rng) {
+        var rand = rng || Math.random;
+        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
+        var diff = getDifficultyConfig(difficulty).id;
+        var items = [];
+        var i;
+
+        if (diff === 'easy') {
+          var easyRoles = drawFromPool(EASY_ROLE_IDS, count, rand);
+          for (i = 0; i < easyRoles.length; i++) {
+            var eTplIdx = Math.floor(rand() * ROLE_MAP[easyRoles[i]].templates.length);
+            items.push({ kind: 'identify', roleId: easyRoles[i], keyRoot: 'C', templateIdx: eTplIdx });
+          }
+          return items;
+        }
+
+        if (diff === 'normal') {
+          var normRoles = drawFromPool(ALL_ROLE_IDS, count, rand);
+          var normKeys = drawFromPool(KEYS_NORMAL, count, rand);
+          for (i = 0; i < normRoles.length; i++) {
+            var nTplIdx = Math.floor(rand() * ROLE_MAP[normRoles[i]].templates.length);
+            items.push({ kind: 'identify', roleId: normRoles[i], keyRoot: normKeys[i], templateIdx: nTplIdx });
+          }
+          return items;
+        }
+
+        // hard: identify と modulation を半々（5問ずつ）
+        var modCount = Math.floor(count / 2);
+        var idCount = count - modCount;
+
+        var hRoles = drawFromPool(ALL_ROLE_IDS, idCount, rand);
+        var hIdKeys = drawFromPool(KEYS_HARD, idCount, rand);
+        var idItems = [];
+        for (i = 0; i < idCount; i++) {
+          var hTplIdx = Math.floor(rand() * ROLE_MAP[hRoles[i]].templates.length);
+          idItems.push({ kind: 'identify', roleId: hRoles[i], keyRoot: hIdKeys[i], templateIdx: hTplIdx });
+        }
+
+        var modIds = MOD_TYPES.map(function (m) { return m.id; });
+        var hModTypes = drawFromPool(modIds, modCount, rand);
+        var hModKeys = drawFromPool(KEYS_HARD, modCount, rand);
+        var modItems = [];
+        for (i = 0; i < modCount; i++) {
+          modItems.push({ kind: 'modulation', modTypeId: hModTypes[i], fromKey: hModKeys[i] });
+        }
+
+        var ii = 0;
+        var miIdx = 0;
+        for (i = 0; i < count; i++) {
+          if (i % 2 === 1 && miIdx < modItems.length) {
+            items.push(modItems[miIdx++]);
+          } else if (ii < idItems.length) {
+            items.push(idItems[ii++]);
+          } else if (miIdx < modItems.length) {
+            items.push(modItems[miIdx++]);
+          }
+        }
+        return items;
+      }
+
+      function makeIdentifyRound(index, rng, diff, roleId, keyRoot, templateIdx) {
+        var role = ROLE_MAP[roleId] || ROLE_DEFS[0];
+        var key = keyRoot || 'C';
+        var tplIdx = (typeof templateIdx === 'number' && role.templates[templateIdx])
+          ? templateIdx
+          : Math.floor(rng() * role.templates.length);
+        var tpl = role.templates[tplIdx];
+
+        var chords = [];
+        var nonDiaIndices = [];
+        for (var i = 0; i < tpl.degrees.length; i++) {
+          var item = expandChordObj(key, tpl.degrees[i], i);
+          chords.push(item);
+          if (!item.isDiatonic) nonDiaIndices.push(i);
+        }
+
+        var targetIndex = nonDiaIndices.length === 1 ? nonDiaIndices[0] : tpl.targetIdx;
+        var targetChord = chords[targetIndex];
+
+        var poolIds = diff === 'easy' ? EASY_ROLE_IDS : ALL_ROLE_IDS;
+        var optIds = [role.id];
+        var others = T.shuffle(poolIds.filter(function (id) { return id !== role.id; }), rng);
+        for (var o = 0; o < others.length && optIds.length < 4; o++) {
+          optIds.push(others[o]);
+        }
+        optIds = T.shuffle(optIds, rng);
+
+        var options = optIds.map(function (id) {
+          var def = ROLE_MAP[id];
+          return { value: def.id, label: def.label, sub: def.sub };
+        });
+
+        var diaSummary = getDiatonicSummary(key);
+        var diaText = diaSummary.map(function (d) { return d.namePretty; }).join('・');
+        var qNum = 'Q' + (index + 1);
+
+        return {
+          index: index,
+          difficulty: diff,
+          kind: 'identify',
+          keyRoot: key,
+          keyLabel: getKeyLabel(key, 'major'),
+          roleId: role.id,
+          roleLabel: role.label,
+          roleCategory: role.category,
+          chords: chords,
+          targetIndex: targetIndex,
+          nonDiaCount: nonDiaIndices.length,
+          bpm: 96,
+          prompt: qNum + '：キー ' + T.pretty(key) + ' の進行から「キー外のコード」をタップしよう',
+          step2Prompt: 'この「' + targetChord.chordPretty + '」の正体はどれ？',
+          options: options,
+          answer: role.id,
+          answerLabel: targetChord.chordPretty + '（' + role.label + '）',
+          diatonicSummary: diaSummary,
+          hint: 'キー ' + T.pretty(key) + ' のダイアトニックコードは「' + diaText + '」の7つ（とセブンス）。これ以外を探そう！ 正体のヒント：' + role.soundHint,
+          explain: 'キー ' + T.pretty(key) + ' でキー外のコードは「' + targetChord.chordPretty + '（' + targetChord.degreePretty + '）」。' + role.explain
+        };
+      }
+
+      function makeModulationRound(index, rng, diff, modTypeId, fromKey) {
+        var fKey = fromKey || 'C';
+        var mId = modTypeId || T.pick(MOD_TYPES, rng).id;
+        var target = computeModTarget(fKey, mId);
+        var mod = target.modType;
+
+        var partA = mod.partA.map(function (deg, i) {
+          return expandChordObj(fKey, deg, i);
+        });
+        var partB = mod.partB.map(function (deg, i) {
+          return expandChordObj(target.root, deg, mod.partA.length + i);
+        });
+        var allChords = partA.concat(partB);
+
+        var otherModIds = T.shuffle(
+          MOD_TYPES.map(function (m) { return m.id; }).filter(function (id) { return id !== mod.id; }),
+          rng
+        );
+        var optEntries = [{
+          value: target.keyId,
+          label: target.label
+        }];
+        for (var i = 0; i < otherModIds.length && optEntries.length < 4; i++) {
+          var cand = computeModTarget(fKey, otherModIds[i]);
+          if (cand && cand.keyId !== target.keyId) {
+            optEntries.push({
+              value: cand.keyId,
+              label: cand.label
+            });
+          }
+        }
+        var options = T.shuffle(optEntries, rng);
+
+        var landingChord = partB[partB.length - 1];
+        var partBText = formatChordLine(partB);
+        var qNum = 'Q' + (index + 1);
+
+        return {
+          index: index,
+          difficulty: diff,
+          kind: 'modulation',
+          fromKey: fKey,
+          fromKeyLabel: getKeyLabel(fKey, 'major'),
+          toKeyRoot: target.root,
+          toKeyMode: target.mode,
+          toKeyId: target.keyId,
+          toKeyLabel: target.label,
+          modTypeId: mod.id,
+          modTypeName: mod.name,
+          partA: partA,
+          partB: partB,
+          chords: allChords,
+          bpm: 102,
+          prompt: qNum + '：キー ' + T.pretty(fKey) + ' から転調！ 新しいキーはどれ？',
+          options: options,
+          answer: target.keyId,
+          answerLabel: target.label + '（' + mod.name + '）',
+          hint: 'ヒント（音なしでもOK）：後半のコードは「' + partBText + '」（最後の着地コードが ' + landingChord.chordPretty + '）。' + mod.relation,
+          explain: getKeyLabel(fKey, 'major') + ' → ' + target.label + '（' + mod.name + '）。後半のコードは ' + partBText + '。' + mod.explain
+        };
+      }
+
+      function makeRound(index, rng, difficulty, deckItem) {
+        var rand = rng || Math.random;
+        var diff = getDifficultyConfig(difficulty).id;
+
+        if (deckItem && deckItem.kind === 'modulation') {
+          return makeModulationRound(index, rand, diff, deckItem.modTypeId, deckItem.fromKey);
+        }
+        if (deckItem && deckItem.kind === 'identify') {
+          return makeIdentifyRound(index, rand, diff, deckItem.roleId, deckItem.keyRoot, deckItem.templateIdx);
+        }
+
+        if (diff === 'hard' && index % 2 === 1) {
+          var modId = T.pick(MOD_TYPES, rand).id;
+          var mKey = T.pick(KEYS_HARD, rand);
+          return makeModulationRound(index, rand, diff, modId, mKey);
+        }
+
+        var rolePool = diff === 'easy' ? EASY_ROLE_IDS : ALL_ROLE_IDS;
+        var keyPool = diff === 'easy' ? KEYS_EASY : (diff === 'normal' ? KEYS_NORMAL : KEYS_HARD);
+        return makeIdentifyRound(index, rand, diff, T.pick(rolePool, rand), T.pick(keyPool, rand));
+      }
+
+      function judgeStep1(round, tappedIndex) {
+        if (!round || round.kind !== 'identify') {
+          return { ok: false, isDiatonic: true, chordPretty: '-' };
+        }
+        var chord = round.chords[tappedIndex];
+        if (!chord) {
+          return { ok: false, isDiatonic: true, chordPretty: '-' };
+        }
+        var ok = tappedIndex === round.targetIndex && !chord.isDiatonic;
+        return {
+          ok: ok,
+          isDiatonic: chord.isDiatonic,
+          chordPretty: chord.chordPretty
+        };
+      }
+
+      function judgeStep2(round, pickedRoleId) {
+        if (!round || round.kind !== 'identify') {
+          return { ok: false, yoursLabel: '-', correctLabel: '-' };
+        }
+        var valid = false;
+        for (var i = 0; i < round.options.length; i++) {
+          if (round.options[i].value === pickedRoleId) {
+            valid = true;
+            break;
+          }
+        }
+        var def = ROLE_MAP[pickedRoleId];
+        return {
+          ok: valid && pickedRoleId === round.roleId,
+          yoursLabel: def ? def.label : (pickedRoleId || '-'),
+          correctLabel: round.roleLabel
+        };
+      }
+
+      function judgeModulation(round, pickedKeyId) {
+        if (!round || round.kind !== 'modulation') {
+          return { ok: false, yoursLabel: '-', correctLabel: '-' };
+        }
+        var pickedLabel = pickedKeyId || '-';
+        var valid = false;
+        for (var i = 0; i < round.options.length; i++) {
+          if (round.options[i].value === pickedKeyId) {
+            valid = true;
+            pickedLabel = round.options[i].label;
+            break;
+          }
+        }
+        return {
+          ok: valid && pickedKeyId === round.toKeyId,
+          yoursLabel: pickedLabel,
+          correctLabel: round.answerLabel
+        };
+      }
+
+      function judgeAnswer(round, userInput) {
+        if (!round) return { ok: false, yoursLabel: '-', correctLabel: '-' };
+        if (round.kind === 'modulation') {
+          return judgeModulation(round, typeof userInput === 'string' ? userInput : '');
+        }
+        var input = userInput || {};
+        var step1FirstOk = typeof input.step1FirstOk === 'boolean'
+          ? input.step1FirstOk
+          : judgeStep1(round, input.chordIndex).ok;
+        var s2 = judgeStep2(round, input.roleId);
+        return {
+          ok: step1FirstOk && s2.ok,
+          step1Ok: step1FirstOk,
+          step2Ok: s2.ok,
+          yoursLabel: (step1FirstOk ? 'Step1✓ / ' : 'Step1✗ / ') + s2.yoursLabel,
+          correctLabel: round.answerLabel
+        };
+      }
+
+      return {
+        LESSON_NN: LESSON_NN,
+        TOTAL_ROUNDS: TOTAL_ROUNDS,
+        DIFFICULTIES: DIFFICULTIES,
+        KEYS_EASY: KEYS_EASY,
+        KEYS_NORMAL: KEYS_NORMAL,
+        KEYS_HARD: KEYS_HARD,
+        ROLE_DEFS: ROLE_DEFS,
+        EASY_ROLE_IDS: EASY_ROLE_IDS,
+        ALL_ROLE_IDS: ALL_ROLE_IDS,
+        MOD_TYPES: MOD_TYPES,
+        getDifficultyConfig: getDifficultyConfig,
+        getKeyLabel: getKeyLabel,
+        isDiatonicChord: isDiatonicChord,
+        getDiatonicSummary: getDiatonicSummary,
+        computeModTarget: computeModTarget,
+        makeDeck: makeDeck,
+        makeRound: makeRound,
+        judgeStep1: judgeStep1,
+        judgeStep2: judgeStep2,
+        judgeModulation: judgeModulation,
+        judgeAnswer: judgeAnswer
+      };
+    }
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var logic = createGame08Logic(MT);
+      var root = document.getElementById('game-root');
+
+      MT.ui.header(logic.LESSON_NN, { mode: 'game' });
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+            var v = attrs[k];
+            if (k === 'class') node.className = v;
+            else if (k === 'text') node.textContent = v;
+            else if (k.indexOf('on') === 0 && typeof v === 'function') {
+              node.addEventListener(k.slice(2).toLowerCase(), v);
+            } else if (v !== null && v !== undefined && v !== false) {
+              node.setAttribute(k, v === true ? '' : String(v));
+            }
+          }
+        }
+        if (children) {
+          for (var i = 0; i < children.length; i++) {
+            var c = children[i];
+            if (c == null) continue;
+            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      var state = {
+        difficulty: 'easy',
+        deck: [],
+        index: 0,
+        score: 0,
+        step1FirstCount: 0,
+        step2OkCount: 0,
+        modOkCount: 0,
+        modTotalCount: 0,
+        identifyTotalCount: 0,
+        mistakes: [],
+        activeSeq: null,
+        highlightTimers: [],
+        autoPlayId: null,
+        keyHandler: null,
+        rng: Math.random
+      };
+
+      function clearPlayTimers() {
+        for (var i = 0; i < state.highlightTimers.length; i++) {
+          clearTimeout(state.highlightTimers[i]);
+        }
+        state.highlightTimers = [];
+        if (state.activeSeq) {
+          state.activeSeq.stop();
+          state.activeSeq = null;
+        }
+        MT.audio.stopAll();
+      }
+
+      function clearAsync() {
+        clearPlayTimers();
+        if (state.autoPlayId !== null) {
+          clearTimeout(state.autoPlayId);
+          state.autoPlayId = null;
+        }
+        if (state.keyHandler) {
+          document.removeEventListener('keydown', state.keyHandler);
+          state.keyHandler = null;
+        }
+      }
+
+      function playSingleChord(chordItem) {
+        MT.audio.unlock();
+        clearPlayTimers();
+        if (!chordItem || !chordItem.notes || !chordItem.notes.length) return;
+        MT.audio.playChord(chordItem.notes, { dur: 0.95, inst: 'piano', vel: 0.8 });
+        if (chordItem.bassMidi !== null) {
+          MT.audio.playNote(chordItem.bassMidi, { dur: 0.95, inst: 'bass', vel: 0.65 });
+        }
+      }
+
+      function playProgression(chords, bpm, onStep) {
+        MT.audio.unlock();
+        clearPlayTimers();
+        if (!chords || !chords.length) return;
+
+        var safeBpm = bpm || 96;
+        var beatLen = 2;
+        var secPerBeat = 60 / safeBpm;
+        var events = [];
+
+        for (var i = 0; i < chords.length; i++) {
+          var ch = chords[i];
+          var beat = i * beatLen;
+          if (ch.notes && ch.notes.length) {
+            events.push({ beat: beat, notes: ch.notes, len: beatLen * 0.94, inst: 'piano', vel: 0.78 });
+          }
+          if (ch.bassMidi !== null) {
+            events.push({ beat: beat, notes: [ch.bassMidi], len: beatLen * 0.94, inst: 'bass', vel: 0.66 });
+          }
+          if (typeof onStep === 'function') {
+            (function (idx, delayMs) {
+              var tid = setTimeout(function () { onStep(idx); }, delayMs);
+              state.highlightTimers.push(tid);
+            })(i, Math.round(beat * secPerBeat * 1000));
+          }
+        }
+
+        if (typeof onStep === 'function') {
+          var endMs = Math.round(chords.length * beatLen * secPerBeat * 1000);
+          var endTid = setTimeout(function () { onStep(-1); }, endMs);
+          state.highlightTimers.push(endTid);
+        }
+
+        state.activeSeq = MT.audio.playSequence(events, { bpm: safeBpm });
+      }
+
+      function renderStart() {
+        clearAsync();
+
+        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
+        var noteBox = el('p', { class: 'bc-diff-note', text: selectedCfg.desc });
+
+        var card = el('section', { class: 'mt-card mt-game-start' }, [
+          el('h1', { class: 'mt-game-title', text: '借りものコードをさがせ' }),
+          el('div', { class: 'mt-game-desc' }, [
+            el('p', { text: 'コード進行の中から「キー外のコード」をタップし、その正体を選ぼう！' }),
+            el('p', { text: 'むずかしいでは、転調後のキーを聞き当てる問題も登場します（全' + logic.TOTAL_ROUNDS + '問）。' }),
+            el('p', { text: '音が出ない環境でも「ヒント」でダイアトニック一覧やコードを確認できます。' })
+          ])
+        ]);
+
+        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
+        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
+          (function (df) {
+            var btn = el('button', {
+              type: 'button',
+              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
+              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
+              text: df.label,
+              onClick: function () {
+                state.difficulty = df.id;
+                var all = diffGroup.querySelectorAll('.mt-diff-btn');
+                for (var j = 0; j < all.length; j++) {
+                  all[j].classList.remove('is-selected');
+                  all[j].setAttribute('aria-pressed', 'false');
+                }
+                btn.classList.add('is-selected');
+                btn.setAttribute('aria-pressed', 'true');
+                noteBox.textContent = df.desc;
+              }
+            });
+            diffGroup.appendChild(btn);
+          })(logic.DIFFICULTIES[i]);
+        }
+
+        card.appendChild(diffGroup);
+        card.appendChild(noteBox);
+        card.appendChild(el('div', { class: 'mt-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--lg',
+            text: 'スタート',
+            onClick: function () {
+              MT.audio.unlock();
+              startGame();
+            }
+          })
+        ]));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      function startGame() {
+        clearAsync();
+        state.index = 0;
+        state.score = 0;
+        state.step1FirstCount = 0;
+        state.step2OkCount = 0;
+        state.modOkCount = 0;
+        state.modTotalCount = 0;
+        state.identifyTotalCount = 0;
+        state.mistakes = [];
+        state.rng = Math.random;
+        state.deck = logic.makeDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
+        renderRound();
+      }
+
+      function finishGame() {
+        clearAsync();
+        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
+        var diffCfg = logic.getDifficultyConfig(state.difficulty);
+
+        MT.ui.result({
+          el: root,
+          nn: logic.LESSON_NN,
+          score: state.score,
+          max: logic.TOTAL_ROUNDS,
+          review: state.mistakes,
+          gainedXp: res.gainedXp,
+          newBest: res.newBest,
+          cleared: res.cleared,
+          newBadges: res.newBadges,
+          onRetry: renderStart
+        });
+
+        var metaBox = root.querySelector('.mt-result__meta');
+        if (metaBox) {
+          var pills = [el('span', { class: 'mt-pill', text: '難易度：' + diffCfg.label })];
+          if (state.identifyTotalCount > 0) {
+            pills.push(el('span', {
+              class: 'mt-pill mt-pill--read',
+              text: '一発発見 ' + state.step1FirstCount + '/' + state.identifyTotalCount
+            }));
+            pills.push(el('span', {
+              class: 'mt-pill mt-pill--best',
+              text: '正体当て ' + state.step2OkCount + '/' + state.identifyTotalCount
+            }));
+          }
+          if (state.modTotalCount > 0) {
+            pills.push(el('span', {
+              class: 'mt-pill mt-pill--read',
+              text: '転調 ' + state.modOkCount + '/' + state.modTotalCount
+            }));
+          }
+          var extra = el('div', { class: 'bc-result-extra' }, pills);
+          metaBox.parentNode.insertBefore(extra, metaBox.nextSibling);
+        }
+      }
+
+      function renderIdentifyRound(round, card, scorePill) {
+        state.identifyTotalCount += 1;
+
+        var step = 1;
+        var step1FirstOk = true;
+        var step1WrongCount = 0;
+        var answered = false;
+
+        card.appendChild(el('div', { class: 'bc-key-bar' }, [
+          el('span', { class: 'bc-key-pill', text: 'キー：' + round.keyLabel }),
+          el('span', { text: '借りもの（キー外）は1つだけ' })
+        ]));
+
+        var step1Pill = el('span', { class: 'bc-step-pill is-active', text: 'Step 1：キー外をタップ' });
+        var step2Pill = el('span', { class: 'bc-step-pill', text: 'Step 2：正体を選ぶ' });
+        card.appendChild(el('div', { class: 'bc-steps' }, [step1Pill, step2Pill]));
+
+        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
+        var chordButtons = [];
+
+        function setPlayingIndex(idx) {
+          for (var i = 0; i < chordButtons.length; i++) {
+            if (i === idx) chordButtons[i].classList.add('is-playing');
+            else chordButtons[i].classList.remove('is-playing');
+          }
+        }
+
+        function doPlayProg() {
+          playProgression(round.chords, round.bpm, setPlayingIndex);
+        }
+
+        var toolsRow = el('div', { class: 'mt-game-tools' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ 進行を聞く',
+            onClick: doPlayProg
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '💡 ヒント',
+            onClick: function () { hintBox.hidden = !hintBox.hidden; }
+          })
+        ]);
+        card.appendChild(toolsRow);
+        card.appendChild(hintBox);
+
+        var noticeBox = el('div', { class: 'bc-notice', hidden: true });
+        var progGrid = el('div', { class: 'bc-prog-grid', role: 'group', 'aria-label': 'コード進行のボタン' });
+        var step2Wrap = el('div', { class: 'bc-step2', hidden: true });
+        var feedback = el('div', { class: 'mt-feedback', hidden: true });
+        var nextBtn = null;
+
+        for (var ci = 0; ci < round.chords.length; ci++) {
+          (function (ch, idx) {
+            var posSpan = el('span', { class: 'bc-chord-btn__pos', text: (idx + 1) + 'つ目' });
+            var nameSpan = el('span', { class: 'bc-chord-btn__name', text: ch.chordPretty });
+            var subSpan = el('span', { class: 'bc-chord-btn__sub', text: 'タップ' });
+
+            var btn = el('button', {
+              type: 'button',
+              class: 'bc-chord-btn',
+              'aria-label': (idx + 1) + 'つ目のコード ' + ch.chordPretty,
+              onClick: function () {
+                if (step === 2 || answered) {
+                  playSingleChord(ch);
+                  setPlayingIndex(idx);
+                  return;
+                }
+                var judged1 = logic.judgeStep1(round, idx);
+                playSingleChord(ch);
+                setPlayingIndex(idx);
+
+                if (!judged1.ok) {
+                  step1FirstOk = false;
+                  step1WrongCount += 1;
+                  btn.classList.add('is-wrong');
+                  btn.disabled = true;
+                  subSpan.textContent = '✗ キー内';
+                  step1Pill.className = 'bc-step-pill is-miss';
+                  noticeBox.hidden = false;
+                  noticeBox.className = 'bc-notice is-warn';
+                  noticeBox.textContent = '✗ ' + ch.chordPretty + ' はキー ' + MT.theory.pretty(round.keyRoot) + ' のダイアトニックコードです。もう1つ探してみよう！';
+                } else {
+                  step = 2;
+                  btn.classList.add('is-correct');
+                  subSpan.textContent = '✓ キー外！';
+                  step1Pill.className = step1FirstOk ? 'bc-step-pill is-done' : 'bc-step-pill is-miss';
+                  step1Pill.textContent = step1FirstOk ? 'Step 1：✓ 一発発見' : 'Step 1：✓ 発見（ミス' + step1WrongCount + '）';
+                  step2Pill.className = 'bc-step-pill is-active';
+
+                  for (var k = 0; k < chordButtons.length; k++) {
+                    if (k !== idx) {
+                      chordButtons[k].classList.remove('is-playing');
+                      if (!chordButtons[k].classList.contains('is-wrong')) {
+                        chordButtons[k].querySelector('.bc-chord-btn__sub').textContent = '♪ 試聴';
+                      }
+                      chordButtons[k].disabled = false;
+                    }
+                  }
+
+                  noticeBox.hidden = false;
+                  noticeBox.className = 'bc-notice is-ok';
+                  noticeBox.textContent = '✓ 発見！ 「' + ch.chordPretty + '」はキー外のコードです。続けて正体を選ぼう！';
+                  step2Wrap.hidden = false;
+                }
+              }
+            }, [posSpan, nameSpan, subSpan]);
+
+            chordButtons.push(btn);
+            progGrid.appendChild(btn);
+          })(round.chords[ci], ci);
+        }
+
+        card.appendChild(progGrid);
+        card.appendChild(noticeBox);
+
+        // Step 2 選択肢
+        step2Wrap.appendChild(el('h3', { class: 'bc-step2__title', text: round.step2Prompt }));
+        var choicesHost = el('div');
+        step2Wrap.appendChild(choicesHost);
+
+        var chCtrl = MT.ui.choices(choicesHost, round.options, function (pickedIdx, value) {
+          if (answered) return;
+          answered = true;
+          clearPlayTimers();
+
+          var judgedAll = logic.judgeAnswer(round, {
+            step1FirstOk: step1FirstOk,
+            roleId: value
+          });
+
+          if (step1FirstOk) state.step1FirstCount += 1;
+          if (judgedAll.step2Ok) state.step2OkCount += 1;
+
+          chCtrl.mark(pickedIdx, judgedAll.step2Ok);
+          if (!judgedAll.step2Ok) {
+            for (var oi = 0; oi < round.options.length; oi++) {
+              if (round.options[oi].value === round.roleId) chCtrl.mark(oi, true);
+            }
+          }
+          chCtrl.disable(true);
+
+          step2Pill.className = judgedAll.step2Ok ? 'bc-step-pill is-done' : 'bc-step-pill is-miss';
+          step2Pill.textContent = judgedAll.step2Ok ? 'Step 2：✓ 正解' : 'Step 2：✗ 不正解';
+
+          // 全コードの度数を表示
+          for (var k = 0; k < chordButtons.length; k++) {
+            var chObj = round.chords[k];
+            chordButtons[k].disabled = false;
+            var subEl = chordButtons[k].querySelector('.bc-chord-btn__sub');
+            if (k === round.targetIndex) {
+              chordButtons[k].classList.remove('is-wrong');
+              chordButtons[k].classList.add('is-correct');
+              subEl.textContent = '★ ' + chObj.degreePretty;
+            } else {
+              chordButtons[k].classList.remove('is-playing');
+              subEl.textContent = chObj.degreePretty;
+            }
+          }
+
+          if (judgedAll.ok) {
+            state.score += 1;
+            scorePill.textContent = '正解 ' + state.score;
+          } else {
+            state.mistakes.push({
+              prompt: round.prompt,
+              yours: judgedAll.yoursLabel,
+              correct: judgedAll.correctLabel,
+              explain: round.explain
+            });
+          }
+
+          feedback.hidden = false;
+          feedback.className = 'mt-feedback ' + (judgedAll.ok ? 'is-correct' : 'is-wrong');
+          feedback.innerHTML = '';
+
+          var titleText;
+          if (judgedAll.ok) {
+            titleText = '✓ パーフェクト正解！ ' + round.answerLabel;
+          } else if (judgedAll.step2Ok && !judgedAll.step1Ok) {
+            titleText = '✗ おしい！ Step 1 でキー内を選んだので不正解（正体は正解！）';
+          } else {
+            titleText = '✗ 残念… 正解：' + round.answerLabel;
+          }
+          feedback.appendChild(el('div', { class: 'mt-feedback__title', text: titleText }));
+
+          feedback.appendChild(el('div', { class: 'bc-status-row' }, [
+            el('span', {
+              class: 'mt-pill ' + (judgedAll.step1Ok ? 'mt-pill--best' : ''),
+              text: 'Step 1：' + (judgedAll.step1Ok ? '✓ 一発発見' : '✗ ミスあり')
+            }),
+            el('span', {
+              class: 'mt-pill ' + (judgedAll.step2Ok ? 'mt-pill--best' : ''),
+              text: 'Step 2：' + (judgedAll.step2Ok ? '✓ 正解' : '✗ 不正解')
+            })
+          ]));
+
+          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
+
+          nextBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary',
+            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
+            onClick: function () {
+              clearAsync();
+              state.index += 1;
+              renderRound();
+            }
+          });
+
+          feedback.appendChild(el('div', { class: 'mt-actions' }, [
+            nextBtn,
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '♪ キー外コードを聞く',
+              onClick: function () {
+                playSingleChord(round.chords[round.targetIndex]);
+                setPlayingIndex(round.targetIndex);
+              }
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--ghost mt-btn--small',
+              text: '▶ 進行を聞き直す',
+              onClick: doPlayProg
+            })
+          ]));
+
+          nextBtn.focus();
+        });
+
+        card.appendChild(step2Wrap);
+        card.appendChild(feedback);
+
+        state.keyHandler = function (ev) {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var key = (ev.key || '').toLowerCase();
+          if (key === 'r') {
+            ev.preventDefault();
+            doPlayProg();
+          } else if (key === 'h') {
+            ev.preventDefault();
+            hintBox.hidden = !hintBox.hidden;
+          } else if (answered && key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
+            ev.preventDefault();
+            if (nextBtn) nextBtn.click();
+          }
+        };
+        document.addEventListener('keydown', state.keyHandler);
+
+        state.autoPlayId = setTimeout(function () {
+          state.autoPlayId = null;
+          doPlayProg();
+        }, 160);
+      }
+
+      function renderModulationRound(round, card, scorePill) {
+        state.modTotalCount += 1;
+        var answered = false;
+
+        card.appendChild(el('div', { class: 'bc-key-bar' }, [
+          el('span', { class: 'bc-key-pill', text: '転調前：' + round.fromKeyLabel }),
+          el('span', { text: '後半の4コードは新しいキーへ引っ越し！' })
+        ]));
+
+        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
+        var allCards = [];
+
+        function setPlayingIndex(idx) {
+          for (var i = 0; i < allCards.length; i++) {
+            if (i === idx) allCards[i].classList.add('is-playing');
+            else allCards[i].classList.remove('is-playing');
+          }
+        }
+
+        function doPlayProg() {
+          playProgression(round.chords, round.bpm, setPlayingIndex);
+        }
+
+        card.appendChild(el('div', { class: 'mt-game-tools' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ 転調の進行を聞く',
+            onClick: doPlayProg
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '💡 ヒント',
+            onClick: function () { hintBox.hidden = !hintBox.hidden; }
+          })
+        ]));
+        card.appendChild(hintBox);
+
+        // 転調前
+        var partAGrid = el('div', { class: 'bc-mod-grid' });
+        for (var a = 0; a < round.partA.length; a++) {
+          var ac = round.partA[a];
+          var aNode = el('div', { class: 'bc-mod-card' }, [
+            el('span', { class: 'bc-mod-card__num', text: '前' + (a + 1) }),
+            el('span', { class: 'bc-mod-card__name', text: ac.chordPretty }),
+            el('span', { class: 'bc-mod-card__deg', text: ac.degreePretty })
+          ]);
+          allCards.push(aNode);
+          partAGrid.appendChild(aNode);
+        }
+        card.appendChild(el('div', { class: 'bc-mod-part' }, [
+          el('div', { class: 'bc-mod-part__label', text: '転調前（' + round.fromKeyLabel + '）' }),
+          partAGrid
+        ]));
+
+        card.appendChild(el('div', { class: 'bc-mod-arrow', text: '↓ 転調！' }));
+
+        // 転調後（回答前はマスク）
+        var partBLabel = el('div', { class: 'bc-mod-part__label', text: '転調後（新しいキーは？）' });
+        var partBGrid = el('div', { class: 'bc-mod-grid' });
+        var partBCards = [];
+        for (var b = 0; b < round.partB.length; b++) {
+          var bNode = el('div', { class: 'bc-mod-card is-masked' }, [
+            el('span', { class: 'bc-mod-card__num', text: '後' + (b + 1) }),
+            el('span', { class: 'bc-mod-card__name', text: '？' }),
+            el('span', { class: 'bc-mod-card__deg', text: '耳で確認' })
+          ]);
+          allCards.push(bNode);
+          partBCards.push(bNode);
+          partBGrid.appendChild(bNode);
+        }
+        card.appendChild(el('div', { class: 'bc-mod-part is-after' }, [partBLabel, partBGrid]));
+
+        var choicesHost = el('div');
+        card.appendChild(choicesHost);
+
+        var feedback = el('div', { class: 'mt-feedback', hidden: true });
+        card.appendChild(feedback);
+        var nextBtn = null;
+
+        var chCtrl = MT.ui.choices(choicesHost, round.options, function (pickedIdx, value) {
+          if (answered) return;
+          answered = true;
+          clearPlayTimers();
+
+          var judged = logic.judgeModulation(round, value);
+          chCtrl.mark(pickedIdx, judged.ok);
+          if (!judged.ok) {
+            for (var oi = 0; oi < round.options.length; oi++) {
+              if (round.options[oi].value === round.toKeyId) chCtrl.mark(oi, true);
+            }
+          }
+          chCtrl.disable(true);
+
+          // 後半コードを公開
+          partBLabel.textContent = '転調後（' + round.toKeyLabel + ' ／ ' + round.modTypeName + '）';
+          for (var j = 0; j < partBCards.length; j++) {
+            var bc = round.partB[j];
+            partBCards[j].classList.remove('is-masked');
+            partBCards[j].querySelector('.bc-mod-card__name').textContent = bc.chordPretty;
+            partBCards[j].querySelector('.bc-mod-card__deg').textContent = bc.degreePretty;
+          }
+
+          if (judged.ok) {
+            state.score += 1;
+            state.modOkCount += 1;
+            scorePill.textContent = '正解 ' + state.score;
+          } else {
+            state.mistakes.push({
+              prompt: round.prompt,
+              yours: judged.yoursLabel,
+              correct: judged.correctLabel,
+              explain: round.explain
+            });
+          }
+
+          feedback.hidden = false;
+          feedback.className = 'mt-feedback ' + (judged.ok ? 'is-correct' : 'is-wrong');
+          feedback.innerHTML = '';
+          feedback.appendChild(el('div', {
+            class: 'mt-feedback__title',
+            text: judged.ok ? '✓ 正解！ ' + round.answerLabel : '✗ 残念… 正解：' + round.answerLabel
+          }));
+          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
+
+          nextBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary',
+            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
+            onClick: function () {
+              clearAsync();
+              state.index += 1;
+              renderRound();
+            }
+          });
+
+          feedback.appendChild(el('div', { class: 'mt-actions' }, [
+            nextBtn,
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '▶ もう一度聞く',
+              onClick: doPlayProg
+            })
+          ]));
+
+          nextBtn.focus();
+        });
+
+        state.keyHandler = function (ev) {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var key = (ev.key || '').toLowerCase();
+          if (key === 'r') {
+            ev.preventDefault();
+            doPlayProg();
+          } else if (key === 'h') {
+            ev.preventDefault();
+            hintBox.hidden = !hintBox.hidden;
+          } else if (answered && key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
+            ev.preventDefault();
+            if (nextBtn) nextBtn.click();
+          }
+        };
+        document.addEventListener('keydown', state.keyHandler);
+
+        state.autoPlayId = setTimeout(function () {
+          state.autoPlayId = null;
+          doPlayProg();
+        }, 160);
+      }
+
+      function renderRound() {
+        clearAsync();
+        if (state.index >= logic.TOTAL_ROUNDS) {
+          finishGame();
+          return;
+        }
+
+        var round = logic.makeRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
+        var isMod = round.kind === 'modulation';
+        var card = el('section', { class: 'mt-card mt-game-play' });
+
+        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: '正解 ' + state.score });
+        var modeBadge = el('span', {
+          class: 'bc-mode-badge' + (isMod ? ' is-mod' : ''),
+          text: isMod ? '転調当て' : '借りもの探し'
+        });
+
+        card.appendChild(el('div', { class: 'bc-hud' }, [
+          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
+          el('div', { class: 'bc-hud__stats' }, [modeBadge, scorePill])
+        ]));
+
+        card.appendChild(el('div', { class: 'mt-progress' }, [
+          el('div', {
+            class: 'mt-progress__bar',
+            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
+          })
+        ]));
+
+        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
+
+        if (isMod) renderModulationRound(round, card, scorePill);
+        else renderIdentifyRound(round, card, scorePill);
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      window.addEventListener('beforeunload', clearAsync);
+      renderStart();
+    })();
+  </script>
+</body>
+</html>
