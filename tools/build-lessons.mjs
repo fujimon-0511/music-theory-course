@@ -1,0 +1,477 @@
+// tools/build-lessons.mjs - lessons/*.md → lessons/*.html（依存パッケージなし・Node 20）
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const LESSONS_DIR = path.join(ROOT, 'lessons');
+const MT = require(path.join(ROOT, 'assets', 'mt-core.js'));
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str);
+}
+
+function sanitizeUrl(url) {
+  const trimmed = String(url).trim();
+  if (/^(javascript|vbscript|data):/i.test(trimmed)) return '#';
+  return trimmed;
+}
+
+function renderSpecialToken(raw, lessonMeta) {
+  const text = raw.trim();
+  if (text === 'game') {
+    const href = lessonMeta
+      ? `../games/${lessonMeta.nn}-${lessonMeta.slug}.html`
+      : '#';
+    const label = lessonMeta
+      ? `🎮 第${lessonMeta.nn}回ミニゲーム「${lessonMeta.game}」に挑戦する`
+      : '🎮 ミニゲームに挑戦する';
+    return `<div class="mt-game-cta"><a class="mt-btn mt-btn--primary mt-btn--lg" href="${escapeAttr(href)}">${escapeHtml(label)}</a></div>`;
+  }
+
+  const playMatch = /^play\s*:\s*(.+)$/i.exec(text);
+  if (playMatch) {
+    const spec = playMatch[1].trim();
+    return `<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="${escapeAttr(spec)}">▶ 再生：${escapeHtml(MT.theory.pretty(spec))}</button></span>`;
+  }
+
+  const arpMatch = /^arp\s*:\s*(.+)$/i.exec(text);
+  if (arpMatch) {
+    const spec = arpMatch[1].trim();
+    return `<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="${escapeAttr(spec)}">♪ 順番に聴く：${escapeHtml(MT.theory.pretty(spec))}</button></span>`;
+  }
+
+  const progMatch = /^prog\s*:\s*(.+)$/i.exec(text);
+  if (progMatch) {
+    const body = progMatch[1];
+    const parts = body.split('|');
+    const chords = parts[0].trim();
+    let bpm = 90;
+    for (let i = 1; i < parts.length; i++) {
+      const bm = /bpm\s*=\s*(\d+)/i.exec(parts[i]);
+      if (bm) bpm = Math.max(40, Math.min(220, parseInt(bm[1], 10)));
+    }
+    const label = MT.theory.pretty(chords);
+    return `<span class="mt-play-inline"><button type="button" class="mt-prog-btn" data-mt-prog="${escapeAttr(chords)}" data-mt-bpm="${bpm}">♫ 進行を聴く（BPM ${bpm}）：${escapeHtml(label)}</button></span>`;
+  }
+
+  return escapeHtml(`[[${raw}]]`);
+}
+
+function renderInline(src, lessonMeta) {
+  const placeholders = [];
+  function stash(html) {
+    const idx = placeholders.length;
+    placeholders.push(html);
+    return `\u0000MT${idx}\u0000`;
+  }
+
+  // 1) コードスパンを保護
+  let s = src.replace(/`([^`]+)`/g, (_, code) => {
+    return stash(`<code>${escapeHtml(code)}</code>`);
+  });
+
+  // 2) 特別記法 [[...]] を保護
+  s = s.replace(/\[\[([^\]]+)\]\]/g, (_, inner) => {
+    return stash(renderSpecialToken(inner, lessonMeta));
+  });
+
+  // 3) 残りの HTML を完全にエスケープ
+  s = escapeHtml(s);
+
+  // 4) リンク [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+    const safe = escapeAttr(sanitizeUrl(url));
+    return `<a href="${safe}">${label}</a>`;
+  });
+
+  // 5) 太字 **text**
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  // 6) プレースホルダを復元
+  s = s.replace(/\u0000MT(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)] ?? '');
+
+  return s;
+}
+
+function isTableSeparator(line) {
+  return /^\s*\|?(\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$/.test(line);
+}
+
+function splitTableRow(line) {
+  let t = line.trim();
+  if (t.startsWith('|')) t = t.slice(1);
+  if (t.endsWith('|')) t = t.slice(0, -1);
+  return t.split('|').map((c) => c.trim());
+}
+
+function slugifyHeading(text, used) {
+  const clean = text.replace(/<[^>]+>/g, '').trim().toLowerCase().replace(/\s+/g, '-').replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]/g, '');
+  let base = clean || 'section';
+  let id = base;
+  let n = 2;
+  while (used.has(id)) {
+    id = `${base}-${n++}`;
+  }
+  used.add(id);
+  return id;
+}
+
+function parseMarkdown(md, lessonMeta) {
+  const lines = md.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  const out = [];
+  const usedIds = new Set();
+  let pageTitle = lessonMeta ? lessonMeta.title : '講座';
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // 空行
+    if (/^\s*$/.test(line)) {
+      i++;
+      continue;
+    }
+
+    // コードブロック ```
+    const fence = /^```([^\n]*)$/.exec(line.trim());
+    if (fence) {
+      const lang = fence[1].trim();
+      const codeLines = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      const cls = lang ? ` class="lang-${escapeAttr(lang)}"` : '';
+      out.push(`<pre><code${cls}>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+      continue;
+    }
+
+    // 囲み :::tip / :::warn / :::try
+    const calloutStart = /^:::(tip|warn|try)(?:\s+(.*))?$/.exec(line.trim());
+    if (calloutStart) {
+      const kind = calloutStart[1];
+      const defaultTitles = { tip: 'ヒント', warn: '注意', try: 'やってみよう' };
+      const titleText = (calloutStart[2] || '').trim() || defaultTitles[kind];
+      const innerLines = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== ':::') {
+        innerLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      const innerHtml = parseMarkdown(innerLines.join('\n'), lessonMeta).html;
+      out.push(
+        `<aside class="callout callout-${kind}">` +
+        `<div class="callout__title">${escapeHtml(titleText)}</div>` +
+        `${innerHtml}</aside>`
+      );
+      continue;
+    }
+
+    // 水平線
+    if (/^\s*(---+|===+|\*\*\*+)\s*$/.test(line)) {
+      out.push('<hr>');
+      i++;
+      continue;
+    }
+
+    // 見出し #〜###
+    const heading = /^(#{1,3})\s+(.+)$/.exec(line);
+    if (heading) {
+      const lvl = heading[1].length;
+      const rawText = heading[2].trim();
+      if (lvl === 1 && !pageTitle) pageTitle = rawText;
+      if (lvl === 1) pageTitle = rawText;
+      const id = slugifyHeading(rawText, usedIds);
+      out.push(`<h${lvl} id="${escapeAttr(id)}">${renderInline(rawText, lessonMeta)}</h${lvl}>`);
+      i++;
+      continue;
+    }
+
+    // テーブル
+    if (line.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const headers = splitTableRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].includes('|') && !/^\s*$/.test(lines[i])) {
+        rows.push(splitTableRow(lines[i]));
+        i++;
+      }
+      let html = '<div class="mt-table-wrap"><table><thead><tr>';
+      for (const h of headers) html += `<th>${renderInline(h, lessonMeta)}</th>`;
+      html += '</tr></thead><tbody>';
+      for (const row of rows) {
+        html += '<tr>';
+        for (let c = 0; c < headers.length; c++) {
+          html += `<td>${renderInline(row[c] ?? '', lessonMeta)}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table></div>';
+      out.push(html);
+      continue;
+    }
+
+    // 引用 >
+    if (/^\s*>\s?/.test(line)) {
+      const quoteLines = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
+        i++;
+      }
+      const qHtml = parseMarkdown(quoteLines.join('\n'), lessonMeta).html;
+      out.push(`<blockquote>${qHtml}</blockquote>`);
+      continue;
+    }
+
+    // 箇条書き（- / *）
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*[-*]\s+/, ''));
+        i++;
+      }
+      out.push(`<ul>${items.map((it) => `<li>${renderInline(it, lessonMeta)}</li>`).join('')}</ul>`);
+      continue;
+    }
+
+    // 番号付きリスト（1. ）
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*\d+\.\s+/, ''));
+        i++;
+      }
+      out.push(`<ol>${items.map((it) => `<li>${renderInline(it, lessonMeta)}</li>`).join('')}</ol>`);
+      continue;
+    }
+
+    // 単独の [[game]] 行は <p> で包まず直接出力
+    if (/^\s*\[\[game\]\]\s*$/.test(line)) {
+      out.push(renderSpecialToken('game', lessonMeta));
+      i++;
+      continue;
+    }
+
+    // 段落
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      !/^\s*$/.test(lines[i]) &&
+      !/^(#{1,3})\s+/.test(lines[i]) &&
+      !/^```/.test(lines[i].trim()) &&
+      !/^:::(tip|warn|try)/.test(lines[i].trim()) &&
+      !/^\s*>\s?/.test(lines[i]) &&
+      !/^\s*[-*]\s+/.test(lines[i]) &&
+      !/^\s*\d+\.\s+/.test(lines[i]) &&
+      !/^\s*(---+|===+|\*\*\*+)\s*$/.test(lines[i]) &&
+      !(lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) &&
+      !/^\s*\[\[game\]\]\s*$/.test(lines[i])
+    ) {
+      paraLines.push(lines[i].trim());
+      i++;
+    }
+    if (paraLines.length > 0) {
+      out.push(`<p>${renderInline(paraLines.join(' '), lessonMeta)}</p>`);
+    }
+  }
+
+  return { html: out.join('\n'), title: pageTitle };
+}
+
+function buildHtmlPage({ html, title, lessonMeta, prevLesson, nextLesson }) {
+  const nn = lessonMeta ? lessonMeta.nn : '';
+  const docTitle = lessonMeta
+    ? `第${lessonMeta.nn}回 ${lessonMeta.title}｜作曲・編曲のための音楽理論講座`
+    : `${title}｜作曲・編曲のための音楽理論講座`;
+
+  const navParts = [];
+  if (prevLesson) {
+    navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="${prevLesson.nn}-${prevLesson.slug}.html">← 第${prevLesson.nn}回</a>`);
+  } else {
+    navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="../index.html">← トップ</a>`);
+  }
+  if (lessonMeta) {
+    navParts.push(`<a class="mt-btn mt-btn--primary mt-btn--small" href="../games/${lessonMeta.nn}-${lessonMeta.slug}.html">🎮 ゲームへ</a>`);
+  }
+  if (nextLesson) {
+    navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="${nextLesson.nn}-${nextLesson.slug}.html">第${nextLesson.nn}回 →</a>`);
+  }
+
+  return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(docTitle)}</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <article class="mt-card mt-lesson">
+${html}
+      <footer class="mt-lesson-footer">
+        <div style="text-align:center;">
+          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="${escapeAttr(nn)}">この回を読了にする（+20 XP）</button>
+        </div>
+        <nav class="mt-lesson-nav" aria-label="前後の回">
+          ${navParts.join('\n          ')}
+        </nav>
+      </footer>
+    </article>
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var nn = ${JSON.stringify(nn)};
+      if (nn) MT.ui.header(nn, { mode: 'lesson' });
+
+      function parseNotesSpec(spec) {
+        var tokens = spec.split(/[\\s,]+/).filter(Boolean);
+        var midis = [];
+        for (var i = 0; i < tokens.length; i++) {
+          var m = MT.theory.noteToMidi(tokens[i]);
+          if (m !== null) {
+            midis.push(m);
+          } else {
+            var cn = MT.theory.chordNotes(tokens[i], { octave: 4 });
+            for (var j = 0; j < cn.length; j++) midis.push(cn[j]);
+          }
+        }
+        return midis;
+      }
+
+      var activeSeq = null;
+      function stopCurrent() {
+        if (activeSeq) { activeSeq.stop(); activeSeq = null; }
+        MT.audio.stopAll();
+      }
+
+      var playBtns = document.querySelectorAll('[data-mt-play]');
+      for (var p = 0; p < playBtns.length; p++) {
+        playBtns[p].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var midis = parseNotesSpec(this.getAttribute('data-mt-play') || '');
+          if (midis.length === 1) MT.audio.playNote(midis[0], { dur: 0.7, inst: 'piano' });
+          else MT.audio.playChord(midis, { dur: 1.0, inst: 'piano' });
+        });
+      }
+
+      var arpBtns = document.querySelectorAll('[data-mt-arp]');
+      for (var a = 0; a < arpBtns.length; a++) {
+        arpBtns[a].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var midis = parseNotesSpec(this.getAttribute('data-mt-arp') || '');
+          MT.audio.playArp(midis, { step: 0.22, dur: 0.55, inst: 'piano' });
+        });
+      }
+
+      var progBtns = document.querySelectorAll('[data-mt-prog]');
+      for (var g = 0; g < progBtns.length; g++) {
+        progBtns[g].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var raw = this.getAttribute('data-mt-prog') || '';
+          var bpm = Number(this.getAttribute('data-mt-bpm')) || 90;
+          var chords = raw.split(/[\\s→,]+/).filter(function (t) { return t && t !== '->'; });
+          var events = [];
+          for (var c = 0; c < chords.length; c++) {
+            var notes = MT.theory.chordNotes(chords[c], { octave: 4 });
+            if (!notes.length) continue;
+            var beat = c * 2;
+            events.push({ beat: beat, notes: notes, len: 1.9, inst: 'piano', vel: 0.75 });
+            var parsed = MT.theory.parseChord(chords[c]);
+            if (parsed) {
+              var bassPc = parsed.bass !== null ? parsed.bassPc : parsed.rootPc;
+              events.push({ beat: beat, notes: [36 + bassPc], len: 1.9, inst: 'bass', vel: 0.65 });
+            }
+          }
+          if (events.length) activeSeq = MT.audio.playSequence(events, { bpm: bpm });
+        });
+      }
+
+      var readBtn = document.getElementById('mt-read-btn');
+      if (readBtn && nn) {
+        function syncReadBtn() {
+          var st = MT.progress.get();
+          var rec = st.lessons[nn];
+          if (rec && rec.read) {
+            readBtn.textContent = '✓ 読了済み';
+            readBtn.disabled = true;
+            readBtn.className = 'mt-btn mt-btn--secondary';
+          }
+        }
+        syncReadBtn();
+        readBtn.addEventListener('click', function () {
+          var res = MT.progress.markRead(nn);
+          syncReadBtn();
+          var xpNodes = document.querySelectorAll('[data-mt-xp]');
+          var info = MT.progress.levelInfo(MT.progress.get().xp);
+          for (var i = 0; i < xpNodes.length; i++) {
+            xpNodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
+          }
+          if (res.gainedXp > 0) MT.ui.toast('読了しました！ +' + res.gainedXp + ' XP');
+          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+function main() {
+  if (!fs.existsSync(LESSONS_DIR)) {
+    console.log('lessons/ ディレクトリが見つからないためスキップしました。');
+    return;
+  }
+
+  const files = fs.readdirSync(LESSONS_DIR)
+    .filter((f) => f.endsWith('.md'))
+    .sort();
+
+  if (files.length === 0) {
+    console.log('変換対象の lessons/*.md はまだありません。');
+    return;
+  }
+
+  for (const file of files) {
+    const base = path.basename(file, '.md');
+    const mdPath = path.join(LESSONS_DIR, file);
+    const outPath = path.join(LESSONS_DIR, `${base}.html`);
+    const md = fs.readFileSync(mdPath, 'utf8');
+
+    const nnMatch = /^(\d{2})-/.exec(base);
+    const idx = nnMatch ? MT.LESSONS.findIndex((l) => l.nn === nnMatch[1]) : -1;
+    const lessonMeta = idx >= 0 ? MT.LESSONS[idx] : null;
+    const prevLesson = idx > 0 ? MT.LESSONS[idx - 1] : null;
+    const nextLesson = idx >= 0 && idx < MT.LESSONS.length - 1 ? MT.LESSONS[idx + 1] : null;
+
+    const { html, title } = parseMarkdown(md, lessonMeta);
+    const finalHtml = buildHtmlPage({ html, title, lessonMeta, prevLesson, nextLesson });
+    fs.writeFileSync(outPath, finalHtml, 'utf8');
+    console.log(`built: lessons/${base}.html`);
+  }
+}
+
+main();

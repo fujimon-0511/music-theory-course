@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サンプルゲーム｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../assets/mt-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var LESSON_NN = '01';
+      MT.ui.header(LESSON_NN, { mode: 'game' });
+
+      // 純粋関数：ラウンド生成（テストしやすいよう UI と分離）
+      function makeRound(index, rng, difficulty) {
+        var pool = difficulty === 'easy'
+          ? [60, 62, 64, 65, 67]
+          : (difficulty === 'normal'
+              ? [60, 62, 64, 65, 67, 69, 71]
+              : [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]);
+
+        var answerMidi = MT.theory.pick(pool, rng);
+        var others = MT.theory.shuffle(pool.filter(function (m) { return m !== answerMidi; }), rng).slice(0, 3);
+        var choiceMidis = MT.theory.shuffle([answerMidi].concat(others), rng);
+        var answerIdx = choiceMidis.indexOf(answerMidi);
+
+        var options = choiceMidis.map(function (m) {
+          return {
+            label: MT.theory.pretty(MT.theory.midiToName(m, { octave: false })),
+            sub: MT.theory.DOREMI[MT.theory.pc(m)],
+            value: m
+          };
+        });
+
+        var answerLabel = MT.theory.pretty(MT.theory.midiToName(answerMidi, { octave: false })) +
+          '（' + MT.theory.DOREMI[MT.theory.pc(answerMidi)] + '）';
+        var whiteHint = MT.theory.midiToName(answerMidi, { octave: false }).indexOf('#') === -1
+          ? '白鍵の音です'
+          : '黒鍵（♯）の音です';
+
+        return {
+          prompt: 'Q' + (index + 1) + '：鳴った音の名前はどれ？',
+          hint: 'ヒント：' + whiteHint + '（高さは MIDI ' + answerMidi + '）',
+          options: options,
+          answer: answerIdx,
+          answerLabel: answerLabel,
+          explain: '正解は ' + answerLabel + '（' + MT.theory.midiToName(answerMidi, { octave: true }) + '）です。',
+          play: function () {
+            MT.audio.playNote(answerMidi, { dur: 0.75, vel: 0.85, inst: 'piano' });
+          }
+        };
+      }
+
+      MT.ui.game({
+        el: document.getElementById('game-root'),
+        nn: LESSON_NN,
+        title: '音名クイズ（テンプレート）',
+        description: [
+          '鳴った音の名前を4択から選ぶ、最小構成のサンプルゲームです。',
+          '「もう一度聞く」ボタンで何度でも確認できます。',
+          '音が出ない環境では「ヒント」を見て確認できます。'
+        ],
+        rounds: 3,
+        makeRound: makeRound
+      });
+    })();
+  </script>
+</body>
+</html>

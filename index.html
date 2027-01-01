@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+  <main class="mt-main">
+    <section class="mt-card mt-hero">
+      <h1>作曲・編曲のための音楽理論講座</h1>
+      <p>楽譜が読めなくても大丈夫。音名からコード進行、作詞・編曲まで全14回でやさしく学べます。</p>
+      <p>毎回の本文で試聴しながら理解し、ミニゲームで耳と手を鍛えて XP をためましょう。</p>
+      <p>最終ゴールは、自分だけの 8〜16 小節の曲（コード・メロディ・歌詞・アレンジ）を作ることです。</p>
+    </section>
+
+    <section class="mt-card" aria-label="進み具合">
+      <div class="mt-stats-top">
+        <div class="mt-level-label">
+          <span class="mt-level-num" id="lv-num">Lv.1</span>
+          <span class="mt-level-title" id="lv-title">見習い</span>
+        </div>
+        <span class="mt-xp-text" id="xp-text">0 / 50 XP</span>
+      </div>
+      <div class="mt-progress" role="progressbar" id="xp-bar-wrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="mt-progress__bar" id="xp-bar"></div>
+      </div>
+      <div class="mt-summary-pills">
+        <span class="mt-pill mt-pill--read" id="read-count">読了 0 / 14</span>
+        <span class="mt-pill mt-pill--best" id="clear-count">ゲームクリア 0 / 14</span>
+        <span class="mt-pill mt-pill--xp" id="badge-count">バッジ 0 / 7</span>
+      </div>
+    </section>
+
+    <section class="mt-card" aria-label="バッジ一覧">
+      <h2 class="mt-section-title">バッジ一覧</h2>
+      <div class="mt-badge-grid" id="badge-grid"></div>
+    </section>
+
+    <section aria-label="全14回の講座一覧">
+      <h2 class="mt-section-title">講座一覧（全14回）</h2>
+      <div class="mt-lesson-grid" id="lesson-grid"></div>
+    </section>
+
+    <section class="mt-card" aria-label="データ管理">
+      <h2 class="mt-section-title">進み具合のリセット</h2>
+      <p style="margin:0 0 8px;color:var(--text-muted);font-size:0.9rem;">
+        読了・ベストスコア・XP・バッジはすべてこのブラウザ内だけに保存されます。
+      </p>
+      <button type="button" class="mt-btn mt-btn--ghost mt-btn--small" id="reset-open">進み具合をリセット</button>
+      <div class="mt-reset-box" id="reset-confirm" hidden>
+        <p>本当にすべての進み具合をリセットしますか？この操作は元に戻せません。</p>
+        <div class="mt-actions">
+          <button type="button" class="mt-btn mt-btn--danger mt-btn--small" id="reset-exec">はい、リセットする</button>
+          <button type="button" class="mt-btn mt-btn--secondary mt-btn--small" id="reset-cancel">キャンセル</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/mt-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function makeEl(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+            if (k === 'class') node.className = attrs[k];
+            else if (k === 'text') node.textContent = attrs[k];
+            else node.setAttribute(k, String(attrs[k]));
+          }
+        }
+        if (children) {
+          for (var i = 0; i < children.length; i++) {
+            if (children[i] != null) node.appendChild(children[i]);
+          }
+        }
+        return node;
+      }
+
+      function render() {
+        var st = MT.progress.get();
+        var info = MT.progress.levelInfo(st.xp);
+        var pct = Math.round(info.ratio * 100);
+
+        document.getElementById('lv-num').textContent = 'Lv.' + info.level;
+        document.getElementById('lv-title').textContent = info.title;
+        document.getElementById('xp-text').textContent = info.xp + ' / ' + info.nextLevelXp + ' XP';
+        document.getElementById('xp-bar').style.width = pct + '%';
+        document.getElementById('xp-bar-wrap').setAttribute('aria-valuenow', String(pct));
+
+        var badgeSet = {};
+        for (var b = 0; b < st.badges.length; b++) badgeSet[st.badges[b]] = true;
+
+        var badgeGrid = document.getElementById('badge-grid');
+        badgeGrid.innerHTML = '';
+        var earnedCount = 0;
+        for (var i = 0; i < MT.progress.BADGES.length; i++) {
+          var bg = MT.progress.BADGES[i];
+          var unlocked = !!badgeSet[bg.id];
+          if (unlocked) earnedCount++;
+          badgeGrid.appendChild(makeEl('div', {
+            class: 'mt-badge-item' + (unlocked ? '' : ' is-locked')
+          }, [
+            makeEl('span', { class: 'mt-badge-item__name', text: (unlocked ? '★ ' : '☆ ') + bg.name }),
+            makeEl('span', { class: 'mt-badge-item__desc', text: bg.desc })
+          ]));
+        }
+
+        var readCount = 0;
+        var clearCount = 0;
+        var lessonGrid = document.getElementById('lesson-grid');
+        lessonGrid.innerHTML = '';
+
+        for (var j = 0; j < MT.LESSONS.length; j++) {
+          var ls = MT.LESSONS[j];
+          var rec = st.lessons[ls.nn] || { read: false, best: 0, max: 0, plays: 0, cleared: false };
+          if (rec.read) readCount++;
+          if (rec.cleared) clearCount++;
+
+          var statusWrap = makeEl('div', { class: 'mt-lesson-card__status' });
+          if (rec.read) statusWrap.appendChild(makeEl('span', { class: 'mt-pill mt-pill--read', text: '✓ 読了' }));
+          if (rec.cleared) statusWrap.appendChild(makeEl('span', { class: 'mt-pill mt-pill--best', text: '✓ クリア' }));
+
+          var bestText = rec.plays > 0 ? ('ベスト：' + rec.best + ' / ' + rec.max) : 'ゲーム未プレイ';
+
+          lessonGrid.appendChild(makeEl('article', { class: 'mt-lesson-card' }, [
+            makeEl('div', { class: 'mt-lesson-card__head' }, [
+              makeEl('span', { class: 'mt-lesson-card__num', text: '第' + ls.nn + '回' }),
+              statusWrap
+            ]),
+            makeEl('h3', { class: 'mt-lesson-card__title', text: ls.title }),
+            makeEl('p', { class: 'mt-lesson-card__goal', text: ls.goal }),
+            makeEl('div', { class: 'mt-lesson-card__best', text: bestText }),
+            makeEl('div', { class: 'mt-lesson-card__links' }, [
+              makeEl('a', {
+                class: 'mt-btn mt-btn--secondary mt-btn--small',
+                href: 'lessons/' + ls.nn + '-' + ls.slug + '.html',
+                text: '本文を読む'
+              }),
+              makeEl('a', {
+                class: 'mt-btn mt-btn--primary mt-btn--small',
+                href: 'games/' + ls.nn + '-' + ls.slug + '.html',
+                text: ls.game
+              })
+            ])
+          ]));
+        }
+
+        document.getElementById('read-count').textContent = '読了 ' + readCount + ' / ' + MT.LESSONS.length;
+        document.getElementById('clear-count').textContent = 'ゲームクリア ' + clearCount + ' / ' + MT.LESSONS.length;
+        document.getElementById('badge-count').textContent = 'バッジ ' + earnedCount + ' / ' + MT.progress.BADGES.length;
+      }
+
+      var openBtn = document.getElementById('reset-open');
+      var confirmBox = document.getElementById('reset-confirm');
+      var execBtn = document.getElementById('reset-exec');
+      var cancelBtn = document.getElementById('reset-cancel');
+
+      openBtn.addEventListener('click', function () {
+        confirmBox.hidden = false;
+        openBtn.hidden = true;
+      });
+      cancelBtn.addEventListener('click', function () {
+        confirmBox.hidden = true;
+        openBtn.hidden = false;
+      });
+      execBtn.addEventListener('click', function () {
+        MT.progress.reset();
+        confirmBox.hidden = true;
+        openBtn.hidden = false;
+        render();
+        MT.ui.toast('進み具合をリセットしました');
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

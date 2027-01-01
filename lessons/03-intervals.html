@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第03回 音程（インターバル）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <article class="mt-card mt-lesson">
+<h1 id="第3回音程インターバル">第3回：音程（インターバル）</h1>
+<p>第1回では1つひとつの音の住所、第2回では音の並び方（リズム）を学びました。ここからは、<strong>2つの音のつながり</strong> に目を向けてみましょう。メロディの切なさも、ギターの力強さも、ハモリの気持ちよさも、実はぜんぶ「2つの音の距離」でできています。</p>
+<h2 id="この回でできるようになること">この回でできるようになること</h2>
+<ul><li>2つの音の距離（音程）を、半音の数と度数の両方で正しく数えられる</li><li>完全・長・短・増・減（トライトーン）のちがいと、転回（ひっくり返し）のコツがわかる</li><li>よく使う音程を耳で聴いて、「明るい・切ない・力強い・緊張する」と大まかに区別できる</li></ul>
+<hr>
+<h2 id="1-音程インターバル2つの音の距離">1. 音程（インターバル）＝2つの音の距離</h2>
+<p><strong>音程（インターバル）</strong> とは、<strong>2つの音の高さの距離</strong> のことです。第1回で学んだ「半音」「全音」も、じつは音程のいちばん小さな例でした。</p>
+<p>音程には、鳴らし方によって2つの顔があります。</p>
+<ul><li><strong>和声的音程（ハーモニック・インターバル）</strong>：2つの音を <strong>同時に</strong> 鳴らした距離。ひびきの「溶け合い方・ぶつかり方」が目立ちます。</li><li><strong>旋律的音程（メロディック・インターバル）</strong>：2つの音を <strong>順番に</strong> 鳴らした距離。メロディの「上がり方・飛び方」が目立ちます。</li></ul>
+<p>どちらも、<strong>距離そのものはまったく同じ</strong> です。まずは同じ2つの音（C4 と G4）を、同時と順番で聴き比べてみましょう。</p>
+<ul><li>同時に鳴らす（和声的）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 G4">▶ 再生：C4 G4</button></span></li><li>下から順に鳴らす（旋律的）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 G4">♪ 順番に聴く：C4 G4</button></span></li><li>上から順に鳴らす（旋律的）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="G4 C4">♪ 順番に聴く：G4 C4</button></span></li></ul>
+<p>同じ距離でも、同時に鳴らすと「力強い厚み」、順番に鳴らすと「上へ開く合図」のように聞こえますね。</p>
+<aside class="callout callout-tip"><div class="callout__title">ヒント</div><p><strong>「音程」という言葉の使い分けに注意。</strong> ふだん「音程がズレている」と言うときは「1つの音の高さ（ピッチ）」を指します。音楽理論では、あくまで <strong>2つの音のあいだの距離</strong> を音程と呼びます。</p></aside>
+<hr>
+<h2 id="2-数え方のルール度と半音の数">2. 数え方のルール：「度」と「半音の数」</h2>
+<p>音程を表すときは、<strong>「長3度」「完全5度」</strong> のように、<strong>漢字（性質）＋数字（度）</strong> で呼びます。</p>
+<p>まず数字の <strong>度（ど）</strong> の基本です。白鍵（C・D・E・F・G・A・B）を基準にして、<strong>出発する音自身を「1」として数えます</strong>。</p>
+<pre><code>音名  : C   D   E   F   G   A   B   C
+白鍵数: 1   2   3   4   5   6   7   8</code></pre>
+<ul><li>C から C（同じ高さ）→ <strong>1度</strong>（0度ではないので注意！）</li><li>C から D → <strong>2度</strong>（C・D で2つ）</li><li>C から E → <strong>3度</strong>（C・D・E で3つ）</li><li>C から G → <strong>5度</strong>（C・D・E・F・G で5つ）</li><li>C から 1つ上の C → <strong>8度（オクターブ）</strong></li></ul>
+<p>ところが、<strong>「度」の数字だけでは本当の距離が決まりません</strong>。ここが最初のポイントです。</p>
+<p>鍵盤で、次の2つの「3度」を比べてみてください。</p>
+<pre><code>   C#  D#      F#  G#  A#
+_________________________________
+|  |#| |#|  |  |#| |#| |#|  |   |
+|  |_| |_|  |  |_| |_| |_|  |   |
+| C | D | E | F | G | A | B | C |
+|___|___|___|___|___|___|___|___|
+  ^-------^---^-------^
+  C→E: 半音4   E→G: 半音3</code></pre>
+<p>※図の中だけは文字のズレを防ぐため、<code>#</code>＝♯ として書いています。</p>
+<ul><li><strong>C4 → E4</strong>：白鍵は C・D・E の3つ。でも間に黒鍵が <strong>2つ</strong> あります → <strong>半音4つ分</strong></li><li><strong>E4 → G4</strong>：白鍵は E・F・G の3つ。でも E–F の間に黒鍵がないので → <strong>半音3つ分</strong></li></ul>
+<p>どちらも白鍵で数えると「3度」なのに、実際の距離は <strong>半音1つ分</strong> ちがいます。そこで「広い方を <strong>長</strong>、狭い方を <strong>短</strong>」と呼び分けます。</p>
+<p>実際に聴き比べてみましょう。</p>
+<ul><li>C4 → E4（半音4つ＝<strong>長3度</strong>）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4">♪ 順番に聴く：C4 E4</button></span>　／同時：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 E4">▶ 再生：C4 E4</button></span></li><li>E4 → G4（半音3つ＝<strong>短3度</strong>）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="E4 G4">♪ 順番に聴く：E4 G4</button></span>　／同時：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="E4 G4">▶ 再生：E4 G4</button></span></li></ul>
+<p>C4 → E4 は明るくすっきり開き、E4 → G4 はすこし落ち着いた切ない響きに聞こえませんか。この <strong>半音たった1つの差</strong> が、音楽の表情を大きく変えます。</p>
+<p>だから音程を調べるときは、<strong>白鍵の「度」だけでなく、半音の数で数える</strong> のがいちばん確実です。</p>
+<aside class="callout callout-warn"><div class="callout__title">注意</div><p><strong>異名同音（同じ鍵盤で別の名前）についての豆知識。</strong> たとえば <code>C4 → E♭4</code> も <code>C4 → D♯4</code> も、鍵盤では同じ「半音3つ分」です。ただし文字で見ると、C–D–E は3文字なので <strong>短3度</strong>、C–D は2文字なので理論上は <strong>増2度</strong> と呼び分けます。初心者のうちは <strong>まず「半音数＝鍵盤の距離」で覚えれば十分</strong> です。このあとの例も、ふだんよく使う正確な音名で表記します。</p></aside>
+<hr>
+<h2 id="3-半音-012-の音程一覧表">3. 半音 0〜12 の音程一覧表</h2>
+<p>1オクターブの中にある <strong>半音 0〜12</strong> の音程を、ひと目でわかる表にまとめます。出発点はすべて <strong>C4（中央のド＝MIDI 60）</strong> を例にしています。</p>
+<div class="mt-table-wrap"><table><thead><tr><th>半音数</th><th>音程名</th><th>略称</th><th>C4 からの例</th><th>響きのイメージ</th></tr></thead><tbody><tr><td>0</td><td><strong>完全1度</strong>（ユニゾン）</td><td>P1</td><td>C4 → C4</td><td>まったく同じ音。太く重なる</td></tr><tr><td>1</td><td><strong>短2度</strong></td><td>m2</td><td>C4 → D♭4</td><td>いちばん狭く、強い緊張感</td></tr><tr><td>2</td><td><strong>長2度</strong></td><td>M2</td><td>C4 → D4</td><td>ひと歩となりの軽さ。少しこすれる</td></tr><tr><td>3</td><td><strong>短3度</strong></td><td>m3</td><td>C4 → E♭4</td><td>切ない・クール・落ち着いた暗さ</td></tr><tr><td>4</td><td><strong>長3度</strong></td><td>M3</td><td>C4 → E4</td><td>明るい・あたたかい・安心感</td></tr><tr><td>5</td><td><strong>完全4度</strong></td><td>P4</td><td>C4 → F4</td><td>まっすぐ・力強い・前へ進む感じ</td></tr><tr><td>6</td><td><strong>増4度／減5度</strong>（トライトーン）</td><td>A4/d5</td><td>C4 → F♯4／G♭4</td><td>不安定。次の音へ行きたくなる</td></tr><tr><td>7</td><td><strong>完全5度</strong></td><td>P5</td><td>C4 → G4</td><td>芯が強く澄んでいる。中性的</td></tr><tr><td>8</td><td><strong>短6度</strong></td><td>m6</td><td>C4 → A♭4</td><td>哀愁・ドラマチックな広がり</td></tr><tr><td>9</td><td><strong>長6度</strong></td><td>M6</td><td>C4 → A4</td><td>さわやか・のびやかな広がり</td></tr><tr><td>10</td><td><strong>短7度</strong></td><td>m7</td><td>C4 → B♭4</td><td>ほどよい緊張。大人っぽくゆるい</td></tr><tr><td>11</td><td><strong>長7度</strong></td><td>M7</td><td>C4 → B4</td><td>キラキラ・切なくおしゃれな緊張</td></tr><tr><td>12</td><td><strong>完全8度</strong>（オクターブ）</td><td>P8</td><td>C4 → C5</td><td>同じ仲間の高さ違い。すっきり</td></tr></tbody></table></div>
+<p>※略称は英語の頭文字（P＝Perfect 完全、M＝Major 長、m＝minor 短、A＝Augmented 増、d＝diminished 減）です。</p>
+<h3 id="漢字のグループ分け完全・長・短・増・減">漢字のグループ分け（完全・長・短・増・減）</h3>
+<p>表の漢字には、きれいなルールがあります。</p>
+<ul><li><strong>完全グループ（1度・4度・5度・8度）</strong>：音の波の比率がシンプルに重なりやすい距離です（1度は 1:1、8度は 1:2、5度はほぼ 2:3、4度はほぼ 3:4）。そのため「長・短」ではなく <strong>完全</strong> と呼びます。</li><li><strong>長・短グループ（2度・3度・6度・7度）</strong>：同じ数字の度で、<strong>半音1つ広いのが「長」</strong>、<strong>半音1つ狭いのが「短」</strong> です。</li><li><strong>増・減（半音6＝トライトーン）</strong>：完全4度（5半音）より半音1つ広いと <strong>増4度</strong>、完全5度（7半音）より半音1つ狭いと <strong>減5度</strong> です。全音3つ分（2×3＝6）なので <strong>トライトーン</strong>（トライ＝3、トーン＝全音）とも呼びます。</li></ul>
+<p>まずは <strong>完全グループ</strong> の4つを聴き比べてみましょう。</p>
+<ul><li>完全1度（半音0）C4＋C4：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 C4">▶ 再生：C4 C4</button></span></li><li>完全4度（半音5）C4＋F4：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 F4">▶ 再生：C4 F4</button></span></li><li>完全5度（半音7）C4＋G4：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 G4">▶ 再生：C4 G4</button></span></li><li>完全8度（半音12）C4＋C5：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 C5">▶ 再生：C4 C5</button></span></li></ul>
+<p>次は <strong>長・短のペア</strong> を順番に聴き比べます。どれも左が「短」、右が「長」です。</p>
+<ul><li>2度（短→長）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 Db4">▶ 再生：C4 D♭4</button></span>　／　<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 D4">▶ 再生：C4 D4</button></span></li><li>3度（短→長）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 Eb4">♪ 順番に聴く：C4 E♭4</button></span>　／　<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4">♪ 順番に聴く：C4 E4</button></span></li><li>6度（短→長）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 Ab4">♪ 順番に聴く：C4 A♭4</button></span>　／　<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 A4">♪ 順番に聴く：C4 A4</button></span></li><li>7度（短→長）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 Bb4">▶ 再生：C4 B♭4</button></span>　／　<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 B4">▶ 再生：C4 B4</button></span></li></ul>
+<p>最後に、オクターブ（半音12）のど真ん中にある <strong>トライトーン（半音6）</strong> です。単独の緊張感と、すぐ上の完全5度（半音7）へ動いたときの「ホッとする感じ」を聴いてみてください。</p>
+<ul><li>トライトーン（C4＋F♯4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 F#4">▶ 再生：C4 F♯4</button></span></li><li>トライトーン → 完全5度へ移動：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 F#4">▶ 再生：C4 F♯4</button></span> → <span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 G4">▶ 再生：C4 G4</button></span></li></ul>
+<p>緊張がスッとほどける感じがしますよね。この「不安定 → 安定」の動きが、曲に物語を生む大きなヒントになります（コードの進行では第7回・第8回でくわしく学びます）。</p>
+<hr>
+<h2 id="4-耳で聴き分ける3つのステップ">4. 耳で聴き分ける3つのステップ</h2>
+<p>最初から13種類をぜんぶ当てようとすると大変です。この回のミニゲーム「音程スナイパー」の難易度に合わせて、<strong>3つのグループ</strong> で耳を慣らすのがおすすめです。</p>
+<h3 id="ステップ1まずはすっきり組の3つ">ステップ1：まずは「すっきり組」の3つ</h3>
+<ul><li><strong>完全8度（12）</strong>：まったく同じ仲間の音。2つで1つに溶け込む感じ。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 C5">♪ 順番に聴く：C4 C5</button></span></li><li><strong>完全5度（7）</strong>：明るくも暗くもない、力強く澄んだ開き。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 G4">♪ 順番に聴く：C4 G4</button></span></li><li><strong>長3度（4）</strong>：あたたかくハッキリ明るい。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4">♪ 順番に聴く：C4 E4</button></span></li></ul>
+<h3 id="ステップ2次に感情・広がり組の4つ">ステップ2：次に「感情・広がり組」の4つ</h3>
+<ul><li><strong>短3度（3）</strong>：長3度より半音せまく、切ない・クールな印象。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 Eb4">♪ 順番に聴く：C4 E♭4</button></span></li><li><strong>完全4度（5）</strong>：まっすぐ上へ踏み出すような、芯のある張力。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 F4">♪ 順番に聴く：C4 F4</button></span></li><li><strong>長6度（9）</strong>：グッと高く開いて、さわやかに広がる。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 A4">♪ 順番に聴く：C4 A4</button></span></li><li><strong>短6度（8）</strong>：高く開くけれど、どこか哀愁がある。<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 Ab4">♪ 順番に聴く：C4 A♭4</button></span></li></ul>
+<h3 id="ステップ3最後にスパイス組の5つ">ステップ3：最後に「スパイス組」の5つ</h3>
+<ul><li><strong>短2度（1）</strong>：すぐとなりで強くぶつかる。警報や不穏な空気。<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 Db4">▶ 再生：C4 D♭4</button></span></li><li><strong>長2度（2）</strong>：となりの全音。すこしこすれるが、すぐ次の音へ歩きやすい。<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 D4">▶ 再生：C4 D4</button></span></li><li><strong>トライトーン（6）</strong>：いちばん不安定。宙に浮いて続きが気になる。<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 F#4">▶ 再生：C4 F♯4</button></span></li><li><strong>短7度（10）</strong>：オクターブより全音1つせまい。少しゆるく都会的。<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 Bb4">▶ 再生：C4 B♭4</button></span></li><li><strong>長7度（11）</strong>：オクターブのすぐ半音下。キラキラしつつ、切なく引っ張る。<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 B4">▶ 再生：C4 B4</button></span></li></ul>
+<aside class="callout callout-try"><div class="callout__title">やってみよう</div><p><strong>耳のトレーニングのコツ：</strong> 同時に鳴らしてわかりにくいときは、<strong>「短2度」と「長7度」のように離れた場所</strong> ではなく、まず「長3度と短3度」「完全4度と完全5度」のような <strong>となりのペア</strong> を交互に押して比べてみましょう。ちがいが一気に耳へ残ります。</p></aside>
+<hr>
+<h2 id="5-大きな音程が一発でわかる転回ひっくり返し">5. 大きな音程が一発でわかる「転回（ひっくり返し）」</h2>
+<p>6度や7度のように距離が広いと、半音を1つずつ数えるのは大変です。そんなときに便利なのが <strong>転回音程（てんかいおんてい）</strong> という裏ワザです。</p>
+<p>2つの音のうち <strong>下の音を1オクターブ上げる</strong> と、音程は次のように入れ替わります。</p>
+<ul><li><strong>元の半音数 ＋ ひっくり返した半音数 ＝ 12</strong></li><li><strong>元の度数 ＋ ひっくり返した度数 ＝ 9</strong>（数字が足して9になる）</li></ul>
+<pre><code>C4 ----(7半音: 完全5度)----&gt; G4 ----(5半音: 完全4度)----&gt; C5
+|&lt;-------------------- 12半音 (1オクターブ) -------------------&gt;|</code></pre>
+<p>実際に聴き比べてみましょう。</p>
+<ul><li><code>C4 → G4</code>（<strong>完全5度</strong>・7半音）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 G4">♪ 順番に聴く：C4 G4</button></span></li><li>ひっくり返した <code>G4 → C5</code>（<strong>完全4度</strong>・5半音）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="G4 C5">♪ 順番に聴く：G4 C5</button></span></li><li><code>C4 → E4</code>（<strong>長3度</strong>・4半音）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4">♪ 順番に聴く：C4 E4</button></span></li><li>ひっくり返した <code>E4 → C5</code>（<strong>短6度</strong>・8半音）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="E4 C5">♪ 順番に聴く：E4 C5</button></span></li></ul>
+<p>性質の入れ替わりルールは3つだけです。</p>
+<div class="mt-table-wrap"><table><thead><tr><th>元の性質</th><th>ひっくり返した性質</th><th>例</th></tr></thead><tbody><tr><td><strong>完全</strong></td><td><strong>完全</strong></td><td>完全5度（7）↔ 完全4度（5）</td></tr><tr><td><strong>長</strong></td><td><strong>短</strong></td><td>長3度（4）↔ 短6度（8）／長2度（2）↔ 短7度（10）／長7度（11）↔ 短2度（1）</td></tr><tr><td><strong>増</strong></td><td><strong>減</strong></td><td>増4度（6）↔ 減5度（6）</td></tr></tbody></table></div>
+<p>「E4 → C5 は何半音？」と迷ったら、下から数えるより「C5 の下に E4 があるな。C → E は長3度（4）だから、12−4＝8 で <strong>短6度</strong>！」と逆算すると一瞬で答えが出ます。</p>
+<hr>
+<h2 id="今どきの使いどころ">今どきの使いどころ</h2>
+<h3 id="1-dtm-のピアノロールは縦1マス半音1つ">1. DTM のピアノロールは「縦1マス＝半音1つ」</h3>
+<p>ピアノロール画面では、縦方向に <strong>1マス動くだけで半音1つ</strong> 変わります。つまり「+4マス＝長3度」「+7マス＝完全5度」「+12マス＝オクターブ」と、見た目だけで音程をコピペできます。</p>
+<h3 id="2-ボカロ・歌もののハモリ作り">2. ボカロ・歌もののハモリ作り</h3>
+<p>歌の主旋律（メインボーカル）に、<strong>3度上・3度下</strong> の声や <strong>オクターブ上・下</strong> の声を重ねると、サビにグッと厚みが出ます。長3度と短3度のどちらを選ぶかは、曲のスケール（音の並び）で決まります。そのルールは <strong>第4回</strong> で学びます。</p>
+<h3 id="3-パワーコードロック・ボカロギターの土台">3. パワーコード（ロック・ボカロギターの土台）</h3>
+<p>エレキギターや太いシンセでよく鳴らす <strong>パワーコード</strong> は、土台の音に <strong>完全5度</strong>（さらにオクターブ）だけを重ねた形です。長3度も短3度も入っていないので、明るくも暗くも偏らない、力強い壁のような音になります。</p>
+<ul><li>土台＋完全5度＋オクターブ（C3＋G3＋C4）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C3 G3 C4">▶ 再生：C3 G3 C4</button></span></li></ul>
+<h3 id="4-ショート動画の出だし・サビ前のフック">4. ショート動画の出だし・サビ前の「フック」</h3>
+<p>最初の2音で <strong>完全5度や長6度、オクターブ</strong> のように大きく跳ねると、一瞬で耳を引くフレーズになります（メロディ作りは <strong>第9回</strong> で学びます）。また、ベースの土台を <strong>完全4度・完全5度</strong> の距離で動かすと、短いループでも堂々とした安定感が出ます。</p>
+<ul><li>出だしに完全5度の跳躍を使った短いフレーズ：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 G4 G4 E4">♪ 順番に聴く：C4 G4 G4 E4</button></span></li><li>土台が完全5度・完全4度で動く進行の雰囲気（コードと進行は第5回・第7回で学びます）：<span class="mt-play-inline"><button type="button" class="mt-prog-btn" data-mt-prog="C G F C" data-mt-bpm="96">♫ 進行を聴く（BPM 96）：C G F C</button></span></li></ul>
+<hr>
+<h2 id="よくあるつまずき">よくあるつまずき</h2>
+<ul><li><strong>同じ音を「0度」と呼んでしまう</strong>：度数は出発する音自身を「1」として数えます。同じ高さは <strong>完全1度（ユニゾン）</strong> で、半音数が <strong>0</strong> です。</li><li><strong>「白鍵3つ＝いつも長3度」と思い込む</strong>：<code>E–F</code> と <code>B–C</code> のあいだには黒鍵がありません。同じ3度でも、<code>C → E</code> は <strong>長3度（半音4）</strong>、<code>E → G</code> は <strong>短3度（半音3）</strong> になります。かならず半音数で確かめましょう。</li><li><strong>「短」を「悪い・暗いだけの音」と決めつける</strong>：短3度や短6度は、切なさ・大人っぽさ・ドラマチックさを作る大事な味方です。長と短の対比があってこそ、明るさも引き立ちます。</li><li><strong>増4度と減5度を別の距離だと思う</strong>：どちらも <strong>半音6つ分（トライトーン）</strong> で、鍵盤上の距離は同じです。音の書き方（例：<code>C→F♯</code> なら増4度、<code>C→G♭</code> なら減5度）で名前が変わるだけです。</li></ul>
+<hr>
+<h2 id="まとめ">まとめ</h2>
+<ul><li><strong>音程（インターバル）</strong> は2つの音の距離。同時なら和声的、順番なら旋律的だが、距離のルールは同じ。</li><li>度数は出発音を「1」と数える。同じ「3度」でも幅がちがうため、<strong>半音の数（0〜12）</strong> で確かめるのが確実。</li><li>1・4・5・8度は <strong>完全</strong>、2・3・6・7度は <strong>長・短</strong>、半音6は <strong>増4度／減5度（トライトーン）</strong>。</li><li>下の音を1オクターブ上げる <strong>転回</strong> では、半音数は足して <strong>12</strong>、度数は足して <strong>9</strong>（完全↔完全、長↔短、増↔減）。</li><li>最初は「完全8度・完全5度・長3度」から耳で区別し、少しずつ幅を広げていけば大丈夫。</li></ul>
+<hr>
+<h2 id="練習課題">練習課題</h2>
+<ol><li>次の2つの音の距離（下 → 上）を、<strong>半音の数</strong> と <strong>音程名</strong> で答えましょう。（a）<code>D4</code> と <code>F♯4</code> ／（b）<code>E4</code> と <code>G4</code> ／（c）<code>G4</code> と <code>D5</code> ／（d）<code>F4</code> と <code>B4</code> ／（e）<code>A4</code> と <code>A5</code></li><li><strong>転回の計算</strong>：<code>C4 → G4</code> は完全5度（7半音）です。下の <code>C4</code> を1オクターブ上げて <code>G4 → C5</code> にすると、半音数と音程名はどうなりますか？同じように、<code>C4 → E4</code>（長3度・4半音）を転回した <code>E4 → C5</code> も答えましょう。</li><li><strong>作ってみる</strong>：<code>C4</code> を出発音にして、<strong>次の1音を選ぶだけ</strong> で2音の「合図（サウンドロゴ）」を3つ作りましょう。テーマは①明るく開く合図、②ちょっと切ない合図、③続きが気になる合図。選んだ音程名と半音数もメモして、聴き比べてみましょう。</li></ol>
+<h3 id="解答例">解答例</h3>
+<ol><li>（a）<code>D4 → F♯4</code>：<strong>4半音／長3度</strong>（D–E–F の3文字）／（b）<code>E4 → G4</code>：<strong>3半音／短3度</strong>（E–F 間が半音）／（c）<code>G4 → D5</code>：<strong>7半音／完全5度</strong>（G–A–B–C–D の5文字）／（d）<code>F4 → B4</code>：<strong>6半音／増4度（トライトーン）</strong>（F–G–A–B の4文字）／（e）<code>A4 → A5</code>：<strong>12半音／完全8度（オクターブ）</strong>。</li><li><code>G4 → C5</code>：12 − 7 ＝ <strong>5半音</strong>、9 − 5 ＝ 4 なので <strong>完全4度</strong> です。<code>E4 → C5</code>：12 − 4 ＝ <strong>8半音</strong>、9 − 3 ＝ 6、長↔短が入れ替わるので <strong>短6度</strong> です。</li><li>たとえば次のような2音が作れます。自分の耳でも好きな距離を探してみてください。</li></ol>
+<p><strong>① 明るく開く合図</strong>：<code>C4 → E4</code>（長3度・4半音）<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4">♪ 順番に聴く：C4 E4</button></span>　／　<code>C4 → G4</code>（完全5度・7半音）<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 G4">♪ 順番に聴く：C4 G4</button></span></p>
+<p><strong>② ちょっと切ない合図</strong>：<code>C4 → E♭4</code>（短3度・3半音）<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 Eb4">♪ 順番に聴く：C4 E♭4</button></span>　／　<code>C4 → A♭4</code>（短6度・8半音）<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 Ab4">♪ 順番に聴く：C4 A♭4</button></span></p>
+<p><strong>③ 続きが気になる合図</strong>：<code>C4 → F♯4</code>（増4度／トライトーン・6半音）<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 F#4">♪ 順番に聴く：C4 F♯4</button></span>　／　<code>C4 → B4</code>（長7度・11半音）<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 B4">♪ 順番に聴く：C4 B4</button></span></p>
+<div class="mt-game-cta"><a class="mt-btn mt-btn--primary mt-btn--lg" href="../games/03-intervals.html">🎮 第03回ミニゲーム「音程スナイパー」に挑戦する</a></div>
+      <footer class="mt-lesson-footer">
+        <div style="text-align:center;">
+          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="03">この回を読了にする（+20 XP）</button>
+        </div>
+        <nav class="mt-lesson-nav" aria-label="前後の回">
+          <a class="mt-btn mt-btn--secondary mt-btn--small" href="02-rhythm.html">← 第02回</a>
+          <a class="mt-btn mt-btn--primary mt-btn--small" href="../games/03-intervals.html">🎮 ゲームへ</a>
+          <a class="mt-btn mt-btn--secondary mt-btn--small" href="04-scales.html">第04回 →</a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var nn = "03";
+      if (nn) MT.ui.header(nn, { mode: 'lesson' });
+
+      function parseNotesSpec(spec) {
+        var tokens = spec.split(/[\s,]+/).filter(Boolean);
+        var midis = [];
+        for (var i = 0; i < tokens.length; i++) {
+          var m = MT.theory.noteToMidi(tokens[i]);
+          if (m !== null) {
+            midis.push(m);
+          } else {
+            var cn = MT.theory.chordNotes(tokens[i], { octave: 4 });
+            for (var j = 0; j < cn.length; j++) midis.push(cn[j]);
+          }
+        }
+        return midis;
+      }
+
+      var activeSeq = null;
+      function stopCurrent() {
+        if (activeSeq) { activeSeq.stop(); activeSeq = null; }
+        MT.audio.stopAll();
+      }
+
+      var playBtns = document.querySelectorAll('[data-mt-play]');
+      for (var p = 0; p < playBtns.length; p++) {
+        playBtns[p].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var midis = parseNotesSpec(this.getAttribute('data-mt-play') || '');
+          if (midis.length === 1) MT.audio.playNote(midis[0], { dur: 0.7, inst: 'piano' });
+          else MT.audio.playChord(midis, { dur: 1.0, inst: 'piano' });
+        });
+      }
+
+      var arpBtns = document.querySelectorAll('[data-mt-arp]');
+      for (var a = 0; a < arpBtns.length; a++) {
+        arpBtns[a].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var midis = parseNotesSpec(this.getAttribute('data-mt-arp') || '');
+          MT.audio.playArp(midis, { step: 0.22, dur: 0.55, inst: 'piano' });
+        });
+      }
+
+      var progBtns = document.querySelectorAll('[data-mt-prog]');
+      for (var g = 0; g < progBtns.length; g++) {
+        progBtns[g].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var raw = this.getAttribute('data-mt-prog') || '';
+          var bpm = Number(this.getAttribute('data-mt-bpm')) || 90;
+          var chords = raw.split(/[\s→,]+/).filter(function (t) { return t && t !== '->'; });
+          var events = [];
+          for (var c = 0; c < chords.length; c++) {
+            var notes = MT.theory.chordNotes(chords[c], { octave: 4 });
+            if (!notes.length) continue;
+            var beat = c * 2;
+            events.push({ beat: beat, notes: notes, len: 1.9, inst: 'piano', vel: 0.75 });
+            var parsed = MT.theory.parseChord(chords[c]);
+            if (parsed) {
+              var bassPc = parsed.bass !== null ? parsed.bassPc : parsed.rootPc;
+              events.push({ beat: beat, notes: [36 + bassPc], len: 1.9, inst: 'bass', vel: 0.65 });
+            }
+          }
+          if (events.length) activeSeq = MT.audio.playSequence(events, { bpm: bpm });
+        });
+      }
+
+      var readBtn = document.getElementById('mt-read-btn');
+      if (readBtn && nn) {
+        function syncReadBtn() {
+          var st = MT.progress.get();
+          var rec = st.lessons[nn];
+          if (rec && rec.read) {
+            readBtn.textContent = '✓ 読了済み';
+            readBtn.disabled = true;
+            readBtn.className = 'mt-btn mt-btn--secondary';
+          }
+        }
+        syncReadBtn();
+        readBtn.addEventListener('click', function () {
+          var res = MT.progress.markRead(nn);
+          syncReadBtn();
+          var xpNodes = document.querySelectorAll('[data-mt-xp]');
+          var info = MT.progress.levelInfo(MT.progress.get().xp);
+          for (var i = 0; i < xpNodes.length; i++) {
+            xpNodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
+          }
+          if (res.gainedXp > 0) MT.ui.toast('読了しました！ +' + res.gainedXp + ' XP');
+          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
