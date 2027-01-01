@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第05回 コードクラフト｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* コードクラフト専用スタイル（common.css の変数を使用し、ダークモード対応） */
+    .cc-diff-note {
+      margin: 10px auto 0;
+      max-width: 460px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .cc-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .cc-hud__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cc-target {
+      margin: 12px 0;
+      padding: 14px 12px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      text-align: center;
+    }
+
+    .cc-target__main {
+      font-size: clamp(1.9rem, 8vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      color: var(--primary);
+    }
+
+    .cc-target__sub {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cc-target__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .cc-selected {
+      margin: 10px 0 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+
+    .cc-selected__label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .cc-selected__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1 1 140px;
+    }
+
+    .cc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .cc-chip.is-empty {
+      background: transparent;
+      border-style: dashed;
+      border-color: var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cc-chip.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .cc-chip.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .cc-chip.is-hint {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .cc-inline-msg {
+      min-height: 20px;
+      margin: 4px 0 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--warn);
+      text-align: center;
+    }
+
+    .cc-kbd-guide {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 6px 2px 4px;
+    }
+
+    .cc-kbd-wrap .mt-kbd {
+      height: 162px;
+    }
+
+    .cc-kbd-wrap--mini .mt-kbd {
+      height: 118px;
+    }
+
+    .cc-kbd-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .cc-build-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cc-ear-choices .mt-choices {
+      grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+    }
+
+    .cc-ear-visual {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 8px;
+      height: 54px;
+      margin: 10px auto 2px;
+      padding: 4px 10px;
+    }
+
+    .cc-ear-bar {
+      width: 24px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .cc-ear-bar.is-playing {
+      background: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .cc-feedback-detail {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cc-feedback-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .cc-result-extra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .cc-kbd-wrap .mt-kbd {
+        height: 146px;
+      }
+      .cc-kbd-wrap--mini .mt-kbd {
+        height: 106px;
+      }
+      .cc-target {
+        padding: 12px 10px;
+      }
+      .cc-ear-choices .mt-choices {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cc-ear-choices .mt-choice:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+      .cc-build-actions .mt-btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mt-main">
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../assets/mt-core.js"></script>
+  <script id="mt-game-logic">
+    /* 純粋関数群（DOM・Audio 非依存。tests/game-05.test.mjs からも検証） */
+    function createGame05Logic(MT) {
+      'use strict';
+
+      var T = MT.theory;
+      var LESSON_NN = '05';
+      var KEY_FROM = 60; // C4
+      var KEY_TO = 71;   // B4（12音・各ピッチクラスがちょうど1鍵）
+      var TOTAL_ROUNDS = 10;
+
+      var LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+      var LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+      var TYPE_INFO = {
+        '': {
+          short: 'M',
+          ja: 'メジャー（長三和音）',
+          mood: '明るい・安定した響き',
+          letterOffsets: [0, 2, 4]
+        },
+        'm': {
+          short: 'm',
+          ja: 'マイナー（短三和音）',
+          mood: '切ない・クールな響き',
+          letterOffsets: [0, 2, 4]
+        },
+        'dim': {
+          short: 'dim',
+          ja: 'ディミニッシュ（減三和音）',
+          mood: '緊張・不安定な響き',
+          letterOffsets: [0, 2, 4]
+        },
+        'aug': {
+          short: 'aug',
+          ja: 'オーギュメント（増三和音）',
+          mood: '不思議・浮遊感のある響き',
+          letterOffsets: [0, 2, 4]
+        },
+        'sus4': {
+          short: 'sus4',
+          ja: 'サスフォー',
+          mood: '宙づり・さわやかな引っ張り感',
+          letterOffsets: [0, 3, 4]
+        },
+        '7': {
+          short: '7',
+          ja: 'ドミナントセブンス',
+          mood: '推進力のある・ブルージーな響き',
+          letterOffsets: [0, 2, 4, 6]
+        },
+        'maj7': {
+          short: 'M7',
+          ja: 'メジャーセブンス',
+          mood: 'キラキラ・都会的でおしゃれな響き',
+          letterOffsets: [0, 2, 4, 6]
+        },
+        'm7': {
+          short: 'm7',
+          ja: 'マイナーセブンス',
+          mood: 'やわらかい・大人っぽい響き',
+          letterOffsets: [0, 2, 4, 6]
+        },
+        'm7b5': {
+          short: 'm7(♭5)',
+          ja: 'マイナーセブンス・フラット5',
+          mood: '切なさと緊張が混ざった響き',
+          letterOffsets: [0, 2, 4, 6]
+        }
+      };
+
+      var DIFFICULTIES = [
+        {
+          id: 'easy',
+          label: 'やさしい',
+          mode: 'build',
+          desc: '白鍵ルートの三和音（M・m・dim・sus4）。構成音を鍵盤で選んで「完成！」を押そう。'
+        },
+        {
+          id: 'normal',
+          label: 'ふつう',
+          mode: 'build',
+          desc: 'セブンス（M7・7・m7・m7(♭5)）・aug・黒鍵ルートも登場！3音／4音を組み立てよう。'
+        },
+        {
+          id: 'hard',
+          label: 'むずかしい',
+          mode: 'ear',
+          desc: 'コードを耳で聴いてタイプ（M・m・7・M7・m7・dim・sus4）を当てる7択クイズ！'
+        }
+      ];
+
+      // すべて互いに異なるピッチクラス集合を持つプール
+      var EASY_POOL = [
+        'C', 'F', 'G', 'D', 'A',
+        'Am', 'Dm', 'Em', 'Cm', 'Gm',
+        'Bdim', 'Adim', 'Edim',
+        'Csus4', 'Dsus4', 'Gsus4'
+      ];
+
+      var NORMAL_POOL = [
+        'Cmaj7', 'Fmaj7', 'Bbmaj7', 'Ebmaj7', 'Gmaj7',
+        'G7', 'C7', 'D7', 'A7', 'Bb7', 'F#7',
+        'Am7', 'Dm7', 'Em7', 'Cm7', 'Gm7', 'F#m7',
+        'Bm7b5', 'Cm7b5', 'Dm7b5', 'F#m7b5',
+        'Caug', 'Faug', 'Eb', 'Ab', 'F#m', 'Cdim', 'Fsus4', 'Ebsus4'
+      ];
+
+      var EAR_TYPES = [
+        { id: 'M',    chordType: '',     label: 'M',    sub: 'メジャー（明るい）' },
+        { id: 'm',    chordType: 'm',    label: 'm',    sub: 'マイナー（切ない）' },
+        { id: '7',    chordType: '7',    label: '7',    sub: 'セブンス（推進力）' },
+        { id: 'M7',   chordType: 'maj7', label: 'M7',   sub: 'メジャー7（都会的）' },
+        { id: 'm7',   chordType: 'm7',   label: 'm7',   sub: 'マイナー7（大人っぽい）' },
+        { id: 'dim',  chordType: 'dim',  label: 'dim',  sub: 'ディミニッシュ（緊張）' },
+        { id: 'sus4', chordType: 'sus4', label: 'sus4', sub: 'サスフォー（宙づり）' }
+      ];
+
+      var EAR_ROOTS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+      function getDifficultyConfig(diffId) {
+        for (var i = 0; i < DIFFICULTIES.length; i++) {
+          if (DIFFICULTIES[i].id === diffId) return DIFFICULTIES[i];
+        }
+        return DIFFICULTIES[0];
+      }
+
+      function spellFromLetter(letterIdx, targetPc) {
+        var idx = ((letterIdx % 7) + 7) % 7;
+        var letter = LETTERS[idx];
+        var diff = T.pc(targetPc) - LETTER_PC[letter];
+        if (diff > 6) diff -= 12;
+        if (diff < -6) diff += 12;
+        if (diff === 0) return letter;
+        if (diff > 0) return letter + new Array(diff + 1).join('#');
+        return letter + new Array(-diff + 1).join('b');
+      }
+
+      function getChordSpec(chordName) {
+        var parsed = T.parseChord(chordName);
+        if (!parsed) return null;
+        var info = TYPE_INFO[parsed.type];
+        if (!info) return null;
+
+        var rootLetterIdx = LETTERS.indexOf(parsed.root.charAt(0));
+        var intervals = parsed.intervals.slice();
+        var noteNames = [];
+        var prettyNames = [];
+        var doremis = [];
+        var pitchClasses = [];
+        var keyMidis = [];
+
+        for (var i = 0; i < intervals.length; i++) {
+          var targetPc = T.pc(parsed.rootPc + intervals[i]);
+          var rawName = spellFromLetter(rootLetterIdx + info.letterOffsets[i], targetPc);
+          var useFlat = rawName.indexOf('b') !== -1;
+          noteNames.push(rawName);
+          prettyNames.push(T.pretty(rawName));
+          doremis.push(useFlat ? T.DOREMI_FLAT[targetPc] : T.DOREMI[targetPc]);
+          pitchClasses.push(targetPc);
+          keyMidis.push(KEY_FROM + targetPc);
+        }
+
+        // 再生音は聞き取りやすい C3〜B4 付近に配置
+        var audioOctave = parsed.rootPc >= 7 ? 3 : 4;
+        var audioMidis = T.chordNotes(chordName, { octave: audioOctave });
+        var intervalTexts = intervals.map(function (s) {
+          return s === 0 ? 'ルート(+0)' : (T.intervalName(s).ja + '(+' + s + ')');
+        });
+
+        var sortedPcs = pitchClasses.slice().sort(function (a, b) { return a - b; });
+        var pcKey = sortedPcs.join(',');
+
+        return {
+          chordName: chordName,
+          displayName: T.pretty(chordName),
+          root: parsed.root,
+          displayRoot: T.pretty(parsed.root),
+          rootPc: parsed.rootPc,
+          rootKeyMidi: KEY_FROM + parsed.rootPc,
+          rootAudioMidi: audioMidis[0],
+          type: parsed.type,
+          typeShort: info.short,
+          typeJa: info.ja,
+          mood: info.mood,
+          intervals: intervals,
+          intervalFormula: intervals.map(function (s) { return '+' + s; }).join(', '),
+          intervalTexts: intervalTexts,
+          noteCount: intervals.length,
+          noteNames: noteNames,
+          prettyNames: prettyNames,
+          doremis: doremis,
+          pitchClasses: pitchClasses,
+          sortedPcs: sortedPcs,
+          pcKey: pcKey,
+          keyMidis: keyMidis,
+          audioOctave: audioOctave,
+          audioMidis: audioMidis
+        };
+      }
+
+      function normalizePcs(midis) {
+        var seen = {};
+        var out = [];
+        if (!Array.isArray(midis)) return out;
+        for (var i = 0; i < midis.length; i++) {
+          var v = midis[i];
+          if (typeof v !== 'number' || !isFinite(v)) continue;
+          var p = T.pc(v);
+          if (!seen[p]) {
+            seen[p] = true;
+            out.push(p);
+          }
+        }
+        out.sort(function (a, b) { return a - b; });
+        return out;
+      }
+
+      function formatMidiLabel(midi, useFlat) {
+        var p = T.pc(midi);
+        var sharp = T.pretty(T.midiToName(midi, { flat: false, octave: false }));
+        var flat = T.pretty(T.midiToName(midi, { flat: true, octave: false }));
+        if (sharp === flat) return sharp;
+        return useFlat ? flat : (sharp + '／' + flat);
+      }
+
+      function buildExplain(spec) {
+        return spec.displayName + '（' + spec.typeJa + '）の構成音は「' +
+          spec.prettyNames.join(' - ') + '」。ルート ' + spec.displayRoot +
+          ' から半音 ' + spec.intervals.join(', ') + ' です。' + spec.mood + '。';
+      }
+
+      function separateByKey(items, getKey) {
+        var out = items.slice();
+        for (var i = 1; i < out.length; i++) {
+          if (getKey(out[i]) !== getKey(out[i - 1])) continue;
+          var swapped = false;
+          for (var j = 0; j < out.length; j++) {
+            if (j === i || j === i - 1) continue;
+            if (getKey(out[j]) === getKey(out[i])) continue;
+            var prevOk = (j === 0 || getKey(out[j - 1]) !== getKey(out[i]));
+            var nextOk = (j === out.length - 1 || getKey(out[j + 1]) !== getKey(out[i]));
+            var iPrevOk = (getKey(out[i - 1]) !== getKey(out[j]));
+            var iNextOk = (i === out.length - 1 || getKey(out[i + 1]) !== getKey(out[j]));
+            if (prevOk && nextOk && iPrevOk && iNextOk) {
+              var tmp = out[i];
+              out[i] = out[j];
+              out[j] = tmp;
+              swapped = true;
+              break;
+            }
+          }
+          if (!swapped && getKey(out[0]) !== getKey(out[i])) {
+            var moved = out.splice(i, 1)[0];
+            out.unshift(moved);
+          }
+        }
+        return out;
+      }
+
+      function makeDeck(difficulty, totalRounds, rng) {
+        var rand = rng || Math.random;
+        var count = Math.max(1, totalRounds || TOTAL_ROUNDS);
+        var diffCfg = getDifficultyConfig(difficulty);
+        var diff = diffCfg.id;
+
+        if (diff === 'hard') {
+          // 7つのコードタイプすべてを必ず1回以上含め、同じタイプが連続しないようにする
+          var types = T.shuffle(EAR_TYPES, rand);
+          while (types.length < count) {
+            var extra = T.shuffle(EAR_TYPES, rand);
+            for (var e = 0; e < extra.length && types.length < count; e++) {
+              types.push(extra[e]);
+            }
+          }
+          types = separateByKey(types.slice(0, count), function (t) { return t.id; });
+          var rootPool = T.shuffle(EAR_ROOTS, rand);
+          var earDeck = [];
+          for (var i = 0; i < types.length; i++) {
+            var root = rootPool[i % rootPool.length];
+            earDeck.push({
+              chordName: root + types[i].chordType,
+              typeId: types[i].id,
+              root: root
+            });
+          }
+          return earDeck;
+        }
+
+        var pool = diff === 'normal' ? NORMAL_POOL : EASY_POOL;
+        var items = [];
+        while (items.length < count) {
+          var batch = T.shuffle(pool, rand);
+          if (items.length > 0 && batch.length > 1 && batch[0] === items[items.length - 1].chordName) {
+            var sw = batch[0];
+            batch[0] = batch[1];
+            batch[1] = sw;
+          }
+          for (var k = 0; k < batch.length && items.length < count; k++) {
+            items.push({ chordName: batch[k] });
+          }
+        }
+
+        if (diff === 'normal') {
+          // セブンスコードが半分前後入るよう調整（シャッフル済みプールなので最低4問保証）
+          var isSeventh = function (name) {
+            var p = T.parseChord(name);
+            return p && p.intervals.length === 4;
+          };
+          var seventhCount = items.filter(function (it) { return isSeventh(it.chordName); }).length;
+          if (seventhCount < Math.min(4, count)) {
+            var sevenths = T.shuffle(NORMAL_POOL.filter(isSeventh), rand);
+            var used = {};
+            for (var u = 0; u < items.length; u++) used[items[u].chordName] = true;
+            var repIdx = 0;
+            for (var r = 0; r < items.length && seventhCount < Math.min(4, count); r++) {
+              if (isSeventh(items[r].chordName)) continue;
+              while (repIdx < sevenths.length && used[sevenths[repIdx]]) repIdx++;
+              if (repIdx >= sevenths.length) break;
+              items[r] = { chordName: sevenths[repIdx] };
+              used[sevenths[repIdx]] = true;
+              repIdx++;
+              seventhCount++;
+            }
+          }
+        }
+
+        return separateByKey(items, function (it) { return it.chordName; });
+      }
+
+      function makeRound(index, rng, difficulty, deckItem) {
+        var rand = rng || Math.random;
+        var diffCfg = getDifficultyConfig(difficulty);
+        var diff = diffCfg.id;
+        var qNum = 'Q' + (index + 1);
+
+        if (diff === 'hard') {
+          var earItem = deckItem;
+          if (!earItem || !earItem.chordName) {
+            var tObj = T.pick(EAR_TYPES, rand);
+            var rName = T.pick(EAR_ROOTS, rand);
+            earItem = { chordName: rName + tObj.chordType, typeId: tObj.id, root: rName };
+          }
+          var earSpec = getChordSpec(earItem.chordName);
+          var answerTypeId = earItem.typeId || earSpec.typeShort;
+          var options = EAR_TYPES.map(function (t) {
+            return { label: t.label, sub: t.sub, value: t.id };
+          });
+          var hintText = 'ヒント（音なしでもOK）：' + earSpec.noteCount + '音コード。ルート ' +
+            earSpec.displayRoot + ' から半音 ' + earSpec.intervals.join(', ') +
+            '（' + earSpec.mood + '）。構成音は ' + earSpec.prettyNames.join(' - ') + '。';
+
+          return {
+            mode: 'ear',
+            index: index,
+            difficulty: diff,
+            spec: earSpec,
+            chordName: earSpec.chordName,
+            answerType: answerTypeId,
+            answerLabel: answerTypeId + '（' + earSpec.typeJa + '）',
+            options: options,
+            prompt: qNum + '：鳴ったコードのタイプを当てよう（ルート：' + earSpec.displayRoot + '）',
+            targetMain: earSpec.displayRoot + ' ＋ ？',
+            targetSub: '和音・アルペジオを聞きくらべて選ぼう',
+            hint: hintText,
+            explain: buildExplain(earSpec)
+          };
+        }
+
+        var pool = diff === 'normal' ? NORMAL_POOL : EASY_POOL;
+        var chordName = (deckItem && deckItem.chordName) ? deckItem.chordName : T.pick(pool, rand);
+        var spec = getChordSpec(chordName);
+        var useFlatRoot = spec.root.indexOf('b') !== -1;
+
+        var hintLines = [
+          'ルート（根音）：' + spec.displayRoot + '（' + spec.doremis[0] + '）',
+          'レシピ：' + spec.intervalTexts.join(' ／ '),
+          spec.mood + '（全' + spec.noteCount + '音）'
+        ];
+
+        return {
+          mode: 'build',
+          index: index,
+          difficulty: diff,
+          spec: spec,
+          chordName: spec.chordName,
+          noteCount: spec.noteCount,
+          answerPcs: spec.sortedPcs.slice(),
+          answerKeyMidis: spec.keyMidis.slice(),
+          answerLabel: spec.prettyNames.join(' - '),
+          useFlatLabels: useFlatRoot || spec.noteNames.some(function (n) { return n.indexOf('b') !== -1; }),
+          showRootHint: diff === 'easy',
+          prompt: qNum + '：「' + spec.displayName + '」の構成音（' + spec.noteCount + '音）を鍵盤で選ぼう',
+          targetMain: spec.displayName,
+          targetSub: spec.typeJa,
+          hint: 'ヒント：' + hintLines.join(' ／ '),
+          explain: buildExplain(spec)
+        };
+      }
+
+      function judgeBuildAnswer(round, selectedMidis) {
+        if (!round || round.mode !== 'build') {
+          return { ok: false, selectedPcs: [], correctPcs: [], missingPcs: [], wrongPcs: [], selectedLabel: '-' };
+        }
+        var pickedPcs = normalizePcs(selectedMidis);
+        var targetPcs = round.answerPcs;
+        var pickedSet = {};
+        var targetSet = {};
+        var i;
+
+        for (i = 0; i < pickedPcs.length; i++) pickedSet[pickedPcs[i]] = true;
+        for (i = 0; i < targetPcs.length; i++) targetSet[targetPcs[i]] = true;
+
+        var correctPcs = [];
+        var wrongPcs = [];
+        var missingPcs = [];
+
+        for (i = 0; i < pickedPcs.length; i++) {
+          if (targetSet[pickedPcs[i]]) correctPcs.push(pickedPcs[i]);
+          else wrongPcs.push(pickedPcs[i]);
+        }
+        for (i = 0; i < targetPcs.length; i++) {
+          if (!pickedSet[targetPcs[i]]) missingPcs.push(targetPcs[i]);
+        }
+
+        var ok = wrongPcs.length === 0 && missingPcs.length === 0 && pickedPcs.length === targetPcs.length;
+
+        var selectedNames = [];
+        for (i = 0; i < pickedPcs.length; i++) {
+          var p = pickedPcs[i];
+          var idxInAnswer = round.spec.pitchClasses.indexOf(p);
+          if (idxInAnswer >= 0) {
+            selectedNames.push(round.spec.prettyNames[idxInAnswer]);
+          } else {
+            selectedNames.push(formatMidiLabel(KEY_FROM + p, round.useFlatLabels));
+          }
+        }
+
+        return {
+          ok: ok,
+          selectedPcs: pickedPcs,
+          correctPcs: correctPcs,
+          missingPcs: missingPcs,
+          wrongPcs: wrongPcs,
+          selectedNames: selectedNames,
+          selectedLabel: selectedNames.length > 0 ? selectedNames.join(' - ') : '（未選択）'
+        };
+      }
+
+      function judgeEarAnswer(round, pickedTypeId) {
+        if (!round || round.mode !== 'ear') {
+          return { ok: false, pickedTypeId: null, pickedLabel: '-' };
+        }
+        var ok = pickedTypeId === round.answerType;
+        var found = null;
+        for (var i = 0; i < EAR_TYPES.length; i++) {
+          if (EAR_TYPES[i].id === pickedTypeId) { found = EAR_TYPES[i]; break; }
+        }
+        return {
+          ok: ok,
+          pickedTypeId: pickedTypeId,
+          pickedLabel: found ? (found.label + '（' + found.sub.split('（')[0] + '）') : String(pickedTypeId || '-')
+        };
+      }
+
+      function getKeyboardLabelForPc(round, pcVal) {
+        var idx = round.spec.pitchClasses.indexOf(pcVal);
+        if (idx >= 0) return round.spec.prettyNames[idx];
+        return formatMidiLabel(KEY_FROM + pcVal, round.useFlatLabels);
+      }
+
+      return {
+        LESSON_NN: LESSON_NN,
+        KEY_FROM: KEY_FROM,
+        KEY_TO: KEY_TO,
+        TOTAL_ROUNDS: TOTAL_ROUNDS,
+        DIFFICULTIES: DIFFICULTIES,
+        EASY_POOL: EASY_POOL,
+        NORMAL_POOL: NORMAL_POOL,
+        EAR_TYPES: EAR_TYPES,
+        EAR_ROOTS: EAR_ROOTS,
+        getDifficultyConfig: getDifficultyConfig,
+        getChordSpec: getChordSpec,
+        normalizePcs: normalizePcs,
+        formatMidiLabel: formatMidiLabel,
+        getKeyboardLabelForPc: getKeyboardLabelForPc,
+        makeDeck: makeDeck,
+        makeRound: makeRound,
+        judgeBuildAnswer: judgeBuildAnswer,
+        judgeEarAnswer: judgeEarAnswer
+      };
+    }
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var logic = createGame05Logic(MT);
+      var root = document.getElementById('game-root');
+
+      MT.ui.header(logic.LESSON_NN, { mode: 'game' });
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+            var v = attrs[k];
+            if (k === 'class') node.className = v;
+            else if (k === 'text') node.textContent = v;
+            else if (k.indexOf('on') === 0 && typeof v === 'function') {
+              node.addEventListener(k.slice(2).toLowerCase(), v);
+            } else if (v !== null && v !== undefined && v !== false) {
+              node.setAttribute(k, v === true ? '' : String(v));
+            }
+          }
+        }
+        if (children) {
+          for (var i = 0; i < children.length; i++) {
+            var c = children[i];
+            if (c == null) continue;
+            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      var state = {
+        difficulty: 'easy',
+        deck: [],
+        index: 0,
+        score: 0,
+        mistakes: [],
+        rng: Math.random,
+        autoPlayId: null,
+        barTimers: [],
+        keyHandler: null
+      };
+
+      function clearAsync() {
+        if (state.autoPlayId !== null) {
+          clearTimeout(state.autoPlayId);
+          state.autoPlayId = null;
+        }
+        for (var i = 0; i < state.barTimers.length; i++) {
+          clearTimeout(state.barTimers[i]);
+        }
+        state.barTimers = [];
+        if (state.keyHandler) {
+          document.removeEventListener('keydown', state.keyHandler);
+          state.keyHandler = null;
+        }
+      }
+
+      function animateBars(bars, stepMs) {
+        for (var i = 0; i < state.barTimers.length; i++) clearTimeout(state.barTimers[i]);
+        state.barTimers = [];
+        for (var b = 0; b < bars.length; b++) bars[b].classList.remove('is-playing');
+        for (var idx = 0; idx < bars.length; idx++) {
+          (function (bar, delay) {
+            state.barTimers.push(setTimeout(function () {
+              bar.classList.add('is-playing');
+            }, delay));
+            state.barTimers.push(setTimeout(function () {
+              bar.classList.remove('is-playing');
+            }, delay + (stepMs > 0 ? Math.max(220, stepMs) : 550)));
+          })(bars[idx], idx * stepMs);
+        }
+      }
+
+      function playChordAudio(midis, mode, bars) {
+        MT.audio.unlock();
+        MT.audio.stopAll();
+        if (!midis || !midis.length) return;
+        if (mode === 'arp') {
+          MT.audio.playArp(midis, { step: 0.24, dur: 0.6, vel: 0.84, inst: 'piano' });
+          if (bars) animateBars(bars, 240);
+        } else {
+          MT.audio.playChord(midis, { dur: 1.1, vel: 0.86, inst: 'piano' });
+          if (bars) animateBars(bars, 0);
+        }
+      }
+
+      function renderStart() {
+        clearAsync();
+        MT.audio.stopAll();
+
+        var selectedCfg = logic.getDifficultyConfig(state.difficulty);
+        var noteBox = el('p', { class: 'cc-diff-note', text: selectedCfg.desc });
+
+        var card = el('section', { class: 'mt-card mt-game-start' }, [
+          el('h1', { class: 'mt-game-title', text: 'コードクラフト' }),
+          el('div', { class: 'mt-game-desc' }, [
+            el('p', { text: 'お題コードの構成音を鍵盤で選んで「完成！」を押そう（全' + logic.TOTAL_ROUNDS + '問）。' }),
+            el('p', { text: 'むずかしいはコードを耳で聴いて、7つのタイプを当てる聴き分けクイズ！' }),
+            el('p', { text: '音が出ない環境でも「ヒント」で半音数レシピを確認できます。' })
+          ])
+        ]);
+
+        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
+        for (var i = 0; i < logic.DIFFICULTIES.length; i++) {
+          (function (df) {
+            var btn = el('button', {
+              type: 'button',
+              class: 'mt-diff-btn' + (df.id === state.difficulty ? ' is-selected' : ''),
+              'aria-pressed': df.id === state.difficulty ? 'true' : 'false',
+              text: df.label,
+              onClick: function () {
+                state.difficulty = df.id;
+                var all = diffGroup.querySelectorAll('.mt-diff-btn');
+                for (var j = 0; j < all.length; j++) {
+                  all[j].classList.remove('is-selected');
+                  all[j].setAttribute('aria-pressed', 'false');
+                }
+                btn.classList.add('is-selected');
+                btn.setAttribute('aria-pressed', 'true');
+                noteBox.textContent = df.desc;
+              }
+            });
+            diffGroup.appendChild(btn);
+          })(logic.DIFFICULTIES[i]);
+        }
+
+        card.appendChild(diffGroup);
+        card.appendChild(noteBox);
+        card.appendChild(el('div', { class: 'mt-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary mt-btn--lg',
+            text: 'スタート',
+            onClick: function () {
+              MT.audio.unlock();
+              startGame();
+            }
+          })
+        ]));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+      }
+
+      function startGame() {
+        clearAsync();
+        state.index = 0;
+        state.score = 0;
+        state.mistakes = [];
+        state.rng = Math.random;
+        state.deck = logic.makeDeck(state.difficulty, logic.TOTAL_ROUNDS, state.rng);
+        renderRound();
+      }
+
+      function finishGame() {
+        clearAsync();
+        MT.audio.stopAll();
+
+        var res = MT.progress.recordGame(logic.LESSON_NN, state.score, logic.TOTAL_ROUNDS);
+        var diffCfg = logic.getDifficultyConfig(state.difficulty);
+
+        MT.ui.result({
+          el: root,
+          nn: logic.LESSON_NN,
+          score: state.score,
+          max: logic.TOTAL_ROUNDS,
+          review: state.mistakes,
+          gainedXp: res.gainedXp,
+          newBest: res.newBest,
+          cleared: res.cleared,
+          newBadges: res.newBadges,
+          onRetry: renderStart
+        });
+
+        var metaBox = root.querySelector('.mt-result__meta');
+        if (metaBox) {
+          var extra = el('div', { class: 'cc-result-extra' }, [
+            el('span', { class: 'mt-pill', text: '難易度：' + diffCfg.label }),
+            el('span', { class: 'mt-pill mt-pill--read', text: diffCfg.mode === 'ear' ? '聴き分けモード' : '構成音クラフト' })
+          ]);
+          metaBox.parentNode.insertBefore(extra, metaBox.nextSibling);
+        }
+      }
+
+      function renderBuildRound(round, card, scorePill) {
+        var answered = false;
+        var selectedMidis = [];
+        var spec = round.spec;
+
+        var targetCard = el('div', { class: 'cc-target' }, [
+          el('div', { class: 'cc-target__main', text: round.targetMain }),
+          el('div', { class: 'cc-target__sub', text: round.targetSub }),
+          el('div', { class: 'cc-target__meta' }, [
+            el('span', { class: 'mt-pill mt-pill--read', text: '全 ' + round.noteCount + ' 音' }),
+            el('span', { class: 'mt-pill', text: 'ルート：' + spec.displayRoot })
+          ])
+        ]);
+        card.appendChild(targetCard);
+
+        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
+        var toolsRow = el('div', { class: 'mt-game-tools' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '♩ ルート音を聞く',
+            onClick: function () {
+              MT.audio.unlock();
+              MT.audio.stopAll();
+              MT.audio.playNote(spec.rootAudioMidi, { dur: 0.65, vel: 0.85, inst: 'piano' });
+            }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '♪ 選んだ音を鳴らす',
+            onClick: function () {
+              if (selectedMidis.length === 0) {
+                inlineMsg.textContent = 'まだ鍵盤が選ばれていません。';
+                return;
+              }
+              var sorted = selectedMidis.slice().sort(function (a, b) { return a - b; });
+              playChordAudio(sorted, 'chord', null);
+            }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '💡 ヒント',
+            onClick: function () { hintBox.hidden = !hintBox.hidden; }
+          })
+        ]);
+        card.appendChild(toolsRow);
+        card.appendChild(hintBox);
+
+        var selectedCountLabel = el('span', { class: 'cc-selected__label', text: '選択中 0 / ' + round.noteCount });
+        var chipsWrap = el('div', { class: 'cc-selected__chips' });
+        var selectedBar = el('div', { class: 'cc-selected' }, [selectedCountLabel, chipsWrap]);
+        card.appendChild(selectedBar);
+
+        var inlineMsg = el('div', { class: 'cc-inline-msg', 'aria-live': 'polite', text: '' });
+        card.appendChild(inlineMsg);
+
+        card.appendChild(el('div', { class: 'cc-kbd-guide' }, [
+          el('span', { text: '← C4' }),
+          el('span', { text: '1オクターブ（タップで選択／解除）' }),
+          el('span', { text: 'B4 →' })
+        ]));
+
+        var kbdHost = el('div', { class: 'cc-kbd-wrap' });
+        card.appendChild(kbdHost);
+
+        var kbdCaption = el('div', {
+          class: 'cc-kbd-caption',
+          text: 'オクターブ違いでも同じ音名（12鍵に各1つずつ）なら正解です。'
+        });
+        card.appendChild(kbdCaption);
+
+        var submitBtn = el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--primary',
+          text: '完成！（判定する）',
+          disabled: true,
+          onClick: handleSubmit
+        });
+        var resetBtn = el('button', {
+          type: 'button',
+          class: 'mt-btn mt-btn--ghost mt-btn--small',
+          text: '↺ 選択をクリア',
+          onClick: function () {
+            if (answered) return;
+            selectedMidis = [];
+            inlineMsg.textContent = '';
+            syncSelectionUI();
+          }
+        });
+        var buildActions = el('div', { class: 'cc-build-actions' }, [submitBtn, resetBtn]);
+        card.appendChild(buildActions);
+
+        var feedback = el('div', { class: 'mt-feedback', hidden: true });
+        card.appendChild(feedback);
+
+        var nextBtn = null;
+
+        var kbd = MT.ui.keyboard(kbdHost, {
+          from: logic.KEY_FROM,
+          to: logic.KEY_TO,
+          labels: 'name',
+          playSound: false,
+          onPress: function (midi) {
+            MT.audio.unlock();
+            MT.audio.stopAll();
+            MT.audio.playNote(midi, { dur: 0.48, vel: 0.84, inst: 'piano' });
+            if (answered) return;
+            var idx = selectedMidis.indexOf(midi);
+            if (idx >= 0) {
+              selectedMidis.splice(idx, 1);
+              inlineMsg.textContent = '';
+            } else {
+              if (selectedMidis.length >= round.noteCount) {
+                inlineMsg.textContent = 'このコードは ' + round.noteCount + ' 音です。どれかをタップして外してから選んでね。';
+                return;
+              }
+              selectedMidis.push(midi);
+              inlineMsg.textContent = '';
+            }
+            syncSelectionUI();
+          }
+        });
+
+        function syncSelectionUI() {
+          kbd.clear('is-active');
+          if (selectedMidis.length > 0) kbd.highlight(selectedMidis, 'is-active');
+          if (round.showRootHint && !answered) {
+            kbd.clear('is-hint');
+            if (selectedMidis.indexOf(spec.rootKeyMidi) === -1) {
+              kbd.highlight(spec.rootKeyMidi, 'is-hint');
+            }
+          }
+
+          selectedCountLabel.textContent = '選択中 ' + selectedMidis.length + ' / ' + round.noteCount;
+          chipsWrap.innerHTML = '';
+          if (selectedMidis.length === 0) {
+            chipsWrap.appendChild(el('span', { class: 'cc-chip is-empty', text: '鍵盤をタップしよう' }));
+          } else {
+            var sorted = selectedMidis.slice().sort(function (a, b) { return a - b; });
+            for (var i = 0; i < sorted.length; i++) {
+              var lbl = logic.getKeyboardLabelForPc(round, MT.theory.pc(sorted[i]));
+              chipsWrap.appendChild(el('span', { class: 'cc-chip', text: lbl }));
+            }
+          }
+          submitBtn.disabled = selectedMidis.length !== round.noteCount;
+        }
+
+        function handleSubmit() {
+          if (answered) return;
+          if (selectedMidis.length !== round.noteCount) {
+            inlineMsg.textContent = 'あと ' + (round.noteCount - selectedMidis.length) + ' 音選んでください（全 ' + round.noteCount + ' 音）。';
+            return;
+          }
+          answered = true;
+          submitBtn.disabled = true;
+          resetBtn.disabled = true;
+          inlineMsg.textContent = '';
+
+          var judged = logic.judgeBuildAnswer(round, selectedMidis);
+
+          kbd.clear();
+          for (var c = 0; c < judged.correctPcs.length; c++) {
+            kbd.highlight(logic.KEY_FROM + judged.correctPcs[c], 'is-correct');
+          }
+          for (var h = 0; h < judged.missingPcs.length; h++) {
+            kbd.highlight(logic.KEY_FROM + judged.missingPcs[h], 'is-hint');
+          }
+          for (var w = 0; w < judged.wrongPcs.length; w++) {
+            kbd.highlight(logic.KEY_FROM + judged.wrongPcs[w], 'is-wrong');
+          }
+
+          if (judged.ok) {
+            state.score += 1;
+            scorePill.textContent = '正解 ' + state.score;
+          } else {
+            state.mistakes.push({
+              prompt: round.prompt,
+              yours: judged.selectedLabel,
+              correct: round.answerLabel,
+              explain: round.explain
+            });
+          }
+
+          kbdCaption.textContent = '緑＝正解 ／ 黄＝足りなかった音 ／ 赤＝ちがう音（鍵盤を押して音を確認できます）';
+
+          feedback.hidden = false;
+          feedback.className = 'mt-feedback ' + (judged.ok ? 'is-correct' : 'is-wrong');
+          feedback.innerHTML = '';
+
+          feedback.appendChild(el('div', {
+            class: 'mt-feedback__title',
+            text: judged.ok
+              ? '✓ 正解！ ' + spec.displayName + '（' + round.answerLabel + '）'
+              : '✗ 残念… 正解：' + round.answerLabel
+          }));
+
+          if (!judged.ok) {
+            var missingNames = judged.missingPcs.map(function (p) { return logic.getKeyboardLabelForPc(round, p); });
+            var wrongNames = judged.wrongPcs.map(function (p) { return logic.getKeyboardLabelForPc(round, p); });
+            var detailParts = ['あなたの選択：' + judged.selectedLabel];
+            if (missingNames.length) detailParts.push('不足：' + missingNames.join(', '));
+            if (wrongNames.length) detailParts.push('ちがう音：' + wrongNames.join(', '));
+            feedback.appendChild(el('div', { class: 'cc-feedback-detail', text: detailParts.join(' ／ ') }));
+          }
+
+          var chipRow = el('div', { class: 'cc-feedback-chips' });
+          for (var i = 0; i < spec.pitchClasses.length; i++) {
+            var pVal = spec.pitchClasses[i];
+            var wasPicked = judged.correctPcs.indexOf(pVal) >= 0;
+            chipRow.appendChild(el('span', {
+              class: 'cc-chip ' + (wasPicked ? 'is-correct' : 'is-hint'),
+              text: (wasPicked ? '✓ ' : '・') + spec.prettyNames[i] + '（' + (spec.intervals[i] === 0 ? 'ルート' : '+' + spec.intervals[i]) + '）'
+            }));
+          }
+          feedback.appendChild(chipRow);
+
+          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
+
+          nextBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary',
+            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
+            onClick: function () {
+              MT.audio.stopAll();
+              state.index += 1;
+              renderRound();
+            }
+          });
+
+          feedback.appendChild(el('div', { class: 'mt-actions' }, [
+            nextBtn,
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '▶ 和音を聞く',
+              onClick: function () { playChordAudio(spec.audioMidis, 'chord', null); }
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '♪ 順番に聞く',
+              onClick: function () { playChordAudio(spec.audioMidis, 'arp', null); }
+            })
+          ]));
+
+          nextBtn.focus();
+          playChordAudio(spec.audioMidis, 'chord', null);
+        }
+
+        state.keyHandler = function (ev) {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var key = (ev.key || '').toLowerCase();
+          if (key === 'r') {
+            ev.preventDefault();
+            if (answered) playChordAudio(spec.audioMidis, 'chord', null);
+            else {
+              MT.audio.unlock();
+              MT.audio.stopAll();
+              MT.audio.playNote(spec.rootAudioMidi, { dur: 0.65, vel: 0.85, inst: 'piano' });
+            }
+          } else if (key === 'h') {
+            ev.preventDefault();
+            hintBox.hidden = !hintBox.hidden;
+          } else if (key === 'backspace' && !answered && selectedMidis.length > 0) {
+            ev.preventDefault();
+            selectedMidis.pop();
+            syncSelectionUI();
+          } else if (key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
+            if (answered && nextBtn) {
+              ev.preventDefault();
+              nextBtn.click();
+            } else if (!answered && selectedMidis.length === round.noteCount) {
+              ev.preventDefault();
+              handleSubmit();
+            }
+          }
+        };
+        document.addEventListener('keydown', state.keyHandler);
+
+        syncSelectionUI();
+
+        state.autoPlayId = setTimeout(function () {
+          state.autoPlayId = null;
+          MT.audio.playNote(spec.rootAudioMidi, { dur: 0.6, vel: 0.8, inst: 'piano' });
+        }, 160);
+      }
+
+      function renderEarRound(round, card, scorePill) {
+        var answered = false;
+        var spec = round.spec;
+
+        var bars = [];
+        var barHeights = [26, 36, 44, 52];
+        var earVisual = el('div', { class: 'cc-ear-visual', 'aria-hidden': 'true' });
+        for (var b = 0; b < spec.noteCount; b++) {
+          var bar = el('div', { class: 'cc-ear-bar', style: 'height:' + barHeights[b] + 'px;' });
+          bars.push(bar);
+          earVisual.appendChild(bar);
+        }
+
+        var targetMain = el('div', { class: 'cc-target__main', text: round.targetMain });
+        var targetSub = el('div', { class: 'cc-target__sub', text: round.targetSub });
+        var targetCard = el('div', { class: 'cc-target' }, [
+          targetMain,
+          targetSub,
+          earVisual
+        ]);
+        card.appendChild(targetCard);
+
+        var hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
+        var toolsRow = el('div', { class: 'mt-game-tools' }, [
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '▶ もう一度聞く（和音）',
+            onClick: function () { playChordAudio(spec.audioMidis, 'chord', bars); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--secondary mt-btn--small',
+            text: '♪ アルペジオで聞く',
+            onClick: function () { playChordAudio(spec.audioMidis, 'arp', bars); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '♩ ルート音だけ',
+            onClick: function () {
+              MT.audio.unlock();
+              MT.audio.stopAll();
+              MT.audio.playNote(spec.rootAudioMidi, { dur: 0.65, vel: 0.85, inst: 'piano' });
+            }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--ghost mt-btn--small',
+            text: '💡 ヒント',
+            onClick: function () { hintBox.hidden = !hintBox.hidden; }
+          })
+        ]);
+        card.appendChild(toolsRow);
+        card.appendChild(hintBox);
+
+        var choicesHost = el('div', { class: 'cc-ear-choices' });
+        card.appendChild(choicesHost);
+
+        var feedback = el('div', { class: 'mt-feedback', hidden: true });
+        card.appendChild(feedback);
+
+        var nextBtn = null;
+
+        var ch = MT.ui.choices(choicesHost, round.options, function (idx, value) {
+          if (answered) return;
+          answered = true;
+          var judged = logic.judgeEarAnswer(round, value);
+          ch.mark(idx, judged.ok);
+          if (!judged.ok) {
+            for (var oi = 0; oi < round.options.length; oi++) {
+              if (round.options[oi].value === round.answerType) {
+                ch.mark(oi, true);
+                break;
+              }
+            }
+          }
+          ch.disable(true);
+
+          targetMain.textContent = spec.displayName;
+          targetSub.textContent = spec.typeJa + '（' + spec.prettyNames.join(' - ') + '）';
+
+          if (judged.ok) {
+            state.score += 1;
+            scorePill.textContent = '正解 ' + state.score;
+          } else {
+            state.mistakes.push({
+              prompt: round.prompt,
+              yours: judged.pickedLabel,
+              correct: round.answerLabel,
+              explain: round.explain
+            });
+          }
+
+          feedback.hidden = false;
+          feedback.className = 'mt-feedback ' + (judged.ok ? 'is-correct' : 'is-wrong');
+          feedback.innerHTML = '';
+
+          feedback.appendChild(el('div', {
+            class: 'mt-feedback__title',
+            text: judged.ok
+              ? '✓ 正解！ ' + spec.displayName + '（' + spec.typeShort + '）'
+              : '✗ 残念… 正解：' + spec.displayName + '（' + spec.typeShort + '）'
+          }));
+          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
+
+          var miniKbdHost = el('div', { class: 'cc-kbd-wrap cc-kbd-wrap--mini', style: 'margin-top:10px;' });
+          feedback.appendChild(miniKbdHost);
+          var miniKbd = MT.ui.keyboard(miniKbdHost, {
+            from: logic.KEY_FROM,
+            to: logic.KEY_TO,
+            labels: 'name',
+            playSound: true
+          });
+          miniKbd.highlight(spec.keyMidis, 'is-correct');
+
+          nextBtn = el('button', {
+            type: 'button',
+            class: 'mt-btn mt-btn--primary',
+            text: state.index + 1 >= logic.TOTAL_ROUNDS ? '結果を見る' : '次の問題へ →',
+            onClick: function () {
+              MT.audio.stopAll();
+              state.index += 1;
+              renderRound();
+            }
+          });
+
+          feedback.appendChild(el('div', { class: 'mt-actions' }, [
+            nextBtn,
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '▶ 和音',
+              onClick: function () { playChordAudio(spec.audioMidis, 'chord', bars); }
+            }),
+            el('button', {
+              type: 'button',
+              class: 'mt-btn mt-btn--secondary mt-btn--small',
+              text: '♪ アルペジオ',
+              onClick: function () { playChordAudio(spec.audioMidis, 'arp', bars); }
+            })
+          ]));
+
+          nextBtn.focus();
+        });
+
+        state.keyHandler = function (ev) {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var key = (ev.key || '').toLowerCase();
+          if (key === 'r') {
+            ev.preventDefault();
+            playChordAudio(spec.audioMidis, 'chord', bars);
+          } else if (key === 'a') {
+            ev.preventDefault();
+            playChordAudio(spec.audioMidis, 'arp', bars);
+          } else if (key === 'h') {
+            ev.preventDefault();
+            hintBox.hidden = !hintBox.hidden;
+          } else if (answered && key === 'enter' && ev.target && ev.target.tagName !== 'BUTTON') {
+            ev.preventDefault();
+            if (nextBtn) nextBtn.click();
+          }
+        };
+        document.addEventListener('keydown', state.keyHandler);
+
+        state.autoPlayId = setTimeout(function () {
+          state.autoPlayId = null;
+          playChordAudio(spec.audioMidis, 'chord', bars);
+        }, 180);
+      }
+
+      function renderRound() {
+        clearAsync();
+        if (state.index >= logic.TOTAL_ROUNDS) {
+          finishGame();
+          return;
+        }
+
+        var round = logic.makeRound(state.index, state.rng, state.difficulty, state.deck[state.index]);
+        var diffCfg = logic.getDifficultyConfig(state.difficulty);
+
+        var card = el('section', { class: 'mt-card mt-game-play' });
+        var scorePill = el('span', { class: 'mt-pill mt-pill--best', text: '正解 ' + state.score });
+        var hud = el('div', { class: 'cc-hud' }, [
+          el('span', { text: (state.index + 1) + ' / ' + logic.TOTAL_ROUNDS + ' 問目' }),
+          el('div', { class: 'cc-hud__stats' }, [
+            el('span', { class: 'mt-pill', text: diffCfg.label }),
+            scorePill
+          ])
+        ]);
+        card.appendChild(hud);
+
+        card.appendChild(el('div', { class: 'mt-progress' }, [
+          el('div', {
+            class: 'mt-progress__bar',
+            style: 'width:' + Math.round((state.index / logic.TOTAL_ROUNDS) * 100) + '%;'
+          })
+        ]));
+
+        card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt }));
+
+        root.innerHTML = '';
+        root.appendChild(card);
+
+        if (round.mode === 'ear') {
+          renderEarRound(round, card, scorePill);
+        } else {
+          renderBuildRound(round, card, scorePill);
+        }
+      }
+
+      window.addEventListener('beforeunload', clearAsync);
+      renderStart();
+    })();
+  </script>
+</body>
+</html>

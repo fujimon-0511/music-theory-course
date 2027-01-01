@@ -197,6 +197,7 @@ C4  |====           ====</code></pre>
           var bpm = Number(this.getAttribute('data-mt-bpm')) || 90;
           var chords = raw.split(/[\s→,]+/).filter(function (t) { return t && t !== '->'; });
           var events = [];
+          var prevBass = null;
           for (var c = 0; c < chords.length; c++) {
             var notes = MT.theory.chordNotes(chords[c], { octave: 4 });
             if (!notes.length) continue;
@@ -205,7 +206,15 @@ C4  |====           ====</code></pre>
             var parsed = MT.theory.parseChord(chords[c]);
             if (parsed) {
               var bassPc = parsed.bass !== null ? parsed.bassPc : parsed.rootPc;
-              events.push({ beat: beat, notes: [36 + bassPc], len: 1.9, inst: 'bass', vel: 0.65 });
+              // ベースは前の音にいちばん近いオクターブを選ぶ（C G/B Am のように下がる動きが聞こえる）
+              var bassMidi = 36 + bassPc;
+              if (prevBass !== null) {
+                [bassMidi - 12, bassMidi + 12].forEach(function (m) {
+                  if (m >= 28 && m <= 52 && Math.abs(m - prevBass) < Math.abs(bassMidi - prevBass)) bassMidi = m;
+                });
+              }
+              prevBass = bassMidi;
+              events.push({ beat: beat, notes: [bassMidi], len: 1.9, inst: 'bass', vel: 0.65 });
             }
           }
           if (events.length) activeSeq = MT.audio.playSequence(events, { bpm: bpm });
