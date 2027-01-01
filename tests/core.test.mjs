@@ -169,3 +169,8 @@ test('progress enforces XP caps, levels, and works in memory without localStorag
 
   P.reset();
 });
+
+test('blues scale spells the blue note as ♭5', () => {
+  assert.deepEqual(T.scaleNoteNames('A', 'blues'), ['A', 'C', 'D', 'Eb', 'E', 'G']);
+  assert.deepEqual(T.scaleNoteNames('E', 'blues'), ['E', 'G', 'A', 'Bb', 'B', 'D']);
+});

@@ -265,10 +265,9 @@
     }
     if (name === 'blues') {
       var mp = scaleNoteNames(r.name, 'minor');
-      var flat = isFlatKey(r.name, 'minor');
-      var blueNote = flat
-        ? spellWithLetter(r.letterIdx + 4, r.pc + 6)
-        : spellWithLetter(r.letterIdx + 3, r.pc + 6);
+      // ブルーノートは ♭5 として綴る（例：A ブルースは E♭）。重フラットになるときだけ ♯4 にする
+      var blueNote = spellWithLetter(r.letterIdx + 4, r.pc + 6);
+      if (/bb/.test(blueNote)) blueNote = spellWithLetter(r.letterIdx + 3, r.pc + 6);
       return [mp[0], mp[2], mp[3], blueNote, mp[4], mp[6]];
     }
     return intervals.map(function (semi, i) {
