@@ -212,6 +212,60 @@ C4  |====           ====</code></pre>
         });
       }
 
+      var SEQ_DRUMS = { kick: 1, snare: 1, hat: 1, openhat: 1, clap: 1, rim: 1 };
+      var seqBtns = document.querySelectorAll('[data-mt-seq]');
+      for (var s = 0; s < seqBtns.length; s++) {
+        seqBtns[s].addEventListener('click', function () {
+          MT.audio.unlock();
+          stopCurrent();
+          var raw = this.getAttribute('data-mt-seq') || '';
+          var bpm = Number(this.getAttribute('data-mt-bpm')) || 90;
+          var secPerBeat = 60 / bpm;
+          var tokens = raw.split(/[\s,]+/).filter(Boolean);
+          var curBeat = 0;
+          var startOffset = 0.03;
+          for (var i = 0; i < tokens.length; i++) {
+            var tok = tokens[i];
+            var colon = tok.indexOf(':');
+            var item = colon >= 0 ? tok.slice(0, colon) : tok;
+            var lenStr = colon >= 0 ? tok.slice(colon + 1) : '1';
+            var len;
+            var frac = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(lenStr);
+            if (frac) {
+              var den = Number(frac[2]);
+              len = den > 0 ? Number(frac[1]) / den : NaN;
+            } else {
+              len = Number(lenStr);
+            }
+            if (!isFinite(len) || len <= 0) continue;
+
+            var when = startOffset + curBeat * secPerBeat;
+            var dur = Math.max(0.04, len * secPerBeat * 0.9);
+            var voices = item.split('+').filter(Boolean);
+            var noteMidis = [];
+            for (var v = 0; v < voices.length; v++) {
+              var voice = voices[v];
+              var lower = voice.toLowerCase();
+              if (lower === 'r' || lower === 'rest') {
+                continue;
+              } else if (Object.prototype.hasOwnProperty.call(SEQ_DRUMS, lower)) {
+                MT.audio.drum(lower, { when: when, vel: 0.85 });
+              } else {
+                var midi = MT.theory.noteToMidi(voice);
+                if (midi !== null) noteMidis.push(midi);
+              }
+            }
+            if (noteMidis.length > 0) {
+              var vel = 0.8 / Math.sqrt(Math.max(1, noteMidis.length * 0.75));
+              for (var n = 0; n < noteMidis.length; n++) {
+                MT.audio.playNote(noteMidis[n], { when: when, dur: dur, vel: vel, inst: 'piano' });
+              }
+            }
+            curBeat += len;
+          }
+        });
+      }
+
       var readBtn = document.getElementById('mt-read-btn');
       if (readBtn && nn) {
         function syncReadBtn() {

@@ -1356,7 +1356,7 @@
     if (entry.plays === 1 || safeScore > entry.best || (safeScore === entry.best && curRatio > prevRatio)) {
       entry.best = safeScore;
       entry.max = safeMax;
-      newBest = true;
+      newBest = safeScore > 0;
     }
 
     var clearedNow = curRatio >= 0.7;
