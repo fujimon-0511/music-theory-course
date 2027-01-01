@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第03回 音程（インターバル）（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="03">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第03回 / 全14回</span>
+      <h1>音程（インターバル）</h1>
+      <p class="mts-lead">メロディの切なさもハモリの気持ちよさも、「2つの音の距離」でできています。</p>
+      <ul class="mts-points">
+        <li>2つの音の距離を、半音の数と度数の両方で数えられる</li>
+        <li>完全・長・短・増・減（トライトーン）と転回のコツがわかる</li>
+        <li>よく使う音程を耳で聴いて、大まかに区別できる</li>
+      </ul>
+    </section>
+
+    <!-- 2. 音程＝2つの音の距離 -->
+    <section class="mts-slide">
+      <h2>音程（インターバル）＝2つの音の距離</h2>
+      <p class="mts-lead">鳴らし方で2つの顔がありますが、距離のルールはまったく同じです。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>和声的音程（同時）</h3>
+          <p>2音を同時に鳴らした距離。溶け合い方やぶつかり方が目立ちます。</p>
+        </div>
+        <div class="mts-box">
+          <h3>旋律的音程（順番）</h3>
+          <p>2音を順番に鳴らした距離。メロディの上がり方・飛び方が目立ちます。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 G4">▶ 同時（C4＋G4）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 G4">▶ 下から順（C4 → G4）</button>
+        <button type="button" class="mts-play" data-mt-arp="G4 C4">▶ 上から順（G4 → C4）</button>
+      </div>
+      <div class="mts-tip">
+        音楽理論の「音程」は、1音の高さ（ピッチ）ではなく <strong>2つの音のあいだの距離</strong> を指します。
+      </div>
+    </section>
+
+    <!-- 3. 「度」の数え方 -->
+    <section class="mts-slide">
+      <h2>「度」は出発する音を「1」と数える</h2>
+      <p class="mts-lead">白鍵（C〜B）を基準に、出発音自身から数え始めます。</p>
+      <pre class="mts-diagram">音名  : C   D   E   F   G   A   B   C
+白鍵数: 1   2   3   4   5   6   7   8</pre>
+      <ul class="mts-points">
+        <li>同じ高さ（C → C）は <strong>1度</strong>（0度ではない）</li>
+        <li>C → E は <strong>3度</strong>、C → G は <strong>5度</strong></li>
+        <li>1つ上の C は <strong>8度（オクターブ）</strong></li>
+      </ul>
+    </section>
+
+    <!-- 4. 「度」だけでは距離が決まらない -->
+    <section class="mts-slide">
+      <h2>同じ「3度」でも半音数がちがう</h2>
+      <p class="mts-lead">間に黒鍵がいくつあるかで距離が変わるため、<strong>半音の数</strong> で確かめます。</p>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4" data-from="60" data-to="72"></div>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>C4 → E4（長3度・半音4）</h3>
+          <p>明るくすっきり開く響き。</p>
+        </div>
+        <div class="mts-box">
+          <h3>E4 → G4（短3度・半音3）</h3>
+          <p>E–F 間に黒鍵がなく、切ない響き。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 E4">▶ C4 → E4</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4">▶ C4＋E4</button>
+        <button type="button" class="mts-play" data-mt-arp="E4 G4">▶ E4 → G4</button>
+        <button type="button" class="mts-play" data-mt-play="E4 G4">▶ E4＋G4</button>
+      </div>
+    </section>
+
+    <!-- 5. 漢字のグループ分け -->
+    <section class="mts-slide">
+      <h2>性質のグループは3つだけ</h2>
+      <p class="mts-lead">音程は「漢字（性質）＋数字（度）」で呼びます。</p>
+      <ul class="mts-points">
+        <li><strong>完全（1・4・5・8度）</strong>：音の波の比率がシンプルに重なりやすい距離</li>
+        <li><strong>長・短（2・3・6・7度）</strong>：半音1つ広いのが「長」、狭いのが「短」</li>
+        <li><strong>増・減（半音6）</strong>：完全4度より広い「増4度」／完全5度より狭い「減5度」（<strong>トライトーン</strong>）</li>
+      </ul>
+      <div class="mts-tip">
+        異名同音で呼び方が変わることがありますが、最初は <strong>半音数（鍵盤の距離）</strong> で覚えれば十分です。
+      </div>
+    </section>
+
+    <!-- 6. 音程一覧表①（半音0〜6） -->
+    <section class="mts-slide">
+      <h2>半音 0〜6 の音程一覧</h2>
+      <p>出発点はすべて <strong>C4（中央のド＝MIDI 60）</strong> の例です。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>半音</th>
+              <th>音程名（略称）</th>
+              <th>C4 からの例・響き</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td><strong>完全1度</strong>（P1）</td><td>C4 → C4・まったく同じ音</td></tr>
+            <tr><td>1</td><td><strong>短2度</strong>（m2）</td><td>C4 → D♭4・強い緊張感</td></tr>
+            <tr><td>2</td><td><strong>長2度</strong>（M2）</td><td>C4 → D4・すぐとなり（全音）</td></tr>
+            <tr><td>3</td><td><strong>短3度</strong>（m3）</td><td>C4 → E♭4・切ない・クール</td></tr>
+            <tr><td>4</td><td><strong>長3度</strong>（M3）</td><td>C4 → E4・明るい・安心感</td></tr>
+            <tr><td>5</td><td><strong>完全4度</strong>（P4）</td><td>C4 → F4・まっすぐ力強い</td></tr>
+            <tr><td>6</td><td><strong>増4度／減5度</strong>（A4/d5）</td><td>C4 → F♯4／G♭4・不安定</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 音程一覧表②（半音7〜12） -->
+    <section class="mts-slide">
+      <h2>半音 7〜12 の音程一覧</h2>
+      <p>半音6（トライトーン）を境に、上半分は広がりやおしゃれな緊張が増します。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>半音</th>
+              <th>音程名（略称）</th>
+              <th>C4 からの例・響き</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>7</td><td><strong>完全5度</strong>（P5）</td><td>C4 → G4・芯が強く中性的</td></tr>
+            <tr><td>8</td><td><strong>短6度</strong>（m6）</td><td>C4 → A♭4・哀愁の広がり</td></tr>
+            <tr><td>9</td><td><strong>長6度</strong>（M6）</td><td>C4 → A4・さわやかな広がり</td></tr>
+            <tr><td>10</td><td><strong>短7度</strong>（m7）</td><td>C4 → B♭4・ほどよい緊張</td></tr>
+            <tr><td>11</td><td><strong>長7度</strong>（M7）</td><td>C4 → B4・キラキラ切ない</td></tr>
+            <tr><td>12</td><td><strong>完全8度</strong>（P8）</td><td>C4 → C5・オクターブ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. 完全グループとトライトーン -->
+    <section class="mts-slide">
+      <h2>完全グループとトライトーンを聴く</h2>
+      <p class="mts-lead">澄んで溶け合う「完全」と、ど真ん中で揺れる「トライトーン（半音6）」を比べましょう。</p>
+      <div class="mts-keys" data-mt-keys="C4 F4 F#4 G4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 C4">▶ 完全1度（0）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 F4">▶ 完全4度（5）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 F#4">▶ トライトーン（6）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 G4">▶ 完全5度（7）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 C5">▶ 完全8度（12）</button>
+      </div>
+      <p class="mts-note">トライトーン（C4＋F♯4）のあと完全5度（C4＋G4）を聴くと、緊張がスッとほどけます。</p>
+    </section>
+
+    <!-- 9. 長・短のペアを聴き比べ -->
+    <section class="mts-slide">
+      <h2>「短」と「長」のペアを聴き比べる</h2>
+      <p class="mts-lead">半音1つちがいのペアを交互に聴くと、表情の差が耳に残ります。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 Db4">▶ 短2度（1）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 D4">▶ 長2度（2）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 Eb4">▶ 短3度（3）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 E4">▶ 長3度（4）</button>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 Ab4">▶ 短6度（8）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 A4">▶ 長6度（9）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 Bb4">▶ 短7度（10）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 B4">▶ 長7度（11）</button>
+      </div>
+      <div class="mts-tip">
+        どのペアも左が「短」、右が半音1つ広い「長」です。
+      </div>
+    </section>
+
+    <!-- 10. 耳で聴き分けるステップ1・2 -->
+    <section class="mts-slide">
+      <h2>耳で慣らす①：すっきり組 → 感情組</h2>
+      <p class="mts-lead">まずは3つの「すっきり組」から始め、次に4つの「感情・広がり組」へ広げます。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>ステップ1：すっきり組</h3>
+          <p><strong>完全8度（12）</strong>・<strong>完全5度（7）</strong>・<strong>長3度（4）</strong>。澄んだ溶け合いや明るさが目印。</p>
+        </div>
+        <div class="mts-box">
+          <h3>ステップ2：感情・広がり組</h3>
+          <p><strong>短3度（3）</strong>・<strong>完全4度（5）</strong>・<strong>長6度（9）</strong>・<strong>短6度（8）</strong>。切なさや伸びやかな開き。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 C5">▶ 完全8度</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 G4">▶ 完全5度</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 E4">▶ 長3度</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 Eb4">▶ 短3度</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 A4">▶ 長6度</button>
+      </div>
+    </section>
+
+    <!-- 11. 耳で聴き分けるステップ3 -->
+    <section class="mts-slide">
+      <h2>耳で慣らす②：スパイス組の5つ</h2>
+      <p class="mts-lead">残りの5つは、緊張感やおしゃれな引っ張りを作るスパイスです。</p>
+      <ul class="mts-points">
+        <li><strong>短2度（1）・長2度（2）</strong>：となりどうしの強いぶつかりやこすれ</li>
+        <li><strong>トライトーン（6）</strong>：宙に浮くような不安定さ</li>
+        <li><strong>短7度（10）・長7度（11）</strong>：オクターブ直前の都会的・キラキラした緊張</li>
+      </ul>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 Db4">▶ 短2度</button>
+        <button type="button" class="mts-play" data-mt-play="C4 F#4">▶ トライトーン</button>
+        <button type="button" class="mts-play" data-mt-play="C4 Bb4">▶ 短7度</button>
+        <button type="button" class="mts-play" data-mt-play="C4 B4">▶ 長7度</button>
+      </div>
+    </section>
+
+    <!-- 12. 転回（ひっくり返し） -->
+    <section class="mts-slide">
+      <h2>大きな音程の裏ワザ「転回」</h2>
+      <p class="mts-lead">下の音を1オクターブ上げると、半音数は足して <strong>12</strong>、度数は足して <strong>9</strong> になります。</p>
+      <pre class="mts-diagram">C4 --(7半音: 完全5度)--> G4 --(5半音: 完全4度)--> C5
+|&lt;---------------- 12半音 (1オクターブ) ---------------&gt;|</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 G4">▶ C4 → G4（完全5度・7）</button>
+        <button type="button" class="mts-play" data-mt-arp="G4 C5">▶ G4 → C5（完全4度・5）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 E4">▶ C4 → E4（長3度・4）</button>
+        <button type="button" class="mts-play" data-mt-arp="E4 C5">▶ E4 → C5（短6度・8）</button>
+      </div>
+    </section>
+
+    <!-- 13. 転回の入れ替わりルール -->
+    <section class="mts-slide">
+      <h2>転回の入れ替わりルール（3つだけ）</h2>
+      <p>6度や7度は、下から数えるより「ひっくり返して逆算」すると一瞬でわかります。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>元の性質</th>
+              <th>転回後</th>
+              <th>組み合わせの例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>完全</strong></td><td><strong>完全</strong></td><td>完全5度（7）↔ 完全4度（5）</td></tr>
+            <tr><td><strong>長</strong></td><td><strong>短</strong></td><td>長3度（4）↔ 短6度（8）／長2度（2）↔ 短7度（10）</td></tr>
+            <tr><td><strong>増</strong></td><td><strong>減</strong></td><td>増4度（6）↔ 減5度（6）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-tip">
+        <code>E4 → C5</code> は、逆の <code>C → E</code>（長3度・4半音）から 12−4＝8 で <strong>短6度</strong> とすぐ出ます。
+      </div>
+    </section>
+
+    <!-- 14. 使いどころ①：DTM・ハモリ・パワーコード -->
+    <section class="mts-slide">
+      <h2>使いどころ①：DTM・ハモリ・パワーコード</h2>
+      <ul class="mts-points">
+        <li><strong>ピアノロール</strong>：縦1マス＝半音1つ。+4マスで長3度、+7マスで完全5度</li>
+        <li><strong>ボカロ・歌のハモリ</strong>：主旋律に3度上下やオクターブを重ねてサビに厚みを出す</li>
+        <li><strong>パワーコード</strong>：土台＋完全5度＋オクターブで、力強く偏りのない壁を作る</li>
+      </ul>
+      <div class="mts-keys" data-mt-keys="C3 G3 C4" data-from="48" data-to="60"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C3 G3 C4">▶ パワーコード（C3＋G3＋C4）</button>
+      </div>
+    </section>
+
+    <!-- 15. 使いどころ②：出だしのフックと土台 -->
+    <section class="mts-slide">
+      <h2>使いどころ②：出だしのフックとベースの土台</h2>
+      <p class="mts-lead">音程の幅をねらうと、短いフレーズでも一気に印象が強くなります。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>出だしのフック</h3>
+          <p>最初の2音で完全5度・長6度・オクターブへ大きく跳ねると耳を引きます。</p>
+        </div>
+        <div class="mts-box">
+          <h3>ベースの土台</h3>
+          <p>完全4度・完全5度の距離で動くと、短いループでも堂々とした安定感が出ます。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 G4 G4 E4">▶ 完全5度で跳ねる出だし</button>
+        <button type="button" class="mts-play" data-mt-prog="C F C G C" data-mt-bpm="96">▶ 完全4度・5度で動く進行</button>
+      </div>
+    </section>
+
+    <!-- 16. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき</h2>
+      <ul class="mts-points">
+        <li><strong>同じ音を「0度」と呼ぶ</strong> → 出発音が1なので <strong>完全1度</strong>（半音数が0）</li>
+        <li><strong>白鍵3つ＝いつも長3度と思う</strong> → E–F・B–C は半音なので必ず半音数で確認</li>
+        <li><strong>「短」を暗いだけと決めつける</strong> → 切なさや大人っぽさを作る大事な味方</li>
+      </ul>
+      <div class="mts-warn">
+        増4度（C → F♯）と減5度（C → G♭）は、どちらも同じ <strong>半音6つ（トライトーン）</strong> です。
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q"><code>D4 → F♯4</code> と <code>E4 → G4</code> は、それぞれ半音いくつ・何という音程でしょう？</p>
+        <div class="mts-keys" data-from="60" data-to="72" data-labels="none"></div>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-arp="D4 F#4">▶ D4 → F♯4</button>
+          <button type="button" class="mts-play" data-mt-arp="E4 G4">▶ E4 → G4</button>
+        </div>
+        <div class="mts-answer">
+          <code>D4 → F♯4</code> は <strong>半音4つ（長3度）</strong>、<code>E4 → G4</code> は E–F 間に黒鍵がないので <strong>半音3つ（短3度）</strong> です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">転回の計算：<code>C4 → E4</code>（長3度・4半音）をひっくり返した <code>E4 → C5</code> の半音数と音程名は？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-arp="C4 E4">▶ C4 → E4</button>
+          <button type="button" class="mts-play" data-mt-arp="E4 C5">▶ E4 → C5</button>
+        </div>
+        <div class="mts-answer">
+          12 − 4 ＝ <strong>8半音</strong>、9 − 3 ＝ 6 で長↔短が入れ替わるので <strong>短6度</strong> です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">3つを聴き比べて、いちばん不安定な「トライトーン（半音6）」を当てましょう。</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="C4 F4">▶ (a) を聴く</button>
+          <button type="button" class="mts-play" data-mt-play="C4 F#4">▶ (b) を聴く</button>
+          <button type="button" class="mts-play" data-mt-play="C4 G4">▶ (c) を聴く</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(b) C4＋F♯4（増4度／トライトーン・半音6）</strong>。(a) は完全4度、(c) は完全5度です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. まとめ -->
+    <section class="mts-slide">
+      <h2>第03回のまとめ</h2>
+      <ul class="mts-points">
+        <li><strong>音程（インターバル）</strong> は2つの音の距離。同時は和声的、順番は旋律的。</li>
+        <li>度数は出発音が「1」。同じ度でも幅がちがうため <strong>半音数（0〜12）</strong> で確かめる。</li>
+        <li>1・4・5・8度は <strong>完全</strong>、2・3・6・7度は <strong>長・短</strong>、半音6は <strong>トライトーン</strong>。</li>
+        <li><strong>転回</strong> は半音数が足して12、度数が足して9（完全↔完全、長↔短、増↔減）。</li>
+      </ul>
+    </section>
+
+    <!-- 21. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は耳と鍵盤で試そう</h2>
+      <p class="mts-lead">ゲーム「音程スナイパー」で距離を体に覚えさせると、次回のスケールやコードが一気に楽になります。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/03-intervals.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/03-intervals.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="04-scales.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

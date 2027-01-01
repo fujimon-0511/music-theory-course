@@ -1388,6 +1388,7 @@
       if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.removeItem(STORAGE_KEY);
         window.localStorage.removeItem('mtc-stages-v1'); // ゲームのステージ記録も消す
+        window.localStorage.removeItem('mtc-slides-v1'); // スライドの閲覧位置も消す
       }
     } catch (e) {}
     return emptyState();
@@ -1491,7 +1492,16 @@
     var lesson = findLesson(nn);
     var st = getProgress();
     var info = levelInfo(st.xp);
-    var isGame = opts.mode === 'game' || (typeof location !== 'undefined' && location.pathname.indexOf('/games/') !== -1);
+    var pathname = typeof location !== 'undefined' && location.pathname ? location.pathname : '';
+    var mode = opts.mode;
+    if (!mode) {
+      if (pathname.indexOf('/games/') !== -1) mode = 'game';
+      else if (pathname.indexOf('/slides/') !== -1) mode = 'slides';
+      else mode = 'lesson';
+    }
+    var isGame = mode === 'game';
+    var isSlides = mode === 'slides';
+    var isLesson = !isGame && !isSlides;
 
     var target = opts.el || document.getElementById('mt-header');
     var hdr = el('header', { class: 'mt-header' });
@@ -1504,11 +1514,16 @@
         el('span', { class: 'mt-header__num', text: '第' + lesson.nn + '回' }),
         el('span', { class: 'mt-header__name', text: isGame ? lesson.game : lesson.title })
       ]));
-      var tabs = el('nav', { class: 'mt-header__tabs', 'aria-label': '本文とゲームの切り替え' }, [
+      var tabs = el('nav', { class: 'mt-header__tabs', 'aria-label': '本文・スライド・ゲームの切り替え' }, [
         el('a', {
-          class: 'mt-header__tab' + (!isGame ? ' is-current' : ''),
+          class: 'mt-header__tab' + (isLesson ? ' is-current' : ''),
           href: '../lessons/' + lesson.nn + '-' + lesson.slug + '.html',
           text: '本文'
+        }),
+        el('a', {
+          class: 'mt-header__tab' + (isSlides ? ' is-current' : ''),
+          href: '../slides/' + lesson.nn + '-' + lesson.slug + '.html',
+          text: 'スライド'
         }),
         el('a', {
           class: 'mt-header__tab' + (isGame ? ' is-current' : ''),

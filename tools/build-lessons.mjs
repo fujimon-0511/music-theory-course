@@ -321,7 +321,8 @@ function buildHtmlPage({ html, title, lessonMeta, prevLesson, nextLesson }) {
     navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="../index.html">← トップ</a>`);
   }
   if (lessonMeta) {
-    navParts.push(`<a class="mt-btn mt-btn--primary mt-btn--small" href="../games/${lessonMeta.nn}-${lessonMeta.slug}.html">🎮 ゲームへ</a>`);
+    navParts.push(`<a class="mt-btn mt-btn--primary mt-btn--small" href="../slides/${lessonMeta.nn}-${lessonMeta.slug}.html">▶ スライドで見る</a>`);
+    navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="../games/${lessonMeta.nn}-${lessonMeta.slug}.html">🎮 ゲームへ</a>`);
   }
   if (nextLesson) {
     navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="${nextLesson.nn}-${nextLesson.slug}.html">第${nextLesson.nn}回 →</a>`);

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第09回 メロディ作り（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="09">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第09回 / 全14回</span>
+      <h1>メロディ作り</h1>
+      <p class="mts-lead">センスまかせにしない。コードに合う音と短い種から、口ずさめるメロディを設計しましょう。</p>
+      <ul class="mts-points">
+        <li>コードトーンとノンコードトーンを使い分けられる</li>
+        <li>強拍・弱拍とペンタトニックで外れにくい骨組みを組める</li>
+        <li>モチーフの反復・変化、山場と休符で歌いやすく育てられる</li>
+      </ul>
+    </section>
+
+    <!-- 2. メロディの設計図は2種類の音 -->
+    <section class="mts-slide">
+      <h2>メロディの音は「2チーム」に分かれる</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>コードトーン（和音の構成音）</h3>
+          <p>いま鳴っているコードの中の音。しっくり溶け合う「安心できる音」です。</p>
+        </div>
+        <div class="mts-box">
+          <h3>ノンコードトーン（和音以外の音）</h3>
+          <p>コードに入っていないスケール音。動き・彩り・切なさを作ります。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4" data-mt-hint="D4 F4 A4 B4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ コード C の構成音（C・E・G）</button>
+      </div>
+    </section>
+
+    <!-- 3. よく使う3つのノンコードトーン -->
+    <section class="mts-slide">
+      <h2>よく使う3つのノンコードトーン</h2>
+      <p>コードトーン同士をつなぐ役割として使うと、ぐっと自然になります。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>名前</th>
+              <th>動き方</th>
+              <th>聞き心地</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>経過音</strong>（パッシングトーン）</td><td>コードトーンの間を階段のように通る</td><td>なめらかで歌いやすい</td></tr>
+            <tr><td><strong>刺繍音</strong>（ネイバートーン）</td><td>となりの音へ寄り道してすぐ戻る</td><td>やわらかい揺れ・装飾感</td></tr>
+            <tr><td><strong>掛留音</strong>（サスペンション）</td><td>前のコードの音が残り、遅れて解決</td><td>胸を打つ切なさ・期待感</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+E4:1 C3+E3+G3+F4:0.5 G4:0.5 C3+E3+G3+G4:2" data-mt-bpm="90">▶ 経過音（E→F→G）</button>
+        <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+E4:1 C3+E3+G3+F4:0.5 E4:0.5 C3+E3+G3+G4:2" data-mt-bpm="90">▶ 刺繍音（E→F→E→G）</button>
+        <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+C5:2 G3+D4+C5:1 G3+D4+B4:1" data-mt-bpm="90">▶ 掛留音（C→B）</button>
+      </div>
+    </section>
+
+    <!-- 4. アボイドノートは「止まらず通り抜ける」 -->
+    <section class="mts-slide">
+      <h2>アボイドノートは「止まらず通り抜ける」</h2>
+      <p class="mts-lead">コードの上で長く伸ばすと濁りやすい音を、<strong>アボイドノート</strong>と呼びます。</p>
+      <div class="mts-keys" data-mt-keys="F4" data-mt-hint="E4 G4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+E4:1 C3+E3+G3+F4:0.5 G4:0.5 C3+E3+G3+G4:2" data-mt-bpm="90">▶ 経過音で短く通る（自然）</button>
+        <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+E4:1 C3+E3+G3+F4:2 C3+E3+G3+G4:1" data-mt-bpm="90">▶ F4 を長く伸ばす（濁る）</button>
+      </div>
+      <div class="mts-tip">
+        C コードの上の <strong>F</strong> は伴奏の E と半音でぶつかります。短い音符で通り抜ければ自然です。
+      </div>
+    </section>
+
+    <!-- 5. 強拍にコードトーン、弱拍でつなぐ -->
+    <section class="mts-slide">
+      <h2>強拍にコードトーン、弱拍でつなぐ</h2>
+      <p class="mts-lead">1・3拍目（強拍）にコードトーンを置くだけで、安定感が一気に増します。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>強拍（1・3拍目）</h3>
+          <p><strong>コードトーン</strong>を置いて、コードにぴたっと合わせる。</p>
+        </div>
+        <div class="mts-box">
+          <h3>弱拍（2・4拍目・うら拍）</h3>
+          <p>スケール内の<strong>経過音・刺繍音</strong>を置いてなめらかにつなぐ。</p>
+        </div>
+      </div>
+      <div class="mts-tip">
+        「コードの上からメロディが浮いている感じ」は、この王道ルールでぐっと解消します。
+      </div>
+    </section>
+
+    <!-- 6. 順次進行と跳躍進行 -->
+    <section class="mts-slide">
+      <h2>基本は「ステップ」、見せ場で「ジャンプ」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>順次進行（ステップ）</h3>
+          <p>となりの音へ1段ずつ動く（例：C→D→E）。落ち着いて歌いやすい。</p>
+        </div>
+        <div class="mts-box">
+          <h3>跳躍進行（ジャンプ）</h3>
+          <p>音をとばして大きく動く（例：C→G）。勢いや印象の強さが出る。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:2" data-mt-bpm="100">▶ 順次進行</button>
+        <button type="button" class="mts-play" data-mt-seq="C4:1 G4:1 E4:1 C5:1" data-mt-bpm="100">▶ 跳躍進行</button>
+        <button type="button" class="mts-play" data-mt-seq="C4:1 A4:1 G4:0.5 F4:0.5 E4:1" data-mt-bpm="100">▶ 跳躍のあと逆向きで戻る</button>
+      </div>
+      <p class="mts-note">大きく上へジャンプしたあとは、逆向きに階段で下りると気持ちよく着地できます。</p>
+    </section>
+
+    <!-- 7. 実例：強拍＝コードトーンの4小節 -->
+    <section class="mts-slide">
+      <h2>実例：強拍＝コードトーンの4小節</h2>
+      <p>C → Am → F → G → C に合わせて、1・3拍目をすべてコードトーンにしました。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>小節（コード）</th>
+              <th>1・3拍目（強拍）</th>
+              <th>2・4拍目（弱拍）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1：C（C・E・G）</td><td><strong>E4</strong> ／ <strong>G4</strong></td><td>D4→E4 ／ F4→E4</td></tr>
+            <tr><td>2：Am（A・C・E）</td><td><strong>C4</strong> ／ <strong>E4</strong></td><td>D4→C4 ／ D4→E4</td></tr>
+            <tr><td>3：F（F・A・C）</td><td><strong>F4</strong> ／ <strong>A4</strong></td><td>G4→F4 ／ G4→F4</td></tr>
+            <tr><td>4：G → 5：C</td><td><strong>D4</strong> ／ <strong>G4</strong> → <strong>C5</strong></td><td>E4→F4 ／ （伸ばす）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+G3+E4:1 D4:0.5 E4:0.5 C3+G3+G4:1 F4:0.5 E4:0.5 A2+E3+C4:1 D4:0.5 C4:0.5 A2+E3+E4:1 D4:0.5 E4:0.5 F2+C3+F4:1 G4:0.5 F4:0.5 F2+C3+A4:1 G4:0.5 F4:0.5 G2+D3+D4:1 E4:0.5 F4:0.5 G2+D3+G4:2 C3+G3+C5:2" data-mt-bpm="108">▶ 伴奏つきで4小節を聴く</button>
+      </div>
+    </section>
+
+    <!-- 8. 迷ったらペンタトニックから始める -->
+    <section class="mts-slide">
+      <h2>迷ったら「ペンタトニック」から始める</h2>
+      <p class="mts-lead">5音階なら、どのコードの上でも外れにくく、それっぽく響きます。</p>
+      <div class="mts-keys" data-mt-keys="C4 D4 E4 G4 A4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 D4 E4 G4 A4 C5">▶ C メジャーペンタ（C D E G A）</button>
+        <button type="button" class="mts-play" data-mt-arp="A3 C4 D4 E4 G4 A4">▶ A マイナーペンタ（A C D E G）</button>
+      </div>
+      <div class="mts-tip">
+        トライトーンやアボイドになりやすい <strong>F と B を最初から抜いている</strong> のが外れにくい理由です。
+      </div>
+    </section>
+
+    <!-- 9. ペンタトニックで作る4小節 -->
+    <section class="mts-slide">
+      <h2>5音だけでもメロディは作れる</h2>
+      <p>C・D・E・G・A の5音だけで、C → G → Am → F にメロディを乗せた例です。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+G3+E4:1 G4:1 C3+G3+A4:1 G4:1 G2+D3+D4:1 E4:0.5 D4:0.5 G2+D3+G4:2 A2+E3+E4:1 C4:1 A2+E3+D4:0.5 E4:0.5 G4:1 F2+C3+A4:1 G4:0.5 E4:0.5 F2+C3+C4:2" data-mt-bpm="100">▶ ペンタ5音の4小節を聴く</button>
+      </div>
+      <ul class="mts-points">
+        <li>明るく素直に耳へ入るメロディが迷わず作れる</li>
+        <li>単調に感じたら、見せ場に <strong>F や B</strong> を経過音・掛留音で少しだけ足す</li>
+      </ul>
+    </section>
+
+    <!-- 10. モチーフを「反復と変化」で育てる -->
+    <section class="mts-slide">
+      <h2>モチーフを「反復と変化」で育てる</h2>
+      <p class="mts-lead">ずっと新しい旋律を考えなくてOK。短い「種（2〜4音〜1小節）」を育てます。</p>
+      <ul class="mts-points">
+        <li><strong>そのまま反復</strong>：同じメロディを別のコードの上でくり返す</li>
+        <li><strong>反復進行（シークエンス）</strong>：リズムを保ち、高さだけ階段状にずらす</li>
+        <li><strong>コール＆レスポンス</strong>：前半を「問い」、後半を「答え」にする</li>
+      </ul>
+      <div class="mts-tip">
+        少し前に聞いたフレーズが姿を変えて帰ってくると、心地よさと期待感が生まれます。
+      </div>
+    </section>
+
+    <!-- 11. 育て方①②：そのまま反復＆反復進行 -->
+    <section class="mts-slide">
+      <h2>育て方①②：反復 と 反復進行</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>そのまま反復</h3>
+          <p>C と Am の上で同じ <code>E→G→A→G</code> をくり返す。コードが変わるだけで印象が変わります。</p>
+        </div>
+        <div class="mts-box">
+          <h3>反復進行（シークエンス）</h3>
+          <p>C → Dm → Em に合わせて高さだけ1段ずつ上げ、C5 へ推進力よく届きます。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+G3+E4:0.5 G4:0.5 A4:1 G4:2 A2+E3+E4:0.5 G4:0.5 A4:1 G4:2" data-mt-bpm="104">▶ そのまま反復を聴く</button>
+        <button type="button" class="mts-play" data-mt-seq="C3+G3+E4:0.5 F4:0.5 G4:1 E4:2 D3+A3+F4:0.5 G4:0.5 A4:1 F4:2 E3+B3+G4:0.5 A4:0.5 B4:1 G4:2 C3+G3+C5:4" data-mt-bpm="108">▶ 反復進行を聴く</button>
+      </div>
+    </section>
+
+    <!-- 12. 育て方③：コール＆レスポンス -->
+    <section class="mts-slide">
+      <h2>育て方③：コール＆レスポンス（問いと答え）</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>1〜2小節（問い）</h3>
+          <p>C → G で <strong>D4</strong> に止まり、「まだ続くぞ！」という余韻を残します。</p>
+        </div>
+        <div class="mts-box">
+          <h3>3〜4小節（答え）</h3>
+          <p>同じ出だしから Am → C と進み、主音 <strong>C4</strong> に降りて落ち着きます。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+G3+E4:0.5 F4:0.5 G4:1 r:0.5 E4:0.5 G4:1 G2+D3+D4:1 E4:0.5 F4:0.5 D4:2 A2+E3+E4:0.5 F4:0.5 G4:1 r:0.5 E4:0.5 G4:1 C3+G3+E4:1 D4:0.5 E4:0.5 C4:2" data-mt-bpm="104">▶ 問いと答えの4小節を聴く</button>
+      </div>
+      <p class="mts-note">まず1小節だけ作ってコピーし、2小節目で少し高さを動かすだけでも立派なフレーズになります。</p>
+    </section>
+
+    <!-- 13. 山場（ピーク）は1回にしぼる -->
+    <section class="mts-slide">
+      <h2>山場（最高音）は1回にしぼると映える</h2>
+      <p>低い位置から上がり、最高音を1回だけ作って落ち着く「アーチ型」が王道です。</p>
+      <pre class="mts-diagram">高さ
+C5 |             *（山場：1回だけ）
+B4 |                   *
+A4 |           *         *
+G4 |     *    *           *
+F4 |         *
+E4 |    *                        *
+D4 |   *                   *      *
+C4 | *                              *--*
+   +--------+--------+--------+--------+
+    1小節(C) 2小節(F) 3小節(G) 4小節(C)</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C3+G3+C4:1 D4:0.5 E4:0.5 G4:1 r:1 F2+C3+F4:1 G4:0.5 A4:0.5 C5:1 r:1 G2+D3+B4:1 A4:0.5 G4:0.5 D4:1 r:1 C3+G3+E4:1 D4:1 C4:2" data-mt-bpm="104">▶ アーチ型＋休符の4小節を聴く</button>
+      </div>
+    </section>
+
+    <!-- 14. 休符は「息継ぎ」であり、印象を残す余白 -->
+    <section class="mts-slide">
+      <h2>休符は「息継ぎ」であり、印象を残す余白</h2>
+      <p class="mts-lead">音を詰め込みすぎず休符を入れると、フレーズの区切りがはっきり伝わります。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C4:0.5 D4:0.5 E4:0.5 G4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:2" data-mt-bpm="108">▶ 休符なし（詰め込んだ例）</button>
+        <button type="button" class="mts-play" data-mt-seq="C4:0.5 D4:0.5 E4:0.5 G4:1 r:0.5 E4:0.5 F4:0.5 G4:0.5 A4:1 r:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:2" data-mt-bpm="108">▶ 休符あり（息継ぎを入れた例）</button>
+      </div>
+      <div class="mts-warn">
+        ボカロやシンセは息継ぎなしで歌えますが、実際に口ずさめる余白がある方が魅力的に聞こえます。
+      </div>
+    </section>
+
+    <!-- 15. 今どきの使いどころ -->
+    <section class="mts-slide">
+      <h2>今どきの使いどころ：DTM・ボカロ・ショート</h2>
+      <ul class="mts-points">
+        <li><strong>ピアノロールのガイド機能</strong>：背景にコード構成音を表示し、強拍から置いていく</li>
+        <li><strong>モチーフをコピペして時短</strong>：1小節をコピーし、強拍が次のコードトーンに重なるよう上下へずらす</li>
+        <li><strong>ショート動画の冒頭数秒</strong>：最初の2〜4小節に覚えやすいモチーフを置き、すぐくり返す</li>
+      </ul>
+      <div class="mts-tip">
+        普段は C4〜G4 あたり、盛り上がる場所だけ C5 付近へ上げると、セクションにメリハリが出ます。
+      </div>
+    </section>
+
+    <!-- 16. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき</h2>
+      <ul class="mts-points">
+        <li><strong>全部コードトーンだけにする</strong> → 飛び跳ねて硬くなりがち。弱拍に経過音・刺繍音を混ぜる。</li>
+        <li><strong>アボイドノートを強拍で伸ばす</strong> → 濁りやすい。短い経過音でとなりのコードトーンへ通り抜ける。</li>
+        <li><strong>毎回ちがう旋律を書き続ける</strong> → 記憶に残りにくい。1小節のモチーフを反復・変化させる。</li>
+      </ul>
+      <div class="mts-warn">
+        音を隙間なく並べて山場が何個もあると、覚えてほしい場所がぼやけます。最高音は1回＋休符で余白を。
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">キー C メジャーでコードが F（構成音：F・A・C）のとき、C メジャーの7音のうち「コードトーン」と「ノンコードトーン」は？</p>
+        <div class="mts-keys" data-from="60" data-to="72"></div>
+        <div class="mts-answer">
+          コードトーンは <strong>F・A・C</strong> の3音。残りの <strong>D・E・G・B</strong> がノンコードトーンです。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">C コードの上で E4 → F4 → G4 と動く2つの例を聴き比べよう。アボイドノート（F4）を自然に扱えているのはどっち？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+E4:1 C3+E3+G3+F4:0.5 G4:0.5 C3+E3+G3+G4:2" data-mt-bpm="90">▶ (a) を聴く</button>
+          <button type="button" class="mts-play" data-mt-seq="C3+E3+G3+E4:1 C3+E3+G3+F4:2 C3+E3+G3+G4:1" data-mt-bpm="90">▶ (b) を聴く</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(a)</strong>。F4 を短い経過音として通り抜けているため自然です。(b) は F4 を長く伸ばして伴奏の E とぶつかっています。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">E4 → G4 → A4 → G4 のモチーフを、キー C メジャーのままスケール上で「1段上」へ反復進行（シークエンス）すると？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="E4:0.5 G4:0.5 A4:1 G4:2" data-mt-bpm="104">▶ 元のモチーフ（E4→G4→A4→G4）</button>
+          <button type="button" class="mts-play" data-mt-seq="F4:0.5 A4:0.5 B4:1 A4:2" data-mt-bpm="104">▶ 答えの音を聴く</button>
+        </div>
+        <div class="mts-answer">
+          C メジャーの階段（C→D→E→F→G→A→B）で1つずつ上げると、<strong>F4 → A4 → B4 → A4</strong> になります。
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. まとめ -->
+    <section class="mts-slide">
+      <h2>第09回のまとめ</h2>
+      <ul class="mts-points">
+        <li><strong>コードトーン</strong>は着地点、<strong>ノンコードトーン</strong>（経過音・刺繍音・掛留音）はつなぎ役。</li>
+        <li><strong>強拍（1・3拍目）にコードトーン</strong>、弱拍にスケール音を置くと安定する。</li>
+        <li>迷ったら <strong>ペンタトニック（C D E G A など）</strong> から始めると外れにくい。</li>
+        <li><strong>モチーフの反復・変化</strong>と <strong>アーチ型の山場（1回）・休符</strong> で歌いたくなる形にする。</li>
+      </ul>
+    </section>
+
+    <!-- 21. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は手と耳で試そう</h2>
+      <p class="mts-lead">ゲーム「コードトーン・ラン」で、コードに合わせて音を置く感覚を体で覚えましょう。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/09-melody.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/09-melody.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="10-lyrics.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

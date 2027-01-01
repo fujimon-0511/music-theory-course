@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第02回 リズム・拍子・BPM（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="02">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第02回 / 全14回</span>
+      <h1>リズム・拍子・BPM</h1>
+      <p class="mts-lead">音の「時間」をつかむと、同じ音でも曲のノリがガラッと変わります。</p>
+      <ul class="mts-points">
+        <li>拍・小節・BPM の関係がわかり、曲の秒数を計算できる</li>
+        <li>4/4・3/4・6/8拍子と、音符・休符・付点・3連符の長さがわかる</li>
+        <li>裏拍・シンコペーション・ハネるリズムの役割を説明できる</li>
+      </ul>
+    </section>
+
+    <!-- 2. 拍・小節・BPM -->
+    <section class="mts-slide">
+      <h2>時間の基本は「拍・小節・BPM」</h2>
+      <ul class="mts-points">
+        <li><strong>拍（ビート）</strong>：「1、2、3、4」と均等に刻む曲の「鼓動」</li>
+        <li><strong>小節（バー）</strong>：いくつかの拍をひとまとめにした「箱」（4拍が多い）</li>
+        <li><strong>BPM（テンポ）</strong>：1分間に何拍あるかを表す速さの単位</li>
+      </ul>
+      <div class="mts-tip">
+        BPM の数字が<strong>大きいほど速く</strong>、<strong>小さいほどゆっくり</strong>になります。
+      </div>
+    </section>
+
+    <!-- 3. BPM の目安 -->
+    <section class="mts-slide">
+      <h2>BPM の目安と曲のイメージ</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>BPM の目安</th>
+              <th>1拍の長さ</th>
+              <th>よく合うイメージ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>60</td><td>1.00秒</td><td>時計の秒針、静かなバラード</td></tr>
+            <tr><td>80〜95</td><td>約0.63〜0.75秒</td><td>Lo-fi、しっとりした歌もの</td></tr>
+            <tr><td>100〜125</td><td>0.48〜0.60秒</td><td>ポップス、シティポップ、ダンス系</td></tr>
+            <tr><td>130〜155</td><td>約0.39〜0.46秒</td><td>ロック、EDM、明るいアニソン系</td></tr>
+            <tr><td>160〜190</td><td>約0.32〜0.38秒</td><td>速いボカロ、高速ロック</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. BPM で変わる雰囲気 -->
+    <section class="mts-slide">
+      <h2>同じ和音でも BPM で雰囲気が変わる</h2>
+      <p class="mts-lead">同じ並び（C → G → Am → F、2拍ずつ）を速さだけ変えて聴き比べましょう。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="C G Am F" data-mt-bpm="80">▶ ゆったり（BPM 80）</button>
+        <button type="button" class="mts-play" data-mt-prog="C G Am F" data-mt-bpm="120">▶ 標準的（BPM 120）</button>
+        <button type="button" class="mts-play" data-mt-prog="C G Am F" data-mt-bpm="160">▶ 速め（BPM 160）</button>
+      </div>
+      <p class="mts-note">音の並びがまったく同じでも、落ち着いた曲から勢いのある曲まで印象が変わります。</p>
+    </section>
+
+    <!-- 5. BPM から秒数を計算 -->
+    <section class="mts-slide">
+      <h2>BPM から曲の秒数を計算しよう</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>1拍の長さ（秒）</h3>
+          <p><strong>60 ÷ BPM</strong><br>BPM 120 なら 0.5秒。</p>
+        </div>
+        <div class="mts-box">
+          <h3>4/4拍子の1小節（秒）</h3>
+          <p><strong>240 ÷ BPM</strong><br>BPM 120 なら 2秒（8小節で16秒）。</p>
+        </div>
+      </div>
+      <div class="mts-tip">
+        まずは <strong>BPM 60（1拍＝1秒）</strong> と <strong>BPM 120（1拍＝0.5秒・1小節＝2秒）</strong> の2つを基準に覚えましょう。
+      </div>
+    </section>
+
+    <!-- 6. 拍子（4/4・3/4・6/8） -->
+    <section class="mts-slide">
+      <h2>拍子 ＝ 1小節の拍数と「強・弱」のルール</h2>
+      <p>下の数字が基準の音符（4＝4分、8＝8分）、上の数字が1小節の個数です。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>拍子</th>
+              <th>数え方と強弱</th>
+              <th>感じる揺れ方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>4/4</strong></td><td><strong>1</strong>・2・<strong>3</strong>・4（強・弱・中強・弱）</td><td>安定感がある基本の拍子</td></tr>
+            <tr><td><strong>3/4</strong></td><td><strong>1</strong>・2・3（強・弱・弱）</td><td>ワルツのように回る感じ</td></tr>
+            <tr><td><strong>6/8</strong></td><td><strong>1</strong>・2・3・<strong>4</strong>・5・6（強・弱・弱・中強・弱・弱）</td><td>3つずつ2かたまりで大きく揺れる</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 3/4 と 6/8 のちがい -->
+    <section class="mts-slide">
+      <h2>3/4拍子と 6/8拍子は「まとめ方」がちがう</h2>
+      <p class="mts-lead">どちらも8分音符6個分。ちがいはアクセント（&gt;）の位置です。</p>
+      <pre class="mts-diagram">3/4 (2x3): [1  2] [3  4] [5  6]
+            &gt;      &gt;      &gt;
+6/8 (3x2): [1  2  3] [4  5  6]
+            &gt;         &gt;</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C5:1 C4:1 C4:1 C4:1 C5:1 C4:1 C4:1 C4:1" data-mt-bpm="120">▶ 4/4拍子</button>
+        <button type="button" class="mts-play" data-mt-seq="C5:0.5 C4:0.5 G4:0.5 C4:0.5 G4:0.5 C4:0.5 C5:0.5 C4:0.5 G4:0.5 C4:0.5 G4:0.5 C4:0.5" data-mt-bpm="100">▶ 3/4拍子（2×3）</button>
+        <button type="button" class="mts-play" data-mt-seq="C5:0.5 C4:0.5 C4:0.5 G4:0.5 C4:0.5 C4:0.5 C5:0.5 C4:0.5 C4:0.5 G4:0.5 C4:0.5 C4:0.5" data-mt-bpm="100">▶ 6/8拍子（3×2）</button>
+      </div>
+    </section>
+
+    <!-- 8. 音符と休符の長さ -->
+    <section class="mts-slide">
+      <h2>音符と休符は「同じ長さ」のペア</h2>
+      <p>音を伸ばす<strong>音符</strong>と、止める<strong>休符</strong>は名前も長さも同じです（4/4拍子）。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>名前</th>
+              <th>拍数（1小節の数）</th>
+              <th>DTM 表記</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>全音符／全休符</td><td>4拍（1個）</td><td><code>1/1</code></td></tr>
+            <tr><td>2分音符／2分休符</td><td>2拍（2個）</td><td><code>1/2</code></td></tr>
+            <tr><td><strong>4分音符／4分休符</strong></td><td><strong>1拍（4個）</strong></td><td><strong><code>1/4</code></strong></td></tr>
+            <tr><td><strong>8分音符／8分休符</strong></td><td><strong>0.5拍（8個）</strong></td><td><strong><code>1/8</code></strong></td></tr>
+            <tr><td><strong>16分音符／16分休符</strong></td><td><strong>0.25拍（16個）</strong></td><td><strong><code>1/16</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. 1小節を16マスで見る -->
+    <section class="mts-slide">
+      <h2>1小節を「16マス」で見てみよう</h2>
+      <p><code>X</code> が音の始まり、<code>=</code> が伸ばす長さです。</p>
+      <pre class="mts-diagram">grid : 1 . + . 2 . + . 3 . + . 4 . + .
+1/1  : X = = = = = = = = = = = = = = =
+1/2  : X = = = = = = = X = = = = = = =
+1/4  : X = = = X = = = X = = = X = = =
+1/8  : X = X = X = X = X = X = X = X =
+1/16 : X X X X X X X X X X X X X X X X</pre>
+      <div class="mts-tip">
+        <strong>休符</strong>で「間（ま）」を作るからこそ、次に出てくる音の輪郭が際立ちます。
+      </div>
+    </section>
+
+    <!-- 10. 付点音符 -->
+    <section class="mts-slide">
+      <h2>付点音符 ＝ 元の長さの「1.5倍」</h2>
+      <p>付点2分＝<strong>3拍</strong>、付点4分＝<strong>1.5拍</strong>、付点8分＝<strong>0.75拍</strong>です。</p>
+      <pre class="mts-diagram">8th   : 1 + 2 + 3 + 4 +
+4beat : X = X = X = X =
+3+3+2 : X = = X = = X =</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C4:1 C4:1 C4:1 C4:1" data-mt-bpm="100">▶ 均等な4拍（2+2+2+2）</button>
+        <button type="button" class="mts-play" data-mt-seq="C4:1.5 C4:1.5 C4:1" data-mt-bpm="100">▶ 付点のリズム（3+3+2）</button>
+      </div>
+      <p class="mts-note">「付点4分＋付点4分＋4分」で4拍。弾むような人気のノリが作れます。</p>
+    </section>
+
+    <!-- 11. 3連符 -->
+    <section class="mts-slide">
+      <h2>3連符 ＝ 1拍を「3等分」</h2>
+      <p class="mts-lead">1拍に3つ入れると、「タタタ・タタタ」と転がるような動きが生まれます。</p>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+C4:1 kick+E4:1 kick+G4:1 kick+E4:1" data-mt-bpm="90">▶ 4分（1拍に1個）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+C4:0.5 E4:0.5 kick+G4:0.5 E4:0.5 kick+C4:0.5 E4:0.5 kick+G4:0.5 E4:0.5" data-mt-bpm="90">▶ 8分（1拍に2個）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+C4:0.333 E4:0.333 G4:0.333 kick+C4:0.333 E4:0.333 G4:0.333 kick+C4:0.333 E4:0.333 G4:0.333 kick+C4:0.333 E4:0.333 G4:0.333" data-mt-bpm="90">▶ 3連符（1拍に3個）</button>
+      </div>
+    </section>
+
+    <!-- 12. 表拍・裏拍・バックビート -->
+    <section class="mts-slide">
+      <h2>グルーヴを生む「表拍」と「裏拍」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>表拍（オンビート）</h3>
+          <p><code>1・2・3・4</code> の数字の頭の位置です。</p>
+        </div>
+        <div class="mts-box">
+          <h3>裏拍（オフビート）</h3>
+          <p><code>1・と・2・と…</code> の<strong>「と」</strong>の位置です。</p>
+        </div>
+      </div>
+      <div class="mts-tip">
+        4/4拍子の<strong>2拍目と4拍目</strong>は<strong>バックビート</strong>。スネアや手拍子が入る要の位置です。
+      </div>
+    </section>
+
+    <!-- 13. シンコペーション -->
+    <section class="mts-slide">
+      <h2>シンコペーション（「食う」リズム）</h2>
+      <p>裏拍で半拍早く鳴らし、タイで次の強い拍へ伸ばし続けると推進力が出ます。</p>
+      <pre class="mts-diagram">beat : 1 . + . 2 . + . 3 . + . 4 . + . | 1 . + . 2 . + .
+norm : X = = = = = = = X = = = = = = = | X = = = = = = =
+sync : X = = = = = = = X = = = = = X = | = = = = = = = =</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+C4+E4+G4:2 kick+C4+E4+G4:2 kick+F4+A4+C5:2" data-mt-bpm="90">▶ 普通（2小節目の頭）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+C4+E4+G4:2 kick+C4+E4+G4:1.5 F4+A4+C5:0.5 kick:2" data-mt-bpm="90">▶ 食い（4拍目の裏で先取り）</button>
+      </div>
+    </section>
+
+    <!-- 14. スウィング・シャッフル -->
+    <section class="mts-slide">
+      <h2>ハネるリズム（スウィング・シャッフル）</h2>
+      <p>イーブンは <strong>1：1（50%）</strong>、シャッフルは3連符ベースの <strong>2：1（約66%）</strong> です。</p>
+      <pre class="mts-diagram">6-div   : 1 . . + . . | 2 . . + . .
+even    : X . . X . . | X . . X . .
+shuffle : X . . . X . | X . . . X .</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+C4:0.5 hat+E4:0.5 kick+C4:0.5 hat+E4:0.5 kick+C4:0.5 hat+E4:0.5 kick+C4:0.5 hat+E4:0.5" data-mt-bpm="90">▶ イーブン（1：1）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+C4:0.667 hat+E4:0.333 kick+C4:0.667 hat+E4:0.333 kick+C4:0.667 hat+E4:0.333 kick+C4:0.667 hat+E4:0.333" data-mt-bpm="90">▶ シャッフル（2：1）</button>
+      </div>
+    </section>
+
+    <!-- 15. 今どきの使いどころ -->
+    <section class="mts-slide">
+      <h2>使いどころ：DTM とショート動画（4/4拍子）</h2>
+      <p>4小節・8小節の秒数を知っておくと、15〜30秒の動画設計にすぐ使えます。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>BPM</th>
+              <th>4小節</th>
+              <th>8小節</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>90</td><td>約10.7秒</td><td>約21.3秒</td></tr>
+            <tr><td>120</td><td>8.0秒</td><td>16.0秒</td></tr>
+            <tr><td>150</td><td>6.4秒</td><td>12.8秒</td></tr>
+            <tr><td>180</td><td>約5.3秒</td><td>約10.7秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-tip">
+        クオンタイズ（自動補正）は 70〜85% に弱めると生っぽいノリが残ります。BPM 128 の8小節はちょうど15秒。
+      </div>
+    </section>
+
+    <!-- 16. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき 3つ</h2>
+      <ul class="mts-points">
+        <li><strong>3/4 と 6/8 を同じと思う</strong> → 3/4 は「2×3」、6/8 は「3×2」でアクセントがちがう。</li>
+        <li><strong>付点を「＋0.5拍」と思う</strong> → 正しくは元の長さの半分を足す（<strong>1.5倍</strong>）。</li>
+        <li><strong>シンコペーション＝テンポのズレと思う</strong> → BPM は一定のままで、音の頭だけズラす技法。</li>
+      </ul>
+      <div class="mts-warn">
+        DTM 初期設定の <strong>BPM 120・4/4</strong> のまま作り始めず、最初に速さと拍子を決めましょう。
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q"><strong>BPM 150・4/4拍子</strong>のとき、1拍・1小節・8小節はそれぞれ何秒になるでしょう？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-prog="C G Am F" data-mt-bpm="150">▶ BPM 150 の速さを聴く</button>
+        </div>
+        <div class="mts-answer">
+          1拍＝<code>60 ÷ 150</code>＝<strong>0.4秒</strong>、1小節＝<code>0.4 × 4</code>＝<strong>1.6秒</strong>、8小節＝<strong>12.8秒</strong> です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">聴き比べて、<strong>6/8拍子（3つずつ2まとまり）</strong>はどっちでしょう？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="C5:0.5 C4:0.5 G4:0.5 C4:0.5 G4:0.5 C4:0.5 C5:0.5 C4:0.5 G4:0.5 C4:0.5 G4:0.5 C4:0.5" data-mt-bpm="100">▶ (a) を聴く</button>
+          <button type="button" class="mts-play" data-mt-seq="C5:0.5 C4:0.5 C4:0.5 G4:0.5 C4:0.5 C4:0.5 C5:0.5 C4:0.5 C4:0.5 G4:0.5 C4:0.5 C4:0.5" data-mt-bpm="100">▶ (b) を聴く</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(b)</strong> です。1拍目と4拍目にアクセントがあり、大きな2拍子のように揺れます。(a) は 3/4拍子（2×3）です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">付点2分音符の長さは「2.5拍」と「3拍」のどっち？ また、4/4拍子の1小節に16分音符は何個入る？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="C4:1.5 C4:1.5 C4:1" data-mt-bpm="100">▶ 付点リズム（3+3+2）を復習</button>
+        </div>
+        <div class="mts-answer">
+          付点2分音符は 2拍×1.5＝<strong>3拍</strong>。16分音符は1拍に4個×4拍＝<strong>16個</strong> 入ります。
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. まとめ -->
+    <section class="mts-slide">
+      <h2>第02回のまとめ</h2>
+      <ul class="mts-points">
+        <li><strong>拍・小節・BPM</strong>：4/4拍子の1小節は <code>240 ÷ BPM</code> 秒（BPM 120＝2秒）。</li>
+        <li><strong>拍子</strong>：4/4は基本、3/4は2×3の3拍子、6/8は3×2で大きく揺れる拍子。</li>
+        <li><strong>長さ</strong>：音符と休符は同じ長さ。<strong>付点</strong>は1.5倍、<strong>3連符</strong>は1拍を3等分。</li>
+        <li><strong>ノリ</strong>：<strong>裏拍</strong>や<strong>シンコペーション（食い）</strong>、<strong>シャッフル（2：1）</strong>でグルーヴを作る。</li>
+      </ul>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="C G Am F" data-mt-bpm="150">▶ 仕上げに BPM 150 を聴く</button>
+      </div>
+    </section>
+
+    <!-- 21. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次はリズムを体でたたこう</h2>
+      <p class="mts-lead">ゲームで拍やシンコペーションを実際に叩くと、リズム感が一気に身につきます。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/02-rhythm.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/02-rhythm.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="03-intervals.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

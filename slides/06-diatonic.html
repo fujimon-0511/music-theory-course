@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第06回 ダイアトニックコードと度数（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="06">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第06回 / 全14回</span>
+      <h1>ダイアトニックコードと度数</h1>
+      <p class="mts-lead">スケールとコードを合体させると、コードが「つながりのある地図」に変わります。</p>
+      <ul class="mts-points">
+        <li>キーのスケール音だけで作る「ダイアトニックコード」7つの並びと響きがわかる</li>
+        <li>大文字＋m 表記の度数（I, IIm, IIIm, IV, V, VIm, VIIm(♭5)）とセブンス表記を読める</li>
+        <li>キーが変わっても、同じ度数のコードにパッと置き換えられる（移調ができる）</li>
+      </ul>
+    </section>
+
+    <!-- 2. ダイアトニックコードとは -->
+    <section class="mts-slide">
+      <h2>ダイアトニックコード＝キーの「7つの家族」</h2>
+      <p class="mts-lead">そのキーのスケール（音階）の音だけで作る、7つのコードのことです。</p>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4" data-mt-hint="D4 F4 A4 B4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C">▶ C（C–E–G）</button>
+        <button type="button" class="mts-play" data-mt-play="Dm">▶ Dm（D–F–A）</button>
+        <button type="button" class="mts-play" data-mt-prog="C Dm Em F G Am Bdim" data-mt-bpm="88">▶ 7つ全部つなげて聴く</button>
+      </div>
+      <p class="mts-note">キー C メジャーなら、白鍵を「1つおきに」3つ積むだけで7つ作れます。</p>
+    </section>
+
+    <!-- 3. キー C メジャーの7つの三和音 -->
+    <section class="mts-slide">
+      <h2>キー C メジャーの7つの三和音</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>コード</th>
+              <th>構成音</th>
+              <th>響きのタイプ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>C</strong></td><td>C–E–G</td><td>メジャー（明るい・安定）</td></tr>
+            <tr><td><strong>Dm</strong></td><td>D–F–A</td><td>マイナー（やわらかい・暗い）</td></tr>
+            <tr><td><strong>Em</strong></td><td>E–G–B</td><td>マイナー（少し切ない・静か）</td></tr>
+            <tr><td><strong>F</strong></td><td>F–A–C</td><td>メジャー（広がる・明るい）</td></tr>
+            <tr><td><strong>G</strong></td><td>G–B–D</td><td>メジャー（強い・進みたくなる）</td></tr>
+            <tr><td><strong>Am</strong></td><td>A–C–E</td><td>マイナー（切ない・落ち着く）</td></tr>
+            <tr><td><strong>Bdim</strong></td><td>B–D–F</td><td>ディミニッシュ（とても不安定）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C">▶ C</button>
+        <button type="button" class="mts-play" data-mt-play="Dm">▶ Dm</button>
+        <button type="button" class="mts-play" data-mt-play="F">▶ F</button>
+        <button type="button" class="mts-play" data-mt-play="Am">▶ Am</button>
+        <button type="button" class="mts-play" data-mt-play="Bdim">▶ Bdim</button>
+      </div>
+    </section>
+
+    <!-- 4. メジャーキーの並びはどのキーでも同じ -->
+    <section class="mts-slide">
+      <h2>メジャーキーの並びは「どのキーでも同じ」</h2>
+      <p class="mts-lead">E–F と B–C が半音なので、1つおきに積むと明・暗・不安定が自然と混ざります。</p>
+      <pre class="mts-diagram">1番目 2番目 3番目 4番目 5番目 6番目 7番目
+ 明  → 暗  → 暗  → 明  → 明  → 暗  → 不安定
+ C     Dm    Em    F     G     Am    Bdim</pre>
+      <div class="mts-tip">
+        左から <strong>「メジャー → マイナー → マイナー → メジャー → メジャー → マイナー → ディミニッシュ」</strong>。どのメジャーキーでも絶対に同じです。
+      </div>
+    </section>
+
+    <!-- 5. 度数（ディグリーネーム）とは -->
+    <section class="mts-slide">
+      <h2>度数（ディグリーネーム）＝キーの中の背番号</h2>
+      <p>キーの主音（1番目の音）から数えた番号を、<strong>大文字＋m 表記</strong> で書きます。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>度数</th>
+              <th>読み方</th>
+              <th>響き</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>I</strong></td><td>ワン</td><td>メジャー</td></tr>
+            <tr><td><strong>IIm</strong></td><td>ツーマイナー</td><td>マイナー</td></tr>
+            <tr><td><strong>IIIm</strong></td><td>スリーマイナー</td><td>マイナー</td></tr>
+            <tr><td><strong>IV</strong></td><td>フォー</td><td>メジャー</td></tr>
+            <tr><td><strong>V</strong></td><td>ファイブ</td><td>メジャー</td></tr>
+            <tr><td><strong>VIm</strong></td><td>シックスマイナー</td><td>マイナー</td></tr>
+            <tr><td><strong>VIIm(♭5)</strong></td><td>セブンマイナーフラットファイブ</td><td>ディミニッシュ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mts-note">三和音の Bdim も、度数では <strong>VIIm(♭5)</strong> と書きます。</p>
+    </section>
+
+    <!-- 6. キーが変わっても設計図は同じ -->
+    <section class="mts-slide">
+      <h2>キーが変わっても「設計図」は同じ</h2>
+      <p>曲全体を別のキーに動かすことを <strong>移調（トランスポーズ）</strong> と呼びます。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>キー（調号）</th>
+              <th>I → V → VIm → IV</th>
+              <th>7番目 VIIm(♭5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>C（なし）</td><td>C → G → Am → F</td><td>Bdim</td></tr>
+            <tr><td>G（♯1：F♯）</td><td>G → D → Em → C</td><td>F♯dim</td></tr>
+            <tr><td>D（♯2：F♯, C♯）</td><td>D → A → Bm → G</td><td>C♯dim</td></tr>
+            <tr><td>F（♭1：B♭）</td><td>F → C → Dm → B♭</td><td>Edim</td></tr>
+            <tr><td>B♭（♭2：B♭, E♭）</td><td>B♭ → F → Gm → E♭</td><td>Adim</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 同じ度数進行を聴き比べ -->
+    <section class="mts-slide">
+      <h2>同じ「I → V → VIm → IV」を聴き比べ</h2>
+      <p class="mts-lead">高さは違っても、明るく始まって少し切なくなり開ける「同じストーリー」に聞こえます。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="C G Am F" data-mt-bpm="96">▶ キー C（C → G → Am → F）</button>
+        <button type="button" class="mts-play" data-mt-prog="G D Em C" data-mt-bpm="96">▶ キー G（G → D → Em → C）</button>
+        <button type="button" class="mts-play" data-mt-prog="F C Dm Bb" data-mt-bpm="96">▶ キー F（F → C → Dm → B♭）</button>
+      </div>
+      <div class="mts-tip">
+        スケールを指折り数えて「何番目に <strong>m</strong> が付くか」を考えるだけで、どのキーのコードも求められます。
+      </div>
+    </section>
+
+    <!-- 8. セブンスのダイアトニックコード -->
+    <section class="mts-slide">
+      <h2>4つ積むと「セブンス」の7つの家族</h2>
+      <p>スケール音を1つおきに <strong>4つ</strong> 積むと、セブンスコードの家族になります。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>度数</th>
+              <th>キー C</th>
+              <th>構成音</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>IM7</td><td>Cmaj7</td><td>C–E–G–B</td></tr>
+            <tr><td>IIm7</td><td>Dm7</td><td>D–F–A–C</td></tr>
+            <tr><td>IIIm7</td><td>Em7</td><td>E–G–B–D</td></tr>
+            <tr><td>IVM7</td><td>Fmaj7</td><td>F–A–C–E</td></tr>
+            <tr><td><strong>V7</strong></td><td><strong>G7</strong></td><td><strong>G–B–D–F</strong></td></tr>
+            <tr><td>VIm7</td><td>Am7</td><td>A–C–E–G</td></tr>
+            <tr><td>VIIm7(♭5)</td><td>Bm7(♭5)</td><td>B–D–F–A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="Cmaj7">▶ Cmaj7</button>
+        <button type="button" class="mts-play" data-mt-play="Dm7">▶ Dm7</button>
+        <button type="button" class="mts-play" data-mt-play="Fmaj7">▶ Fmaj7</button>
+        <button type="button" class="mts-play" data-mt-play="G7">▶ G7</button>
+        <button type="button" class="mts-play" data-mt-play="Bm7b5">▶ Bm7(♭5)</button>
+      </div>
+    </section>
+
+    <!-- 9. IM7/IVM7 と V7 の違い -->
+    <section class="mts-slide">
+      <h2>大事な違い：大文字「M7」と数字だけの「7」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>IM7・IVM7（メジャーセブンス）</h3>
+          <p>おしゃれで澄んだ響き（長7度）。</p>
+        </div>
+        <div class="mts-box">
+          <h3>V7（ドミナントセブンス）</h3>
+          <p>強く次へ行きたくなる緊張の響き（短7度）。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="B4 F5" data-mt-hint="G4 D5" data-from="67" data-to="79"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="G7">▶ G7（緊張）</button>
+        <button type="button" class="mts-play" data-mt-prog="G7 C" data-mt-bpm="80">▶ G7 → C（ホッと解決）</button>
+      </div>
+      <p class="mts-note">V7（G7）に隠れたトライトーン（B と F）のおかげで、I（C）へ強く解決します。</p>
+    </section>
+
+    <!-- 10. 3つの役割（ファンクション） -->
+    <section class="mts-slide">
+      <h2>7つのコードは「3つの役割」に分かれる</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>役割（機能）</th>
+              <th>イメージ</th>
+              <th>仲間（キー C）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>トニック（T）</strong></td><td>おうち・安定</td><td>I・IIIm・VIm（C, Em, Am）</td></tr>
+            <tr><td><strong>サブドミナント（SD）</strong></td><td>おでかけ・広がり</td><td>IIm・IV（Dm, F）</td></tr>
+            <tr><td><strong>ドミナント（D）</strong></td><td>帰りたくなる緊張</td><td>V・VIIm(♭5)（G, Bdim）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="mts-diagram">基本の流れ： T（出発） → SD（広がる） → D（緊張） → T（帰宅）</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="C F G C" data-mt-bpm="92">▶ 基本（I → IV → V → I）</button>
+        <button type="button" class="mts-play" data-mt-prog="Cmaj7 Fmaj7 G7 Cmaj7" data-mt-bpm="92">▶ セブンス版</button>
+      </div>
+    </section>
+
+    <!-- 11. 代理コード -->
+    <section class="mts-slide">
+      <h2>同じ役割なら入れ替えできる「代理コード」</h2>
+      <p class="mts-lead">同じグループのコードは構成音がたくさん共通しているため、差し替えられます。</p>
+      <pre class="mts-diagram">I  （C） :     C ─ E ─ G   ← 2音が共通！
+VIm（Am）: A ─ C ─ E</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="C F G C" data-mt-bpm="92">▶ I で帰宅（安心）</button>
+        <button type="button" class="mts-play" data-mt-prog="C F G Am" data-mt-bpm="92">▶ VIm に代理（切ない）</button>
+        <button type="button" class="mts-play" data-mt-prog="C Dm G7 Am" data-mt-bpm="94">▶ IV→IIm・I→VIm</button>
+      </div>
+      <p class="mts-note">IV を IIm に替えて少し大人っぽくするのも定番テクです。</p>
+    </section>
+
+    <!-- 12. マイナーキーのダイアトニックコード -->
+    <section class="mts-slide">
+      <h2>マイナーキーの7つの家族（A マイナー）</h2>
+      <p>ナチュラルマイナースケールからも同じように7つ作れます（キー C の平行調）。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>度数（三和音）</th>
+              <th>キー Am</th>
+              <th>度数（セブンス）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Im</td><td>Am</td><td>Im7（Am7）</td></tr>
+            <tr><td>IIm(♭5)</td><td>Bdim</td><td>IIm7(♭5)（Bm7(♭5)）</td></tr>
+            <tr><td>♭III</td><td>C</td><td>♭IIIM7（Cmaj7）</td></tr>
+            <tr><td>IVm</td><td>Dm</td><td>IVm7（Dm7）</td></tr>
+            <tr><td>Vm</td><td>Em</td><td>Vm7（Em7）</td></tr>
+            <tr><td>♭VI</td><td>F</td><td>♭VIM7（Fmaj7）</td></tr>
+            <tr><td>♭VII</td><td>G</td><td>♭VII7（G7）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="Am F G Am" data-mt-bpm="94">▶ Im → ♭VI → ♭VII → Im を聴く</button>
+      </div>
+    </section>
+
+    <!-- 13. なぜマイナーでは ♭III・♭VI・♭VII と書くの？ -->
+    <section class="mts-slide">
+      <h2>なぜ ♭III・♭VI・♭VII に「♭」が付くの？</h2>
+      <p class="mts-lead">度数は同じ主音のメジャースケールを物差しにして表記するからです。</p>
+      <pre class="mts-diagram">A メジャー : A   B   C♯   D   E   F♯   G♯
+A マイナー : A   B   C    D   E   F    G
+                     ↓            ↓    ↓
+                    ♭III         ♭VI  ♭VII</pre>
+      <div class="mts-tip">
+        ポップスでは <strong>Vm（Em）</strong> を <strong>V7（E7）</strong> に変えて Im へ強く解決させる技もよく使います（第8回でくわしく学びます）。
+      </div>
+    </section>
+
+    <!-- 14. 今どきの使いどころ -->
+    <section class="mts-slide">
+      <h2>今どきの使いどころ：DTM での活用</h2>
+      <ul class="mts-points">
+        <li><strong>歌いやすいキーへ一瞬で移調</strong>：度数のメモ（例：IV → V → IIIm → VIm）を別キーに置き換えるだけ。</li>
+        <li><strong>迷ったときの安全ネット</strong>：まずそのキーのダイアトニック7個だけで組めば大きく外れにくい。</li>
+        <li><strong>サビや2番の「ちょい変化」</strong>：I を VIm に、IV を IIm に代理させて展開に立体感を出す。</li>
+      </ul>
+      <div class="mts-warn">
+        まずは三和音で骨格を作り、あとからセブンス（Fmaj7 など）に広げると失敗しにくいです。
+      </div>
+    </section>
+
+    <!-- 15. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき</h2>
+      <ul class="mts-points">
+        <li><strong>IM7 と V7 を混ぜる</strong> → 大文字の M が長7度（澄んだ響き）、数字だけの 7 が短7度（緊張）。</li>
+        <li><strong>7番目を VIIm と書く</strong> → B–D–F は5度が減5度なので <strong>VIIm(♭5)</strong>（Bdim）です。</li>
+        <li><strong>I がいつも C と思う</strong> → I はそのキーの主音。キー G なら I＝G、キー F なら I＝F。</li>
+      </ul>
+      <div class="mts-warn">
+        音程の「度数（2音の距離）」とコードの「度数（キーの中の順番）」は別物。ローマ数字ならコードの度数です。
+      </div>
+    </section>
+
+    <!-- 16. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">キー G メジャー（G–A–B–C–D–E–F♯）の「IV」と「VIIm(♭5)」は、それぞれ何のコード？</p>
+        <div class="mts-keys" data-mt-keys="G4 A4 B4 C5 D5 E5 F#5" data-from="67" data-to="79"></div>
+        <div class="mts-answer">
+          IV は <strong>C</strong>、VIIm(♭5) は <strong>F♯dim</strong> です。調号の F♯ を忘れないようにしましょう。
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">次の2つを聴き比べて、最後をトニックの代理コード「VIm」に変えているのはどっち？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-prog="C F G C" data-mt-bpm="92">▶ (a) を聴く</button>
+          <button type="button" class="mts-play" data-mt-prog="C F G Am" data-mt-bpm="92">▶ (b) を聴く</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(b) C → F → G → Am</strong> です。(a) は I（C）で安心に終わり、(b) は同じトニック仲間の VIm（Am）で切なく終わります。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">キー G の「D7」は何度で、どの役割（T / SD / D）？ また、キー A マイナーの「F」は何度？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-prog="D7 G" data-mt-bpm="80">▶ D7 → G</button>
+          <button type="button" class="mts-play" data-mt-play="F">▶ F</button>
+        </div>
+        <div class="mts-answer">
+          キー G の D7 は <strong>V7（ドミナント・D）</strong>。キー A マイナーの F は <strong>♭VI</strong>（A メジャーの F♯ より半音低い6番目）です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. まとめ -->
+    <section class="mts-slide">
+      <h2>第06回のまとめ</h2>
+      <ul class="mts-points">
+        <li><strong>ダイアトニックコード</strong> は、そのキーのスケール音だけを1つおきに積んだ <strong>7つの家族</strong>。</li>
+        <li>メジャー三和音は <strong>I, IIm, IIIm, IV, V, VIm, VIIm(♭5)</strong>。セブンスは <strong>V7</strong> だけが強く解決する。</li>
+        <li><strong>トニック（T）・サブドミナント（SD）・ドミナント（D）</strong> の3役割があり、同じ仲間で代理できる。</li>
+        <li>度数で覚えれば <strong>移調</strong> も自在。マイナーは <strong>Im, IIm(♭5), ♭III, IVm, Vm, ♭VI, ♭VII</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 20. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は手と耳で試そう</h2>
+      <p class="mts-lead">ゲームで度数とコードの結びつきを鍛えると、次回の定番コード進行が一気に使いこなせます。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/06-diatonic.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/06-diatonic.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="07-progressions.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

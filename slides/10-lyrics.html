@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第10回 作詞と譜割り（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="10">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第10回 / 全14回</span>
+      <h1>作詞と譜割り</h1>
+      <p class="mts-lead">メロディに「言葉」を乗せると、曲のストーリーや気持ちが一気に届きます。</p>
+      <ul class="mts-points">
+        <li>日本語の <strong>モーラ</strong> を正しく数え、8分音符の拍に言葉を当てはめられる</li>
+        <li>伸ばし・詰め・休符と、言葉のアクセントに合わせた音の高低がわかる</li>
+        <li>韻（いん）や母音の響きを意識して、サビで印象に残るフレーズを作れる</li>
+      </ul>
+    </section>
+
+    <!-- 2. モーラとは -->
+    <section class="mts-slide">
+      <h2>歌詞は「文字数」ではなく「モーラ」で数える</h2>
+      <p class="mts-lead">日本語の音のひと区切りを、音楽の拍と区別して <strong>モーラ</strong> と呼びます。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>基本：かな1文字＝1モーラ</h3>
+          <p>「あおぞら」は <code>あ・お・ぞ・ら</code> の <strong>4モーラ</strong> です。</p>
+        </div>
+        <div class="mts-box">
+          <h3>漢字は「よみ」に直す</h3>
+          <p>「写真」は2文字でも <code>しゃ・し・ん</code> の <strong>3モーラ</strong> です。</p>
+        </div>
+      </div>
+      <div class="mts-tip">
+        作詞メモでは歌詞の下に「よみ」を添えておくと、拍とのズレにすぐ気づけます。
+      </div>
+    </section>
+
+    <!-- 3. モーラの特別ルール -->
+    <section class="mts-slide">
+      <h2>モーラの特別ルール 4つ</h2>
+      <p>拗音は前と合わせて1、<strong>っ・ん・ー</strong> はそれぞれ単独で1モーラです。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>種類</th>
+              <th>例</th>
+              <th>分け方と数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>拗音</strong>（小さい ゃゅょ 等）</td><td><code>しゃしん</code></td><td><code>しゃ・し・ん</code>（3）</td></tr>
+            <tr><td><strong>促音</strong>（小さい っ／ッ）</td><td><code>きっと</code></td><td><code>き・っ・と</code>（3）</td></tr>
+            <tr><td><strong>撥音</strong>（ん／ン）</td><td><code>さんぽ</code></td><td><code>さ・ん・ぽ</code>（3）</td></tr>
+            <tr><td><strong>長音</strong>（ー）</td><td><code>すてーじ</code></td><td><code>す・て・ー・じ</code>（4）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mts-note">「きゃっと」は4文字に見えますが、<code>きゃ・っ・と</code> の <strong>3モーラ</strong> です。</p>
+    </section>
+
+    <!-- 4. 譜割り＝8分音符8マス -->
+    <section class="mts-slide">
+      <h2>譜割り ＝ 8分音符8マスに言葉を置く</h2>
+      <p class="mts-lead">4/4拍子の1小節を <strong>8分音符8マス</strong> に分けて、どのマスに言葉を置くか設計します。</p>
+      <pre class="mts-diagram">拍      :  1   +   2   +   3   +   4   +
+8マス   : [1] [2] [3] [4] [5] [6] [7] [8]</pre>
+      <div class="mts-tip">
+        「青い空（あおいそら＝<strong>5モーラ</strong>）」を置くと <strong>3マス</strong> あまります。この3マスの使い方で印象が変わります。
+      </div>
+    </section>
+
+    <!-- 5. 譜割りパターンA：伸ばしと休み -->
+    <section class="mts-slide">
+      <h2>譜割りA：伸ばしと休みを入れる（基本）</h2>
+      <p><code>い</code> と <code>ら</code> を1マスずつ伸ばし、最後に息継ぎの <strong>休符</strong> を置きます。</p>
+      <pre class="mts-diagram">拍      :  1   +   2   +   3   +   4   +
+譜割り  : [あ][お][い][ー][そ][ら][ー][休]</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+E4:0.5 G4:0.5 E4:1 kick+A4:0.5 E4:1 r:0.5" data-mt-bpm="110">▶ パターンAを聴く（青い空）</button>
+      </div>
+      <p class="mts-note">語尾や強調したい場所がゆったり伸びて、とても自然に聞き取れます。</p>
+    </section>
+
+    <!-- 6. 譜割りパターンB：詰めと間 -->
+    <section class="mts-slide">
+      <h2>譜割りB：8分音符で詰めて「間」をあける</h2>
+      <p>同じ5モーラを伸ばさず並べると、ハキハキと軽快でポップな印象になります。</p>
+      <pre class="mts-diagram">拍      :  1   +   2   +   3   +   4   +
+譜割り  : [あ][お][い][休][そ][ら][休][休]</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+E4:0.5 G4:0.5 E4:0.5 r:0.5 kick+A4:0.5 E4:0.5 r:1" data-mt-bpm="110">▶ パターンBを聴く（青い空）</button>
+      </div>
+      <ul class="mts-points">
+        <li><strong>伸ばし</strong>：気持ちをじっくり届ける（サビ・語尾）</li>
+        <li><strong>詰め</strong>：勢いやスピード感を出す（Aメロ・高速曲）</li>
+        <li><strong>休符</strong>：フレーズの区切り・息継ぎ</li>
+      </ul>
+    </section>
+
+    <!-- 7. シンコペーション -->
+    <section class="mts-slide">
+      <h2>7モーラ＋シンコペーションで躍動感を出す</h2>
+      <p>「未来へジャンプ（7モーラ）」で、2拍目のうらから3拍目の頭をまたいで伸ばします。</p>
+      <pre class="mts-diagram">拍      :  1   +   2   +   3   +   4   +
+譜割り  : [み][ら][い][へ][ー][じゃ][ん][ぷ]</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+G4:0.5 E4:0.5 snare+D4:0.5 C4:1 A4:0.5 snare+G4:0.5 E4:0.5" data-mt-bpm="116">▶ シンコペーションを聴く（未来へジャンプ）</button>
+      </div>
+      <p class="mts-note">3拍目のうらから「じゃ・ん・ぷ」と飛び込み、前にぐっと跳ねる今どき感が出ます。</p>
+    </section>
+
+    <!-- 8. 日本語のアクセントとメロディの高低 -->
+    <section class="mts-slide">
+      <h2>日本語のアクセントとメロディの高低</h2>
+      <p>言葉の自然な高低とメロディが逆になると、別の言葉に聞こえることがあります（東京式アクセントの例）。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>言葉</th>
+              <th>読みと高低</th>
+              <th>音のイメージ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>雨</strong></td><td><code>あ↑・め↓</code></td><td>雨 <strong>が</strong> ＝ 高・低・低</td></tr>
+            <tr><td><strong>飴</strong></td><td><code>あ↓・め↑</code></td><td>飴 <strong>を</strong> ＝ 低・高・高</td></tr>
+            <tr><td><strong>箸</strong></td><td><code>は↑・し↓</code></td><td>箸 <strong>を</strong> ＝ 高・低・低</td></tr>
+            <tr><td><strong>橋</strong></td><td><code>は↓・し↑</code></td><td>橋 <strong>を</strong> ＝ 低・高・低</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. 高低の聴き比べ -->
+    <section class="mts-slide">
+      <h2>音の高低をひっくり返すと意味が変わる</h2>
+      <p>D4 と G4 の上下を逆にするだけで、同じ言葉が別の意味に聞こえます。声に出して試しましょう。</p>
+      <div class="mts-keys" data-mt-keys="D4 G4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="G4:0.5 D4:0.5 D4:1" data-mt-bpm="100">▶ 箸を／雨が（高→低→低）</button>
+        <button type="button" class="mts-play" data-mt-seq="D4:0.5 G4:0.5 D4:1" data-mt-bpm="100">▶ 橋を（低→高→低）</button>
+        <button type="button" class="mts-play" data-mt-seq="D4:0.5 G4:0.5 G4:1" data-mt-bpm="100">▶ 飴が（低→高→高）</button>
+      </div>
+      <div class="mts-warn">
+        全部を完璧にする必要はありません。<strong>サビの頭やキーワード</strong>だけ高低をそろえると意味がスッと伝わります。
+      </div>
+    </section>
+
+    <!-- 10. 韻（いん）＝母音をそろえる -->
+    <section class="mts-slide">
+      <h2>韻（いん）＝ 母音の響きをそろえる</h2>
+      <p>仮名の終わりにある5つの母音（<code>a / i / u / e / o</code>）の並びをそろえて、耳に気持ちいい統一感を作ります。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>言葉のペア</th>
+              <th>母音の並び</th>
+              <th>そろう範囲</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>あした</strong> ／ <strong>なみだ</strong></td><td><code>a-i-a</code></td><td>全部一致</td></tr>
+            <tr><td><strong>みらい</strong> ／ <strong>ひかり</strong></td><td><code>i-a-i</code></td><td>全部一致</td></tr>
+            <tr><td><strong>そら</strong> ／ <strong>ほら</strong></td><td><code>o-a</code></td><td>全部一致</td></tr>
+            <tr><td><strong>かぜ</strong> ／ <strong>はれ</strong></td><td><code>a-e</code></td><td>全部一致</td></tr>
+            <tr><td><strong>ゆめ</strong> ／ <strong>ふね</strong></td><td><code>u-e</code></td><td>全部一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. 韻の活かし方 -->
+    <section class="mts-slide">
+      <h2>韻は「サビの終わりだけ」から始めよう</h2>
+      <p>同じ母音の並びを同じ拍の位置（4〜6モーラ目）に置くと、思わず口ずさみたくなるフックになります。</p>
+      <pre class="mts-diagram">はしる [みらい] へゆこう（i-a-i・10モーラ）
+つなぐ [ひかり] をだいて（i-a-i・10モーラ）</pre>
+      <div class="mts-tip">
+        毎行むりに韻を踏むと不自然になりがちです。まずは <strong>サビの2行目と4行目の終わりだけ</strong> そろえてみましょう。
+      </div>
+    </section>
+
+    <!-- 12. サビ①：伸ばしやすい母音 -->
+    <section class="mts-slide">
+      <h2>サビ①：高い音・長い音には「あ・お・え」</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>母音</th>
+              <th>口の開き</th>
+              <th>高いロングトーンの向き</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>あ（a）・お（o）</strong></td><td>広い</td><td>とても伸ばしやすい・力強く響く</td></tr>
+            <tr><td><strong>え（e）</strong></td><td>中くらい</td><td>明るくて前へ飛びやすい</td></tr>
+            <tr><td><strong>い（i）・う（u）</strong></td><td>せまい</td><td>強く長く伸ばすと歌いにくいことも</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-keys" data-mt-keys="E4 G4 A4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+E4:0.5 G4:0.5 A4:0.5 C5:1.5 r:1" data-mt-bpm="120">▶ 「このまま」の「ま（a）」を C5 で伸ばす</button>
+      </div>
+    </section>
+
+    <!-- 13. サビ②：強拍に大事な言葉の頭 -->
+    <section class="mts-slide">
+      <h2>サビ②：1拍目・3拍目に「大事な言葉の頭」</h2>
+      <p class="mts-lead">4/4拍子で強く聞こえる <strong>1拍目と3拍目</strong> に、助詞（の・を・が・に）を避けるとグッと強くなります。</p>
+      <pre class="mts-diagram">拍    :  1   +   2   +   3   +   4   +
+弱め  : [ゆ][め][休][休][の][そ][ら][休]  ← 3拍目が「の」
+強め  : [ゆ][め][の][休][そ][ら][ー][休]  ← 1拍目「ゆ」・3拍目「そ」</pre>
+      <div class="mts-tip">
+        手拍子 <code>1・2・3・4</code> に合わせて声に出すと、言いにくい場所や助詞が目立つ場所がすぐ見つかります。
+      </div>
+    </section>
+
+    <!-- 14. 今どきの使いどころ -->
+    <section class="mts-slide">
+      <h2>今どきの使いどころ：歌もの・ボカロ・ショート</h2>
+      <ul class="mts-points">
+        <li><strong>歌もの・DTM</strong>：1〜2小節ごとに 0.5〜1拍の <strong>休符（息継ぎ）</strong> を入れておくと歌いやすい。</li>
+        <li><strong>ボカロ・歌声合成</strong>：細かい「詰め」が得意。母音やアクセントを調整すると感情が乗る。</li>
+        <li><strong>ショート動画（15〜30秒）</strong>：冒頭1〜2行に <strong>短いキーワード・韻・わかりやすい譜割り</strong> を置くと手が止まりやすい。</li>
+      </ul>
+    </section>
+
+    <!-- 15. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき 4つ</h2>
+      <ul class="mts-points">
+        <li><strong>漢字や文字数で合わせる</strong> → 必ず <strong>かなの読み</strong> でモーラ数を数える。</li>
+        <li><strong>「っ」「ん」「ー」を見落とす</strong> → それぞれ単独で1モーラ分の時間がある。</li>
+        <li><strong>強拍に助詞（の・を・が）が来る</strong> → 1拍目・3拍目に名詞や動詞の頭を置く。</li>
+      </ul>
+      <div class="mts-warn">
+        高くて長い音にせまい母音（い・う）が来て歌いにくいときは、<strong>あ・お・え</strong> で終わる言い換えを探しましょう。
+      </div>
+    </section>
+
+    <!-- 16. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">次の自作フレーズはそれぞれ何モーラ？<br>（a）<code>きょうもはしる</code> ／（b）<code>でんしゃをまって</code> ／（c）<code>ほしのすてーじ</code></p>
+        <div class="mts-answer">
+          （a）<code>きょ/う/も/は/し/る</code> ＝ <strong>6モーラ</strong><br>
+          （b）<code>で/ん/しゃ/を/ま/っ/て</code> ＝ <strong>7モーラ</strong><br>
+          （c）<code>ほ/し/の/す/て/ー/じ</code> ＝ <strong>7モーラ</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">東京式アクセント（標準語）で「低→高→低」に聞こえるのはどれ？<br><strong>雨（あめ）が</strong> ／ <strong>橋（はし）を</strong> ／ <strong>箸（はし）を</strong> ／ <strong>風（かぜ）が</strong></p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="D4:0.5 G4:0.5 D4:1" data-mt-bpm="100">▶ 低→高→低を聴く</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>橋（はし）を</strong>（<code>は↓・し↑・を↓</code>）。雨・箸は「高・低・低」、風は「低・高・高」です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">「春の風（はるのかぜ＝5モーラ）」を1拍目・3拍目に大事な言葉の頭が来るよう8マスに置くと？ 語尾「かぜ（<code>a-e</code>）」と韻を踏む単語も1つ考えよう。</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="kick+G4:0.5 E4:0.5 D4:0.5 r:0.5 kick+E4:0.5 G4:1 r:0.5" data-mt-bpm="110">▶ 譜割り例を聴く（春の風）</button>
+        </div>
+        <div class="mts-answer">
+          例：<code>[は][る][の][休][か][ぜ][ー][休]</code>（1拍目「は」・3拍目「か」、最後に息継ぎ）。<code>かぜ（a-e）</code> と韻を踏む例は <strong>はれ</strong>・<strong>はね</strong> など。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. まとめ -->
+    <section class="mts-slide">
+      <h2>第10回のまとめ</h2>
+      <ul class="mts-points">
+        <li>歌詞は文字数ではなく <strong>モーラ</strong> で数える（拗音は1、促音・撥音・長音も各1）。</li>
+        <li><strong>譜割り</strong> は8分音符8マスを基準に、<strong>伸ばし・詰め・休符</strong> で表情を作る。</li>
+        <li>キーワードは <strong>アクセント（高低）</strong> とメロディをそろえ、<strong>韻</strong> で記憶に残す。</li>
+        <li>サビの長い高音は <strong>あ・お・え</strong>、1拍目・3拍目には大事な言葉の頭を置く。</li>
+      </ul>
+    </section>
+
+    <!-- 20. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は手と耳で試そう</h2>
+      <p class="mts-lead">ゲーム「譜割りパズル」で、モーラ数・8分の譜割り・アクセントをリズムに合わせて体感しましょう。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/10-lyrics.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/10-lyrics.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="11-structure.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第01回 音名・鍵盤・オクターブ（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="01">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第01回 / 全14回</span>
+      <h1>音名・鍵盤・オクターブ</h1>
+      <p class="mts-lead">楽譜が読めなくても大丈夫。音の「住所」を鍵盤で覚えましょう。</p>
+      <ul class="mts-points">
+        <li>鍵盤を見て、どの鍵がどの音名か見つけられる</li>
+        <li>半音・全音と、♯・♭・異名同音のしくみがわかる</li>
+        <li>C4（中央のド）と MIDI 番号を結びつけられる</li>
+      </ul>
+    </section>
+
+    <!-- 2. 鍵盤は12音のくり返し -->
+    <section class="mts-slide">
+      <h2>鍵盤は「12音」のくり返し</h2>
+      <p class="mts-lead">88鍵あっても、実は白鍵7つ＋黒鍵5つが並ぶだけです。</p>
+      <div class="mts-keys" data-mt-keys="C4 D4 E4 F4 G4 A4 B4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 D4 E4 F4 G4 A4 B4 C5">▶ 白鍵を順に聴く（ドレミファソラシド）</button>
+      </div>
+    </section>
+
+    <!-- 3. 最強の目印「黒鍵2本・3本」 -->
+    <section class="mts-slide">
+      <h2>最強の目印「黒鍵2本・3本」</h2>
+      <p class="mts-lead">黒鍵はいつも「2本のかたまり」と「3本のかたまり」が交互に並びます。</p>
+      <div class="mts-keys" data-mt-keys="C#4 D#4 F#4 G#4 A#4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C#4 D#4">▶ 黒鍵2本を聴く</button>
+        <button type="button" class="mts-play" data-mt-arp="F#4 G#4 A#4">▶ 黒鍵3本を聴く</button>
+      </div>
+    </section>
+
+    <!-- 4. まず覚えるのは C と F だけ -->
+    <section class="mts-slide">
+      <h2>最初に覚えるのは「C」と「F」だけ</h2>
+      <p class="mts-lead">黒鍵のかたまりのすぐ左を見れば、迷わず位置がわかります。</p>
+      <div class="mts-keys" data-mt-keys="C4 F4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-tip">
+        黒鍵<strong>2本</strong>のすぐ左 ＝ <strong>C（ド／ハ）</strong><br>
+        黒鍵<strong>3本</strong>のすぐ左 ＝ <strong>F（ファ／ヘ）</strong>
+      </div>
+    </section>
+
+    <!-- 5. 3つの音名 -->
+    <section class="mts-slide">
+      <h2>同じ音に「3つの名前」がある</h2>
+      <p>この講座では作曲や DTM の標準である <strong>英語音名</strong> を基本にします。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>英語音名</th>
+              <th>ドレミ</th>
+              <th>日本音名</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>C</td><td>ド</td><td>ハ</td></tr>
+            <tr><td>D</td><td>レ</td><td>ニ</td></tr>
+            <tr><td>E</td><td>ミ</td><td>ホ</td></tr>
+            <tr><td>F</td><td>ファ</td><td>ヘ</td></tr>
+            <tr><td>G</td><td>ソ</td><td>ト</td></tr>
+            <tr><td>A</td><td>ラ</td><td>イ</td></tr>
+            <tr><td>B</td><td>シ</td><td>ロ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. A = ラ、C = ド -->
+    <section class="mts-slide">
+      <h2>注意：スタート地点は「A＝ラ、C＝ド」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>C ＝ ド ＝ ハ</h3>
+          <p>黒鍵2本の左。音階のスタートとしてよく使います。</p>
+        </div>
+        <div class="mts-box">
+          <h3>A ＝ ラ ＝ イ</h3>
+          <p>アルファベットの始まり。音合わせ（チューニング）の基準です。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="A3 C4 A4" data-from="57" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4">▶ C4（ド）</button>
+        <button type="button" class="mts-play" data-mt-play="A4">▶ A4（ラ）</button>
+      </div>
+    </section>
+
+    <!-- 7. 半音と全音 -->
+    <section class="mts-slide">
+      <h2>音の距離の基本「半音」と「全音」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>半音（セミトーン）</h3>
+          <p>白鍵・黒鍵をあわせて<strong>すぐ隣</strong>の距離。いちばん小さい一歩です。</p>
+        </div>
+        <div class="mts-box">
+          <h3>全音（ホールトーン）</h3>
+          <p><strong>半音2つ分</strong>の距離。鍵盤を1つとばして2つ隣へ進みます。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 C#4 D4" data-from="60" data-to="67"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 C#4">▶ 半音（C → C♯）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 D4">▶ 全音（C → D）</button>
+      </div>
+    </section>
+
+    <!-- 8. E-F と B-C は白鍵どうしでも半音 -->
+    <section class="mts-slide">
+      <h2>白鍵どうしでも「半音」がある</h2>
+      <p class="mts-lead">E と F（ミとファ）、B と C（シとド）の間には黒鍵がありません。</p>
+      <div class="mts-keys" data-mt-keys="E4 F4 B4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="E4 F4">▶ E → F（半音）</button>
+        <button type="button" class="mts-play" data-mt-arp="B4 C5">▶ B → C（半音）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5">▶ 半音階を全部聴く</button>
+      </div>
+    </section>
+
+    <!-- 9. ♯・♭・♮ のしくみ -->
+    <section class="mts-slide">
+      <h2>♯・♭・♮ のしくみ</h2>
+      <ul class="mts-points">
+        <li><strong>♯（シャープ）</strong>：元の音より<strong>半音高く</strong>する（鍵盤で1つ右）</li>
+        <li><strong>♭（フラット）</strong>：元の音より<strong>半音低く</strong>する（鍵盤で1つ左）</li>
+        <li><strong>♮（ナチュラル）</strong>：♯ や ♭ を取り消して元の高さに戻す</li>
+      </ul>
+      <div class="mts-keys" data-mt-keys="C#4" data-mt-hint="C4 D4" data-from="60" data-to="67"></div>
+      <div class="mts-tip">
+        C の1つ右なら <strong>C♯</strong>、D の1つ左なら <strong>D♭</strong>。どちらも同じ黒鍵です。
+      </div>
+    </section>
+
+    <!-- 10. 異名同音 -->
+    <section class="mts-slide">
+      <h2>名前がちがう同じ音「異名同音」</h2>
+      <p>黒鍵5つには、♯ と ♭ の2通りの呼び方があります。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>♯ の名前</th>
+              <th>♭ の名前</th>
+              <th>位置</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>C♯</td><td>D♭</td><td>C と D の間</td></tr>
+            <tr><td>D♯</td><td>E♭</td><td>D と E の間</td></tr>
+            <tr><td>F♯</td><td>G♭</td><td>F と G の間</td></tr>
+            <tr><td>G♯</td><td>A♭</td><td>G と A の間</td></tr>
+            <tr><td>A♯</td><td>B♭</td><td>A と B の間</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C#4">▶ C♯4 を聴く</button>
+        <button type="button" class="mts-play" data-mt-play="Db4">▶ D♭4 を聴く</button>
+      </div>
+    </section>
+
+    <!-- 11. オクターブ -->
+    <section class="mts-slide">
+      <h2>オクターブ ＝ 半音12個で周波数2倍</h2>
+      <p class="mts-lead">1オクターブ上がると、音の揺れる回数（Hz）がちょうど2倍になります。</p>
+      <ul class="mts-points">
+        <li>低い A（<strong>A3</strong>）＝ 220 Hz</li>
+        <li>基準の A（<strong>A4</strong>）＝ 440 Hz</li>
+        <li>高い A（<strong>A5</strong>）＝ 880 Hz</li>
+      </ul>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 C5">▶ C4＋C5 を同時に聴く</button>
+        <button type="button" class="mts-play" data-mt-arp="A3 A4 A5">▶ A3 → A4 → A5</button>
+      </div>
+    </section>
+
+    <!-- 12. C4（中央のド）と番号の境目 B -> C -->
+    <section class="mts-slide">
+      <h2>番号が変わる境目は「B → C」</h2>
+      <p class="mts-lead">この講座では、ピアノの真ん中のドを <strong>C4（中央のド）</strong> と書きます。</p>
+      <pre class="mts-diagram">低い方                              高い方
+... | A3 | B3 || C4 | D4 | ... | B4 || C5 | ...
+               ^中央のド             ^次の番号</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="A3 B3 C4 D4">▶ A3 → B3 → C4 → D4 を聴く</button>
+      </div>
+      <p class="mts-note">数字が小さいほど低く、大きいほど高くなります。</p>
+    </section>
+
+    <!-- 13. 今どきの使いどころ①：DTM のピアノロール -->
+    <section class="mts-slide">
+      <h2>使いどころ①：DTM のピアノロール</h2>
+      <p>左に縦の鍵盤、横に時間（拍）が並びます。上へ行くほど高い音です。</p>
+      <pre class="mts-diagram">音高 1拍  2拍  3拍  4拍
+E4  |          ====
+D#4 |
+D4  |     ====
+C#4 |
+C4  |====           ====</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C4:1 D4:1 E4:1 C4:1" data-mt-bpm="100">▶ この打ち込みを聴く</button>
+      </div>
+      <p class="mts-note">黒鍵2本の左が C と知っていれば、置く場所がすぐに見つかります。</p>
+    </section>
+
+    <!-- 14. 今どきの使いどころ②：MIDI ノート番号 -->
+    <section class="mts-slide">
+      <h2>使いどころ②：MIDI ノート番号</h2>
+      <p><strong>C4 ＝ 60</strong> を基準に、半音1つで＋1、1オクターブで＋12 になります。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>音名</th>
+              <th>MIDI 番号</th>
+              <th>よく使う音域</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>C3</td><td>48</td><td>ベース〜伴奏の下側</td></tr>
+            <tr><td><strong>C4</strong></td><td><strong>60</strong></td><td>中央のド（メロディの中心）</td></tr>
+            <tr><td>A4</td><td>69</td><td>440 Hz（基準音）</td></tr>
+            <tr><td>C5</td><td>72</td><td>高いメロディ・リード</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-warn">
+        DTM ソフトによっては同じ MIDI 60 を <strong>C3</strong> や <strong>C5</strong> と表示する場合があります。
+      </div>
+    </section>
+
+    <!-- 15. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき 3つ</h2>
+      <ul class="mts-points">
+        <li><strong>A を「ド」と思う</strong> → A は「ラ（イ）」。ド（ハ）は <strong>C</strong> です。</li>
+        <li><strong>E–F・B–C を全音と思う</strong> → 間に黒鍵がないので <strong>半音</strong> です。</li>
+        <li><strong>C♯ と D♭ を別の音と思う</strong> → 名前がちがうだけの <strong>同じ鍵盤</strong>（MIDI 61）。</li>
+      </ul>
+      <div class="mts-warn">
+        オクターブ番号が上がるのは A ではなく <strong>B → C</strong> の境目です。
+      </div>
+    </section>
+
+    <!-- 16. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">「黒鍵3本のかたまり」のすぐ左の白鍵は？ 英語音名・ドレミ・日本音名で答えましょう。</p>
+        <div class="mts-keys" data-from="60" data-to="72" data-labels="none"></div>
+        <div class="mts-answer">
+          <strong>F（ファ／ヘ）</strong> です。黒鍵3本のかたまりのすぐ左は、いつでも F。
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">この中で「半音」のペアはどれ？（ヒント：聴き比べてみよう）</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-arp="E4 F4">▶ (a) E4 → F4</button>
+          <button type="button" class="mts-play" data-mt-arp="G4 A4">▶ (b) G4 → A4</button>
+          <button type="button" class="mts-play" data-mt-arp="F#4 Gb4">▶ (c) F♯4 → G♭4</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(a) E4 と F4</strong>（間に黒鍵なし）。(b) は全音、(c) は同じ音（異名同音）です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">B3 から半音1つ上がると何の音？ また、C4（MIDI 60）の1オクターブ上 C5 の MIDI 番号は？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-arp="B3 C4">▶ B3 → C4</button>
+          <button type="button" class="mts-play" data-mt-play="C4 C5">▶ C4＋C5</button>
+        </div>
+        <div class="mts-answer">
+          B3 の半音上は <strong>C4</strong>（B → C で番号が上がる）。C5 は 60＋12 ＝ <strong>MIDI 72</strong> です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. まとめ -->
+    <section class="mts-slide">
+      <h2>第01回のまとめ</h2>
+      <ul class="mts-points">
+        <li>黒鍵2本の左が <strong>C（ド／ハ）</strong>、3本の左が <strong>F（ファ／ヘ）</strong>。A＝ラ、C＝ド。</li>
+        <li>隣り合う鍵が <strong>半音</strong>、2つ隣が <strong>全音</strong>。黒鍵のない <strong>E–F・B–C</strong> も半音。</li>
+        <li>♯ は半音上・♭ は半音下で、C♯＝D♭ のような <strong>異名同音</strong> がある。</li>
+        <li>1オクターブ＝半音12個で周波数2倍。基準は <strong>C4＝中央のド＝MIDI 60</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 20. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は手と耳で試そう</h2>
+      <p class="mts-lead">ゲームで鍵盤の位置を体にしみこませると、次回のリズムや音程が一気に楽になります。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/01-notes.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/01-notes.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="02-rhythm.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

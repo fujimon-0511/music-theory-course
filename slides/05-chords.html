@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第05回 コード（三和音・セブンス）（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="05">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第05回 / 全14回</span>
+      <h1>コード（三和音・セブンス）</h1>
+      <p class="mts-lead">音楽に「厚み」と「感情の景色」をつける和音を、半音数のレシピで組み立てましょう。</p>
+      <ul class="mts-points">
+        <li>ルート＋音程の組み合わせで、基本の三和音（M・m・dim・aug・sus4）を作れる</li>
+        <li>セブンス（maj7・7・m7・m7(♭5)）と add9 のちがいを区別できる</li>
+        <li>転回形と分数コード（オンコード）でなめらかにつなげられる</li>
+      </ul>
+    </section>
+
+    <!-- 2. コード＝ルート＋積み重ね -->
+    <section class="mts-slide">
+      <h2>コード＝「ルート＋積み重ね」</h2>
+      <p class="mts-lead">高さのちがう2つ以上の音を同時に鳴らした響きを <strong>コード（和音）</strong> と呼びます。</p>
+      <ul class="mts-points">
+        <li>土台の音＝<strong>ルート（根音）</strong>（例：<code>C</code>→C、<code>Am7</code>→A、<code>B♭maj7</code>→B♭）</li>
+        <li>うしろの記号（<code>m</code>・<code>7</code>・<code>maj7</code> など）＝<strong>コードタイプ</strong>（音の重ね方のレシピ）</li>
+        <li>基本はスケール上で <strong>音を1つおき（3度ずつ）</strong> に重ねる</li>
+      </ul>
+    </section>
+
+    <!-- 3. 半音数のレシピで C を作る -->
+    <section class="mts-slide">
+      <h2>「半音数のレシピ」なら12キー共通</h2>
+      <p class="mts-lead">基本の <strong>C</strong> は、ルートから <strong>+4（長3度）</strong>・<strong>+7（完全5度）</strong> を積むだけ。</p>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 E4 G4">▶ 順番に聴く（C・E・G）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ 同時に聴く（C）</button>
+      </div>
+      <div class="mts-tip">
+        同じ距離（0, +4, +7）だけ上へ積めば、どのルートからでも12キーすべてで作れます。
+      </div>
+    </section>
+
+    <!-- 4. 三和音①：メジャーとマイナー -->
+    <section class="mts-slide">
+      <h2>三和音①：メジャー（M）とマイナー（m）</h2>
+      <p class="mts-lead">真ん中の音（3度）が半音1つ下がるだけで、空気がガラッと変わります。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>C（長三和音）</h3>
+          <p><strong>0, 4, 7</strong>（C・E・G）。明るく、安定してハッキリした響き。</p>
+        </div>
+        <div class="mts-box">
+          <h3>Cm（短三和音）</h3>
+          <p><strong>0, 3, 7</strong>（C・E♭・G）。切ない・クール・落ち着いた響き。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4" data-mt-hint="Eb4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ C（0, 4, 7）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 Eb4 G4">▶ Cm（0, 3, 7）</button>
+      </div>
+    </section>
+
+    <!-- 5. 三和音②：dim と aug -->
+    <section class="mts-slide">
+      <h2>三和音②：dim と aug</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>Cdim（減三和音）</h3>
+          <p><strong>0, 3, 6</strong>（C・E♭・G♭）。トライトーン（半音6つ）を含み、不安・緊張感のある響き。</p>
+        </div>
+        <div class="mts-box">
+          <h3>Caug（増三和音）</h3>
+          <p><strong>0, 4, 8</strong>（C・E・G♯）。5度が半音上がり、宙に浮いたような不思議な響き。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 Eb4 Gb4" data-mt-hint="E4 G#4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 Eb4 Gb4">▶ Cdim（0, 3, 6）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G#4">▶ Caug（0, 4, 8）</button>
+      </div>
+    </section>
+
+    <!-- 6. sus4 と sus2 -->
+    <section class="mts-slide">
+      <h2>3度を置きかえる「sus4」と「sus2」</h2>
+      <p class="mts-lead">3度をはずし、かわりに4度（+5）や2度（+2）を置くサスペンデッドコードです。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>Csus4（0, 5, 7）</h3>
+          <p>C・F・G。「すぐ C に着地したい！」という爽やかな引っ張り感。</p>
+        </div>
+        <div class="mts-box">
+          <h3>Csus2（0, 2, 7）</h3>
+          <p>C・D・G。透き通った、近代的で開放感のある響き。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 F4 G4" data-mt-hint="D4 E4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 F4 G4">▶ Csus4</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ C（着地）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 D4 G4">▶ Csus2</button>
+      </div>
+    </section>
+
+    <!-- 7. 三和音と sus の早見表 -->
+    <section class="mts-slide">
+      <h2>三和音と sus の早見表（ルート＝C）</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>コード</th>
+              <th>半音数（構成音）</th>
+              <th>響きのイメージ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>C</strong></td><td>0, 4, 7（C・E・G）</td><td>明るい・安定</td></tr>
+            <tr><td><strong>Cm</strong></td><td>0, 3, 7（C・E♭・G）</td><td>切ない・クール</td></tr>
+            <tr><td><strong>Cdim</strong></td><td>0, 3, 6（C・E♭・G♭）</td><td>緊張・不安定</td></tr>
+            <tr><td><strong>Caug</strong></td><td>0, 4, 8（C・E・G♯）</td><td>不思議・浮遊感</td></tr>
+            <tr><td><strong>Csus4</strong></td><td>0, 5, 7（C・F・G）</td><td>引っ張り・さわやか</td></tr>
+            <tr><td><strong>Csus2</strong></td><td>0, 2, 7（C・D・G）</td><td>透明感・開放感</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. 4和音のカギは2種類の7度 -->
+    <section class="mts-slide">
+      <h2>4和音のカギは「2種類の7度」</h2>
+      <p class="mts-lead">三和音にもう1つ（7度）を足すと <strong>セブンスコード（4和音）</strong> になります。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>長7度（+11）＝ maj7</h3>
+          <p>オクターブの <strong>半音下</strong>（C なら B）。表記は <code>maj7</code>（または <code>M7</code>）。</p>
+        </div>
+        <div class="mts-box">
+          <h3>短7度（+10）＝ 7</h3>
+          <p>オクターブの <strong>全音下</strong>（C なら B♭）。表記はただの <code>7</code>。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 Bb4 B4" data-mt-hint="C5" data-from="60" data-to="72"></div>
+      <div class="mts-tip">
+        <code>m</code>（3度）と <code>maj</code>（7度）を分けて読むと混乱しません。
+      </div>
+    </section>
+
+    <!-- 9. セブンス①：Cmaj7 と C7 -->
+    <section class="mts-slide">
+      <h2>セブンス①：Cmaj7 と C7</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>Cmaj7（0, 4, 7, 11）</h3>
+          <p>C・E・G・B。キラキラして都会的、少し切ないおしゃれな響き。</p>
+        </div>
+        <div class="mts-box">
+          <h3>C7（0, 4, 7, 10）</h3>
+          <p>C・E・G・B♭。3度と短7度のトライトーンが「次へ進みたい！」推進力を生む。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4 B4">▶ Cmaj7</button>
+        <button type="button" class="mts-play" data-mt-play="F4 A4 C5 E5">▶ Fmaj7（白鍵だけ）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4 Bb4">▶ C7</button>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="G3 B3 D4 F4">▶ G7（緊張）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ C（解決！）</button>
+      </div>
+    </section>
+
+    <!-- 10. セブンス②：Cm7 と Cm7(♭5) -->
+    <section class="mts-slide">
+      <h2>セブンス②：Cm7 と Cm7(♭5)</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>Cm7（0, 3, 7, 10）</h3>
+          <p>C・E♭・G・B♭。暗すぎず、やわらかく大人っぽい響き。現代ポップスの定番。</p>
+        </div>
+        <div class="mts-box">
+          <h3>Cm7(♭5)（0, 3, 6, 10）</h3>
+          <p>C・E♭・G♭・B♭。<code>m7</code> の5度を半音下げた、切なく緊張感のある響き。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 Eb4 G4 Bb4">▶ Cm7</button>
+        <button type="button" class="mts-play" data-mt-play="A3 C4 E4 G4">▶ Am7（白鍵だけ）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 Eb4 Gb4 Bb4">▶ Cm7(♭5)</button>
+        <button type="button" class="mts-play" data-mt-play="B3 D4 F4 A4">▶ Bm7(♭5)（白鍵だけ）</button>
+      </div>
+    </section>
+
+    <!-- 11. 便利な仲間：dim7・6・add9 -->
+    <section class="mts-slide">
+      <h2>知っておくと便利な 3つ：dim7・6・add9</h2>
+      <ul class="mts-points">
+        <li><strong>Cdim7</strong>（0, 3, 6, 9 / C・E♭・G♭・A）：短3度が3つ連続。劇的な橋渡し向き</li>
+        <li><strong>C6</strong>（0, 4, 7, 9 / C・E・G・A）：あたたかくレトロ（<code>Am7</code> と同じ4音）</li>
+        <li><strong>Cadd9</strong>（0, 4, 7, 14 / C・E・G・D）：7度を入れず9度だけ足す。澄んだ爽やかさ</li>
+      </ul>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 Eb4 Gb4 A4">▶ Cdim7</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4 A4">▶ C6</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4 D5">▶ Cadd9</button>
+      </div>
+    </section>
+
+    <!-- 12. 4音コードの早見表 -->
+    <section class="mts-slide">
+      <h2>代表的な4音コード早見表（ルート＝C）</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>コード</th>
+              <th>半音数（構成音）</th>
+              <th>響きの特徴</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cmaj7</strong></td><td>0, 4, 7, 11（C・E・G・B）</td><td>キラキラ・都会的</td></tr>
+            <tr><td><strong>C7</strong></td><td>0, 4, 7, 10（C・E・G・B♭）</td><td>強い推進力・ブルージー</td></tr>
+            <tr><td><strong>Cm7</strong></td><td>0, 3, 7, 10（C・E♭・G・B♭）</td><td>やわらかい・大人っぽい</td></tr>
+            <tr><td><strong>Cm7(♭5)</strong></td><td>0, 3, 6, 10（C・E♭・G♭・B♭）</td><td>切なさ＋緊張感</td></tr>
+            <tr><td><strong>Cdim7</strong></td><td>0, 3, 6, 9（C・E♭・G♭・A）</td><td>劇的・橋渡し向き</td></tr>
+            <tr><td><strong>Cadd9</strong></td><td>0, 4, 7, 14（C・E・G・D）</td><td>澄んだ爽やかさ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13. 転回形 -->
+    <section class="mts-slide">
+      <h2>転回形で「なめらかにつなぐ」</h2>
+      <p class="mts-lead">同じ <strong>C</strong>（C・E・G）でも、下の音を1オクターブ上へ回すと3つの形になります。</p>
+      <pre class="mts-diagram">基本形    ： C4 - E4 - G4  （ルートが下）
+第1転回形 ： E4 - G4 - C5  （3度が下）
+第2転回形 ： G4 - C5 - E5  （5度が下）</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ 基本形</button>
+        <button type="button" class="mts-play" data-mt-play="E4 G4 C5">▶ 第1転回形</button>
+        <button type="button" class="mts-play" data-mt-play="G4 C5 E5">▶ 第2転回形</button>
+      </div>
+      <p class="mts-note">近い音どうしでつなぐ工夫を <strong>ボイスリーディング</strong> と呼びます。</p>
+    </section>
+
+    <!-- 14. 分数コード（オンコード） -->
+    <section class="mts-slide">
+      <h2>分数コード（オンコード）でベースを動かす</h2>
+      <p class="mts-lead">スラッシュ <code>/</code> の右側が <strong>いちばん下のベース音</strong>、左側が <strong>上に乗せるコード</strong> です。</p>
+      <pre class="mts-diagram">コード： C   → G/B → Am  → C/G → F
+ベース： C   →  B  →  A  →  G  → F  （階段みたいに下がる！）</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="C G/B Am C/G F" data-mt-bpm="84">▶ 階段ベースの進行を聴く</button>
+        <button type="button" class="mts-play" data-mt-play="G3 F4 A4 C5">▶ F/G</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ C（着地）</button>
+      </div>
+    </section>
+
+    <!-- 15. 今どきの使いどころ①：DTM のコピペとボイシング -->
+    <section class="mts-slide">
+      <h2>使いどころ①：ピアノロールはコピペで量産</h2>
+      <p class="mts-lead">縦1マス＝半音1つ。レシピの形を1つ作れば上下ドラッグで全キーに使えます。</p>
+      <pre class="mts-diagram">+7 (G) | ========
++4 (E) | ========   ← 3度だけ1オクターブ上げると立体感！
++0 (C) | ========</pre>
+      <div class="mts-tip">
+        音の配置を広げる工夫を <strong>ボイシング</strong> と呼びます。最後の1拍だけ <code>sus4</code> や分数コードを挟むのも効果的です。
+      </div>
+    </section>
+
+    <!-- 16. 今どきの使いどころ②：ジャンルでタイプを選ぶ -->
+    <section class="mts-slide">
+      <h2>使いどころ②：ジャンルでタイプを選ぶ</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>王道ポップス・ロック</h3>
+          <p>三和音を中心に、<code>add9</code> や <code>sus4</code> を少し混ぜると爽やかでまっすぐな響き。</p>
+        </div>
+        <div class="mts-box">
+          <h3>シティポップ・Lo-fi・ボカロ</h3>
+          <p><code>maj7</code>・<code>m7</code>・<code>m7(♭5)</code> 中心で一気に都会的・大人っぽい空気に。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-prog="F G Em Am" data-mt-bpm="96">▶ 三和音だけ（F→G→Em→Am）</button>
+        <button type="button" class="mts-play" data-mt-prog="Fmaj7 G7 Em7 Am7" data-mt-bpm="96">▶ セブンス中心（Fmaj7→G7→Em7→Am7）</button>
+      </div>
+    </section>
+
+    <!-- 17. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき 3つ</h2>
+      <ul class="mts-points">
+        <li><strong><code>C7</code> に長7度（B）を入れる</strong> → ただの <code>7</code> は <strong>短7度（+10＝B♭）</strong>。長7度は <code>maj7</code> だけ。</li>
+        <li><strong><code>Cmaj7</code> をマイナーと読む</strong> → <code>maj</code> は7度の話。3度は長3度（E）。マイナーは小文字の <code>m</code>。</li>
+        <li><strong><code>Cdim</code> と <code>Cm7(♭5)</code> を混同</strong> → <code>Cdim</code> は3音、<code>Cm7(♭5)</code> は短7度を足した4音（0, 3, 6, 10）。</li>
+      </ul>
+      <div class="mts-warn">
+        綴りに迷ったら「1・3・5・7番目の文字を1つおきに拾う」と思い出しましょう（Cm の3度は D♯ ではなく E♭）。
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">半音数のレシピを使って、次の2つの構成音を答えましょう。<br>（a）<strong>Dm7</strong> ／（b）<strong>G7</strong></p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="D4 F4 A4 C5">▶ (a) Dm7 を聴く</button>
+          <button type="button" class="mts-play" data-mt-play="G3 B3 D4 F4">▶ (b) G7 を聴く</button>
+        </div>
+        <div class="mts-answer">
+          (a) <strong>Dm7</strong>（0, 3, 7, 10）＝ <strong>D, F, A, C</strong>。<br>
+          (b) <strong>G7</strong>（0, 4, 7, 10）＝ <strong>G, B, D, F</strong>。どちらも白鍵だけで作れます！
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">次の構成音でできるコード名は？<br>（a）A, C♯, E ／（b）B, D, F, A ／（c）G, C, D（G がルート）</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="A3 C#4 E4">▶ (a) を聴く</button>
+          <button type="button" class="mts-play" data-mt-play="B3 D4 F4 A4">▶ (b) を聴く</button>
+          <button type="button" class="mts-play" data-mt-play="G3 C4 D4">▶ (c) を聴く</button>
+        </div>
+        <div class="mts-answer">
+          (a) +4, +7 → <strong>A</strong> ／ (b) +3, +6, +10 → <strong>Bm7(♭5)</strong> ／ (c) +5, +7 → <strong>Gsus4</strong> です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">聴き比べクイズ！この中で「Cmaj7（長7度入り）」はどれでしょう？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="C4 E4 G4 Bb4">▶ (a)</button>
+          <button type="button" class="mts-play" data-mt-play="C4 E4 G4 B4">▶ (b)</button>
+          <button type="button" class="mts-play" data-mt-play="C4 E4 G4 D5">▶ (c)</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(b) Cmaj7</strong>（C・E・G・B）。(a) は <strong>C7</strong>（短7度 B♭）、(c) は <strong>Cadd9</strong>（9度 D）です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 21. まとめ -->
+    <section class="mts-slide">
+      <h2>第05回のまとめ</h2>
+      <ul class="mts-points">
+        <li><strong>コード</strong>はルートの上に決まった半音数で音を重ねた響き（基本は1つおき＝3度ずつ）。</li>
+        <li>三和音の基本は <strong>M（0,4,7）・m（0,3,7）・dim（0,3,6）・aug（0,4,8）</strong> と <strong>sus4／sus2</strong>。</li>
+        <li>セブンスは <strong><code>maj7</code>＝長7度（+11）</strong>・<strong><code>7</code>＝短7度（+10）</strong> がカギ。<code>m7(♭5)</code> や <code>add9</code> も定番。</li>
+        <li><strong>転回形</strong> と <strong>分数コード（例 <code>G/B</code>）</strong> で、コードどうしがなめらかにつながる。</li>
+      </ul>
+    </section>
+
+    <!-- 22. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は手と耳でコードを作ろう</h2>
+      <p class="mts-lead">ゲーム「コードクラフト」で素早く構成音を弾けるようになると、次回のダイアトニックコードが一気にわかります。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/05-chords.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/05-chords.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="06-diatonic.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

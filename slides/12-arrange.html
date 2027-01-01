@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12回 編曲の基本（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="12">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第12回 / 全14回</span>
+      <h1>編曲の基本</h1>
+      <p class="mts-lead">楽器の組み合わせと音の並べ方で、同じ進行が Aメロ にも サビ にも変わります。</p>
+      <ul class="mts-points">
+        <li>ドラム・ベース・コード楽器・上モノの4つの役割と音域のすみ分けがわかる</li>
+        <li>ボイシングを工夫して、濁らず滑らかにつながる和音を作れる</li>
+        <li>セクションごとに音を増減させて、曲にメリハリを付けられる</li>
+      </ul>
+    </section>
+
+    <!-- 2. 4つの役割 -->
+    <section class="mts-slide">
+      <h2>編曲の基本は「4つの役割」</h2>
+      <p class="mts-lead">どんな曲も、まずは4つのパートに分けて考えます。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>パート</th>
+              <th>主な楽器の例</th>
+              <th>役割</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ドラム</strong></td><td>キック・スネア・ハイハット</td><td>リズムと推進力を作る</td></tr>
+            <tr><td><strong>ベース</strong></td><td>エレキ／シンセベース</td><td>根音（ルート）と低音の土台</td></tr>
+            <tr><td><strong>コード楽器</strong></td><td>ピアノ・ギター・パッド</td><td>和音で空気感と響きを作る</td></tr>
+            <tr><td><strong>上モノ</strong></td><td>ボーカル・リード・飾り</td><td>主役のメロディで惹きつける</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-tip">
+        最初は<strong>4トラックだけでOK</strong>。まず4パートで「サビっぽい！」骨組みを作りましょう。
+      </div>
+    </section>
+
+    <!-- 3. 4パートを1つずつ重ねて聴く -->
+    <section class="mts-slide">
+      <h2>4パートを1つずつ重ねて聴く</h2>
+      <p class="mts-lead">王道進行の前半 <strong>IVM7 → V7</strong>（F → G）に、役割を順に足します。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick:0.5 hat:0.5 snare+hat:0.5 hat:0.5 kick:0.5 hat:0.5 snare+hat:0.5 openhat:0.5" data-mt-bpm="116">▶ 1. ドラムだけ</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+F2:0.5 hat:0.5 snare+hat+F2:0.5 hat:0.5 kick+G2:0.5 hat:0.5 snare+hat+G2:0.5 openhat:0.5" data-mt-bpm="116">▶ 2. ＋ベース</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+F2+A3+C4+E4:0.5 hat:0.5 snare+hat+F2:0.5 hat+A3+C4+E4:0.5 kick+G2+B3+D4+F4:0.5 hat:0.5 snare+hat+G2:0.5 openhat+B3+D4+F4:0.5" data-mt-bpm="116">▶ 3. ＋コード楽器</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+F2+A3+C4+E4+C5:0.5 hat+E5:0.5 snare+hat+F2+F5:0.5 hat+A3+C4+E4:0.5 kick+G2+B3+D4+F4+D5:0.5 hat+F5:0.5 snare+hat+G2+G5:0.5 openhat+B3+D4+F4:0.5" data-mt-bpm="116">▶ 4. ＋上モノ</button>
+      </div>
+      <p class="mts-note">リズム → 土台 → 響き → 主役と増えるごとに、曲の立体感がはっきりします。</p>
+    </section>
+
+    <!-- 4. 音域のすみ分け -->
+    <section class="mts-slide">
+      <h2>音域のすみ分け（マスキングを防ぐ）</h2>
+      <p class="mts-lead">音が重なって聞き取りにくくなる現象を<strong>マスキング</strong>と呼びます。</p>
+      <pre class="mts-diagram">高い  C5〜C6 (72〜84) | 上モノ・リード・高い飾り
+中高  C4〜C5 (60〜72) | ボーカル・主旋律
+中低  C3〜B3 (48〜59) | コード楽器（和音の下側）
+低い  C1〜B2 (24〜47) | ベース・キック（単音で支える）</pre>
+      <p class="mts-note">マンションの階を分けるように音域をすみ分けると、音がスッキリ抜けます。</p>
+    </section>
+
+    <!-- 5. なぜ低い和音は濁るのか -->
+    <section class="mts-slide">
+      <h2>なぜ「低い和音」は濁って聞こえる？</h2>
+      <p class="mts-lead">低い音ほど波が大きく揺れるため、近い音を同時に鳴らすとぶつかります。</p>
+      <div class="mts-keys" data-mt-keys="C2 E2 G2" data-from="36" data-to="48"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C2 E2 G2">▶ 低音で密集（C2＋E2＋G2）</button>
+        <button type="button" class="mts-play" data-mt-play="C2 G3 C4 E4">▶ 音域をすみ分け（C2＋G3＋C4＋E4）</button>
+      </div>
+      <div class="mts-tip">
+        <strong>実戦のルール：</strong>C3（MIDI 48）より下は<strong>ベースとキックに譲る</strong>のが基本です。
+      </div>
+    </section>
+
+    <!-- 6. ぶつかったときの逃がし方 -->
+    <section class="mts-slide">
+      <h2>同じ音域がぶつかったときの逃がし方</h2>
+      <p class="mts-lead">ボーカル（C4〜C5）と伴奏が重なって主役が埋もれたら、次の3つを試します。</p>
+      <ul class="mts-points">
+        <li>コード楽器を<strong>1オクターブ下げる</strong>か、高めの帯域へ<strong>上げる</strong></li>
+        <li>歌が細かいリズムの間は、コード楽器を<strong>長い音（白玉）</strong>にして引く</li>
+        <li>音量を上げる前に、<strong>そもそも鳴らす音の本数を減らす</strong></li>
+      </ul>
+    </section>
+
+    <!-- 7. ボイシング：クローズドとオープン -->
+    <section class="mts-slide">
+      <h2>ボイシング：クローズドとオープン</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>クローズド（密集）</h3>
+          <p>1オクターブ以内に集めた形。まとまりが良く、軽快な伴奏に向きます。</p>
+        </div>
+        <div class="mts-box">
+          <h3>オープン（開離）</h3>
+          <p>音の間を広く取った形。広がりが出て、壮大なサビやバラードに映えます。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C3 B3 E4 G4" data-from="48" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4 B4">▶ クローズド（Cmaj7）</button>
+        <button type="button" class="mts-play" data-mt-play="C3 B3 E4 G4">▶ オープン（Cmaj7）</button>
+      </div>
+    </section>
+
+    <!-- 8. ボイスリーディング -->
+    <section class="mts-slide">
+      <h2>滑らかにつなぐ「ボイスリーディング」</h2>
+      <p class="mts-lead">転回形を使い、共通音を残して最小の距離で動かすつなぎ方です。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C2+C4+E4+G4:2 G2+G4+B4+D5:2 A2+A4+C5+E5:2 F2+F4+A4+C5:2" data-mt-bpm="96">▶ 全部基本形（音が大きく跳ぶ）</button>
+        <button type="button" class="mts-play" data-mt-seq="C2+C4+E4+G4:2 G2+B3+D4+G4:2 A2+C4+E4+A4:2 F2+C4+F4+A4:2" data-mt-bpm="96">▶ 滑らかなボイシング（最小の動き）</button>
+      </div>
+      <div class="mts-tip">
+        滑らかなボイシングのトップノート（いちばん上の音）は <strong>G4 → G4 → A4 → A4</strong> とほぼ動きません。
+      </div>
+    </section>
+
+    <!-- 9. 音をあえて抜くボイシング -->
+    <section class="mts-slide">
+      <h2>音を「あえて抜く」ボイシング</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>5度を省略する</h3>
+          <p>性格を決める<strong>3度・7度</strong>を残して5度を抜くと、響きがスッキリします。</p>
+        </div>
+        <div class="mts-box">
+          <h3>パワーコード</h3>
+          <p><strong>根音＋5度だけ</strong>（3度抜き）。歪んだエレキギターでも濁らず力強い音に。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 E4 B4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4 B4">▶ 5度あり</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 B4">▶ 5度抜き</button>
+        <button type="button" class="mts-play" data-mt-play="C3 G3">▶ パワーコード</button>
+      </div>
+    </section>
+
+    <!-- 10. セクションごとの引き算と足し算 -->
+    <section class="mts-slide">
+      <h2>セクションごとの「引き算」と「足し算」</h2>
+      <p>ずっと4パート全開だと、サビの迫力が消えてしまいます。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>セクション</th>
+              <th>引き算・足し算の工夫</th>
+              <th>狙い</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>イントロ／Aメロ</strong></td><td>ドラム控えめ・上モノは歌に譲る</td><td>落ち着いて伝える</td></tr>
+            <tr><td><strong>Bメロ</strong></td><td>8分刻みや合いの手で手数を増やす</td><td>サビへの助走</td></tr>
+            <tr><td><strong>サビ／ラスサビ</strong></td><td>全開＋クラップ・オープン和音・リード</td><td>最高潮の開放感</td></tr>
+            <tr><td><strong>落ちサビ</strong></td><td>ドラム・ベースを抜き歌と和音だけ</td><td>静かな溜めを作る</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. Aメロ風とサビ風の対比 -->
+    <section class="mts-slide">
+      <h2>「Aメロ風」と「サビ風」を聴き比べる</h2>
+      <p class="mts-lead">同じ進行（Fmaj7 → G7）でも、4パートの動かし方で景色が変わります。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>前半：Aメロ風（引き算）</h3>
+          <p>控えめなキックとリム、伸ばしベース、落ち着いた和音で空間を空けます。</p>
+        </div>
+        <div class="mts-box">
+          <h3>後半：サビ風（足し算）</h3>
+          <p>8ビート＋クラップ、跳ねるベース、刻む和音と高いリードで一気に開放。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+F2+A3+C4+E4:0.5 r:0.5 rim+F2:0.5 C4:0.5 kick+G2+B3+D4+F4:0.5 r:0.5 rim+G2:0.5 D4:0.5 kick+F2+A3+C4+E4+F5:0.5 hat+F3+E5:0.5 snare+clap+hat+F2+A3+C4+E4+C5:0.5 hat+C3+E5:0.5 kick+G2+B3+D4+F4+D5:0.5 hat+G3+F5:0.5 snare+clap+hat+G2+B3+D4+F4+G5:0.5 openhat+D3+G5:0.5" data-mt-bpm="116">▶ 前半Aメロ風 → 後半サビ風を聴く</button>
+      </div>
+    </section>
+
+    <!-- 12. フィルインとブレイク -->
+    <section class="mts-slide">
+      <h2>境目を伝える「フィルイン」と「ブレイク」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>フィルイン（おかず）</h3>
+          <p>小節の終わりでドラムの手数を増やし、「次で切り替わるよ！」と予告します。</p>
+        </div>
+        <div class="mts-box">
+          <h3>ブレイク（音を止める）</h3>
+          <p>サビ直前の1〜2拍だけ音を止めて無音の溜めを作り、次の頭を際立たせます。</p>
+        </div>
+      </div>
+      <pre class="mts-diagram">| Bメロ ... | 1拍  2拍  3拍  4拍 | サビ頭！ |
+                        [フィル / ブレイク] → ドン！</pre>
+    </section>
+
+    <!-- 13. 今どきの使いどころ① -->
+    <section class="mts-slide">
+      <h2>使いどころ①：DTM と歌もの制作</h2>
+      <p class="mts-lead">音をクリアにする近道は、エフェクトの前に「配置」を整えることです。</p>
+      <ul class="mts-points">
+        <li><strong>DTM のトラック整理</strong>：音がこもったら EQ より先に、音域のすみ分けとボイシングを見直す</li>
+        <li><strong>ボカロ・歌もの</strong>：歌声は「上モノの王様」。歌う場面では似た高さの伴奏を引く</li>
+        <li><strong>ルートをベースに任せる</strong>：コード楽器から最低音を抜くだけで、和音がふわっと軽くなる</li>
+      </ul>
+    </section>
+
+    <!-- 14. 今どきの使いどころ② -->
+    <section class="mts-slide">
+      <h2>使いどころ②：ショート動画と「引く技術」</h2>
+      <ul class="mts-points">
+        <li><strong>ショート動画の冒頭</strong>：4パート全部で始めるか、上モノ＋ドラムの2パートだけでフックを鳴らす</li>
+        <li><strong>ジャンル別の定番</strong>：BPM・リズム・音色の選び方は次の第13回でくわしく学びます</li>
+      </ul>
+      <div class="mts-warn">
+        <strong>落とし穴：</strong>「音を重ねるほど豪華」ではありません。編曲は足す技術以上に<strong>勇気を持って引く技術</strong>が効きます。
+      </div>
+    </section>
+
+    <!-- 15. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき 3つ</h2>
+      <ul class="mts-points">
+        <li><strong>低音で和音をジャーンと弾く</strong> → C3 より下はベースとキックに譲り、和音は中高域へ。</li>
+        <li><strong>全セクションで4パート全開</strong> → Aメロや落ちサビで思い切って1〜2パート抜く。</li>
+        <li><strong>基本形だけで跳び回る</strong> → 転回形とボイスリーディングで共通音を残す。</li>
+      </ul>
+      <div class="mts-warn">
+        メロディが埋もれたら、音量を上げる前に周りの音域を離すか音数を減らしましょう。
+      </div>
+    </section>
+
+    <!-- 16. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">次の説明にあてはまるのは、4パート（ドラム／ベース／コード楽器／上モノ）のどれ？<br>「コードの根音を中心に、いちばん低い帯域で曲の土台を支える」</p>
+        <div class="mts-answer">
+          正解は <strong>ベース</strong> です。リズムと推進力が「ドラム」、和音が「コード楽器」、メロディや飾りが「上モノ」です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">低音が濁りにくい C コードのボイシングはどっち？（聴き比べてみよう）</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="C2 E2 G2">▶ (a) C2＋E2＋G2</button>
+          <button type="button" class="mts-play" data-mt-play="C2 G3 C4 E4">▶ (b) C2＋G3＋C4＋E4</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(b) C2＋G3＋C4＋E4</strong>。C3 より下を根音の C2 だけにして、残りを中高域に広げているため濁りません。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">同じ進行（C → G → Am → F）で、滑らかなボイスリーディングになっているのはどっち？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-seq="C2+C4+E4+G4:2 G2+G4+B4+D5:2 A2+A4+C5+E5:2 F2+F4+A4+C5:2" data-mt-bpm="96">▶ (a) パターンA</button>
+          <button type="button" class="mts-play" data-mt-seq="C2+C4+E4+G4:2 G2+B3+D4+G4:2 A2+C4+E4+A4:2 F2+C4+F4+A4:2" data-mt-bpm="96">▶ (b) パターンB</button>
+        </div>
+        <div class="mts-answer">
+          正解は <strong>(b) パターンB</strong>。転回形で共通音を残し、トップノートも G4 → G4 → A4 → A4 と最小の動きでつないでいます。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. まとめ -->
+    <section class="mts-slide">
+      <h2>第12回のまとめ</h2>
+      <ul class="mts-points">
+        <li>編曲の土台は<strong>ドラム・ベース・コード楽器・上モノ</strong>の4パート。</li>
+        <li><strong>マスキング</strong>を防ぐため、低い方から音域をすみ分ける（C3 以下は低音に譲る）。</li>
+        <li><strong>ボイシング</strong>（密集／開離・5度抜き・パワーコード）と<strong>ボイスリーディング</strong>で響きが変わる。</li>
+        <li>セクションごとの<strong>引き算・足し算</strong>と、境目の<strong>フィルイン／ブレイク</strong>でメリハリを作る。</li>
+      </ul>
+    </section>
+
+    <!-- 20. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は耳と手でミックスしよう</h2>
+      <p class="mts-lead">ゲームで4パートの ON/OFF とパターンを切り替えながら、セクションごとの編曲を体感してみましょう。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/12-arrange.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/12-arrange.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="13-genres.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>

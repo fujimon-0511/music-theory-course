@@ -11,7 +11,7 @@
     <section class="mt-card mt-hero">
       <h1>作曲・編曲のための音楽理論講座</h1>
       <p>楽譜が読めなくても大丈夫。音名からコード進行、作詞・編曲まで全14回でやさしく学べます。</p>
-      <p>毎回の本文で試聴しながら理解し、ミニゲームで耳と手を鍛えて XP をためましょう。</p>
+      <p>毎回のスライド（くわしくは本文）で試聴しながら理解し、ミニゲームで耳と手を鍛えて XP をためましょう。</p>
       <p>最終ゴールは、自分だけの 8〜16 小節の曲（コード・メロディ・歌詞・アレンジ）を作ることです。</p>
     </section>
 
@@ -138,14 +138,19 @@
             makeEl('div', { class: 'mt-lesson-card__best', text: bestText }),
             makeEl('div', { class: 'mt-lesson-card__links' }, [
               makeEl('a', {
-                class: 'mt-btn mt-btn--secondary mt-btn--small',
-                href: 'lessons/' + ls.nn + '-' + ls.slug + '.html',
-                text: '本文を読む'
+                class: 'mt-btn mt-btn--primary mt-btn--small mts-card-primary',
+                href: 'slides/' + ls.nn + '-' + ls.slug + '.html',
+                text: '▶ スライドで学ぶ'
               }),
               makeEl('a', {
-                class: 'mt-btn mt-btn--primary mt-btn--small',
+                class: 'mt-btn mt-btn--secondary mt-btn--small',
+                href: 'lessons/' + ls.nn + '-' + ls.slug + '.html',
+                text: '📖 本文'
+              }),
+              makeEl('a', {
+                class: 'mt-btn mt-btn--secondary mt-btn--small',
                 href: 'games/' + ls.nn + '-' + ls.slug + '.html',
-                text: ls.game
+                text: '🎮 ゲーム'
               })
             ])
           ]));

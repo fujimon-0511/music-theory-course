@@ -130,13 +130,25 @@ function main() {
   const indexHtml = path.join(ROOT, 'index.html');
   if (fs.existsSync(indexHtml)) htmlFiles.push(indexHtml);
   htmlFiles.push(...listFiles(path.join(ROOT, 'lessons'), '.html'));
+  htmlFiles.push(...listFiles(path.join(ROOT, 'slides'), '.html'));
   htmlFiles.push(...listFiles(path.join(ROOT, 'games'), '.html'));
 
   for (const f of htmlFiles) {
     checkHtmlFile(f);
   }
 
-  // 3. MT.LESSONS と lessons/・games/ の整合チェック
+  // 3. MT.LESSONS と lessons/・slides/・games/ の整合チェック
+  const slidesJsPath = path.join(ROOT, 'assets', 'mt-slides.js');
+  if (!fs.existsSync(slidesJsPath)) {
+    addError('assets/mt-slides.js が見つかりません');
+  } else {
+    try {
+      require(slidesJsPath);
+    } catch (err) {
+      addError(`assets/mt-slides.js の require に失敗しました: ${err.message}`);
+    }
+  }
+
   const corePath = path.join(ROOT, 'assets', 'mt-core.js');
   if (!fs.existsSync(corePath)) {
     addError('assets/mt-core.js が見つかりません');
@@ -150,12 +162,14 @@ function main() {
     if (MT && Array.isArray(MT.LESSONS)) {
       const expectedMd = new Set();
       const expectedLessonHtml = new Set();
+      const expectedSlideHtml = new Set();
       const expectedGameHtml = new Set();
 
       for (const ls of MT.LESSONS) {
         const stem = `${ls.nn}-${ls.slug}`;
         expectedMd.add(`${stem}.md`);
         expectedLessonHtml.add(`${stem}.html`);
+        expectedSlideHtml.add(`${stem}.html`);
         expectedGameHtml.add(`${stem}.html`);
 
         if (!fs.existsSync(path.join(ROOT, 'lessons', `${stem}.md`))) {
@@ -163,6 +177,9 @@ function main() {
         }
         if (!fs.existsSync(path.join(ROOT, 'lessons', `${stem}.html`))) {
           addWarn(`未作成: lessons/${stem}.html`);
+        }
+        if (!fs.existsSync(path.join(ROOT, 'slides', `${stem}.html`))) {
+          addWarn(`未作成: slides/${stem}.html`);
         }
         if (!fs.existsSync(path.join(ROOT, 'games', `${stem}.html`))) {
           addWarn(`未作成: games/${stem}.html`);
@@ -178,6 +195,16 @@ function main() {
           }
           if (f.endsWith('.html') && !expectedLessonHtml.has(f)) {
             addWarn(`LESSONS 未登録ファイル: lessons/${f}`);
+          }
+        }
+      }
+
+      const slidesDir = path.join(ROOT, 'slides');
+      if (fs.existsSync(slidesDir)) {
+        for (const f of fs.readdirSync(slidesDir)) {
+          if (f.startsWith('_')) continue;
+          if (f.endsWith('.html') && !expectedSlideHtml.has(f)) {
+            addWarn(`LESSONS 未登録ファイル: slides/${f}`);
           }
         }
       }

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第04回 スケールとキー（スライド）｜作曲・編曲のための音楽理論講座</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div id="mt-header"></div>
+  <main class="mts-deck" data-nn="04">
+
+    <!-- 1. 表紙 -->
+    <section class="mts-slide mts-title">
+      <span class="mts-kicker">第04回 / 全14回</span>
+      <h1>スケールとキー</h1>
+      <p class="mts-lead">曲全体で使う「音のチーム」を決めるルールを学びましょう。</p>
+      <ul class="mts-points">
+        <li>公式を使って、どの音からでもメジャー／マイナースケールを作れる</li>
+        <li>キー（調）・調号（♯・♭ の数）と「平行調」のしくみがわかる</li>
+        <li>ペンタトニックスケールや、A〜G を1回ずつ使う綴りのルールを使える</li>
+      </ul>
+    </section>
+
+    <!-- 2. スケールとキーってなに？ -->
+    <section class="mts-slide">
+      <h2>スケールとキーってなに？</h2>
+      <p class="mts-lead">12音から選んだ7音（または5音）の並びが <strong>スケール（音階）</strong> です。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>主音（トニック）</h3>
+          <p>帰ってくると落ち着く「おうち」になる特別な音です。</p>
+        </div>
+        <div class="mts-box">
+          <h3>キー（調）</h3>
+          <p><strong>主音＋スケールの種類</strong> のセット（例：C メジャー＝ハ長調、A マイナー＝イ短調）。</p>
+        </div>
+      </div>
+      <div class="mts-tip">
+        <strong>「キー＝音の引き出し」「主音＝おうち」</strong> とイメージすると、曲のルールがつかみやすくなります。
+      </div>
+    </section>
+
+    <!-- 3. 主音に帰る「終わった感」 -->
+    <section class="mts-slide">
+      <h2>主音に帰る「終わった感」を聴こう</h2>
+      <p class="mts-lead">B4 で止まると宙に浮き、主音 C5 に着地すると「おうちに帰った！」と安心できます。</p>
+      <div class="mts-keys" data-mt-keys="C4 E4 G4 C5" data-mt-hint="B4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 E4 G4 B4">▶ B4 で止まる</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 E4 G4 C5">▶ 主音 C5 に着地する</button>
+      </div>
+    </section>
+
+    <!-- 4. メジャースケールの公式 -->
+    <section class="mts-slide">
+      <h2>メジャースケールの公式</h2>
+      <p class="mts-lead">明るく響く長音階の歩幅は <strong>「全・全・半・全・全・全・半」</strong> です。</p>
+      <pre class="mts-diagram">音名  : C   D   E   F   G   A   B   C
+距離  :   全  全  半  全  全  全  半
+半音数:   2   2   1   2   2   2   1  (合計12)</pre>
+      <div class="mts-keys" data-mt-keys="C4 D4 E4 F4 G4 A4 B4 C5" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 D4 E4 F4 G4 A4 B4 C5">▶ C メジャー（ハ長調）を聴く</button>
+      </div>
+    </section>
+
+    <!-- 5. 公式で作る①：G メジャーと D メジャー -->
+    <section class="mts-slide">
+      <h2>公式で作る①：G メジャーと D メジャー</h2>
+      <p class="mts-lead">歩幅を守るため、必要な場所に <strong>♯</strong> を付けます。</p>
+      <pre class="mts-diagram">G メジャー: G -全- A -全- B -半- C -全- D -全- E -全- F♯ -半- G
+D メジャー: D -全- E -全- F♯ -半- G -全- A -全- B -全- C♯ -半- D</pre>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="G4 A4 B4 C5 D5 E5 F5 G5">▶ G メジャー（F のまま＝間違い）</button>
+        <button type="button" class="mts-play" data-mt-arp="G4 A4 B4 C5 D5 E5 F#5 G5">▶ G メジャー（F♯＝正解）</button>
+        <button type="button" class="mts-play" data-mt-arp="D4 E4 F#4 G4 A4 B4 C#5 D5">▶ D メジャー（F♯・C♯）</button>
+      </div>
+    </section>
+
+    <!-- 6. 公式で作る②：F メジャーと綴りのルール -->
+    <section class="mts-slide">
+      <h2>公式で作る②：F メジャーと綴りのルール</h2>
+      <p class="mts-lead">7音スケールでは <strong>「A〜G の文字を1回ずつ使う」</strong> 決まりがあります。</p>
+      <div class="mts-keys" data-mt-keys="F4 G4 A4 Bb4 C5 D5 E5 F5" data-from="65" data-to="77"></div>
+      <div class="mts-tip">
+        × F, G, A, <strong>A♯</strong>, C, D, E（A が2回、B がない）<br>
+        ○ F, G, A, <strong>B♭</strong>, C, D, E（A〜G が1回ずつ）
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="F4 G4 A4 Bb4 C5 D5 E5 F5">▶ F メジャーを聴く</button>
+      </div>
+    </section>
+
+    <!-- 7. ナチュラルマイナースケールの公式 -->
+    <section class="mts-slide">
+      <h2>ナチュラルマイナースケールの公式</h2>
+      <p class="mts-lead">切なさやクールさを作る自然短音階。歩幅は <strong>「全・半・全・全・半・全・全」</strong> です。</p>
+      <pre class="mts-diagram">音名  : A   B   C   D   E   F   G   A
+距離  :   全  半  全  全  半  全  全
+半音数:   2   1   2   2   1   2   2  (合計12)</pre>
+      <div class="mts-keys" data-mt-keys="A3 B3 C4 D4 E4 F4 G4 A4" data-from="57" data-to="69"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="A3 B3 C4 D4 E4 F4 G4 A4">▶ A マイナー（イ短調）を聴く</button>
+      </div>
+    </section>
+
+    <!-- 8. なぜ明るく／暗く聞こえるの？ -->
+    <section class="mts-slide">
+      <h2>なぜ「明るく／暗く」聞こえるの？</h2>
+      <p class="mts-lead">同じ主音 C で比べると、ちがうのは <strong>3・6・7番目の3音だけ</strong>（半音低い）です。</p>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>番号</th>
+              <th>C メジャー</th>
+              <th>C マイナー</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>3番目</strong></td><td><strong>E</strong>（長3度）</td><td><strong>E♭</strong>（短3度）</td></tr>
+            <tr><td><strong>6番目</strong></td><td><strong>A</strong>（長6度）</td><td><strong>A♭</strong>（短6度）</td></tr>
+            <tr><td><strong>7番目</strong></td><td><strong>B</strong>（長7度）</td><td><strong>B♭</strong>（短7度）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 D4 E4 F4 G4 A4 B4 C5">▶ C メジャー</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 D4 Eb4 F4 G4 Ab4 Bb4 C5">▶ C マイナー</button>
+      </div>
+    </section>
+
+    <!-- 9. 明暗の決め手は「3番目の音」 -->
+    <section class="mts-slide">
+      <h2>明暗の決め手は「3番目の音」</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>長3度（半音4つ）</h3>
+          <p>C と <strong>E</strong>。すっきり明るい（メジャー）響きになります。</p>
+        </div>
+        <div class="mts-box">
+          <h3>短3度（半音3つ）</h3>
+          <p>C と <strong>E♭</strong>。たった1音下がるだけで暗く切ない（マイナー）空気に変わります。</p>
+        </div>
+      </div>
+      <div class="mts-keys" data-mt-keys="C4 Eb4 G4" data-mt-hint="E4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 E4 G4">▶ メジャー（順）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 E4 G4">▶ メジャー（同時）</button>
+        <button type="button" class="mts-play" data-mt-arp="C4 Eb4 G4">▶ マイナー（順）</button>
+        <button type="button" class="mts-play" data-mt-play="C4 Eb4 G4">▶ マイナー（同時）</button>
+      </div>
+    </section>
+
+    <!-- 10. ほかの2つのマイナースケール -->
+    <section class="mts-slide">
+      <h2>ちょっと応用：ほかの2つのマイナー</h2>
+      <p class="mts-lead">終わりに強い引きつけを作るため、マイナーには2つの派生形があります。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>ハーモニックマイナー</h3>
+          <p>7番目を半音上げる（G → <strong>G♯</strong>）。主音へ戻る <strong>導音</strong> が生まれ劇的に響きます。</p>
+        </div>
+        <div class="mts-box">
+          <h3>メロディックマイナー</h3>
+          <p>6・7番目を半音上げる（<strong>F♯・G♯</strong>）。メロディがなめらかに上がります。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="A3 B3 C4 D4 E4 F4 G#4 A4">▶ A ハーモニックマイナー</button>
+        <button type="button" class="mts-play" data-mt-arp="A3 B3 C4 D4 E4 F#4 G#4 A4">▶ A メロディックマイナー</button>
+      </div>
+    </section>
+
+    <!-- 11. 調号と五度圏 -->
+    <section class="mts-slide">
+      <h2>調号（♯・♭ の増える順番）</h2>
+      <p class="mts-lead">そのキーでいつも使う ♯・♭ をまとめたものが <strong>調号</strong>。増える順番は固定です。</p>
+      <ul class="mts-points">
+        <li><strong>♯ の順番</strong>：F♯ → C♯ → G♯ → D♯ → A♯ → E♯ → B♯（完全5度上で＋1）</li>
+        <li><strong>♭ の順番</strong>：B♭ → E♭ → A♭ → D♭ → G♭ → C♭ → F♭（完全4度上で＋1）</li>
+        <li>1周する並びを <strong>五度圏（ごどけん）</strong> と呼びます（使いながら覚えればOK）</li>
+      </ul>
+      <div class="mts-warn">
+        調号だけでは長短が決まりません。主音（落ち着く音）を聴いて判断します。
+      </div>
+    </section>
+
+    <!-- 12. よく使うキーと調号の早見表 -->
+    <section class="mts-slide">
+      <h2>よく使うキーと調号の早見表</h2>
+      <div class="mts-table-wrap">
+        <table class="mts-table">
+          <thead>
+            <tr>
+              <th>調号（付く音）</th>
+              <th>メジャー</th>
+              <th>平行調（マイナー）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>なし</td><td><strong>C</strong></td><td><strong>Am</strong></td></tr>
+            <tr><td>♯1（F♯）</td><td><strong>G</strong></td><td><strong>Em</strong></td></tr>
+            <tr><td>♯2（F♯, C♯）</td><td><strong>D</strong></td><td><strong>Bm</strong></td></tr>
+            <tr><td>♯3（F♯, C♯, G♯）</td><td><strong>A</strong></td><td><strong>F♯m</strong></td></tr>
+            <tr><td>♭1（B♭）</td><td><strong>F</strong></td><td><strong>Dm</strong></td></tr>
+            <tr><td>♭2（B♭, E♭）</td><td><strong>B♭</strong></td><td><strong>Gm</strong></td></tr>
+            <tr><td>♭3（B♭, E♭, A♭）</td><td><strong>E♭</strong></td><td><strong>Cm</strong></td></tr>
+            <tr><td>♭4（B♭, E♭, A♭, D♭）</td><td><strong>A♭</strong></td><td><strong>Fm</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13. 平行調と同主調 -->
+    <section class="mts-slide">
+      <h2>平行調と「同主調」のちがい</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>平行調（C ↔ Am）</h3>
+          <p><strong>同じ音のセット</strong> を共有。メジャーの6番目＝マイナー、マイナーの3番目＝メジャー。</p>
+        </div>
+        <div class="mts-box">
+          <h3>同主調（C ↔ Cm）</h3>
+          <p><strong>主音が同じ</strong> ペア。3・6・7番目の音が半音ちがいます。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C4:0.5 E4:0.5 G4:1 A4:0.5 G4:0.5 E4:0.5 D4:0.5 C4:1.5" data-mt-bpm="104">▶ C メジャー（C がゴール）</button>
+        <button type="button" class="mts-play" data-mt-seq="A3:0.5 C4:0.5 E4:1 F4:0.5 E4:0.5 C4:0.5 B3:0.5 A3:1.5" data-mt-bpm="104">▶ A マイナー（A がゴール）</button>
+      </div>
+      <p class="mts-note">同じ白鍵だけでも、主音（ゴール）がちがうと表情が一変します。</p>
+    </section>
+
+    <!-- 14. ペンタトニックスケールとブルース -->
+    <section class="mts-slide">
+      <h2>ペンタトニックスケール（5音でハズレなし）</h2>
+      <p class="mts-lead">ぶつかりやすい2音を抜いた5音のセット。メロディやソロの強い味方です。</p>
+      <ul class="mts-points">
+        <li><strong>メジャーペンタ</strong>（1・2・3・5・6番目）：C の例 <code>C, D, E, G, A</code></li>
+        <li><strong>マイナーペンタ</strong>（1・3・4・5・7番目）：A の例 <code>A, C, D, E, G</code>（C と同じ5音）</li>
+        <li><strong>ブルーススケール</strong>：マイナーペンタに <strong>♭5（トライトーン）</strong> を足した6音</li>
+      </ul>
+      <div class="mts-keys" data-mt-keys="C4 D4 E4 G4 A4" data-from="60" data-to="72"></div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-arp="C4 D4 E4 G4 A4 C5">▶ C メジャーペンタ</button>
+        <button type="button" class="mts-play" data-mt-arp="A3 C4 D4 E4 G4 A4">▶ A マイナーペンタ</button>
+        <button type="button" class="mts-play" data-mt-arp="A3 C4 D4 Eb4 E4 G4 A4">▶ A ブルース</button>
+      </div>
+    </section>
+
+    <!-- 15. 今どきの使いどころ -->
+    <section class="mts-slide">
+      <h2>今どきの使いどころ</h2>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>スケールハイライト ＆ 移調</h3>
+          <p>DAW でスケール音を光らせれば迷わない。歌いやすい声域へ全体をずらす <strong>移調</strong> でも雰囲気は保てます。</p>
+        </div>
+        <div class="mts-box">
+          <h3>ハモリ ＆ 明暗の切り替え</h3>
+          <p>スケールに沿って3度上へずらすと自然なハモリ。Aメロ＝Am → サビ＝C なら同じ白鍵のまま明るく展開できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. よくあるつまずき -->
+    <section class="mts-slide">
+      <h2>よくあるつまずき 3つ</h2>
+      <ul class="mts-points">
+        <li><strong>キーと主音を混同する</strong> → 「G」は音名。「G メジャー」などスケールと組で <strong>キー</strong> です。</li>
+        <li><strong>F メジャーで B♭ を A♯ と書く</strong> → 7音スケールは <strong>A〜G を1回ずつ</strong> 使うため <strong>B♭</strong>。</li>
+        <li><strong>平行調と同主調を取り違える</strong> → 同じ音セット＝<strong>平行調</strong>（C↔Am）、同じ主音＝<strong>同主調</strong>（C↔Cm）。</li>
+      </ul>
+      <div class="mts-warn">
+        マイナーはナチュラルだけでなく、終わりに引きつけを足す <strong>ハーモニックマイナー</strong> もよく使われます。
+      </div>
+    </section>
+
+    <!-- 17. 確認クイズ 1 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 1 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q"><strong>G ナチュラルマイナースケール</strong> を正しい綴り（A〜G を1回ずつ）で並べ、調号（♭ の数と音名）も答えましょう。</p>
+        <div class="mts-keys" data-from="55" data-to="67" data-labels="none"></div>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-arp="G3 A3 Bb3 C4 D4 Eb4 F4 G4">▶ 音のヒントを聴く</button>
+        </div>
+        <div class="mts-answer">
+          <strong>G, A, B♭, C, D, E♭, F</strong>（調号：<strong>♭2個＝B♭, E♭</strong>）です。A♯・D♯ ではなく A〜G を1回ずつ使います。
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. 確認クイズ 2 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 2 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">次のキーの <strong>平行調</strong>（同じ調号を使う相手）を答えましょう。<br>(a) <strong>E♭ メジャー</strong>（♭3個） ／ (b) <strong>E マイナー</strong>（♯1個）</p>
+        <div class="mts-tip">
+          ヒント：メジャーの <strong>6番目</strong> が平行調のマイナー、マイナーの <strong>3番目</strong> が平行調のメジャーです。
+        </div>
+        <div class="mts-answer">
+          <strong>(a) C ナチュラルマイナー</strong>（E♭ の6番目は C）、<strong>(b) G メジャー</strong>（E の3番目は G）です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. 確認クイズ 3 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 3 / 3</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">同じ調号（♯1個＝F♯）の2つのフレーズを聴き比べて、どちらが <strong>G メジャー</strong>、どちらが <strong>E マイナー</strong> か当てましょう。</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-arp="G4 B4 D5 A4 G4">▶ フレーズ (a)</button>
+          <button type="button" class="mts-play" data-mt-arp="E4 G4 B4 F#4 E4">▶ フレーズ (b)</button>
+        </div>
+        <div class="mts-answer">
+          <strong>(a) が G メジャー</strong>（主音 G・長3度 B で明るい）、<strong>(b) が E マイナー</strong>（主音 E・短3度 G で切ない）です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. まとめ -->
+    <section class="mts-slide">
+      <h2>第04回のまとめ</h2>
+      <ul class="mts-points">
+        <li><strong>主音（おうち）＋スケール（音の並び）＝キー（調）</strong>。7音スケールは <strong>A〜G を1回ずつ</strong> 使う。</li>
+        <li>メジャーは <strong>全・全・半・全・全・全・半</strong>、ナチュラルマイナーは <strong>全・半・全・全・半・全・全</strong>（3・6・7番目が半音ちがう）。</li>
+        <li>同じ調号のペアが <strong>平行調</strong>（C↔Am）。5音の <strong>ペンタトニック</strong> は外れにくくメロディ作りに便利。</li>
+      </ul>
+    </section>
+
+    <!-- 21. 最終スライド -->
+    <section class="mts-slide mts-end">
+      <span class="mts-kicker">おつかれさまでした！</span>
+      <h2>次は手と耳で試そう</h2>
+      <p class="mts-lead">ゲーム「スケールビルダー」で、各キーの音の並びと明暗の響きを体にしみこませましょう。</p>
+      <div class="mts-end-actions">
+        <a class="mt-btn mt-btn--primary" href="../games/04-scales.html">🎮 この回のゲームへ</a>
+        <a class="mt-btn mt-btn--secondary" href="../lessons/04-scales.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--secondary" href="05-chords.html">▶ 次の回のスライドへ</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../assets/mt-core.js"></script>
+  <script src="../assets/mt-slides.js"></script>
+</body>
+</html>
