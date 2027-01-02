@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+  <rect width="800" height="350" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">白鍵を1つおきに積むと明・暗・不安定が自然に生まれる</text>
+
+  <!-- 白鍵 8枚: x0=120, w=70, y=50, h=110 -->
+  <rect x="120" y="50" width="70" height="110" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+  <rect x="190" y="50" width="70" height="110" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="260" y="50" width="70" height="110" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+  <rect x="330" y="50" width="70" height="110" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="400" y="50" width="70" height="110" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+  <rect x="470" y="50" width="70" height="110" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="540" y="50" width="70" height="110" fill="#fee2e2" stroke="#334155" stroke-width="2"/>
+  <rect x="610" y="50" width="70" height="110" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+
+  <!-- 白鍵ラベル -->
+  <text x="155" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e40af">C</text>
+  <text x="225" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#334155">D</text>
+  <text x="295" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e40af">E</text>
+  <text x="365" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#334155">F</text>
+  <text x="435" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e40af">G</text>
+  <text x="505" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#334155">A</text>
+  <text x="575" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#991b1b">B</text>
+  <text x="645" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#475569">C5</text>
+
+  <!-- 黒鍵 5枚: C-D, D-E, F-G, G-A, A-B の間だけ -->
+  <rect x="169" y="50" width="42" height="64" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="239" y="50" width="42" height="64" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="379" y="50" width="42" height="64" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="449" y="50" width="42" height="64" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="519" y="50" width="42" height="64" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- E-F と B-C の半音ライン強調 -->
+  <line x1="330" y1="50" x2="330" y2="164" stroke="#dc2626" stroke-width="3.5"/>
+  <text x="330" y="184" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">E-F 半音</text>
+  <line x1="610" y1="50" x2="610" y2="164" stroke="#dc2626" stroke-width="3.5"/>
+  <text x="610" y="184" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">B-C 半音</text>
+
+  <!-- 中段3カード -->
+  <rect x="28" y="198" width="232" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="144" y="226" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e40af">C（I）：C・E・G</text>
+  <text x="144" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e3a8a">半音 4＋3 → メジャー</text>
+
+  <rect x="284" y="198" width="232" height="66" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="400" y="226" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#065f46">Dm（IIm）：D・F・A</text>
+  <text x="400" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">半音 3＋4 → マイナー</text>
+
+  <rect x="540" y="198" width="232" height="66" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="656" y="226" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#991b1b">Bdim：B・D・F</text>
+  <text x="656" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#991b1b">半音 3＋3 → 減三和音</text>
+
+  <!-- 下段7度数リボン -->
+  <rect x="24" y="280" width="100" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="74" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">I</text>
+  <text x="74" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e3a8a">C</text>
+
+  <rect x="132" y="280" width="100" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="182" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">IIm</text>
+  <text x="182" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">Dm</text>
+
+  <rect x="240" y="280" width="100" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="290" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">IIIm</text>
+  <text x="290" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">Em</text>
+
+  <rect x="348" y="280" width="100" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="398" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">IV</text>
+  <text x="398" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e3a8a">F</text>
+
+  <rect x="456" y="280" width="100" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="506" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">V</text>
+  <text x="506" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e3a8a">G</text>
+
+  <rect x="564" y="280" width="100" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="614" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">VIm</text>
+  <text x="614" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">Am</text>
+
+  <rect x="672" y="280" width="104" height="54" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="724" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#991b1b">VIIm(♭5)</text>
+  <text x="724" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#991b1b">Bdim</text>
+</svg>

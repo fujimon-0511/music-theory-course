@@ -11,6 +11,7 @@
   <main class="mt-main">
     <article class="mt-card mt-lesson">
 <h1 id="第2回リズム・拍子・bpm">第2回：リズム・拍子・BPM</h1>
+<video class="mt-video" controls preload="none" src="../videos/02.mp4"></video>
 <p>第1回では音の「高さ（住所）」を覚えました。次に大切なのが、音の「時間」です。同じ音でも、いつ鳴らして、どれだけ伸ばすかで、曲のノリはガラッと変わります。この回では、リズム・拍子・BPM の基本を体でつかみましょう。</p>
 <h2 id="この回でできるようになること">この回でできるようになること</h2>
 <ul><li>拍・小節・BPM の関係がわかり、BPM から曲の長さ（秒数）をざっくり計算できる</li><li>4/4拍子・3/4拍子・6/8拍子のちがいと、音符・休符・付点・3連符の長さがわかる</li><li>裏拍やシンコペーション、ハネるリズム（スウィング）がどんな役割か説明できる</li></ul>
@@ -32,7 +33,7 @@
 <h2 id="2-拍子44・34・68のちがい">2. 拍子（4/4・3/4・6/8）のちがい</h2>
 <p><strong>拍子（ひょうし）</strong> とは、「1小節の中に何拍を入れるか」のルールです。楽譜や DTM の画面では、分数のように <code>4/4</code>、<code>3/4</code>、<code>6/8</code> と書かれます。</p>
 <ul><li><strong>下の数字</strong>：数える基準にする音符（4＝4分音符、8＝8分音符）</li><li><strong>上の数字</strong>：1小節にそれが何個入るか</li></ul>
-<p>たとえば <code>4/4</code>（4分の4拍子）は、「4分音符が1小節に4つ入る」という意味です。</p>
+<p>たとえば <code>4/4</code>（4分の4拍子）は、「4分音符が1小節に4つ入る」という意味です。ポップスで <code>4/4</code> が圧倒的に多いのは、人の歩行（右・左・右・左）のような <strong>2拍・4拍の左右対称のリズム</strong> と結びつき、体が自然に安定して乗れるからです。</p>
 <p>なお、<code>6/8</code> 拍子の BPM は、楽譜では「大きな1拍＝付点4分音符」を基準に書くことがありますが、多くの DTM ソフトでは <strong>「4分音符＝1拍」基準のまま</strong> 表示されます。ソフトやメトロノームで速さが違って感じるときは、どの音符が基準か確認しましょう。</p>
 <p>拍には、強く感じる <strong>強拍（きょうはく）</strong> と、弱く感じる <strong>弱拍（じゃくはく）</strong> があります。この「強・弱」のくり返しが、曲のノリや揺れ方を作ります。</p>
 <div class="mt-table-wrap"><table><thead><tr><th>拍子</th><th>読み方</th><th>数え方と強弱</th><th>感じる揺れ方</th></tr></thead><tbody><tr><td><strong>4/4</strong></td><td>4分の4拍子</td><td><strong>1</strong>・2・<strong>3</strong>・4（強・弱・中強・弱）</td><td>安定感がある。ポップスやロックの基本</td></tr><tr><td><strong>3/4</strong></td><td>4分の3拍子</td><td><strong>1</strong>・2・3（強・弱・弱）</td><td>ワルツのようにくるくる回る感じ</td></tr><tr><td><strong>6/8</strong></td><td>8分の6拍子</td><td><strong>1</strong>・2・3・<strong>4</strong>・5・6（強・弱・弱・中強・弱・弱）</td><td>3つずつ2かたまり。ゆったり大きく揺れる感じ</td></tr></tbody></table></div>
@@ -54,6 +55,7 @@
 <p>4/4拍子のとき、よく使う5種類の長さをまとめます。</p>
 <div class="mt-table-wrap"><table><thead><tr><th>名前</th><th>拍数（4/4拍子）</th><th>1小節に入る数</th><th>DTM グリッド表記</th></tr></thead><tbody><tr><td>全音符／全休符</td><td>4拍</td><td>1個</td><td><code>1/1</code></td></tr><tr><td>2分音符／2分休符</td><td>2拍</td><td>2個</td><td><code>1/2</code></td></tr><tr><td><strong>4分音符／4分休符</strong></td><td><strong>1拍</strong></td><td><strong>4個</strong></td><td><strong><code>1/4</code></strong></td></tr><tr><td><strong>8分音符／8分休符</strong></td><td><strong>0.5拍</strong></td><td><strong>8個</strong></td><td><strong><code>1/8</code></strong></td></tr><tr><td><strong>16分音符／16分休符</strong></td><td><strong>0.25拍</strong></td><td><strong>16個</strong></td><td><strong><code>1/16</code></strong></td></tr></tbody></table></div>
 <p>1小節を <strong>16マス（16分音符＝<code>1/16</code>）</strong> に分けた図で見ると、長さがひと目でわかります。<code>X</code> が音の始まり、<code>=</code> が伸ばす長さです。</p>
+<p><img class="mt-fig" src="../assets/fig/02-note-values.svg" alt="4/4拍子の1小節と音符の長さ比較" loading="lazy"></p>
 <pre><code>grid : 1 . + . 2 . + . 3 . + . 4 . + .
 1/1  : X = = = = = = = = = = = = = = =
 1/2  : X = = = = = = = X = = = = = = =
@@ -61,6 +63,10 @@
 1/8  : X = X = X = X = X = X = X = X =
 1/16 : X X X X X X X X X X X X X X X X</code></pre>
 <p><strong>休符はとても大切なリズムの部品</strong> です。ずっと鳴らしっぱなしだと、単調で息苦しく聞こえます。休符を入れて「間（ま）」を作るからこそ、次に出てくる音が際立ちます。</p>
+<h3 id="具体例1休符の間でフレーズがどう変わるか">具体例1：休符の「間」でフレーズがどう変わるか</h3>
+<p>同じ4拍（8分音符8マス）で、休符なしと休符ありを聴き比べてみましょう。</p>
+<ul><li>休符なし（ぎっしり8音）：<span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="C4:0.5 E4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 E4:0.5" data-mt-bpm="110">♪ リズムを聴く（BPM 110）</button></span></li><li>休符あり（間を2回入れる）：<span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="C4:0.5 r:0.5 E4:0.5 G4:0.5 r:0.5 E4:0.5 C4:1" data-mt-bpm="110">♪ リズムを聴く（BPM 110）</button></span></li></ul>
+<p>音を減らしただけなのに、休符ありの方が「次の音がどこに来るか」にワクワクし、メロディの輪郭もずっと覚えやすくなります。</p>
 <h3 id="付点音符ふてんおんぷ-15倍の長さ">付点音符（ふてんおんぷ）＝ 1.5倍の長さ</h3>
 <p>音符の右に小さな点（付点）が付くと、<strong>元の長さに「その半分の長さ」を足した長さ（＝1.5倍）</strong> になります。</p>
 <ul><li><strong>付点2分音符</strong> ＝ 2拍 ＋ 1拍 ＝ <strong>3拍</strong></li><li><strong>付点4分音符</strong> ＝ 1拍 ＋ 0.5拍 ＝ <strong>1.5拍</strong></li><li><strong>付点8分音符</strong> ＝ 0.5拍 ＋ 0.25拍 ＝ <strong>0.75拍</strong></li></ul>
@@ -78,9 +84,14 @@
 <h2 id="4-裏拍とシンコペーショングルーヴを生むズラし">4. 裏拍とシンコペーション（グルーヴを生むズラし）</h2>
 <p>リズムの強弱やタイミングの微妙な揺れから生まれる「心地よいノリ・うねり」を <strong>グルーヴ</strong> と呼びます。1拍を2つに分けたとき、次の2種類の名前が生まれます。</p>
 <ul><li><strong>表拍（オンビート）</strong>：<code>1・2・3・4</code> の、数字の頭の位置です。</li><li><strong>裏拍（オフビート）</strong>：<code>1・と・2・と・3・と・4・と</code> の、<strong>「と」</strong> の位置です。</li></ul>
-<p>また、4/4拍子の <strong>2拍目と4拍目</strong> は <strong>バックビート</strong> と呼ばれます。ポップスやロックで、スネアドラムや手拍子が「ウン・<strong>パン</strong>・ウン・<strong>パン</strong>」と入るのがこの位置です。</p>
+<p>また、4/4拍子の <strong>2拍目と4拍目</strong> は <strong>バックビート（裏の要になる拍）</strong> と呼ばれます。ポップスやロックで、スネアドラムや手拍子が「ウン・<strong>パン</strong>・ウン・<strong>パン</strong>」と入るのがこの位置です。</p>
+<h3 id="具体例2バックビートが支える基本の8ビート">具体例2：バックビートが支える基本の8ビート</h3>
+<p>1拍目のキック（低いドラム音）でどっしり踏み、2拍目と4拍目のスネア（「パン」と鳴る高い太鼓）で返す、もっとも定番のパターンです。</p>
+<ul><li>基本の8ビート：<span class="mt-play-inline"><button type="button" class="mt-play-btn mt-seq-btn" data-mt-seq="kick+hat:0.5 hat:0.5 snare+hat:0.5 hat:0.5 kick+hat:0.5 hat:0.5 snare+hat:0.5 hat:0.5" data-mt-bpm="110">♪ リズムを聴く（BPM 110）</button></span></li></ul>
+<p>1・3拍目だけでなく <strong>2・4拍目を強める</strong> ことで、ただの行進曲から「体で揺れたくなるポップスのグルーヴ」へ変わります。</p>
 <h3 id="シンコペーション食うリズム">シンコペーション（「食う」リズム）</h3>
-<p><strong>シンコペーション</strong> とは、本来弱いはずの位置（裏拍など）にアクセントを置いたり、そこから次の強い拍まで音を伸ばし続けて「強い拍の頭を鳴らし直さない」テクニックです。DTM やバンドの現場では「<strong>食う</strong>」とも呼ばれます。</p>
+<p><strong>シンコペーション</strong> とは、本来弱いはずの位置（裏拍など）にアクセントを置いたり、そこから次の強い拍まで音を伸ばし続けて「強い拍の頭を鳴らし直さない」テクニックです。聴き手は「次は小節の頭で鳴るはず」と予測しているため、<strong>半拍早く音を当てて予測を心地よく裏切る</strong> ことで、前へぐっと押し出される推進力が生まれます。DTM やバンドの現場では「<strong>食う</strong>」とも呼ばれます。</p>
+<p><img class="mt-fig" src="../assets/fig/02-meter-syncopation.svg" alt="拍子のアクセント比較とシンコペーション（食い）" loading="lazy"></p>
 <p>1小節目の最後（4拍目の裏）から、2小節目の頭まで音をつなげる <strong>タイ</strong>（同じ高さの音どうしを1つにつなぐ仕組み）を、図で見てみましょう。</p>
 <pre><code>beat : 1 . + . 2 . + . 3 . + . 4 . + . | 1 . + . 2 . + .
 norm : X = = = = = = = X = = = = = = = | X = = = = = = =
@@ -106,7 +117,7 @@ shuffle : X . . . X . | X . . . X .</code></pre>
 <p>リズムと BPM の知識は、今の音楽制作でそのまま武器になります。</p>
 <h3 id="1-dtm-のグリッドとクオンタイズ">1. DTM のグリッドとクオンタイズ</h3>
 <p>DTM のピアノロールでは、縦の線（グリッド）を <code>1/4</code>・<code>1/8</code>・<code>1/16</code>・<code>3連符（Triplet）</code> に切り替えて打ち込みます。録音した演奏のズレをグリッドに自動でそろえる機能を <strong>クオンタイズ</strong> といいます。</p>
-<p>ただ、全部を100%きっちりそろえると機械っぽくなりすぎることがあります。生っぽさを残したいときは、クオンタイズの強さを少し弱めたり（例：70〜85%）、数ミリ秒だけわざとズラす（ヒューマナイズ）と人間らしいグルーヴが出ます。</p>
+<p>ただ、全部を100%きっちりそろえると機械っぽくなりすぎることがあります。生っぽさを残したいときは、クオンタイズの強さを少し弱めたり（例：70〜85%）、数ミリ秒だけわざとズラす <strong>ヒューマナイズ（人間らしいわずかな揺らぎを加える調整）</strong> を使うと、自然なグルーヴが出ます。</p>
 <h3 id="2-ショート動画1530秒と-bpm-の関係">2. ショート動画（15〜30秒）と BPM の関係</h3>
 <p>SNS のショート動画では、<strong>4小節〜8小節が何秒になるか</strong> を知っておくと設計しやすくなります（曲構成のくわしい作り方は第11回で学びます）。4/4拍子での目安を表にしました。</p>
 <div class="mt-table-wrap"><table><thead><tr><th>BPM</th><th>4小節の長さ</th><th>8小節の長さ</th><th>16小節の長さ</th></tr></thead><tbody><tr><td>90</td><td>約10.7秒</td><td>約21.3秒</td><td>約42.7秒</td></tr><tr><td>120</td><td>8.0秒</td><td>16.0秒</td><td>32.0秒</td></tr><tr><td>150</td><td>6.4秒</td><td>12.8秒</td><td>25.6秒</td></tr><tr><td>180</td><td>約5.3秒</td><td>約10.7秒</td><td>約21.3秒</td></tr></tbody></table></div>
@@ -124,23 +135,34 @@ shuffle : X . . . X . | X . . . X .</code></pre>
 <p>今回の仕上げに、同じコード進行を BPM 150 で聴いて、速さと拍の感覚を確かめてみましょう（2拍ずつ切り替わります）。</p>
 <p><span class="mt-play-inline"><button type="button" class="mt-prog-btn" data-mt-prog="C G Am F" data-mt-bpm="150">♫ 進行を聴く（BPM 150）：C G Am F</button></span></p>
 <hr>
-<h2 id="練習課題">練習課題</h2>
-<ol><li><strong>BPM 150・4/4拍子</strong> のとき、1拍・1小節・8小節はそれぞれ何秒になるでしょうか？ 計算式も書いてみましょう。</li><li>次の音符や拍子の説明として正しい方を答えてください。（a）付点2分音符の長さは「2.5拍」か「3拍」か ／（b）<code>6/8</code> 拍子は「2つずつ3まとまり」か「3つずつ2まとまり」か ／（c）4/4拍子の1小節に入る16分音符の数は「8個」か「16個」か</li><li><strong>作ってみる</strong>：1小節を8分音符8マス（<code>1 + 2 + 3 + 4 +</code>）と考えて、<strong>「3マス＋3マス＋2マス」</strong> のリズムパターンを紙かメモに書いてみましょう。手拍子でたたいたあと、ふつうの均等な4回（<code>2+2+2+2</code>）と比べて、どんなノリのちがいがあるか言葉にしてみてください。</li></ol>
-<h3 id="解答例">解答例</h3>
-<ol><li><strong>1拍</strong> ＝ <code>60 ÷ 150</code> ＝ <strong>0.4秒</strong>。<strong>1小節</strong>（4拍）＝ <code>0.4 × 4</code> ＝ <strong>1.6秒</strong>。<strong>8小節</strong> ＝ <code>1.6 × 8</code> ＝ <strong>12.8秒</strong> です。テンポよくまとまるので、ショート動画の前半〜サビ導入にぴったりな長さです。</li><li>（a）<strong>3拍</strong>（2拍の1.5倍＝2＋1）／（b）<strong>3つずつ2まとまり</strong>（大きな2拍子のように揺れる。2つずつ3まとまりは <code>3/4</code>）／（c）<strong>16個</strong>（1拍に4個×4拍＝16個）。</li><li>図にすると次のようになります。上が均等な4拍、下が「3＋3＋2」（付点4分＋付点4分＋4分）です。</li></ol>
+<h2 id="練習問題">練習問題</h2>
+<h3 id="問1">問1</h3>
+<p><strong>BPM 150・4/4拍子</strong> のとき、1拍・1小節・8小節はそれぞれ何秒になるでしょうか？ 計算式も書いてみましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p><strong>1拍</strong> ＝ <code>60 ÷ 150</code> ＝ <strong>0.4秒</strong>。<strong>1小節</strong>（4拍）＝ <code>0.4 × 4</code> ＝ <strong>1.6秒</strong>。<strong>8小節</strong> ＝ <code>1.6 × 8</code> ＝ <strong>12.8秒</strong> です。テンポよくまとまるので、ショート動画の導入〜サビに使いやすい長さです。</p></details>
+<h3 id="問2">問2</h3>
+<p>次の音符や拍子の説明として正しい方を答えてください。 （a）付点2分音符の長さは「2.5拍」か「3拍」か ／（b）<code>6/8</code> 拍子は「2つずつ3まとまり」か「3つずつ2まとまり」か ／（c）4/4拍子の1小節に入る16分音符の数は「8個」か「16個」か</p>
+<details class="mt-answer"><summary>答えを見る</summary><p>（a）<strong>3拍</strong>（付点は元の1.5倍なので 2＋1＝3拍）／（b）<strong>3つずつ2まとまり</strong>（1拍目と4拍目に強みがあり、大きな2拍子のように揺れる。2つずつ3まとまりは <code>3/4</code>）／（c）<strong>16個</strong>（1拍に4個×4拍＝16個）。</p></details>
+<h3 id="問3">問3</h3>
+<p>4/4拍子の1小節に、<strong>4分音符を2個</strong> と <strong>8分音符を3個</strong> 入れました。残りの空き時間は <strong>何拍</strong> でしょうか？ ぴったり収める休符の名前も答えましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p>残りは <strong>0.5拍</strong> で、<strong>8分休符（または8分音符）1個分</strong> です。4分音符2個（2拍）＋8分音符3個（0.5×3＝1.5拍）＝合計3.5拍なので、4−3.5＝<strong>0.5拍</strong> 余ります。</p></details>
+<h3 id="問4">問4</h3>
+<p>まっすぐな <strong>イーブン</strong> と、ハネる <strong>シャッフル</strong> の8分音符の長さの比率は、それぞれ何対何でしょうか？ また、シャッフルはどの連符をもとにしているでしょうか？</p>
+<details class="mt-answer"><summary>答えを見る</summary><p>イーブンは <strong>1：1（50%：50%）</strong>、シャッフルは <strong>2：1（約66%：33%）</strong> です。シャッフルは <strong>3連符</strong>（1拍を3等分）の真ん中を抜いて、前を2つ分・後ろを1つ分に割り振ったリズムです。</p></details>
+<h3 id="問5">問5</h3>
+<p><strong>BPM 120・4/4拍子</strong> で <strong>16秒</strong> のサビを作ると、何小節になるでしょうか？ あわせて、1小節を「3＋3＋2」（付点4分＋付点4分＋4分）でたたいたとき、均等な4拍とノリがどうちがうか考えてみましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p><strong>8小節</strong> です。BPM 120 の1小節は <code>240 ÷ 120</code> ＝ 2秒なので、<code>16 ÷ 2</code> ＝ <strong>8小節</strong> になります。</p>
+<p>「3＋3＋2」を図にすると次のとおりです。</p>
 <pre><code>8th  : 1 + 2 + 3 + 4 +
 2222 : X = X = X = X =
 332  : X = = X = = X =</code></pre>
-<p>「1」のあと、「2の+（裏拍）」に2回目が入り、「4」に3回目が入ります。2回目が裏拍に来るので、まっすぐな4拍よりも <strong>前に弾む・少し引っかかるような気持ちいいうねり（シンコペーション感）</strong> が生まれます。</p>
-<div class="mt-game-cta"><a class="mt-btn mt-btn--primary mt-btn--lg" href="../games/02-rhythm.html">🎮 第02回ミニゲーム「リズムタップ」に挑戦する</a></div>
+<p>2回目の音が「2の+（裏拍）」に入るため、まっすぐな4拍よりも <strong>前に弾むようなシンコペーション感</strong> が生まれます。</p></details>
       <footer class="mt-lesson-footer">
         <div style="text-align:center;">
-          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="02">この回を読了にする（+20 XP）</button>
+          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="02">この回を読了にする</button>
         </div>
         <nav class="mt-lesson-nav" aria-label="前後の回">
           <a class="mt-btn mt-btn--secondary mt-btn--small" href="01-notes.html">← 第01回</a>
           <a class="mt-btn mt-btn--primary mt-btn--small" href="../slides/02-rhythm.html">▶ スライドで見る</a>
-          <a class="mt-btn mt-btn--secondary mt-btn--small" href="../games/02-rhythm.html">🎮 ゲームへ</a>
           <a class="mt-btn mt-btn--secondary mt-btn--small" href="03-intervals.html">第03回 →</a>
         </nav>
       </footer>
@@ -297,13 +319,7 @@ shuffle : X . . . X . | X . . . X .</code></pre>
         readBtn.addEventListener('click', function () {
           var res = MT.progress.markRead(nn);
           syncReadBtn();
-          var xpNodes = document.querySelectorAll('[data-mt-xp]');
-          var info = MT.progress.levelInfo(MT.progress.get().xp);
-          for (var i = 0; i < xpNodes.length; i++) {
-            xpNodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
-          }
-          if (res.gainedXp > 0) MT.ui.toast('読了しました！ +' + res.gainedXp + ' XP');
-          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
+          if (res && res.newlyRead) MT.ui.toast('読了しました！');
         });
       }
     })();

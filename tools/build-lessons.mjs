@@ -31,15 +31,6 @@ function sanitizeUrl(url) {
 
 function renderSpecialToken(raw, lessonMeta) {
   const text = raw.trim();
-  if (text === 'game') {
-    const href = lessonMeta
-      ? `../games/${lessonMeta.nn}-${lessonMeta.slug}.html`
-      : '#';
-    const label = lessonMeta
-      ? `🎮 第${lessonMeta.nn}回ミニゲーム「${lessonMeta.game}」に挑戦する`
-      : '🎮 ミニゲームに挑戦する';
-    return `<div class="mt-game-cta"><a class="mt-btn mt-btn--primary mt-btn--lg" href="${escapeAttr(href)}">${escapeHtml(label)}</a></div>`;
-  }
 
   const playMatch = /^play\s*:\s*(.+)$/i.exec(text);
   if (playMatch) {
@@ -105,16 +96,22 @@ function renderInline(src, lessonMeta) {
   // 3) 残りの HTML を完全にエスケープ
   s = escapeHtml(s);
 
-  // 4) リンク [text](url)
+  // 4) 画像 ![alt](url)（リンク記法より先に処理）
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+    const safe = escapeAttr(sanitizeUrl(url));
+    return stash(`<img class="mt-fig" src="${safe}" alt="${alt}" loading="lazy">`);
+  });
+
+  // 5) リンク [text](url)
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
     const safe = escapeAttr(sanitizeUrl(url));
     return `<a href="${safe}">${label}</a>`;
   });
 
-  // 5) 太字 **text**
+  // 6) 太字 **text**
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 
-  // 6) プレースホルダを復元
+  // 7) プレースホルダを復元
   s = s.replace(/\u0000MT(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)] ?? '');
 
   return s;
@@ -143,11 +140,12 @@ function slugifyHeading(text, used) {
   return id;
 }
 
-function parseMarkdown(md, lessonMeta) {
+function parseMarkdown(md, lessonMeta, opts = { isRoot: true }) {
   const lines = md.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
   const out = [];
   const usedIds = new Set();
   let pageTitle = lessonMeta ? lessonMeta.title : '講座';
+  let videoInserted = false;
   let i = 0;
 
   while (i < lines.length) {
@@ -188,11 +186,31 @@ function parseMarkdown(md, lessonMeta) {
         i++;
       }
       if (i < lines.length) i++;
-      const innerHtml = parseMarkdown(innerLines.join('\n'), lessonMeta).html;
+      const innerHtml = parseMarkdown(innerLines.join('\n'), lessonMeta, { isRoot: false }).html;
       out.push(
         `<aside class="callout callout-${kind}">` +
         `<div class="callout__title">${escapeHtml(titleText)}</div>` +
         `${innerHtml}</aside>`
+      );
+      continue;
+    }
+
+    // 囲み :::answer [タイトル]
+    const answerStart = /^:::answer(?:\s+(.*))?$/.exec(line.trim());
+    if (answerStart) {
+      const titleText = (answerStart[1] || '').trim() || '答えを見る';
+      const innerLines = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== ':::') {
+        innerLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      const innerHtml = parseMarkdown(innerLines.join('\n'), lessonMeta, { isRoot: false }).html;
+      out.push(
+        `<details class="mt-answer">` +
+        `<summary>${escapeHtml(titleText)}</summary>` +
+        `${innerHtml}</details>`
       );
       continue;
     }
@@ -213,6 +231,10 @@ function parseMarkdown(md, lessonMeta) {
       if (lvl === 1) pageTitle = rawText;
       const id = slugifyHeading(rawText, usedIds);
       out.push(`<h${lvl} id="${escapeAttr(id)}">${renderInline(rawText, lessonMeta)}</h${lvl}>`);
+      if (opts.isRoot && lvl === 1 && lessonMeta && !videoInserted) {
+        videoInserted = true;
+        out.push(`<video class="mt-video" controls preload="none" src="../videos/${escapeAttr(lessonMeta.nn)}.mp4"></video>`);
+      }
       i++;
       continue;
     }
@@ -248,7 +270,7 @@ function parseMarkdown(md, lessonMeta) {
         quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
         i++;
       }
-      const qHtml = parseMarkdown(quoteLines.join('\n'), lessonMeta).html;
+      const qHtml = parseMarkdown(quoteLines.join('\n'), lessonMeta, { isRoot: false }).html;
       out.push(`<blockquote>${qHtml}</blockquote>`);
       continue;
     }
@@ -275,13 +297,6 @@ function parseMarkdown(md, lessonMeta) {
       continue;
     }
 
-    // 単独の [[game]] 行は <p> で包まず直接出力
-    if (/^\s*\[\[game\]\]\s*$/.test(line)) {
-      out.push(renderSpecialToken('game', lessonMeta));
-      i++;
-      continue;
-    }
-
     // 段落
     const paraLines = [];
     while (
@@ -289,13 +304,12 @@ function parseMarkdown(md, lessonMeta) {
       !/^\s*$/.test(lines[i]) &&
       !/^(#{1,3})\s+/.test(lines[i]) &&
       !/^```/.test(lines[i].trim()) &&
-      !/^:::(tip|warn|try)/.test(lines[i].trim()) &&
+      !/^:::(tip|warn|try|answer)/.test(lines[i].trim()) &&
       !/^\s*>\s?/.test(lines[i]) &&
       !/^\s*[-*]\s+/.test(lines[i]) &&
       !/^\s*\d+\.\s+/.test(lines[i]) &&
       !/^\s*(---+|===+|\*\*\*+)\s*$/.test(lines[i]) &&
-      !(lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) &&
-      !/^\s*\[\[game\]\]\s*$/.test(lines[i])
+      !(lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
     ) {
       paraLines.push(lines[i].trim());
       i++;
@@ -322,7 +336,6 @@ function buildHtmlPage({ html, title, lessonMeta, prevLesson, nextLesson }) {
   }
   if (lessonMeta) {
     navParts.push(`<a class="mt-btn mt-btn--primary mt-btn--small" href="../slides/${lessonMeta.nn}-${lessonMeta.slug}.html">▶ スライドで見る</a>`);
-    navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="../games/${lessonMeta.nn}-${lessonMeta.slug}.html">🎮 ゲームへ</a>`);
   }
   if (nextLesson) {
     navParts.push(`<a class="mt-btn mt-btn--secondary mt-btn--small" href="${nextLesson.nn}-${nextLesson.slug}.html">第${nextLesson.nn}回 →</a>`);
@@ -343,7 +356,7 @@ function buildHtmlPage({ html, title, lessonMeta, prevLesson, nextLesson }) {
 ${html}
       <footer class="mt-lesson-footer">
         <div style="text-align:center;">
-          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="${escapeAttr(nn)}">この回を読了にする（+20 XP）</button>
+          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="${escapeAttr(nn)}">この回を読了にする</button>
         </div>
         <nav class="mt-lesson-nav" aria-label="前後の回">
           ${navParts.join('\n          ')}
@@ -502,13 +515,7 @@ ${html}
         readBtn.addEventListener('click', function () {
           var res = MT.progress.markRead(nn);
           syncReadBtn();
-          var xpNodes = document.querySelectorAll('[data-mt-xp]');
-          var info = MT.progress.levelInfo(MT.progress.get().xp);
-          for (var i = 0; i < xpNodes.length; i++) {
-            xpNodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
-          }
-          if (res.gainedXp > 0) MT.ui.toast('読了しました！ +' + res.gainedXp + ' XP');
-          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
+          if (res && res.newlyRead) MT.ui.toast('読了しました！');
         });
       }
     })();

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="400" y="30" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">定番リズム4パターンの比較（4/4拍子・1小節）</text>
+
+  <!-- 拍ヘッダー -->
+  <text x="122" y="64" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#475569">ジャンル</text>
+  <text x="248" y="64" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e2433">1</text>
+  <text x="316" y="64" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">&amp;</text>
+  <text x="384" y="64" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e2433">2</text>
+  <text x="452" y="64" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">&amp;</text>
+  <text x="520" y="64" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e2433">3</text>
+  <text x="588" y="64" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">&amp;</text>
+  <text x="656" y="64" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e2433">4</text>
+  <text x="724" y="64" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">&amp;</text>
+
+  <!-- 行1: ロック (8ビート) -->
+  <rect x="28" y="78" width="744" height="58" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="122" y="102" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#9a3412">ロック</text>
+  <text x="122" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#7c2d12">8ビート</text>
+  <line x1="214" y1="107" x2="758" y2="107" stroke="#fdba74" stroke-width="1"/>
+  <!-- 8分ハット -->
+  <circle cx="248" cy="91" r="4" fill="#64748b"/>
+  <circle cx="316" cy="91" r="4" fill="#64748b"/>
+  <circle cx="384" cy="91" r="4" fill="#64748b"/>
+  <circle cx="452" cy="91" r="4" fill="#64748b"/>
+  <circle cx="520" cy="91" r="4" fill="#64748b"/>
+  <circle cx="588" cy="91" r="4" fill="#64748b"/>
+  <circle cx="656" cy="91" r="4" fill="#64748b"/>
+  <circle cx="724" cy="91" r="4" fill="#64748b"/>
+  <!-- キック: 1, 3, 3& -->
+  <circle cx="248" cy="118" r="10" fill="#2563eb"/>
+  <circle cx="520" cy="118" r="10" fill="#2563eb"/>
+  <circle cx="588" cy="118" r="10" fill="#2563eb"/>
+  <!-- スネア: 2, 4 -->
+  <rect x="374" y="108" width="20" height="20" rx="3" fill="#dc2626"/>
+  <rect x="646" y="108" width="20" height="20" rx="3" fill="#dc2626"/>
+
+  <!-- 行2: EDM (四つ打ち) -->
+  <rect x="28" y="146" width="744" height="58" rx="8" fill="#fefce8" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="122" y="170" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#92400e">EDM</text>
+  <text x="122" y="192" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#78350f">四つ打ち</text>
+  <line x1="214" y1="175" x2="758" y2="175" stroke="#fcd34d" stroke-width="1"/>
+  <!-- 裏拍オープンハット -->
+  <circle cx="316" cy="161" r="7" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="452" cy="161" r="7" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="588" cy="161" r="7" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="724" cy="161" r="7" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <!-- キック: 1, 2, 3, 4 -->
+  <circle cx="248" cy="186" r="10" fill="#2563eb"/>
+  <circle cx="384" cy="186" r="10" fill="#2563eb"/>
+  <circle cx="520" cy="186" r="10" fill="#2563eb"/>
+  <circle cx="656" cy="186" r="10" fill="#2563eb"/>
+  <!-- クラップ: 2, 4（上に小さく重ねず横に並べる） -->
+  <rect x="374" y="151" width="20" height="18" rx="3" fill="#dc2626"/>
+  <rect x="646" y="151" width="20" height="18" rx="3" fill="#dc2626"/>
+
+  <!-- 行3: シティポップ (16ビート) -->
+  <rect x="28" y="214" width="744" height="58" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="122" y="238" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">シティポップ</text>
+  <text x="122" y="260" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#064e3b">16ビート</text>
+  <line x1="214" y1="243" x2="758" y2="243" stroke="#6ee7b7" stroke-width="1"/>
+  <!-- 16分ハット16打 -->
+  <circle cx="248" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="282" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="316" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="350" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="384" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="418" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="452" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="486" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="520" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="554" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="588" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="622" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="656" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="690" cy="227" r="3.5" fill="#64748b"/>
+  <circle cx="724" cy="227" r="7" fill="none" stroke="#d97706" stroke-width="2"/>
+  <circle cx="758" cy="227" r="3.5" fill="#64748b"/>
+  <!-- キック: 1, 2e&, 3& (シンコペ) -->
+  <circle cx="248" cy="254" r="10" fill="#2563eb"/>
+  <circle cx="486" cy="254" r="10" fill="#2563eb"/>
+  <circle cx="554" cy="254" r="10" fill="#2563eb"/>
+  <!-- スネア: 2, 4 -->
+  <rect x="374" y="244" width="20" height="20" rx="3" fill="#dc2626"/>
+  <rect x="646" y="244" width="20" height="20" rx="3" fill="#dc2626"/>
+
+  <!-- 行4: Lo-fi (スウィング: 裏拍が右へ12pxずれる) -->
+  <rect x="28" y="282" width="744" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="122" y="306" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e293b">Lo-fi</text>
+  <text x="122" y="328" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">スウィング</text>
+  <line x1="214" y1="311" x2="758" y2="311" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- 等間隔の位置（点線）と後ろへずれた裏拍 -->
+  <line x1="316" y1="288" x2="316" y2="306" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="452" y1="288" x2="452" y2="306" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="588" y1="288" x2="588" y2="306" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="724" y1="288" x2="724" y2="306" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <circle cx="248" cy="296" r="4.5" fill="#64748b"/>
+  <circle cx="332" cy="296" r="4.5" fill="#7c3aed"/>
+  <circle cx="384" cy="296" r="4.5" fill="#64748b"/>
+  <circle cx="468" cy="296" r="4.5" fill="#7c3aed"/>
+  <circle cx="520" cy="296" r="4.5" fill="#64748b"/>
+  <circle cx="604" cy="296" r="4.5" fill="#7c3aed"/>
+  <circle cx="656" cy="296" r="4.5" fill="#64748b"/>
+  <circle cx="740" cy="296" r="4.5" fill="#7c3aed"/>
+  <!-- キック・スネア -->
+  <circle cx="248" cy="322" r="10" fill="#2563eb"/>
+  <circle cx="520" cy="322" r="10" fill="#2563eb"/>
+  <circle cx="604" cy="322" r="10" fill="#2563eb"/>
+  <rect x="374" y="312" width="20" height="20" rx="3" fill="#dc2626"/>
+  <rect x="646" y="312" width="20" height="20" rx="3" fill="#dc2626"/>
+
+  <!-- 凡例 -->
+  <text x="400" y="366" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">● キック　■ スネア／クラップ　○ オープンハット（裏拍）　紫点＝遅らせた裏拍</text>
+</svg>

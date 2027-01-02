@@ -129,45 +129,23 @@ test('moraCount and splitMora count Japanese morae accurately', () => {
   assert.deepEqual(T.splitMora('しゃしん'), ['しゃ', 'し', 'ん']);
 });
 
-test('progress enforces XP caps, levels, and works in memory without localStorage', () => {
+test('progress tracks read state in memory without localStorage and removes game APIs', () => {
   P.reset();
-  assert.equal(P.get().xp, 0);
+  assert.equal('game' in MT.LESSONS[0], false);
+  assert.equal(P.recordGame, undefined);
+  assert.equal(P.BADGES, undefined);
+  assert.equal(P.level, undefined);
 
-  // read bonus only once
   const r1 = P.markRead('01');
   const r2 = P.markRead('01');
-  assert.equal(r1.gainedXp, 20);
-  assert.equal(r2.gainedXp, 0);
-
-  // per-play cap = 100
-  const g1 = P.recordGame('01', 12, 12);
-  assert.equal(g1.gainedXp, 100);
-  assert.equal(g1.cleared, true);
-  assert.equal(g1.newBest, true);
-  assert.ok(g1.newBadges.some((b) => b.id === 'first-step'));
-  assert.ok(g1.newBadges.some((b) => b.id === 'perfect'));
-
-  // per-lesson cumulative cap = 500
-  P.recordGame('01', 10, 10);
-  P.recordGame('01', 10, 10);
-  P.recordGame('01', 10, 10);
-  const g5 = P.recordGame('01', 10, 10);
-  const g6 = P.recordGame('01', 10, 10);
-  assert.equal(g5.gainedXp, 100);
-  assert.equal(g6.gainedXp, 0);
-  assert.equal(P.get().lessons['01'].xp, 500);
-  assert.equal(P.get().xp, 520);
-
-  // level calculation: 1 + floor(sqrt(xp / 50))
-  assert.equal(P.level(0), 1);
-  assert.equal(P.level(49), 1);
-  assert.equal(P.level(50), 2);
-  assert.equal(P.level(200), 3);
-  assert.equal(P.level(450), 4);
-  assert.equal(P.level(800), 5);
-  assert.equal(P.level(3200), 9);
+  assert.equal(r1.read, true);
+  assert.equal(r1.newlyRead, true);
+  assert.equal(r2.read, true);
+  assert.equal(r2.newlyRead, false);
+  assert.equal(P.get().lessons['01'].read, true);
 
   P.reset();
+  assert.deepEqual(P.get().lessons, {});
 });
 
 test('blues scale spells the blue note as ♭5', () => {

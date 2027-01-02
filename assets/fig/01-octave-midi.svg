@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <rect width="800" height="320" fill="#ffffff"/>
+  <text x="400" y="34" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">オクターブ番号・周波数・MIDI ノート番号の関係</text>
+
+  <!-- 低い方 / 高い方ラベル -->
+  <text x="44" y="72" font-family="sans-serif" font-size="16" fill="#475569">低い方 ←</text>
+  <text x="756" y="72" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">→ 高い方</text>
+
+  <!-- ブロック群 -->
+  <rect x="34" y="88" width="108" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="88" y="118" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#92400e">A3</text>
+  <text x="88" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">MIDI 57</text>
+  <text x="88" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#92400e">220Hz</text>
+
+  <rect x="150" y="88" width="82" height="104" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="191" y="118" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1e2433">B3</text>
+  <text x="191" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">MIDI 59</text>
+
+  <!-- 赤の境目線 1 -->
+  <line x1="242" y1="68" x2="242" y2="210" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6,4"/>
+  <text x="242" y="232" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">B→Cで切替</text>
+
+  <rect x="252" y="88" width="118" height="104" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+  <text x="311" y="116" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#312e81">C4</text>
+  <text x="311" y="144" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">MIDI 60</text>
+  <text x="311" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">中央のド</text>
+
+  <rect x="378" y="88" width="108" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="432" y="118" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#92400e">A4</text>
+  <text x="432" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">MIDI 69</text>
+  <text x="432" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#92400e">440Hz</text>
+
+  <rect x="494" y="88" width="76" height="104" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="532" y="118" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1e2433">B4</text>
+  <text x="532" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">71</text>
+
+  <!-- 赤の境目線 2 -->
+  <line x1="580" y1="68" x2="580" y2="210" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6,4"/>
+  <text x="580" y="232" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">B→Cで切替</text>
+
+  <rect x="590" y="88" width="84" height="104" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+  <text x="632" y="118" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#312e81">C5</text>
+  <text x="632" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">MIDI 72</text>
+
+  <rect x="682" y="88" width="90" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="727" y="118" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#92400e">A5</text>
+  <text x="727" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">MIDI 81</text>
+  <text x="727" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#92400e">880Hz</text>
+
+  <!-- 下部まとめ帯 -->
+  <rect x="44" y="254" width="340" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="214" y="282" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">C4→C5：MIDI ＋12（1オクターブ）</text>
+
+  <rect x="416" y="254" width="340" height="44" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="586" y="282" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#92400e">A3→A4→A5：周波数が毎回2倍</text>
+</svg>

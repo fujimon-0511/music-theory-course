@@ -11,31 +11,17 @@
     <section class="mt-card mt-hero">
       <h1>作曲・編曲のための音楽理論講座</h1>
       <p>楽譜が読めなくても大丈夫。音名からコード進行、作詞・編曲まで全14回でやさしく学べます。</p>
-      <p>毎回のスライド（くわしくは本文）で試聴しながら理解し、ミニゲームで耳と手を鍛えて XP をためましょう。</p>
+      <p>毎回のスライド（くわしくは本文）と解説動画で試聴しながら理解し、練習問題で知識を定着させましょう。</p>
       <p>最終ゴールは、自分だけの 8〜16 小節の曲（コード・メロディ・歌詞・アレンジ）を作ることです。</p>
     </section>
 
     <section class="mt-card" aria-label="進み具合">
       <div class="mt-stats-top">
-        <div class="mt-level-label">
-          <span class="mt-level-num" id="lv-num">Lv.1</span>
-          <span class="mt-level-title" id="lv-title">見習い</span>
-        </div>
-        <span class="mt-xp-text" id="xp-text">0 / 50 XP</span>
-      </div>
-      <div class="mt-progress" role="progressbar" id="xp-bar-wrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="mt-progress__bar" id="xp-bar"></div>
-      </div>
-      <div class="mt-summary-pills">
         <span class="mt-pill mt-pill--read" id="read-count">読了 0 / 14</span>
-        <span class="mt-pill mt-pill--best" id="clear-count">ゲームクリア 0 / 14</span>
-        <span class="mt-pill mt-pill--xp" id="badge-count">バッジ 0 / 7</span>
       </div>
-    </section>
-
-    <section class="mt-card" aria-label="バッジ一覧">
-      <h2 class="mt-section-title">バッジ一覧</h2>
-      <div class="mt-badge-grid" id="badge-grid"></div>
+      <div class="mt-progress" role="progressbar" id="read-bar-wrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="mt-progress__bar" id="read-bar"></div>
+      </div>
     </section>
 
     <section aria-label="全14回の講座一覧">
@@ -46,7 +32,7 @@
     <section class="mt-card" aria-label="データ管理">
       <h2 class="mt-section-title">進み具合のリセット</h2>
       <p style="margin:0 0 8px;color:var(--text-muted);font-size:0.9rem;">
-        読了・ベストスコア・XP・バッジはすべてこのブラウザ内だけに保存されます。
+        読了状態とスライドの閲覧位置は、すべてこのブラウザ内だけに保存されます。
       </p>
       <button type="button" class="mt-btn mt-btn--ghost mt-btn--small" id="reset-open">進み具合をリセット</button>
       <div class="mt-reset-box" id="reset-confirm" hidden>
@@ -84,49 +70,17 @@
 
       function render() {
         var st = MT.progress.get();
-        var info = MT.progress.levelInfo(st.xp);
-        var pct = Math.round(info.ratio * 100);
-
-        document.getElementById('lv-num').textContent = 'Lv.' + info.level;
-        document.getElementById('lv-title').textContent = info.title;
-        document.getElementById('xp-text').textContent = info.xp + ' / ' + info.nextLevelXp + ' XP';
-        document.getElementById('xp-bar').style.width = pct + '%';
-        document.getElementById('xp-bar-wrap').setAttribute('aria-valuenow', String(pct));
-
-        var badgeSet = {};
-        for (var b = 0; b < st.badges.length; b++) badgeSet[st.badges[b]] = true;
-
-        var badgeGrid = document.getElementById('badge-grid');
-        badgeGrid.innerHTML = '';
-        var earnedCount = 0;
-        for (var i = 0; i < MT.progress.BADGES.length; i++) {
-          var bg = MT.progress.BADGES[i];
-          var unlocked = !!badgeSet[bg.id];
-          if (unlocked) earnedCount++;
-          badgeGrid.appendChild(makeEl('div', {
-            class: 'mt-badge-item' + (unlocked ? '' : ' is-locked')
-          }, [
-            makeEl('span', { class: 'mt-badge-item__name', text: (unlocked ? '★ ' : '☆ ') + bg.name }),
-            makeEl('span', { class: 'mt-badge-item__desc', text: bg.desc })
-          ]));
-        }
-
         var readCount = 0;
-        var clearCount = 0;
         var lessonGrid = document.getElementById('lesson-grid');
         lessonGrid.innerHTML = '';
 
         for (var j = 0; j < MT.LESSONS.length; j++) {
           var ls = MT.LESSONS[j];
-          var rec = st.lessons[ls.nn] || { read: false, best: 0, max: 0, plays: 0, cleared: false };
+          var rec = st.lessons[ls.nn] || { read: false };
           if (rec.read) readCount++;
-          if (rec.cleared) clearCount++;
 
           var statusWrap = makeEl('div', { class: 'mt-lesson-card__status' });
           if (rec.read) statusWrap.appendChild(makeEl('span', { class: 'mt-pill mt-pill--read', text: '✓ 読了' }));
-          if (rec.cleared) statusWrap.appendChild(makeEl('span', { class: 'mt-pill mt-pill--best', text: '✓ クリア' }));
-
-          var bestText = rec.plays > 0 ? ('ベスト：' + rec.best + ' / ' + rec.max) : 'ゲーム未プレイ';
 
           lessonGrid.appendChild(makeEl('article', { class: 'mt-lesson-card' }, [
             makeEl('div', { class: 'mt-lesson-card__head' }, [
@@ -135,7 +89,6 @@
             ]),
             makeEl('h3', { class: 'mt-lesson-card__title', text: ls.title }),
             makeEl('p', { class: 'mt-lesson-card__goal', text: ls.goal }),
-            makeEl('div', { class: 'mt-lesson-card__best', text: bestText }),
             makeEl('div', { class: 'mt-lesson-card__links' }, [
               makeEl('a', {
                 class: 'mt-btn mt-btn--primary mt-btn--small mts-card-primary',
@@ -149,16 +102,17 @@
               }),
               makeEl('a', {
                 class: 'mt-btn mt-btn--secondary mt-btn--small',
-                href: 'games/' + ls.nn + '-' + ls.slug + '.html',
-                text: '🎮 ゲーム'
+                href: 'videos/' + ls.nn + '.mp4',
+                text: '🎬 動画'
               })
             ])
           ]));
         }
 
+        var pct = Math.round((readCount / MT.LESSONS.length) * 100);
         document.getElementById('read-count').textContent = '読了 ' + readCount + ' / ' + MT.LESSONS.length;
-        document.getElementById('clear-count').textContent = 'ゲームクリア ' + clearCount + ' / ' + MT.LESSONS.length;
-        document.getElementById('badge-count').textContent = 'バッジ ' + earnedCount + ' / ' + MT.progress.BADGES.length;
+        document.getElementById('read-bar').style.width = pct + '%';
+        document.getElementById('read-bar-wrap').setAttribute('aria-valuenow', String(pct));
       }
 
       var openBtn = document.getElementById('reset-open');

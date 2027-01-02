@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370">
+  <rect width="800" height="370" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">6つの定番コード進行：出発点と機能の流れ</text>
+
+  <!-- 行1: ツーファイブ（IIm7始＝緑） -->
+  <rect x="20" y="50" width="156" height="40" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="98" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">ツーファイブ</text>
+  <rect x="184" y="50" width="288" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="328" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">IIm7 → V7 → I</text>
+  <rect x="480" y="50" width="176" height="40" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="568" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">SD → D → T</text>
+  <rect x="664" y="50" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="722" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">すっきり着地</text>
+
+  <!-- 行2: イチロクニーゴー（I始＝青） -->
+  <rect x="20" y="98" width="156" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="98" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">イチロクニーゴー</text>
+  <rect x="184" y="98" width="288" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="328" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">I → VIm → IIm → V</text>
+  <rect x="480" y="98" width="176" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="568" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af">T → T → SD → D</text>
+  <rect x="664" y="98" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="722" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">明るい循環</text>
+
+  <!-- 行3: 小室進行（VIm始＝紫） -->
+  <rect x="20" y="146" width="156" height="40" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="98" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5b21b6">小室進行</text>
+  <rect x="184" y="146" width="288" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="328" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">VIm → IV → V → I</text>
+  <rect x="480" y="146" width="176" height="40" rx="8" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="568" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#5b21b6">T代理→SD→D→T</text>
+  <rect x="664" y="146" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="722" y="172" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">切なく疾走</text>
+
+  <!-- 行4: 王道進行（IVM7始＝黄） -->
+  <rect x="20" y="194" width="156" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="98" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#92400e">王道進行</text>
+  <rect x="184" y="194" width="288" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="328" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">IVM7 → V7 → IIIm7 → VIm</text>
+  <rect x="480" y="194" width="176" height="40" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="568" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#92400e">SD → D → T → T</text>
+  <rect x="664" y="194" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="722" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">開放・エモ</text>
+
+  <!-- 行5: カノン進行（I始＝青） -->
+  <rect x="20" y="242" width="156" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="98" y="268" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">カノン進行</text>
+  <rect x="184" y="242" width="288" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="328" y="268" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">I→V→VIm→IIIm→IV→I→IV→V</text>
+  <rect x="480" y="242" width="176" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="568" y="268" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af">ベースが階段下降</text>
+  <rect x="664" y="242" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="722" y="268" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">王道の感動</text>
+
+  <!-- 行6: 丸サ進行（IVM7始＝黄） -->
+  <rect x="20" y="290" width="156" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="98" y="316" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#92400e">丸サ進行</text>
+  <rect x="184" y="290" width="288" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="328" y="316" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">IVM7→III7→VIm7→Vm7→I7</text>
+  <rect x="480" y="290" width="176" height="40" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="568" y="316" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#92400e">キー外コードで一時解決</text>
+  <rect x="664" y="290" width="116" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="722" y="316" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">都会的・大人</text>
+
+  <!-- 凡例 -->
+  <text x="400" y="356" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">色分け（1つ目のコード）：青＝I始まり　緑＝IIm7始まり　黄＝IVM7始まり　紫＝VIm始まり</text>
+</svg>

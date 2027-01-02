@@ -1,6 +1,6 @@
 # 作曲・編曲のための音楽理論講座
 
-楽譜が読めない初心者〜DTM を始めたばかりの人向けの、全14回の音楽理論講座です。各回が **「スライド（試聴つき）＋くわしい本文＋ミニゲーム」** のセットになっており、耳と手を使いながら学べます。
+楽譜が読めない初心者〜DTM を始めたばかりの人向けの、全14回の音楽理論講座です。各回が **「スライド（試聴つき）＋くわしい本文＋解説動画」** のセットになっており、耳と目で確認しながら学べます。
 
 **ゴール**：自分で **8〜16 小節の曲**（コード・メロディ・歌詞・簡単なアレンジ）を作れるようになること。
 
@@ -8,65 +8,38 @@
 
 - **開くだけ・ビルド不要**：リポジトリ直下の [`index.html`](index.html) をダブルクリックして、ブラウザで開いて使えます。
 - **Web 公開にも対応**：素の HTML・CSS・JavaScript だけでできているため、GitHub Pages でもそのまま動きます。
-- 進め方：`index.html` の各回の「▶ スライドで学ぶ」から始めます。`←`/`→`・`Space`・スワイプ・ボタンでめくれ、くわしくは「📖 詳しく読む」で本文へ、最後のスライドから「この回のゲームへ」進めます。
+- 進め方：`index.html` の各回の「▶ スライドで学ぶ」から始めます。`←`/`→`・`Space`・スワイプ・ボタンでめくれ、くわしくは「📖 本文」、解説動画は `videos/NN.mp4`（作り直しは `tools/` のスクリプト）から見られます。
 
 ### 音が出ないときの確認点
 
 - パソコンやスマホ本体の音量・消音（ミュート）設定を確認する
 - スマホの場合は、マナーモード（サイレントモード）を解除する
 - ブラウザのタブがミュートになっていないか確認する
-- ブラウザの仕様上、最初にボタン（再生ボタンやゲームの「スタート」）を押したときから音が有効になります
-- 音量はブラウザや端末側で調整してください（音が出ない環境でも、画面のヒントや表示だけで遊べます）
-
-## ミニゲームの遊び方
-
-各回のゲームは **ステージ制**（4〜6ステージ、最後はボス）です。★1（達成率70%以上）でクリアすると次のステージが開き、★3・ハイスコアを目指せます。クリックで選ぶだけではなく、**PC キーボードで演奏する・拍に合わせて叩く・早押しする** のが基本の遊び方です。
-
-- **鍵盤**：`A S D F G H J K` が白鍵（C〜上の C）、`W E T Y U` が黒鍵。`Z` / `X` でオクターブを下げる / 上げる。画面の鍵盤に対応キーが表示されます。
-- **リズム**：流れてくるノーツが判定線に重なる瞬間に `Space`（2レーンのときは `F` / `J`）。Perfect（±50ms）・Good（±120ms）・Miss で判定し、コンボで得点が伸びます。
-- **早押し**：数字キー `1`〜`9` や矢印キーで答えます。速いほど高得点です。
-- **スマホ**：画面の鍵盤・パッドをタップすれば同じように遊べます。
-- **遅延補正**：音とタイミングがずれると感じたら、ゲーム最初の画面の「設定」で補正（自動測定あり）できます。
-
-| 回 | ゲーム | 主な遊び方 |
-|---|---|---|
-| 01 | 鍵盤ハンター | 落ちてくる音名カードを、底に着く前に鍵盤で弾く |
-| 02 | リズムタップ | 流れるノーツを拍に合わせて叩くリズムゲーム |
-| 03 | 音程スナイパー | 「D4 から長3度上」を鍵盤で撃ち抜く。ボスは耳だけで |
-| 04 | スケールビルダー | お題キーのスケールを速く正確に弾く。明暗を早押しで判定 |
-| 05 | コードクラフト | 落ちてくるコードの構成音を同時に弾いて撃破 |
-| 06 | 度数カードバトル | 度数のコードを弾いて攻撃、数字キーで度数を答えて防御 |
-| 07 | 進行あてクイズ | ループする進行に合わせ、小節の頭で度数の数字キーを叩く |
-| 08 | 借りものコードをさがせ | キー外のコードが鳴った瞬間に Space、正体を数字キーで |
-| 09 | コードトーン・ラン | 伴奏に合わせて流れる音を鍵盤で弾き、メロディを作る |
-| 10 | 譜割りパズル | 歌詞のモーラに合わせて拍を叩く。モーラ数は早押し |
-| 11 | 構成ビルダー | 落ちてくるセクションを並べて目標の長さの曲構成を作る |
-| 12 | バンドミキサー | ライブ中の指令に合わせ、次の小節までにパートを切り替える |
-| 13 | ジャンル当てDJ | 流れるループのジャンルを数字キーで早押し |
-| 14 | 8小節メーカー | 8小節の曲を作り、最後は自分のメロディを演奏する本番ステージ |
+- ブラウザの仕様上、最初にボタン（再生ボタンなど）を押したときから音が有効になります
+- 音量はブラウザや端末側で調整してください（音が出ない環境でも、画面のヒントや図・本文だけで学べます）
 
 ## 全14回の一覧
 
-| 回 | テーマ | スライド・本文 | ゲーム |
-|---|---|---|---|
-| 01 | 音名・鍵盤・オクターブ | [スライド](slides/01-notes.html)・[本文](lessons/01-notes.html) | [鍵盤ハンター](games/01-notes.html) |
-| 02 | リズム・拍子・BPM | [スライド](slides/02-rhythm.html)・[本文](lessons/02-rhythm.html) | [リズムタップ](games/02-rhythm.html) |
-| 03 | 音程（インターバル） | [スライド](slides/03-intervals.html)・[本文](lessons/03-intervals.html) | [音程スナイパー](games/03-intervals.html) |
-| 04 | スケールとキー | [スライド](slides/04-scales.html)・[本文](lessons/04-scales.html) | [スケールビルダー](games/04-scales.html) |
-| 05 | コード（三和音・セブンス） | [スライド](slides/05-chords.html)・[本文](lessons/05-chords.html) | [コードクラフト](games/05-chords.html) |
-| 06 | ダイアトニックコードと度数 | [スライド](slides/06-diatonic.html)・[本文](lessons/06-diatonic.html) | [度数カードバトル](games/06-diatonic.html) |
-| 07 | 定番コード進行 | [スライド](slides/07-progressions.html)・[本文](lessons/07-progressions.html) | [進行あてクイズ](games/07-progressions.html) |
-| 08 | 借用和音・セカンダリードミナント・転調 | [スライド](slides/08-borrowed.html)・[本文](lessons/08-borrowed.html) | [借りものコードをさがせ](games/08-borrowed.html) |
-| 09 | メロディ作り | [スライド](slides/09-melody.html)・[本文](lessons/09-melody.html) | [コードトーン・ラン](games/09-melody.html) |
-| 10 | 作詞と譜割り | [スライド](slides/10-lyrics.html)・[本文](lessons/10-lyrics.html) | [譜割りパズル](games/10-lyrics.html) |
-| 11 | 曲の構成 | [スライド](slides/11-structure.html)・[本文](lessons/11-structure.html) | [構成ビルダー](games/11-structure.html) |
-| 12 | 編曲の基本 | [スライド](slides/12-arrange.html)・[本文](lessons/12-arrange.html) | [バンドミキサー](games/12-arrange.html) |
-| 13 | ジャンル別アレンジ | [スライド](slides/13-genres.html)・[本文](lessons/13-genres.html) | [ジャンル当てDJ](games/13-genres.html) |
-| 14 | まとめ：1曲を作る | [スライド](slides/14-final.html)・[本文](lessons/14-final.html) | [8小節メーカー](games/14-final.html) |
+| 回 | テーマ | スライド・本文・動画 |
+|---|---|---|
+| 01 | 音名・鍵盤・オクターブ | [スライド](slides/01-notes.html)・[本文](lessons/01-notes.html)・[動画](videos/01.mp4) |
+| 02 | リズム・拍子・BPM | [スライド](slides/02-rhythm.html)・[本文](lessons/02-rhythm.html)・[動画](videos/02.mp4) |
+| 03 | 音程（インターバル） | [スライド](slides/03-intervals.html)・[本文](lessons/03-intervals.html)・[動画](videos/03.mp4) |
+| 04 | スケールとキー | [スライド](slides/04-scales.html)・[本文](lessons/04-scales.html)・[動画](videos/04.mp4) |
+| 05 | コード（三和音・セブンス） | [スライド](slides/05-chords.html)・[本文](lessons/05-chords.html)・[動画](videos/05.mp4) |
+| 06 | ダイアトニックコードと度数 | [スライド](slides/06-diatonic.html)・[本文](lessons/06-diatonic.html)・[動画](videos/06.mp4) |
+| 07 | 定番コード進行 | [スライド](slides/07-progressions.html)・[本文](lessons/07-progressions.html)・[動画](videos/07.mp4) |
+| 08 | 借用和音・セカンダリードミナント・転調 | [スライド](slides/08-borrowed.html)・[本文](lessons/08-borrowed.html)・[動画](videos/08.mp4) |
+| 09 | メロディ作り | [スライド](slides/09-melody.html)・[本文](lessons/09-melody.html)・[動画](videos/09.mp4) |
+| 10 | 作詞と譜割り | [スライド](slides/10-lyrics.html)・[本文](lessons/10-lyrics.html)・[動画](videos/10.mp4) |
+| 11 | 曲の構成 | [スライド](slides/11-structure.html)・[本文](lessons/11-structure.html)・[動画](videos/11.mp4) |
+| 12 | 編曲の基本 | [スライド](slides/12-arrange.html)・[本文](lessons/12-arrange.html)・[動画](videos/12.mp4) |
+| 13 | ジャンル別アレンジ | [スライド](slides/13-genres.html)・[本文](lessons/13-genres.html)・[動画](videos/13.mp4) |
+| 14 | まとめ：1曲を作る | [スライド](slides/14-final.html)・[本文](lessons/14-final.html)・[動画](videos/14.mp4) |
 
 ## 進み具合の保存
 
-- 読了状態・ベストスコア・XP・バッジは、**お使いのブラウザの `localStorage`（キー：`mtc-progress-v1`、ステージ記録 `mtc-stages-v1`、ゲーム設定 `mtc-settings-v1`、スライドの見た位置 `mtc-slides-v1`）だけ** に保存されます。
+- 読了状態とスライドの閲覧位置は、**お使いのブラウザの `localStorage`（キー：`mtc-progress-v1`、スライドの見た位置 `mtc-slides-v1`）だけ** に保存されます。
 - スライドを最後まで見ると本文の読了と同じ扱いになります。
 - 外部サーバーへの送信は一切ありません。
 - ブラウザのサイトデータを削除した場合や、別のブラウザ・端末で開いた場合は引き継がれません。
@@ -76,28 +49,25 @@
 
 ```text
 music-theory-course/
-  index.html              トップページ（一覧・XP・レベル・バッジ・リセット）
+  index.html              トップページ（一覧・読了進み具合・リセット）
   README.md               この説明ファイル
   LICENSE                 ライセンス（CC BY 4.0）
   assets/
     common.css            共通のスタイル
     mt-core.js            共通ライブラリ（理論計算・音声合成・進み具合・UI）
-    mt-game.js            ゲームエンジン（キー入力・タイミング判定・スコア・ステージ・結果画面）
     mt-slides.js          スライドの部品（めくり・試聴・進み具合）
   slides/
     NN-slug.html          各回のスライド（1回1ファイル）
   lessons/
     NN-slug.md            各回の本文の原本（Markdown）
     NN-slug.html          生成された本文ページ（手で直さない）
-  games/
-    NN-slug.html          各回のミニゲーム（1回1ファイル）
+  videos/
+    NN.mp4                各回の解説動画（作り直しは tools/ のスクリプト）
   tools/
     build-lessons.mjs     lessons/*.md から HTML を作るスクリプト
     check.mjs             構文・リンク・禁止事項・整合性のチェッカー
   tests/
-    core.test.mjs         mt-core.js の理論関数テスト
-    game-engine.test.mjs  ゲームエンジンの判定・スコアのテスト
-    game-NN.test.mjs      各回の出題ロジックのテスト
+    core.test.mjs         mt-core.js の理論関数・読了管理テスト
     slides.test.mjs       スライドの形と部品のテスト
 ```
 
@@ -123,9 +93,9 @@ node --test tests/
 
 ## ライセンス
 
-この講座の文章・コード・ミニゲームは **CC BY 4.0**（Creative Commons Attribution 4.0 International）で提供します。詳しくは [`LICENSE`](LICENSE) をご覧ください。
+この講座の文章・コードは **CC BY 4.0**（Creative Commons Attribution 4.0 International）で提供します。詳しくは [`LICENSE`](LICENSE) をご覧ください。
 
 ## 注意
 
-- 本文・例題・例の歌詞・ミニゲームはすべて独自書き下ろしです。
+- 本文・例題・例の歌詞はすべて独自書き下ろしです。
 - 実在の楽曲の歌詞・メロディ・譜面は含んでいません。

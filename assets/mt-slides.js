@@ -426,20 +426,8 @@
       if (readMarked || !nn || !MT || !MT.progress || typeof MT.progress.markRead !== 'function') return;
       readMarked = true;
       var res = MT.progress.markRead(nn);
-      var xpNodes = document.querySelectorAll('[data-mt-xp]');
-      if (MT.progress.levelInfo && MT.progress.get) {
-        var info = MT.progress.levelInfo(MT.progress.get().xp);
-        for (var x = 0; x < xpNodes.length; x++) {
-          xpNodes[x].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
-        }
-      }
-      if (MT.ui) {
-        if (res && res.gainedXp > 0 && typeof MT.ui.toast === 'function') {
-          MT.ui.toast('スライドを読了しました！ +' + res.gainedXp + ' XP');
-        }
-        if (res && Array.isArray(res.newBadges) && typeof MT.ui.badgeToast === 'function') {
-          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
-        }
+      if (MT.ui && res && res.newlyRead && typeof MT.ui.toast === 'function') {
+        MT.ui.toast('スライドを読了しました！');
       }
     }
 

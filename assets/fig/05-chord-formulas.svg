@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
+  <rect width="800" height="360" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">ルートCからの半音数レシピ（三和音とセブンス）</text>
+
+  <!-- 白鍵 8枚: x0=120, w=70, y=48, h=120 -->
+  <rect x="120" y="48" width="70" height="120" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+  <rect x="190" y="48" width="70" height="120" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="260" y="48" width="70" height="120" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+  <rect x="330" y="48" width="70" height="120" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="400" y="48" width="70" height="120" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+  <rect x="470" y="48" width="70" height="120" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="540" y="48" width="70" height="120" fill="#d1fae5" stroke="#334155" stroke-width="2"/>
+  <rect x="610" y="48" width="70" height="120" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+
+  <!-- 白鍵ラベル -->
+  <text x="155" y="140" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">C</text>
+  <text x="155" y="160" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af">0</text>
+  <text x="225" y="156" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">D</text>
+  <text x="295" y="140" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">E</text>
+  <text x="295" y="160" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af">+4</text>
+  <text x="365" y="156" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">F</text>
+  <text x="435" y="140" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">G</text>
+  <text x="435" y="160" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af">+7</text>
+  <text x="505" y="156" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">A</text>
+  <text x="575" y="140" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">B</text>
+  <text x="575" y="160" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">+11</text>
+  <text x="645" y="156" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">C5</text>
+
+  <!-- 黒鍵 5枚: C-D, D-E, F-G, G-A, A-B の間だけ -->
+  <rect x="169" y="48" width="42" height="72" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="239" y="48" width="42" height="72" rx="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+  <rect x="379" y="48" width="42" height="72" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="449" y="48" width="42" height="72" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="519" y="48" width="42" height="72" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+
+  <!-- 黒鍵ラベル（強調した E♭=+3 と B♭=+10） -->
+  <text x="260" y="84" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">E♭</text>
+  <text x="260" y="108" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#fee2e2">+3</text>
+  <text x="540" y="84" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">B♭</text>
+  <text x="540" y="108" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#fef3c7">+10</text>
+
+  <!-- 行1: C -->
+  <rect x="28" y="184" width="106" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="81" y="207" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e40af">C</text>
+  <rect x="144" y="184" width="142" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="215" y="207" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">0, 4, 7</text>
+  <rect x="296" y="184" width="156" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="374" y="207" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af">C・E・G</text>
+  <rect x="462" y="184" width="310" height="34" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="476" y="207" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e3a8a">長3度＋完全5度：明るく安定</text>
+
+  <!-- 行2: Cm -->
+  <rect x="28" y="224" width="106" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="81" y="247" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#991b1b">Cm</text>
+  <rect x="144" y="224" width="142" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="215" y="247" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">0, 3, 7</text>
+  <rect x="296" y="224" width="156" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="374" y="247" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#991b1b">C・E♭・G</text>
+  <rect x="462" y="224" width="310" height="34" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="476" y="247" text-anchor="start" font-family="sans-serif" font-size="16" fill="#991b1b">3度が半音下がり切ない響き</text>
+
+  <!-- 行3: Cmaj7 -->
+  <rect x="28" y="264" width="106" height="34" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="81" y="287" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#065f46">Cmaj7</text>
+  <rect x="144" y="264" width="142" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="215" y="287" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">0, 4, 7, 11</text>
+  <rect x="296" y="264" width="156" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="374" y="287" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">C・E・G・B</text>
+  <rect x="462" y="264" width="310" height="34" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="476" y="287" text-anchor="start" font-family="sans-serif" font-size="16" fill="#065f46">長7度(+11)：キラキラ都会的</text>
+
+  <!-- 行4: C7 -->
+  <rect x="28" y="304" width="106" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="81" y="327" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#92400e">C7</text>
+  <rect x="144" y="304" width="142" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="215" y="327" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">0, 4, 7, 10</text>
+  <rect x="296" y="304" width="156" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="374" y="327" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#92400e">C・E・G・B♭</text>
+  <rect x="462" y="304" width="310" height="34" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="476" y="327" text-anchor="start" font-family="sans-serif" font-size="16" fill="#92400e">短7度(+10)：E–B♭の強い緊張</text>
+</svg>

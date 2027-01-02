@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">同じ「3度」なのに半音数がちがう理由</text>
+
+  <!-- 上部アーチ：C4→E4（長3度・半音4） -->
+  <path d="M 106 86 Q 190 42 274 86" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <text x="190" y="58" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">長3度（半音4）</text>
+
+  <!-- 上部アーチ：E4→G4（短3度・半音3） -->
+  <path d="M 274 86 Q 358 42 442 86" fill="none" stroke="#059669" stroke-width="3.5"/>
+  <text x="358" y="58" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#047857">短3度（半音3）</text>
+
+  <!-- 白鍵 8枚 -->
+  <rect x="64" y="92" width="84" height="164" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+  <rect x="148" y="92" width="84" height="164" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="232" y="92" width="84" height="164" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+  <rect x="316" y="92" width="84" height="164" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="400" y="92" width="84" height="164" fill="#d1fae5" stroke="#334155" stroke-width="2"/>
+  <rect x="484" y="92" width="84" height="164" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="568" y="92" width="84" height="164" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="652" y="92" width="84" height="164" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+
+  <!-- 白鍵ラベル -->
+  <text x="106" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1e40af">C4</text>
+  <text x="190" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">D4</text>
+  <text x="274" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#312e81">E4</text>
+  <text x="358" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">F4</text>
+  <text x="442" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#065f46">G4</text>
+  <text x="526" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">A4</text>
+  <text x="610" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">B4</text>
+  <text x="694" y="236" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">C5</text>
+
+  <!-- 黒鍵 5枚 (C-D, D-E, F-G, G-A, A-B の間だけ) -->
+  <rect x="122" y="92" width="52" height="102" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="206" y="92" width="52" height="102" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="374" y="92" width="52" height="102" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="458" y="92" width="52" height="102" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="542" y="92" width="52" height="102" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- 黒鍵の番号印（半音カウントの視覚化） -->
+
+  <!-- E-F間の黒鍵なし目印 -->
+  <line x1="316" y1="92" x2="316" y2="256" stroke="#dc2626" stroke-width="3.5"/>
+
+  <!-- 下部説明 -->
+  <rect x="64" y="274" width="316" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="222" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">C→E：黒鍵2つあり・明るい</text>
+
+  <rect x="420" y="274" width="316" height="46" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="578" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">E→G：E-Fに黒鍵なし・切ない</text>
+</svg>

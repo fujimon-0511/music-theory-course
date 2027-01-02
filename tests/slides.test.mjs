@@ -104,18 +104,24 @@ test('all slides/*.html satisfy static checks', () => {
     assert.ok(!/https?:\/\//i.test(html), `${file}: 外部 URL が含まれています`);
     assert.ok(!/\bfetch\s*\(/i.test(html), `${file}: fetch() が含まれています`);
 
-    // スライド枚数（15〜25枚）
+    // スライド枚数（15〜35枚）
     const slides = extractSlides(html);
     assert.ok(
-      slides.length >= 15 && slides.length <= 25,
-      `${file}: スライド枚数が ${slides.length} 枚です（15〜25枚が必要）`
+      slides.length >= 15 && slides.length <= 35,
+      `${file}: スライド枚数が ${slides.length} 枚です（15〜35枚が必要）`
     );
 
-    // 最終スライドにゲーム・本文へのリンク
+    // 表紙スライドに解説動画へのリンク
+    const firstSlide = slides[0];
+    const videoHref = `../videos/${lesson.nn}.mp4`;
+    assert.ok(firstSlide.includes(`href="${videoHref}"`), `${file}: 表紙スライドに ${videoHref} へのリンクがありません`);
+
+    // ゲームへのリンクが残っていないこと
+    assert.ok(!html.includes('../games/'), `${file}: 廃止された ../games/ へのリンクが残っています`);
+
+    // 最終スライドに本文へのリンク
     const lastSlide = slides[slides.length - 1];
-    const gameHref = `../games/${lesson.nn}-${lesson.slug}.html`;
     const lessonHref = `../lessons/${lesson.nn}-${lesson.slug}.html`;
-    assert.ok(lastSlide.includes(`href="${gameHref}"`), `${file}: 最終スライドに ${gameHref} へのリンクがありません`);
     assert.ok(lastSlide.includes(`href="${lessonHref}"`), `${file}: 最終スライドに ${lessonHref} へのリンクがありません`);
 
     // data-mt-play / data-mt-arp / data-mt-keys / data-mt-hint

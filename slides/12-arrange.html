@@ -20,6 +20,7 @@
         <li>ボイシングを工夫して、濁らず滑らかにつながる和音を作れる</li>
         <li>セクションごとに音を増減させて、曲にメリハリを付けられる</li>
       </ul>
+      <p class="mts-video-link"><a href="../videos/12.mp4">🎬 この回の解説動画を見る</a></p>
     </section>
 
     <!-- 2. 4つの役割 -->
@@ -72,7 +73,14 @@
       <p class="mts-note">マンションの階を分けるように音域をすみ分けると、音がスッキリ抜けます。</p>
     </section>
 
-    <!-- 5. なぜ低い和音は濁るのか -->
+    <!-- 5. 図1：4パートの音域マップ -->
+    <section class="mts-slide">
+      <h2>図で整理：4パートの音域マップ</h2>
+      <p class="mts-lead">低い方から「ベース → コード → ボーカル → 上モノ」と階を分けます。</p>
+      <img class="mt-fig" src="../assets/fig/12-range-map.svg" alt="4パートの音域のすみ分けマップ">
+    </section>
+
+    <!-- 6. なぜ低い和音は濁るのか -->
     <section class="mts-slide">
       <h2>なぜ「低い和音」は濁って聞こえる？</h2>
       <p class="mts-lead">低い音ほど波が大きく揺れるため、近い音を同時に鳴らすとぶつかります。</p>
@@ -86,7 +94,27 @@
       </div>
     </section>
 
-    <!-- 6. ぶつかったときの逃がし方 -->
+    <!-- 7. 具体例1：低音の衝突を直すビフォー・アフター -->
+    <section class="mts-slide">
+      <h2>具体例1：低音の衝突を直すビフォー・アフター</h2>
+      <p class="mts-lead">定番進行 <strong>C → F → G → C</strong>（BPM 96）で配置の違いを聴き比べます。</p>
+      <div class="mts-two">
+        <div class="mts-box">
+          <h3>Before（低音で密集）</h3>
+          <p>C2・E2・G2 など低い位置に3音を集めると、うなりが出てモコモコ濁ります。</p>
+        </div>
+        <div class="mts-box">
+          <h3>After（音域をすみ分け）</h3>
+          <p>低音はベース単音に譲り、和音は中高域で共通音（C4・G4）を残します。</p>
+        </div>
+      </div>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="C2+E2+G2:2 F2+A2+C3:2 G2+B2+D3:2 C2+E2+G2:2" data-mt-bpm="96">▶ Before（低音密集）</button>
+        <button type="button" class="mts-play" data-mt-seq="C2+C4+E4+G4:2 F2+C4+F4+A4:2 G2+B3+D4+G4:2 C2+C4+E4+G4:2" data-mt-bpm="96">▶ After（すみ分け＋滑らか）</button>
+      </div>
+    </section>
+
+    <!-- 8. ぶつかったときの逃がし方 -->
     <section class="mts-slide">
       <h2>同じ音域がぶつかったときの逃がし方</h2>
       <p class="mts-lead">ボーカル（C4〜C5）と伴奏が重なって主役が埋もれたら、次の3つを試します。</p>
@@ -117,7 +145,14 @@
       </div>
     </section>
 
-    <!-- 8. ボイスリーディング -->
+    <!-- 10. 図2：鍵盤で見るクローズドとオープン -->
+    <section class="mts-slide">
+      <h2>図で整理：鍵盤で見るクローズドとオープン</h2>
+      <p class="mts-lead">同じ <strong>Cmaj7</strong> でも、音の間隔を広げるだけで空気が通る響きに変わります。</p>
+      <img class="mt-fig" src="../assets/fig/12-voicing-keyboard.svg" alt="Cmaj7 のクローズドとオープン・ボイシングの鍵盤比較">
+    </section>
+
+    <!-- 11. ボイスリーディング -->
     <section class="mts-slide">
       <h2>滑らかにつなぐ「ボイスリーディング」</h2>
       <p class="mts-lead">転回形を使い、共通音を残して最小の距離で動かすつなぎ方です。</p>
@@ -151,7 +186,20 @@
       </div>
     </section>
 
-    <!-- 10. セクションごとの引き算と足し算 -->
+    <!-- 13. 具体例2：3度と7度だけで軽く支える -->
+    <section class="mts-slide">
+      <h2>具体例2：3度と7度だけで軽く支える</h2>
+      <p class="mts-lead">響きの色を決める <strong>ガイドトーン（3度＋7度）</strong> だけを残し、歌の帯域を空けます。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="F2+F3+A3+C4+E4:2 G2+G3+B3+D4+F4:2 E2+E3+G3+B3+D4:2 A2+A3+C4+E4+G4:2" data-mt-bpm="104">▶ 重い密集4和音（Fmaj7→G7→Em7→Am7）</button>
+        <button type="button" class="mts-play" data-mt-seq="F2+A3+E4:2 G2+B3+F4:2 E2+D4+G4:2 A2+C4+G4:2" data-mt-bpm="104">▶ ガイドトーン2音だけ（＋ベース）</button>
+      </div>
+      <div class="mts-tip">
+        Fmaj7（A3・E4）→ G7（B3・F4）→ Em7（D4・G4）→ Am7（C4・G4）。たった2音でもコードの色ははっきり伝わります。
+      </div>
+    </section>
+
+    <!-- 14. セクションごとの引き算と足し算 -->
     <section class="mts-slide">
       <h2>セクションごとの「引き算」と「足し算」</h2>
       <p>ずっと4パート全開だと、サビの迫力が消えてしまいます。</p>
@@ -246,9 +294,9 @@
       </div>
     </section>
 
-    <!-- 16. 確認クイズ 1 -->
+    <!-- 20. 確認クイズ 1 / 5 -->
     <section class="mts-slide">
-      <h2>確認クイズ 1 / 3</h2>
+      <h2>確認クイズ 1 / 5</h2>
       <div class="mts-quiz">
         <p class="mts-quiz__q">次の説明にあてはまるのは、4パート（ドラム／ベース／コード楽器／上モノ）のどれ？<br>「コードの根音を中心に、いちばん低い帯域で曲の土台を支える」</p>
         <div class="mts-answer">
@@ -257,9 +305,9 @@
       </div>
     </section>
 
-    <!-- 17. 確認クイズ 2 -->
+    <!-- 21. 確認クイズ 2 / 5 -->
     <section class="mts-slide">
-      <h2>確認クイズ 2 / 3</h2>
+      <h2>確認クイズ 2 / 5</h2>
       <div class="mts-quiz">
         <p class="mts-quiz__q">低音が濁りにくい C コードのボイシングはどっち？（聴き比べてみよう）</p>
         <div class="mts-play-row">
@@ -272,9 +320,9 @@
       </div>
     </section>
 
-    <!-- 18. 確認クイズ 3 -->
+    <!-- 22. 確認クイズ 3 / 5 -->
     <section class="mts-slide">
-      <h2>確認クイズ 3 / 3</h2>
+      <h2>確認クイズ 3 / 5</h2>
       <div class="mts-quiz">
         <p class="mts-quiz__q">同じ進行（C → G → Am → F）で、滑らかなボイスリーディングになっているのはどっち？</p>
         <div class="mts-play-row">
@@ -283,6 +331,32 @@
         </div>
         <div class="mts-answer">
           正解は <strong>(b) パターンB</strong>。転回形で共通音を残し、トップノートも G4 → G4 → A4 → A4 と最小の動きでつないでいます。
+        </div>
+      </div>
+    </section>
+
+    <!-- 23. 確認クイズ 4 / 5 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 4 / 5</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">Cmaj7 の「<strong>5度抜き（C4・E4・B4）</strong>」と「<strong>パワーコード（C3・G3）</strong>」、それぞれどの音を抜いてどんな場面で使う？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="C4 E4 B4">▶ 5度抜き（C4・E4・B4）</button>
+          <button type="button" class="mts-play" data-mt-play="C3 G3">▶ パワーコード（C3・G3）</button>
+        </div>
+        <div class="mts-answer">
+          <strong>5度抜き</strong>は完全5度（G）を抜いて3度・7度を残し、ポップスや歌もので響きを軽くします。<strong>パワーコード</strong>は3度を抜いて根音＋5度だけにし、歪みギターでも濁らない力強い音にします。
+        </div>
+      </div>
+    </section>
+
+    <!-- 24. 確認クイズ 5 / 5 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 5 / 5</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">ボーカル（C4〜C5）が伴奏に埋もれて聞き取りにくいとき、<strong>音量を上げる前に</strong>試せる対策を2つ挙げてみましょう。</p>
+        <div class="mts-answer">
+          例：①コード楽器を<strong>1オクターブ下げる（または上げる）</strong>、②歌が細かく動く間はコード楽器を<strong>白玉（長い音）</strong>にする、③<strong>5度抜きやガイドトーン</strong>で音数を減らす。マスキングを防ぐのが近道です。
         </div>
       </div>
     </section>
@@ -301,11 +375,10 @@
     <!-- 20. 最終スライド -->
     <section class="mts-slide mts-end">
       <span class="mts-kicker">おつかれさまでした！</span>
-      <h2>次は耳と手でミックスしよう</h2>
-      <p class="mts-lead">ゲームで4パートの ON/OFF とパターンを切り替えながら、セクションごとの編曲を体感してみましょう。</p>
+      <h2>本文の練習問題や動画で復習しよう</h2>
+      <p class="mts-lead">4パートの役割と音域のすみ分けを復習して、セクションごとの編曲メモを作ってみましょう。</p>
       <div class="mts-end-actions">
-        <a class="mt-btn mt-btn--primary" href="../games/12-arrange.html">🎮 この回のゲームへ</a>
-        <a class="mt-btn mt-btn--secondary" href="../lessons/12-arrange.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--primary" href="../lessons/12-arrange.html">📖 詳しく読む</a>
         <a class="mt-btn mt-btn--secondary" href="13-genres.html">▶ 次の回のスライドへ</a>
       </div>
     </section>

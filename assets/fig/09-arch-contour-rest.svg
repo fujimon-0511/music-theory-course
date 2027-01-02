@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370">
+  <rect width="800" height="370" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">アーチ型の輪郭（山場は1回）と「休符＝息継ぎ」（4小節）</text>
+
+  <!-- グラフ領域 (x: 84..764, width=680 -> 1小節=170, y: 58..282) -->
+  <!-- 横ガイド線 (C5=72, B4=102, A4=132, G4=162, F4=192, E4=222, D4=252, C4=282) -->
+  <line x1="84" y1="72" x2="764" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="102" x2="764" y2="102" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="132" x2="764" y2="132" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="162" x2="764" y2="162" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="192" x2="764" y2="192" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="222" x2="764" y2="222" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="252" x2="764" y2="252" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="84" y1="282" x2="764" y2="282" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- 休符の帯（各小節4拍目） -->
+  <rect x="211" y="58" width="43" height="224" fill="#f1f5f9"/>
+  <rect x="381" y="58" width="43" height="224" fill="#f1f5f9"/>
+  <rect x="551" y="58" width="43" height="224" fill="#f1f5f9"/>
+
+  <!-- 小節の縦区切り -->
+  <line x1="84" y1="58" x2="84" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="254" y1="58" x2="254" y2="282" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="424" y1="58" x2="424" y2="282" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="594" y1="58" x2="594" y2="282" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="764" y1="58" x2="764" y2="282" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Y軸ラベル -->
+  <text x="72" y="78" text-anchor="end" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">C5</text>
+  <text x="72" y="108" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">B4</text>
+  <text x="72" y="138" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">A4</text>
+  <text x="72" y="168" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">G4</text>
+  <text x="72" y="198" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">F4</text>
+  <text x="72" y="228" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">E4</text>
+  <text x="72" y="258" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">D4</text>
+  <text x="72" y="288" text-anchor="end" font-family="sans-serif" font-size="16" fill="#475569">C4</text>
+
+  <!-- 休符テキスト -->
+  <text x="232" y="272" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">休</text>
+  <text x="402" y="272" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">休</text>
+  <text x="572" y="272" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#64748b">休</text>
+
+  <!-- フレーズ折れ線（休符をまたいで点線接続） -->
+  <!-- 1小節(C): C4(105,282) D4(147,252) E4(169,222) G4(190,162) -->
+  <polyline points="105,282 147,252 169,222 190,162" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <line x1="190" y1="162" x2="275" y2="192" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- 2小節(F): F4(275,192) G4(317,162) A4(339,132) C5(360,72) -->
+  <polyline points="275,192 317,162 339,132 360,72" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <line x1="360" y1="72" x2="445" y2="102" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- 3小節(G): B4(445,102) A4(487,132) G4(509,162) D4(530,252) -->
+  <polyline points="445,102 487,132 509,162 530,252" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <line x1="530" y1="252" x2="615" y2="222" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- 4小節(C): E4(615,222) D4(657,252) C4(700,282)-(744,282) -->
+  <polyline points="615,222 657,252 700,282 744,282" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+
+  <!-- 各音プロット -->
+  <circle cx="105" cy="282" r="6" fill="#2563eb"/>
+  <circle cx="147" cy="252" r="6" fill="#2563eb"/>
+  <circle cx="169" cy="222" r="6" fill="#2563eb"/>
+  <circle cx="190" cy="162" r="6" fill="#2563eb"/>
+
+  <circle cx="275" cy="192" r="6" fill="#2563eb"/>
+  <circle cx="317" cy="162" r="6" fill="#2563eb"/>
+  <circle cx="339" cy="132" r="6" fill="#2563eb"/>
+  <circle cx="360" cy="72" r="9" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <text x="458" y="68" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#991b1b">山場：最高音 C5（1回だけ）</text>
+
+  <circle cx="445" cy="102" r="6" fill="#2563eb"/>
+  <circle cx="487" cy="132" r="6" fill="#2563eb"/>
+  <circle cx="509" cy="162" r="6" fill="#2563eb"/>
+  <circle cx="530" cy="252" r="6" fill="#2563eb"/>
+
+  <circle cx="615" cy="222" r="6" fill="#2563eb"/>
+  <circle cx="657" cy="252" r="6" fill="#2563eb"/>
+  <circle cx="700" cy="282" r="7" fill="#16a34a"/>
+
+  <!-- X軸ラベル -->
+  <text x="169" y="308" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">1小節（C）</text>
+  <text x="339" y="308" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">2小節（F）</text>
+  <text x="509" y="308" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">3小節（G）</text>
+  <text x="679" y="308" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">4小節（C）</text>
+
+  <!-- 下部まとめ帯 -->
+  <rect x="44" y="322" width="712" height="36" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="400" y="346" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">低い音から上がり、最高音を1回作って落ち着く ＋ 灰色の帯が「休符（息継ぎ）」</text>
+</svg>

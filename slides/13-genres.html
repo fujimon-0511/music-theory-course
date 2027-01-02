@@ -20,6 +20,7 @@
         <li>音や特徴から、どのジャンルに近いアプローチか判断できる</li>
         <li>同じコード進行を、ジャンルごとのアレンジで着せ替えられる</li>
       </ul>
+      <p class="mts-video-link"><a href="../videos/13.mp4">🎬 この回の解説動画を見る</a></p>
     </section>
 
     <!-- 2. ジャンルを決める「4つのものさし」 -->
@@ -66,7 +67,14 @@
       <p class="mts-note">数字はあくまで「よく見かける中心ゾーン」です。</p>
     </section>
 
-    <!-- 4. ボカロ -->
+    <!-- 4. 図1：7ジャンルの BPM と音の密度マップ -->
+    <section class="mts-slide">
+      <h2>図で整理：7ジャンルの BPM と音の密度</h2>
+      <p class="mts-lead">BPM 110〜135 前後は4ジャンルが重なるため、リズムや音色とセットで聴き分けます。</p>
+      <img class="mt-fig" src="../assets/fig/13-genre-map.svg" alt="7ジャンルの BPM と音の密度マップ">
+    </section>
+
+    <!-- 5. ボカロ -->
     <section class="mts-slide">
       <h2>ボカロ：速い展開と高密度なサウンド</h2>
       <p class="mts-lead">速めの <strong>BPM 130〜180</strong> で駆け抜け、ピアノ＋ギター＋シンセを重ねて音を詰め込みます。</p>
@@ -161,7 +169,14 @@ Kick    ●       ●       ●       ●
       <p class="mts-note">前半はドラムを控えめにし、曲全体の強弱差（ダイナミクス）を広くとります。</p>
     </section>
 
-    <!-- 11. 同じ進行を着せ替える① -->
+    <!-- 12. 図2：定番リズム4パターンの比較 -->
+    <section class="mts-slide">
+      <h2>図で整理：定番リズム4パターンの比較</h2>
+      <p class="mts-lead">キック・スネア・裏拍の置き方だけで、ジャンルの景色がガラッと変わります。</p>
+      <img class="mt-fig" src="../assets/fig/13-rhythm-patterns.svg" alt="定番リズム4パターンの比較">
+    </section>
+
+    <!-- 13. 同じ進行を着せ替える① -->
     <section class="mts-slide">
       <h2>同じコード進行を「着せ替える」①</h2>
       <p class="mts-lead">王道進行（<code>Fmaj7 → G7 → Em7 → Am</code>）も、テンポを変えるだけで景色が変わります。</p>
@@ -198,7 +213,34 @@ Kick    ●       ●       ●       ●
       </div>
     </section>
 
-    <!-- 13. 今どきの使いどころ①：掛け合わせ -->
+    <!-- 15. 具体例1：小室進行を3ジャンルに着せ替え -->
+    <section class="mts-slide">
+      <h2>具体例1：小室進行を3ジャンルに着せ替える</h2>
+      <p class="mts-lead">キー C の小室進行（Am → F → G → C）をコードの形とリズムで3通りに仕立てます。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+hat+A2+E3:0.5 hat+A2+E3:0.5 snare+hat+A2+E3:0.5 hat+A2+E3:0.5 kick+hat+F2+C3:0.5 hat+F2+C3:0.5 snare+hat+F2+C3:0.5 hat+F2+C3:0.5 kick+hat+G2+D3:0.5 hat+G2+D3:0.5 snare+hat+G2+D3:0.5 hat+G2+D3:0.5 kick+hat+C3+G3:0.5 hat+C3+G3:0.5 snare+hat+C3+G3:0.5 openhat:0.5" data-mt-bpm="144">▶ ロック（BPM 144・パワーコード）</button>
+        <button type="button" class="mts-play" data-mt-prog="Am7 Fmaj7 G7 Cmaj9" data-mt-bpm="114">▶ シティポップ（BPM 114・7th+9th）</button>
+        <button type="button" class="mts-play" data-mt-prog="Am9 Fmaj9 G9 Cmaj9" data-mt-bpm="78">▶ Lo-fi（BPM 78・全コード9th）</button>
+      </div>
+      <div class="mts-tip">
+        Am9・Fmaj9・G9・Cmaj9 は<strong>すべてキー C の白鍵だけ</strong>で作れる、おしゃれな響きです。
+      </div>
+    </section>
+
+    <!-- 16. 具体例2：すべて BPM 122 で聴き分ける -->
+    <section class="mts-slide">
+      <h2>具体例2：すべて BPM 122！ドラムで聴き分け</h2>
+      <p class="mts-lead">速さがまったく同じでも、ドラムの型ひとつでジャンルが入れ替わります。</p>
+      <div class="mts-play-row">
+        <button type="button" class="mts-play" data-mt-seq="kick+hat:0.5 openhat:0.5 kick+clap+hat:0.5 openhat:0.5 kick+hat:0.5 openhat:0.5 kick+clap+hat:0.5 openhat:0.5" data-mt-bpm="122">▶ EDM（四つ打ち）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+hat:0.25 hat:0.25 hat:0.25 hat:0.25 snare+hat:0.25 hat:0.25 hat:0.25 kick+hat:0.25 hat:0.25 kick+hat:0.25 hat:0.25 hat:0.25 snare+hat:0.25 hat:0.25 openhat:0.25 hat:0.25" data-mt-bpm="122">▶ シティポップ（16ビート）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+hat:0.5 hat:0.25 hat:0.25 snare+clap+hat:0.5 kick+hat:0.5 r:0.5 kick+hat:0.5 snare+clap+hat:0.5 r:0.5" data-mt-bpm="122">▶ K-POP（ブレイク入り）</button>
+        <button type="button" class="mts-play" data-mt-seq="kick+hat:0.5 hat:0.5 snare+hat:0.5 hat:0.5 kick+hat:0.5 kick+hat:0.5 snare+hat:0.5 hat:0.5" data-mt-bpm="122">▶ ロック（8ビート）</button>
+      </div>
+      <p class="mts-note">テンポが重なる帯域だからこそ、まずはドラムの型を聴くクセをつけましょう。</p>
+    </section>
+
+    <!-- 17. 今どきの使いどころ①：掛け合わせ -->
     <section class="mts-slide">
       <h2>使いどころ①：ジャンルを掛け合わせる</h2>
       <p>1つの型をなぞるより、<strong>2つの要素を掛け合わせる</strong>と個性が出やすくなります。</p>
@@ -250,9 +292,9 @@ Kick    ●       ●       ●       ●
       </div>
     </section>
 
-    <!-- 16. 確認クイズ 1 / 3 -->
+    <!-- 20. 確認クイズ 1 / 5 -->
     <section class="mts-slide">
-      <h2>確認クイズ 1 / 3</h2>
+      <h2>確認クイズ 1 / 5</h2>
       <div class="mts-quiz">
         <p class="mts-quiz__q">3つのドラムを聴き比べて、<strong>EDM</strong> の代表的なリズムはどれでしょう？</p>
         <div class="mts-play-row">
@@ -266,9 +308,9 @@ Kick    ●       ●       ●       ●
       </div>
     </section>
 
-    <!-- 17. 確認クイズ 2 / 3 -->
+    <!-- 21. 確認クイズ 2 / 5 -->
     <section class="mts-slide">
-      <h2>確認クイズ 2 / 3</h2>
+      <h2>確認クイズ 2 / 5</h2>
       <div class="mts-quiz">
         <p class="mts-quiz__q">「BPM 78・少し跳ねるドラム・こもったエレピ・m9 コード」から連想されるジャンルは？</p>
         <div class="mts-play-row">
@@ -280,9 +322,9 @@ Kick    ●       ●       ●       ●
       </div>
     </section>
 
-    <!-- 18. 確認クイズ 3 / 3 -->
+    <!-- 22. 確認クイズ 3 / 5 -->
     <section class="mts-slide">
-      <h2>確認クイズ 3 / 3</h2>
+      <h2>確認クイズ 3 / 5</h2>
       <div class="mts-quiz">
         <p class="mts-quiz__q">小室進行（<code>Am → F → G → C</code>）を <strong>シティポップ風</strong> に着せ替えるなら、BPM・リズム・コードをどう変える？</p>
         <div class="mts-play-row">
@@ -291,6 +333,34 @@ Kick    ●       ●       ●       ●
         </div>
         <div class="mts-answer">
           <strong>BPM 110〜118</strong> にして <strong>16ビート</strong>＋うねるベースへ。コードは <code>Am7 → Fmaj7 → G7 → Cmaj7</code> のようにセブンス化し、エレピとカッティングで刻みます。
+        </div>
+      </div>
+    </section>
+
+    <!-- 23. 確認クイズ 4 / 5 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 4 / 5</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">歪みギターで <strong>パワーコード</strong> をよく使う理由は？ また、<strong>F のパワーコード</strong> の構成音2つは何でしょう？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-play="F3 C4">▶ F のパワーコード（F3＋C4）</button>
+        </div>
+        <div class="mts-answer">
+          歪んだ音は倍音が多いため、3度を重ねると濁りやすくなります。根音と完全5度（半音7個）だけのパワーコードなら濁らず太い音に。F のパワーコードは <strong>F と C</strong> です。
+        </div>
+      </div>
+    </section>
+
+    <!-- 24. 確認クイズ 5 / 5 -->
+    <section class="mts-slide">
+      <h2>確認クイズ 5 / 5</h2>
+      <div class="mts-quiz">
+        <p class="mts-quiz__q">バラード進行 <code>C → G/B → Am → F</code> で、普通の G ではなく分数コード <strong>G/B</strong> を使う理由は何でしょう？</p>
+        <div class="mts-play-row">
+          <button type="button" class="mts-play" data-mt-prog="C G/B Am F" data-mt-bpm="70">▶ C → G/B → Am → F を聴く</button>
+        </div>
+        <div class="mts-answer">
+          いちばん低いベース音が <strong>C → B → A</strong> と半音・全音で階段状に滑らかに下がるため、切なく自然な流れが生まれます。
         </div>
       </div>
     </section>
@@ -309,11 +379,10 @@ Kick    ●       ●       ●       ●
     <!-- 20. 最終スライド -->
     <section class="mts-slide mts-end">
       <span class="mts-kicker">おつかれさまでした！</span>
-      <h2>次は耳でジャンルを当てよう</h2>
+      <h2>本文の練習問題や動画で復習しよう</h2>
       <p class="mts-lead">次回（第14回「まとめ：1曲を作る」）では、選んだジャンル感を土台に8小節の曲を仕上げます。</p>
       <div class="mts-end-actions">
-        <a class="mt-btn mt-btn--primary" href="../games/13-genres.html">🎮 この回のゲームへ</a>
-        <a class="mt-btn mt-btn--secondary" href="../lessons/13-genres.html">📖 詳しく読む</a>
+        <a class="mt-btn mt-btn--primary" href="../lessons/13-genres.html">📖 詳しく読む</a>
         <a class="mt-btn mt-btn--secondary" href="14-final.html">▶ 次の回のスライドへ</a>
       </div>
     </section>

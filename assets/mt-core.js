@@ -9,23 +9,23 @@
   'use strict';
 
   /* =========================================================
-   * LESSONS (全14回・SPEC 2 の表に準拠)
+   * LESSONS (全14回)
    * ========================================================= */
   var LESSONS = [
-    { id: 1,  nn: '01', slug: 'notes',        title: '音名・鍵盤・オクターブ',                 game: '鍵盤ハンター',           goal: '鍵盤上で音名を見つけ、オクターブ・半音／全音・♯♭を説明できる' },
-    { id: 2,  nn: '02', slug: 'rhythm',       title: 'リズム・拍子・BPM',                      game: 'リズムタップ',           goal: '拍・小節・拍子（4/4, 3/4, 6/8）・音符の長さ・BPM・シンコペーションがわかる' },
-    { id: 3,  nn: '03', slug: 'intervals',    title: '音程（インターバル）',                   game: '音程スナイパー',         goal: '長短の音程を半音数で数え、聞いて大まかに区別できる' },
-    { id: 4,  nn: '04', slug: 'scales',       title: 'スケールとキー',                         game: 'スケールビルダー',       goal: 'メジャー／マイナースケールを作れ、キーと調号の関係がわかる' },
-    { id: 5,  nn: '05', slug: 'chords',       title: 'コード（三和音・セブンス）',             game: 'コードクラフト',         goal: '三和音・セブンスの仕組みがわかり、構成音を作れる' },
-    { id: 6,  nn: '06', slug: 'diatonic',     title: 'ダイアトニックコードと度数',             game: '度数カードバトル',       goal: 'ダイアトニックコードを度数で言え、キーが変わっても置き換えられる' },
-    { id: 7,  nn: '07', slug: 'progressions', title: '定番コード進行',                         game: '進行あてクイズ',         goal: '定番進行の度数と雰囲気を知り、自分の曲に使える' },
-    { id: 8,  nn: '08', slug: 'borrowed',     title: '借用和音・セカンダリードミナント・転調', game: '借りものコードをさがせ', goal: 'ダイアトニック外のコードの役割（借用・セカンダリードミナント）と転調の種類がわかる' },
-    { id: 9,  nn: '09', slug: 'melody',       title: 'メロディ作り',                           game: 'コードトーン・ラン',     goal: 'コードトーンと経過音、モチーフの反復・変化でメロディを作れる' },
-    { id: 10, nn: '10', slug: 'lyrics',       title: '作詞と譜割り',                           game: '譜割りパズル',           goal: '日本語のモーラと拍の関係、譜割り、韻、サビの言葉選びを理解する' },
-    { id: 11, nn: '11', slug: 'structure',    title: '曲の構成',                               game: '構成ビルダー',           goal: 'セクションの役割と、配信・ショート動画時代の構成（短いイントロ・サビ始まり・15〜60秒の切り抜き）を設計できる' },
-    { id: 12, nn: '12', slug: 'arrange',      title: '編曲の基本',                             game: 'バンドミキサー',         goal: 'ドラム・ベース・コード楽器・上モノの役割、ボイシング、音域のすみ分けがわかる' },
-    { id: 13, nn: '13', slug: 'genres',       title: 'ジャンル別アレンジ',                     game: 'ジャンル当てDJ',         goal: '主要ジャンル（ボカロ・シティポップ・Lo-fi・K-POP・EDM・ロック・バラード）の BPM・リズム・コード・音色の特徴を説明できる' },
-    { id: 14, nn: '14', slug: 'final',        title: 'まとめ：1曲を作る',                      game: '8小節メーカー',          goal: '学んだことを組み合わせ、8小節の曲を企画→コード→メロディ→歌詞→アレンジまで作れる' }
+    { id: 1,  nn: '01', slug: 'notes',        title: '音名・鍵盤・オクターブ',                 goal: '鍵盤上で音名を見つけ、オクターブ・半音／全音・♯♭を説明できる' },
+    { id: 2,  nn: '02', slug: 'rhythm',       title: 'リズム・拍子・BPM',                      goal: '拍・小節・拍子（4/4, 3/4, 6/8）・音符の長さ・BPM・シンコペーションがわかる' },
+    { id: 3,  nn: '03', slug: 'intervals',    title: '音程（インターバル）',                   goal: '長短の音程を半音数で数え、聞いて大まかに区別できる' },
+    { id: 4,  nn: '04', slug: 'scales',       title: 'スケールとキー',                         goal: 'メジャー／マイナースケールを作れ、キーと調号の関係がわかる' },
+    { id: 5,  nn: '05', slug: 'chords',       title: 'コード（三和音・セブンス）',             goal: '三和音・セブンスの仕組みがわかり、構成音を作れる' },
+    { id: 6,  nn: '06', slug: 'diatonic',     title: 'ダイアトニックコードと度数',             goal: 'ダイアトニックコードを度数で言え、キーが変わっても置き換えられる' },
+    { id: 7,  nn: '07', slug: 'progressions', title: '定番コード進行',                         goal: '定番進行の度数と雰囲気を知り、自分の曲に使える' },
+    { id: 8,  nn: '08', slug: 'borrowed',     title: '借用和音・セカンダリードミナント・転調', goal: 'ダイアトニック外のコードの役割（借用・セカンダリードミナント）と転調の種類がわかる' },
+    { id: 9,  nn: '09', slug: 'melody',       title: 'メロディ作り',                           goal: 'コードトーンと経過音、モチーフの反復・変化でメロディを作れる' },
+    { id: 10, nn: '10', slug: 'lyrics',       title: '作詞と譜割り',                           goal: '日本語のモーラと拍の関係、譜割り、韻、サビの言葉選びを理解する' },
+    { id: 11, nn: '11', slug: 'structure',    title: '曲の構成',                               goal: 'セクションの役割と、配信・ショート動画時代の構成（短いイントロ・サビ始まり・15〜60秒の切り抜き）を設計できる' },
+    { id: 12, nn: '12', slug: 'arrange',      title: '編曲の基本',                             goal: 'ドラム・ベース・コード楽器・上モノの役割、ボイシング、音域のすみ分けがわかる' },
+    { id: 13, nn: '13', slug: 'genres',       title: 'ジャンル別アレンジ',                     goal: '主要ジャンル（ボカロ・シティポップ・Lo-fi・K-POP・EDM・ロック・バラード）の BPM・リズム・コード・音色の特徴を説明できる' },
+    { id: 14, nn: '14', slug: 'final',        title: 'まとめ：1曲を作る',                      goal: '学んだことを組み合わせ、8小節の曲を企画→コード→メロディ→歌詞→アレンジまで作れる' }
   ];
 
   /* =========================================================
@@ -1178,16 +1178,6 @@
   var STORAGE_KEY = 'mtc-progress-v1';
   var memoryStore = null;
 
-  var BADGES = [
-    { id: 'first-step', name: 'はじめの一歩',   desc: '初めてミニゲームをクリアした' },
-    { id: 'half',       name: '折り返し',       desc: '7回のミニゲームをクリアした' },
-    { id: 'all-clear',  name: '全回制覇',       desc: '14回すべてのミニゲームをクリアした' },
-    { id: 'perfect',    name: 'パーフェクト',   desc: 'いずれかのミニゲームで満点を取った' },
-    { id: 'reader',     name: '読破マスター',   desc: '14回すべての本文を読了した' },
-    { id: 'harmony',    name: 'コードマスター', desc: '第5〜8回のミニゲームをすべてクリアした' },
-    { id: 'producer',   name: '1曲完成',        desc: '第14回のミニゲームをクリアした' }
-  ];
-
   function padNN(nn) {
     var n = String(nn);
     return n.length === 1 ? '0' + n : n;
@@ -1196,8 +1186,6 @@
   function emptyState() {
     return {
       lessons: {},
-      xp: 0,
-      badges: [],
       updated: new Date().toISOString()
     };
   }
@@ -1205,7 +1193,7 @@
   function ensureLesson(state, nn) {
     var key = padNN(nn);
     if (!state.lessons[key]) {
-      state.lessons[key] = { read: false, best: 0, max: 0, plays: 0, cleared: false, xp: 0 };
+      state.lessons[key] = { read: false };
     }
     return state.lessons[key];
   }
@@ -1213,20 +1201,13 @@
   function normalizeState(raw) {
     var s = emptyState();
     if (!raw || typeof raw !== 'object') return s;
-    s.xp = typeof raw.xp === 'number' && isFinite(raw.xp) ? Math.max(0, raw.xp) : 0;
-    s.badges = Array.isArray(raw.badges) ? raw.badges.slice() : [];
     s.updated = typeof raw.updated === 'string' ? raw.updated : s.updated;
     if (raw.lessons && typeof raw.lessons === 'object') {
       for (var k in raw.lessons) {
         if (Object.prototype.hasOwnProperty.call(raw.lessons, k)) {
           var l = raw.lessons[k] || {};
           s.lessons[padNN(k)] = {
-            read: !!l.read,
-            best: Number(l.best) || 0,
-            max: Number(l.max) || 0,
-            plays: Number(l.plays) || 0,
-            cleared: !!l.cleared,
-            xp: Number(l.xp) || 0
+            read: !!l.read
           };
         }
       }
@@ -1256,126 +1237,16 @@
     } catch (e) {}
   }
 
-  function level(xp) {
-    return 1 + Math.floor(Math.sqrt(Math.max(0, Number(xp) || 0) / 50));
-  }
-
-  function titleForLevel(lv) {
-    if (lv <= 2) return '見習い';
-    if (lv <= 4) return 'ビートメイカー';
-    if (lv <= 6) return 'コード職人';
-    if (lv <= 8) return 'アレンジャー';
-    return 'プロデューサー';
-  }
-
-  function levelInfo(xp) {
-    var cur = Math.max(0, Number(xp) || 0);
-    var lv = level(cur);
-    var prevXp = 50 * (lv - 1) * (lv - 1);
-    var nextXp = 50 * lv * lv;
-    var span = Math.max(1, nextXp - prevXp);
-    return {
-      level: lv,
-      title: titleForLevel(lv),
-      xp: cur,
-      prevLevelXp: prevXp,
-      nextLevelXp: nextXp,
-      ratio: Math.max(0, Math.min(1, (cur - prevXp) / span))
-    };
-  }
-
-  function evaluateBadges(state, extraPerfect) {
-    var have = {};
-    for (var i = 0; i < state.badges.length; i++) have[state.badges[i]] = true;
-
-    var clearedCount = 0;
-    var readCount = 0;
-    var hasPerfect = !!extraPerfect;
-    for (var idx = 0; idx < LESSONS.length; idx++) {
-      var l = state.lessons[LESSONS[idx].nn];
-      if (!l) continue;
-      if (l.cleared) clearedCount++;
-      if (l.read) readCount++;
-      if (l.max > 0 && l.best >= l.max) hasPerfect = true;
-    }
-
-    var harmonyDone = ['05', '06', '07', '08'].every(function (k) {
-      return state.lessons[k] && state.lessons[k].cleared;
-    });
-    var producerDone = !!(state.lessons['14'] && state.lessons['14'].cleared);
-
-    var conditions = [
-      { id: 'first-step', ok: clearedCount >= 1 },
-      { id: 'half',       ok: clearedCount >= 7 },
-      { id: 'all-clear',  ok: clearedCount >= 14 },
-      { id: 'perfect',    ok: hasPerfect },
-      { id: 'reader',     ok: readCount >= 14 },
-      { id: 'harmony',    ok: harmonyDone },
-      { id: 'producer',   ok: producerDone }
-    ];
-
-    var newly = [];
-    for (var c = 0; c < conditions.length; c++) {
-      var cond = conditions[c];
-      if (cond.ok && !have[cond.id]) {
-        state.badges.push(cond.id);
-        have[cond.id] = true;
-        for (var b = 0; b < BADGES.length; b++) {
-          if (BADGES[b].id === cond.id) { newly.push(BADGES[b]); break; }
-        }
-      }
-    }
-    return newly;
-  }
-
   function markRead(nn) {
     var state = loadState();
     var entry = ensureLesson(state, nn);
-    var gainedXp = 0;
+    var newlyRead = false;
     if (!entry.read) {
       entry.read = true;
-      gainedXp = 20;
-      state.xp += gainedXp;
+      newlyRead = true;
     }
-    var newBadges = evaluateBadges(state, false);
     saveState(state);
-    return { gainedXp: gainedXp, newBadges: newBadges, xp: state.xp };
-  }
-
-  function recordGame(nn, score, max) {
-    var state = loadState();
-    var entry = ensureLesson(state, nn);
-    var safeMax = Math.max(1, Number(max) || 1);
-    var safeScore = Math.max(0, Math.min(safeMax, Number(score) || 0));
-
-    entry.plays += 1;
-    var newBest = false;
-    var prevRatio = entry.max > 0 ? entry.best / entry.max : -1;
-    var curRatio = safeScore / safeMax;
-    if (entry.plays === 1 || safeScore > entry.best || (safeScore === entry.best && curRatio > prevRatio)) {
-      entry.best = safeScore;
-      entry.max = safeMax;
-      newBest = safeScore > 0;
-    }
-
-    var clearedNow = curRatio >= 0.7;
-    if (clearedNow) entry.cleared = true;
-
-    var rawGain = Math.min(100, Math.round(safeScore * 10));
-    var room = Math.max(0, 500 - entry.xp);
-    var gainedXp = Math.min(rawGain, room);
-    entry.xp += gainedXp;
-    state.xp += gainedXp;
-
-    var newBadges = evaluateBadges(state, safeScore === safeMax);
-    saveState(state);
-
-    return {
-      gainedXp: gainedXp,
-      newBest: newBest,
-      cleared: clearedNow,
-      newBadges: newBadges
-    };
+    return { read: true, newlyRead: newlyRead };
   }
 
   function getProgress() {
@@ -1387,7 +1258,6 @@
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.removeItem(STORAGE_KEY);
-        window.localStorage.removeItem('mtc-stages-v1'); // ゲームのステージ記録も消す
         window.localStorage.removeItem('mtc-slides-v1'); // スライドの閲覧位置も消す
       }
     } catch (e) {}
@@ -1400,13 +1270,8 @@
 
   var progress = {
     STORAGE_KEY: STORAGE_KEY,
-    BADGES: BADGES,
     get: getProgress,
     markRead: markRead,
-    recordGame: recordGame,
-    level: level,
-    title: titleForLevel,
-    levelInfo: levelInfo,
     reset: resetProgress,
     exportJson: exportJson
   };
@@ -1469,39 +1334,18 @@
     }, 2600);
   }
 
-  function badgeToast(badge) {
-    if (typeof document === 'undefined' || !badge) return;
-    var wrap = ensureToastWrap();
-    var node = el('div', { class: 'mt-toast mt-toast--badge' }, [
-      el('span', { class: 'mt-toast-badge-icon', text: '★' }),
-      el('span', {}, [
-        el('strong', { text: 'バッジ獲得：' + badge.name }),
-        el('span', { class: 'mt-toast-sub', text: badge.desc })
-      ])
-    ]);
-    wrap.appendChild(node);
-    setTimeout(function () {
-      node.classList.add('is-leaving');
-      setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 300);
-    }, 3600);
-  }
-
   function header(nn, opts) {
     if (typeof document === 'undefined') return null;
     opts = opts || {};
     var lesson = findLesson(nn);
-    var st = getProgress();
-    var info = levelInfo(st.xp);
     var pathname = typeof location !== 'undefined' && location.pathname ? location.pathname : '';
     var mode = opts.mode;
     if (!mode) {
-      if (pathname.indexOf('/games/') !== -1) mode = 'game';
-      else if (pathname.indexOf('/slides/') !== -1) mode = 'slides';
+      if (pathname.indexOf('/slides/') !== -1) mode = 'slides';
       else mode = 'lesson';
     }
-    var isGame = mode === 'game';
     var isSlides = mode === 'slides';
-    var isLesson = !isGame && !isSlides;
+    var isLesson = !isSlides;
 
     var target = opts.el || document.getElementById('mt-header');
     var hdr = el('header', { class: 'mt-header' });
@@ -1512,9 +1356,9 @@
     if (lesson) {
       inner.appendChild(el('div', { class: 'mt-header__title' }, [
         el('span', { class: 'mt-header__num', text: '第' + lesson.nn + '回' }),
-        el('span', { class: 'mt-header__name', text: isGame ? lesson.game : lesson.title })
+        el('span', { class: 'mt-header__name', text: lesson.title })
       ]));
-      var tabs = el('nav', { class: 'mt-header__tabs', 'aria-label': '本文・スライド・ゲームの切り替え' }, [
+      var tabs = el('nav', { class: 'mt-header__tabs', 'aria-label': '本文・スライドの切り替え' }, [
         el('a', {
           class: 'mt-header__tab' + (isLesson ? ' is-current' : ''),
           href: '../lessons/' + lesson.nn + '-' + lesson.slug + '.html',
@@ -1524,22 +1368,11 @@
           class: 'mt-header__tab' + (isSlides ? ' is-current' : ''),
           href: '../slides/' + lesson.nn + '-' + lesson.slug + '.html',
           text: 'スライド'
-        }),
-        el('a', {
-          class: 'mt-header__tab' + (isGame ? ' is-current' : ''),
-          href: '../games/' + lesson.nn + '-' + lesson.slug + '.html',
-          text: 'ゲーム'
         })
       ]);
       inner.appendChild(tabs);
     }
 
-    var xpBadge = el('span', {
-      class: 'mt-header__xp',
-      'data-mt-xp': '1',
-      text: 'Lv.' + info.level + ' · ' + info.xp + ' XP'
-    });
-    inner.appendChild(xpBadge);
     hdr.appendChild(inner);
 
     if (target) {
@@ -1549,16 +1382,6 @@
       document.body.insertBefore(hdr, document.body.firstChild);
     }
     return hdr;
-  }
-
-  function refreshHeaderXp() {
-    if (typeof document === 'undefined') return;
-    var st = getProgress();
-    var info = levelInfo(st.xp);
-    var nodes = document.querySelectorAll('[data-mt-xp]');
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
-    }
   }
 
   function keyboard(container, opts) {
@@ -1684,406 +1507,10 @@
     };
   }
 
-  function choices(container, options, onPick) {
-    if (typeof document === 'undefined' || !container) {
-      return { mark: function () {}, disable: function () {}, reset: function () {}, getButtons: function () { return []; } };
-    }
-    var grid = el('div', { class: 'mt-choices' });
-    var buttons = [];
-    var rawLabels = [];
-    var locked = false;
-
-    for (var i = 0; i < options.length; i++) {
-      (function (opt, idx) {
-        var label = typeof opt === 'object' && opt !== null ? opt.label : String(opt);
-        var value = typeof opt === 'object' && opt !== null && 'value' in opt ? opt.value : opt;
-        var sub = typeof opt === 'object' && opt !== null ? opt.sub : null;
-        rawLabels.push(label);
-
-        var labelSpan = el('span', { class: 'mt-choice__label', text: label });
-        var children = [el('span', { class: 'mt-choice__mark', 'aria-hidden': 'true' }), labelSpan];
-        if (sub) children.push(el('span', { class: 'mt-choice__sub', text: sub }));
-
-        var btn = el('button', {
-          type: 'button',
-          class: 'mt-choice',
-          onClick: function () {
-            if (locked) return;
-            if (typeof onPick === 'function') onPick(idx, value, btn);
-          }
-        }, children);
-        buttons.push(btn);
-        grid.appendChild(btn);
-      })(options[i], i);
-    }
-
-    container.innerHTML = '';
-    container.appendChild(grid);
-
-    return {
-      mark: function (index, ok) {
-        var btn = buttons[index];
-        if (!btn) return;
-        btn.classList.remove('is-correct', 'is-wrong');
-        btn.classList.add(ok ? 'is-correct' : 'is-wrong');
-        var markSpan = btn.querySelector('.mt-choice__mark');
-        if (markSpan) markSpan.textContent = ok ? '✓' : '✗';
-      },
-      disable: function (flag) {
-        locked = flag !== false;
-        for (var j = 0; j < buttons.length; j++) buttons[j].disabled = locked;
-      },
-      reset: function () {
-        locked = false;
-        for (var j = 0; j < buttons.length; j++) {
-          buttons[j].disabled = false;
-          buttons[j].classList.remove('is-correct', 'is-wrong');
-          var markSpan = buttons[j].querySelector('.mt-choice__mark');
-          if (markSpan) markSpan.textContent = '';
-        }
-      },
-      getButtons: function () { return buttons.slice(); }
-    };
-  }
-
-  function renderResult(opts) {
-    if (typeof document === 'undefined' || !opts || !opts.el) return null;
-    var container = opts.el;
-    var score = Math.max(0, Number(opts.score) || 0);
-    var max = Math.max(1, Number(opts.max) || 1);
-    var rate = Math.round((score / max) * 100);
-
-    var res;
-    if (opts.gainedXp === undefined && opts.nn) {
-      res = recordGame(opts.nn, score, max);
-    } else {
-      res = {
-        gainedXp: opts.gainedXp || 0,
-        newBest: !!opts.newBest,
-        cleared: opts.cleared !== undefined ? !!opts.cleared : (score / max >= 0.7),
-        newBadges: opts.newBadges || []
-      };
-    }
-
-    refreshHeaderXp();
-    for (var b = 0; b < res.newBadges.length; b++) {
-      badgeToast(res.newBadges[b]);
-    }
-
-    var box = el('section', { class: 'mt-card mt-result' });
-    box.appendChild(el('div', {
-      class: 'mt-result__badge ' + (res.cleared ? 'is-clear' : 'is-retry'),
-      text: res.cleared ? '✓ クリア！' : '✗ もう少し！'
-    }));
-    box.appendChild(el('div', { class: 'mt-result__score' }, [
-      el('strong', { text: score + ' / ' + max }),
-      el('span', { class: 'mt-result__rate', text: '正答率 ' + rate + '%' })
-    ]));
-
-    var meta = el('div', { class: 'mt-result__meta' });
-    meta.appendChild(el('span', { class: 'mt-pill mt-pill--xp', text: '+' + res.gainedXp + ' XP' }));
-    if (res.newBest) meta.appendChild(el('span', { class: 'mt-pill mt-pill--best', text: '★ ベスト更新！' }));
-    box.appendChild(meta);
-
-    if (res.newBadges.length > 0) {
-      var bWrap = el('div', { class: 'mt-result__newbadges' });
-      for (var nb = 0; nb < res.newBadges.length; nb++) {
-        bWrap.appendChild(el('div', { class: 'mt-badge-mini', text: '★ バッジ獲得：' + res.newBadges[nb].name }));
-      }
-      box.appendChild(bWrap);
-    }
-
-    var review = Array.isArray(opts.review) ? opts.review : [];
-    if (review.length > 0) {
-      var revSec = el('div', { class: 'mt-result__review' }, [
-        el('h3', { text: '間違えた問題の振り返り' })
-      ]);
-      var list = el('ul', { class: 'mt-review-list' });
-      for (var i = 0; i < review.length; i++) {
-        var r = review[i];
-        var item = el('li', { class: 'mt-review-item' }, [
-          el('div', { class: 'mt-review-q', text: '✗ ' + (r.prompt || '') }),
-          el('div', { class: 'mt-review-a', text: 'あなたの回答：' + (r.yours || '-') + ' ／ 正解：' + (r.correct || '-') })
-        ]);
-        if (r.explain) item.appendChild(el('div', { class: 'mt-review-exp', text: r.explain }));
-        list.appendChild(item);
-      }
-      revSec.appendChild(list);
-      box.appendChild(revSec);
-    }
-
-    var actions = el('div', { class: 'mt-actions' });
-    if (typeof opts.onRetry === 'function') {
-      actions.appendChild(el('button', {
-        type: 'button',
-        class: 'mt-btn mt-btn--primary',
-        text: 'もう一度あそぶ',
-        onClick: opts.onRetry
-      }));
-    }
-    actions.appendChild(el('a', { class: 'mt-btn mt-btn--secondary', href: '../index.html', text: 'トップへ戻る' }));
-    box.appendChild(actions);
-
-    container.innerHTML = '';
-    container.appendChild(box);
-    return res;
-  }
-
-  function game(config) {
-    if (typeof document === 'undefined' || !config || !config.el) return null;
-    var container = config.el;
-    var lesson = config.nn ? findLesson(config.nn) : null;
-    var totalRounds = config.rounds || 10;
-    var diffs = config.difficulties || [
-      { id: 'easy',   label: 'やさしい' },
-      { id: 'normal', label: 'ふつう' },
-      { id: 'hard',   label: 'むずかしい' }
-    ];
-    var selectedDiff = config.defaultDifficulty || diffs[0].id;
-    var state = {
-      index: 0,
-      score: 0,
-      mistakes: [],
-      rng: null,
-      currentRound: null
-    };
-
-    function renderStart() {
-      var card = el('section', { class: 'mt-card mt-game-start' });
-      card.appendChild(el('h1', { class: 'mt-game-title', text: config.title || (lesson ? lesson.game : 'ミニゲーム') }));
-      if (config.description) {
-        var descLines = Array.isArray(config.description) ? config.description : [config.description];
-        var dWrap = el('div', { class: 'mt-game-desc' });
-        for (var i = 0; i < descLines.length; i++) {
-          dWrap.appendChild(el('p', { text: descLines[i] }));
-        }
-        card.appendChild(dWrap);
-      }
-
-      if (diffs.length > 1) {
-        var diffGroup = el('div', { class: 'mt-diffs', role: 'radiogroup', 'aria-label': '難易度選択' });
-        for (var d = 0; d < diffs.length; d++) {
-          (function (df) {
-            var btn = el('button', {
-              type: 'button',
-              class: 'mt-diff-btn' + (df.id === selectedDiff ? ' is-selected' : ''),
-              'aria-pressed': df.id === selectedDiff ? 'true' : 'false',
-              text: df.label,
-              onClick: function () {
-                selectedDiff = df.id;
-                var all = diffGroup.querySelectorAll('.mt-diff-btn');
-                for (var j = 0; j < all.length; j++) {
-                  all[j].classList.remove('is-selected');
-                  all[j].setAttribute('aria-pressed', 'false');
-                }
-                btn.classList.add('is-selected');
-                btn.setAttribute('aria-pressed', 'true');
-              }
-            });
-            diffGroup.appendChild(btn);
-          })(diffs[d]);
-        }
-        card.appendChild(diffGroup);
-      }
-
-      card.appendChild(el('div', { class: 'mt-actions' }, [
-        el('button', {
-          type: 'button',
-          class: 'mt-btn mt-btn--primary mt-btn--lg',
-          text: 'スタート',
-          onClick: function () {
-            unlockAudio();
-            startGame();
-          }
-        })
-      ]));
-
-      container.innerHTML = '';
-      container.appendChild(card);
-    }
-
-    function startGame() {
-      state.index = 0;
-      state.score = 0;
-      state.mistakes = [];
-      state.rng = config.seed !== undefined ? makeRng(config.seed) : Math.random;
-      renderRound();
-    }
-
-    function finishGame() {
-      var res = config.nn ? recordGame(config.nn, state.score, totalRounds) : {
-        gainedXp: 0, newBest: false, cleared: state.score / totalRounds >= 0.7, newBadges: []
-      };
-      renderResult({
-        el: container,
-        nn: config.nn,
-        score: state.score,
-        max: totalRounds,
-        review: state.mistakes,
-        gainedXp: res.gainedXp,
-        newBest: res.newBest,
-        cleared: res.cleared,
-        newBadges: res.newBadges,
-        onRetry: renderStart
-      });
-    }
-
-    function renderRound() {
-      if (state.index >= totalRounds) {
-        finishGame();
-        return;
-      }
-      var round = config.makeRound(state.index, state.rng, selectedDiff);
-      state.currentRound = round;
-      var answered = false;
-
-      var card = el('section', { class: 'mt-card mt-game-play' });
-      var hud = el('div', { class: 'mt-hud' }, [
-        el('span', { class: 'mt-hud__round', text: (state.index + 1) + ' / ' + totalRounds }),
-        el('span', { class: 'mt-hud__score', text: 'スコア ' + state.score })
-      ]);
-      card.appendChild(hud);
-
-      var bar = el('div', { class: 'mt-progress' }, [
-        el('div', {
-          class: 'mt-progress__bar',
-          style: 'width:' + Math.round((state.index / totalRounds) * 100) + '%;'
-        })
-      ]);
-      card.appendChild(bar);
-
-      card.appendChild(el('h2', { class: 'mt-prompt', text: round.prompt || '' }));
-
-      var toolsRow = el('div', { class: 'mt-game-tools' });
-      if (typeof round.play === 'function') {
-        toolsRow.appendChild(el('button', {
-          type: 'button',
-          class: 'mt-btn mt-btn--secondary mt-btn--small',
-          text: '▶ もう一度聞く',
-          onClick: function () {
-            unlockAudio();
-            stopAll();
-            round.play();
-          }
-        }));
-      }
-      var hintBox = null;
-      if (round.hint) {
-        hintBox = el('div', { class: 'mt-hint-box', hidden: true, text: round.hint });
-        toolsRow.appendChild(el('button', {
-          type: 'button',
-          class: 'mt-btn mt-btn--ghost mt-btn--small',
-          text: '💡 ヒント',
-          onClick: function () {
-            hintBox.hidden = !hintBox.hidden;
-          }
-        }));
-      }
-      if (toolsRow.childNodes.length > 0) card.appendChild(toolsRow);
-      if (hintBox) card.appendChild(hintBox);
-
-      var area = el('div', { class: 'mt-game-area' });
-      card.appendChild(area);
-
-      var feedback = el('div', { class: 'mt-feedback', hidden: true });
-      card.appendChild(feedback);
-
-      function labelForAnswer(ans) {
-        if (round.answerLabel) return round.answerLabel;
-        if (Array.isArray(round.options) && typeof ans === 'number' && round.options[ans] !== undefined) {
-          var o = round.options[ans];
-          return typeof o === 'object' && o !== null ? o.label : String(o);
-        }
-        return String(ans);
-      }
-
-      function completeRound(ok, yoursLabel) {
-        if (answered) return;
-        answered = true;
-        if (ok) {
-          state.score += 1;
-        } else {
-          state.mistakes.push({
-            prompt: round.prompt,
-            yours: yoursLabel,
-            correct: labelForAnswer(round.answer),
-            explain: round.explain || ''
-          });
-        }
-
-        feedback.hidden = false;
-        feedback.className = 'mt-feedback ' + (ok ? 'is-correct' : 'is-wrong');
-        feedback.innerHTML = '';
-        feedback.appendChild(el('div', {
-          class: 'mt-feedback__title',
-          text: ok ? '✓ 正解！' : '✗ 残念… 正解：' + labelForAnswer(round.answer)
-        }));
-        if (round.explain) {
-          feedback.appendChild(el('div', { class: 'mt-feedback__exp', text: round.explain }));
-        }
-        feedback.appendChild(el('div', { class: 'mt-actions' }, [
-          el('button', {
-            type: 'button',
-            class: 'mt-btn mt-btn--primary',
-            text: state.index + 1 >= totalRounds ? '結果を見る' : '次へ →',
-            onClick: function () {
-              stopAll();
-              state.index += 1;
-              renderRound();
-            }
-          })
-        ]));
-        hud.querySelector('.mt-hud__score').textContent = 'スコア ' + state.score;
-      }
-
-      if (typeof round.custom === 'function') {
-        round.custom(area, {
-          submit: completeRound,
-          difficulty: selectedDiff,
-          round: round
-        });
-      } else if (Array.isArray(round.options)) {
-        var ch = choices(area, round.options, function (idx, value) {
-          if (answered) return;
-          var ok = (idx === round.answer) || (value === round.answer);
-          ch.mark(idx, ok);
-          if (!ok && typeof round.answer === 'number') {
-            ch.mark(round.answer, true);
-          } else if (!ok) {
-            for (var oi = 0; oi < round.options.length; oi++) {
-              var ov = typeof round.options[oi] === 'object' ? round.options[oi].value : round.options[oi];
-              if (ov === round.answer) ch.mark(oi, true);
-            }
-          }
-          ch.disable(true);
-          var picked = round.options[idx];
-          var yoursText = typeof picked === 'object' && picked !== null ? picked.label : String(picked);
-          completeRound(ok, yoursText);
-        });
-      }
-
-      container.innerHTML = '';
-      container.appendChild(card);
-
-      if (typeof round.play === 'function') {
-        setTimeout(function () {
-          if (state.currentRound === round) round.play();
-        }, 120);
-      }
-    }
-
-    renderStart();
-    return { restart: renderStart };
-  }
-
   var ui = {
     header: header,
     keyboard: keyboard,
-    choices: choices,
-    game: game,
-    result: renderResult,
-    toast: toast,
-    badgeToast: badgeToast
+    toast: toast
   };
 
   return {

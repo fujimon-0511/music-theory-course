@@ -106,8 +106,10 @@ function checkHtmlFile(filePath) {
     const resolved = path.resolve(dir, cleanPath);
     if (!fs.existsSync(resolved)) {
       const targetRel = rel(resolved);
-      if (/^(lessons|games)\/\d{2}-[a-z0-9-]+\.html$/.test(targetRel)) {
+      if (/^lessons\/\d{2}-[a-z0-9-]+\.html$/.test(targetRel)) {
         addWarn(`${label}: リンク先 ${targetRel} は未作成です`);
+      } else if (/^videos\/[^/]+\.mp4$/.test(targetRel)) {
+        addWarn(`${label}: 動画ファイル ${targetRel} は未作成です`);
       } else {
         addError(`${label}: 相対リンク切れ ${attrName}="${rawUrl}" (${targetRel})`);
       }
@@ -131,13 +133,12 @@ function main() {
   if (fs.existsSync(indexHtml)) htmlFiles.push(indexHtml);
   htmlFiles.push(...listFiles(path.join(ROOT, 'lessons'), '.html'));
   htmlFiles.push(...listFiles(path.join(ROOT, 'slides'), '.html'));
-  htmlFiles.push(...listFiles(path.join(ROOT, 'games'), '.html'));
 
   for (const f of htmlFiles) {
     checkHtmlFile(f);
   }
 
-  // 3. MT.LESSONS と lessons/・slides/・games/ の整合チェック
+  // 3. MT.LESSONS と lessons/・slides/・videos/ の整合チェック
   const slidesJsPath = path.join(ROOT, 'assets', 'mt-slides.js');
   if (!fs.existsSync(slidesJsPath)) {
     addError('assets/mt-slides.js が見つかりません');
@@ -163,14 +164,12 @@ function main() {
       const expectedMd = new Set();
       const expectedLessonHtml = new Set();
       const expectedSlideHtml = new Set();
-      const expectedGameHtml = new Set();
 
       for (const ls of MT.LESSONS) {
         const stem = `${ls.nn}-${ls.slug}`;
         expectedMd.add(`${stem}.md`);
         expectedLessonHtml.add(`${stem}.html`);
         expectedSlideHtml.add(`${stem}.html`);
-        expectedGameHtml.add(`${stem}.html`);
 
         if (!fs.existsSync(path.join(ROOT, 'lessons', `${stem}.md`))) {
           addWarn(`未作成: lessons/${stem}.md`);
@@ -181,8 +180,8 @@ function main() {
         if (!fs.existsSync(path.join(ROOT, 'slides', `${stem}.html`))) {
           addWarn(`未作成: slides/${stem}.html`);
         }
-        if (!fs.existsSync(path.join(ROOT, 'games', `${stem}.html`))) {
-          addWarn(`未作成: games/${stem}.html`);
+        if (!fs.existsSync(path.join(ROOT, 'videos', `${ls.nn}.mp4`))) {
+          addWarn(`未作成: videos/${ls.nn}.mp4`);
         }
       }
 
@@ -205,16 +204,6 @@ function main() {
           if (f.startsWith('_')) continue;
           if (f.endsWith('.html') && !expectedSlideHtml.has(f)) {
             addWarn(`LESSONS 未登録ファイル: slides/${f}`);
-          }
-        }
-      }
-
-      const gamesDir = path.join(ROOT, 'games');
-      if (fs.existsSync(gamesDir)) {
-        for (const f of fs.readdirSync(gamesDir)) {
-          if (f.startsWith('_')) continue;
-          if (f.endsWith('.html') && !expectedGameHtml.has(f)) {
-            addWarn(`LESSONS 未登録ファイル: games/${f}`);
           }
         }
       }

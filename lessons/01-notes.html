@@ -11,16 +11,19 @@
   <main class="mt-main">
     <article class="mt-card mt-lesson">
 <h1 id="第1回音名・鍵盤・オクターブ">第1回：音名・鍵盤・オクターブ</h1>
+<video class="mt-video" controls preload="none" src="../videos/01.mp4"></video>
 <p>音楽理論の最初の一歩は、音の「住所」を知ることです。鍵盤の並び方を覚えるだけで、メロディもコードもグッと見通しがよくなります。楽譜が読めなくても大丈夫です。まずは音を鳴らしながら、ゆっくり見ていきましょう。</p>
 <h2 id="この回でできるようになること">この回でできるようになること</h2>
 <ul><li>ピアノの鍵盤を見て、どの鍵がどの音名（英語音名・ドレミ・日本音名）か見つけられる</li><li>半音・全音の数え方と、♯・♭・異名同音のしくみがわかる</li><li>オクターブと C4（中央のド）を基準に、DTM のピアノロールや MIDI ノート番号とつなげて考えられる</li></ul>
 <hr>
 <h2 id="1-鍵盤の並びは黒鍵の2本・3本が目印">1. 鍵盤の並びは「黒鍵の2本・3本」が目印</h2>
 <p>ピアノには88もの鍵がありますが、全部をバラバラに覚える必要はありません。鍵盤は <strong>12個の音（白い鍵7つ＋黒い鍵5つ）</strong> が、ただ何度もくり返しているだけです。</p>
+<p>現代のピアノや DTM は、1オクターブをこの12個の音へ均等に割る <strong>十二平均律（じゅうにへいきんりつ＝どの高さへずらしても同じ響きの関係が保てるしくみ）</strong> を採用しています。だから、あとで曲全体の高さを変えても違和感が起きないのです。</p>
 <p>白い鍵を <strong>白鍵（はっけん）</strong>、黒い鍵を <strong>黒鍵（こっけん）</strong> と呼びます。鍵盤をよく見ると、黒鍵はいつも <strong>「2本のかたまり」と「3本のかたまり」</strong> が交互に並んでいます。</p>
 <p>これが最強の目印です。</p>
 <ul><li><strong>黒鍵2本のかたまりの、すぐ左の白鍵</strong> → いつでも <strong>C（ド／ハ）</strong></li><li><strong>黒鍵3本のかたまりの、すぐ左の白鍵</strong> → いつでも <strong>F（ファ／ヘ）</strong></li></ul>
 <p>まずは1オクターブ分の鍵盤を図で見てみましょう。</p>
+<p><img class="mt-fig" src="../assets/fig/01-keyboard-semitone.svg" alt="1オクターブの鍵盤と半音の位置（C4〜C5）" loading="lazy"></p>
 <pre><code>   C#  D#      F#  G#  A#
    Db  Eb      Gb  Ab  Bb
 _________________________________
@@ -39,14 +42,14 @@ _________________________________
 <aside class="callout callout-tip"><div class="callout__title">ヒント</div><p><strong>最初に覚えるのは「C」と「F」の2つだけ。</strong> 黒鍵2本の左が C、黒鍵3本の左が F です。ほかの音は、そこから右や左へ1つずつたどればすぐに見つかります。</p></aside>
 <hr>
 <h2 id="2-3つの音名英語音名・ドレミ・日本音名">2. 3つの音名（英語音名・ドレミ・日本音名）</h2>
-<p>日本の音楽解説や DTM の画面では、同じ音に <strong>3種類の名前</strong> が使われます。</p>
+<p>日本の音楽解説や DTM の画面では、同じ音に <strong>3種類の名前</strong> が使われます。国や目的ごとに発達した呼び方がそのまま並存しているため、場面によって使い分けられています。</p>
 <ul><li><strong>英語音名（C D E F G A B）</strong>：作曲・コード表記・DTM ソフトの標準。この講座ではこれを基本にします。</li><li><strong>ドレミ（イタリア語由来）</strong>：メロディを口ずさむときや、学校音楽でおなじみの呼び方です。</li><li><strong>日本音名（ハニホヘトイロ）</strong>：「ハ長調」「イ短調」など、クラシックや吹奏楽の調の名前でよく見かけます。</li></ul>
 <p>対応表を並べて確認しましょう。</p>
 <div class="mt-table-wrap"><table><thead><tr><th>英語音名</th><th>ドレミ</th><th>日本音名</th><th>鍵盤での位置</th></tr></thead><tbody><tr><td>C</td><td>ド</td><td>ハ</td><td>黒鍵2本のかたまりの左</td></tr><tr><td>D</td><td>レ</td><td>ニ</td><td>黒鍵2本の間</td></tr><tr><td>E</td><td>ミ</td><td>ホ</td><td>黒鍵2本のかたまりの右</td></tr><tr><td>F</td><td>ファ</td><td>ヘ</td><td>黒鍵3本のかたまりの左</td></tr><tr><td>G</td><td>ソ</td><td>ト</td><td>黒鍵3本のかたまりの左寄り</td></tr><tr><td>A</td><td>ラ</td><td>イ</td><td>黒鍵3本のかたまりの右寄り</td></tr><tr><td>B</td><td>シ</td><td>ロ</td><td>黒鍵3本のかたまりの右</td></tr></tbody></table></div>
 <p>ここで気をつけたいのが、<strong>スタート地点のちがい</strong> です。アルファベットは A から始まりますが、<strong>A は「ド」ではなく「ラ」</strong> です。</p>
 <ul><li>ラ＝A＝イ</li><li>シ＝B＝ロ</li><li>ド＝C＝ハ</li></ul>
 <p>「A＝ラ、C＝ド」の2つを最初に頭に入れておくと、あとから順番をたどるときに混乱しません。</p>
-<p>音を聴き比べてみましょう。左が C（ド／ハ）、右が A（ラ／イ）です。A は楽器のチューニング（音合わせ）の基準としてもよく使われます。</p>
+<p>音を聴き比べてみましょう。左が C（ド／ハ）、右が A（ラ／イ）です。A は楽器の <strong>チューニング（音合わせ）</strong> の基準としてもよく使われます。</p>
 <ul><li>C（ド／ハ）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4">▶ 再生：C4</button></span></li><li>A（ラ／イ）：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="A4">▶ 再生：A4</button></span></li><li>白鍵を C から順に：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 D4 E4 F4 G4 A4 B4">♪ 順番に聴く：C4 D4 E4 F4 G4 A4 B4</button></span></li></ul>
 <p>なお、黒鍵にもそれぞれの呼び方があります。ドレミなら「ド♯／レ♭」、日本音名なら「♯＝嬰（えい）、♭＝変（へん）」を付けて「嬰ハ／変ニ」と呼びます。日本音名の「嬰・変」は今すぐ覚えなくても大丈夫ですが、「変ロ長調（B♭ のキー）」のような言葉に出会ったときのヒントになります。</p>
 <hr>
@@ -61,6 +64,9 @@ _________________________________
 <p>1オクターブの中には、半音が一列に <strong>12個</strong>（白鍵7つ＋黒鍵5つ）並んでいます。全部を半音ずつ順番に上がってみましょう。</p>
 <p><span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5">♪ 順番に聴く：C4 C♯4 D4 D♯4 E4 F4 F♯4 G4 G♯4 A4 A♯4 B4 C5</button></span></p>
 <p>このように半音ずつすべて並んだ音の列を <strong>半音階（クロマチック・スケール）</strong> と呼びます。</p>
+<h3 id="具体例1半音移動と全音移動で変わるフレーズの印象">具体例1：半音移動と全音移動で変わるフレーズの印象</h3>
+<p>同じ C4 から3音だけ上がるときでも、<strong>半音ずつ</strong> か <strong>全音ずつ</strong> かで空気はまったく変わります。</p>
+<ul><li>半音ずつ（C4 → C♯4 → D4）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 C#4 D4">♪ 順番に聴く：C4 C♯4 D4</button></span> — すぐ隣へにじり寄るため、忍び寄る緊張感や大人っぽいニュアンスが生まれます。</li><li>全音ずつ（C4 → D4 → E4）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 D4 E4">♪ 順番に聴く：C4 D4 E4</button></span> — ひと呼吸ずつ開くため、明るく前向きに歩み出す感じが出ます。</li></ul>
 <aside class="callout callout-try"><div class="callout__title">やってみよう</div><p><strong>耳を慣らすミニ実験：</strong> 上の「E → F」と「B → C」と「C → C♯」を順に押して聞いてみてください。どれも見た目は違いますが、音の狭さ（せまくて緊張する感じ）はまったく同じ「半音」です。</p></aside>
 <hr>
 <h2 id="4-シャープ・フラットと異名同音">4. ♯（シャープ）・♭（フラット）と異名同音</h2>
@@ -80,7 +86,7 @@ _________________________________
 <hr>
 <h2 id="5-オクターブと-c4中央のド">5. オクターブと C4（中央のド）</h2>
 <p>同じ音名どうしの、高さの「ひと回り」を <strong>オクターブ</strong> と呼びます。半音 <strong>12個分</strong>（白鍵だけで数えると8番目）です。</p>
-<p>1オクターブ上がると、音の波が1秒間に揺れる回数（<strong>周波数＝Hz</strong>）がちょうど <strong>2倍</strong> になります。たとえばチューニングの基準である A の音は次の関係です。</p>
+<p>1オクターブ上がると、音の波が1秒間に揺れる回数（<strong>周波数＝1秒間の波のふるえ方、単位は Hz</strong>）がちょうど <strong>2倍</strong> になります。たとえばチューニングの基準である A の音は次の関係です。</p>
 <ul><li>低い A（A3）＝ 220Hz</li><li>基準の A（A4）＝ 440Hz</li><li>高い A（A5）＝ 880Hz</li></ul>
 <p>周波数がきれいな整数倍（2倍）なので、高さがちがっても「同じ仲間」のようにとてもよく溶け合って聞こえます。</p>
 <ul><li>同時に鳴らす C4＋C5：<span class="mt-play-inline"><button type="button" class="mt-play-btn" data-mt-play="C4 C5">▶ 再生：C4 C5</button></span></li><li>下から順に C3 → C4 → C5：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C3 C4 C5">♪ 順番に聴く：C3 C4 C5</button></span></li><li>下から順に A3 → A4 → A5：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="A3 A4 A5">♪ 順番に聴く：A3 A4 A5</button></span></li></ul>
@@ -88,6 +94,7 @@ _________________________________
 <p>「どの高さのドか」を正確に伝えるため、この講座では音名のうしろに数字を付ける <strong>科学的ピッチ表記</strong> を使います。</p>
 <ul><li><strong>C4</strong> ＝ ピアノの真ん中あたりにある <strong>「中央のド」</strong></li><li>数字が小さいほど低い音（C2、C3 …）</li><li>数字が大きいほど高い音（C5、C6 …）</li></ul>
 <p>ひとつだけ大切なルールがあります。<strong>オクターブ番号が切り替わるのは、B から C に上がるとき</strong> です。</p>
+<p><img class="mt-fig" src="../assets/fig/01-octave-midi.svg" alt="オクターブ番号・周波数・MIDI ノート番号の関係" loading="lazy"></p>
 <pre><code>低い方                                      高い方
 ... | A3 | B3 || C4 | D4 | E4 | ... | B4 || C5 | ...
               ^中央のド                  ^次のオクターブ</code></pre>
@@ -110,7 +117,11 @@ C4  |====           ====</code></pre>
 <ul><li><strong>C4（中央のド）＝ MIDI 60</strong></li><li>半音1つ上がると <strong>＋1</strong>（例：C♯4＝61）</li><li>1オクターブ（半音12個）上がると <strong>＋12</strong>（例：C5＝72）</li></ul>
 <p>よく使う基準の音をまとめます。</p>
 <div class="mt-table-wrap"><table><thead><tr><th>音名</th><th>ドレミ</th><th>MIDI ノート番号</th><th>よく使う音域の目安</th></tr></thead><tbody><tr><td>C2</td><td>ド（低め）</td><td>36</td><td>ベースなどのとても低い音域</td></tr><tr><td>C3</td><td>ド</td><td>48</td><td>ベース〜伴奏の下側</td></tr><tr><td><strong>C4</strong></td><td><strong>ド（中央のド）</strong></td><td><strong>60</strong></td><td><strong>基準の音。メロディの中心</strong></td></tr><tr><td>A4</td><td>ラ</td><td>69</td><td>440Hz（チューニング基準）</td></tr><tr><td>C5</td><td>ド（高め）</td><td>72</td><td>高いメロディ・シンセリード</td></tr></tbody></table></div>
-<p>歌ものやボカロ（歌声合成）の制作では、「サビのいちばん高い音は C5 まで」「Aメロは C4〜G4 に収めよう」のように <strong>C4 を物差しにして音域を決められる</strong> ようになります。また、歌う人の声の高さに合わせて「全部の音を半音2つ（全音）上げる」といった <strong>移調（キー変更）</strong> も、半音・MIDI 番号のイメージがあれば一発でつかめます。</p>
+<p>歌ものやボカロ（歌声合成）の制作では、「サビのいちばん高い音は C5 まで」「Aメロは C4〜G4 に収めよう」のように <strong>C4 を物差しにして音域を決められる</strong> ようになります。また、歌う人の声の高さに合わせて「全部の音を半音2つ（全音）上げる・下げる」といった <strong>移調（いちょう＝曲全体の高さを同じ幅だけずらすこと）</strong> も、半音・MIDI 番号のイメージがあれば一発でつかめます。</p>
+<h3 id="具体例2歌いやすさに合わせて半音2つ下げる移調">具体例2：歌いやすさに合わせて半音2つ下げる（移調）</h3>
+<p>たとえば最高音が <strong>C5（MIDI 72）</strong> で少し高すぎるフレーズを、全部の音を <strong>半音2つ（MIDI 番号 −2）</strong> 下げてみます。</p>
+<ul><li>元のフレーズ（G4 → A4 → B4 → C5、MIDI 67・69・71・72）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="G4 A4 B4 C5">♪ 順番に聴く：G4 A4 B4 C5</button></span></li><li>半音2つ下げたフレーズ（F4 → G4 → A4 → B♭4、MIDI 65・67・69・70）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="F4 G4 A4 Bb4">♪ 順番に聴く：F4 G4 A4 B♭4</button></span></li></ul>
+<p>すべての音から同じ数（2）を引いただけなので、メロディの階段の形はそのまま保たれます。これが <strong>十二平均律</strong> で半音が均等に並んでいる大きなメリットです。</p>
 <aside class="callout callout-warn"><div class="callout__title">注意</div><p><strong>注意：DTM ソフトによってオクターブ番号の表示がズレることがあります。</strong> 一部のソフトや音源では、同じ <strong>MIDI 60（中央のド）</strong> を <code>C3</code> や <code>C5</code> と表示する設定になっていることがあります。迷ったときは「中央のド＝MIDI 60」を基準にして、自分のソフトがどれを表示するか最初に一度だけ確かめましょう。この講座では <strong>C4＝中央のド＝MIDI 60</strong> に統一します。</p></aside>
 <hr>
 <h2 id="よくあるつまずき">よくあるつまずき</h2>
@@ -119,22 +130,31 @@ C4  |====           ====</code></pre>
 <h2 id="まとめ">まとめ</h2>
 <ul><li>鍵盤は「黒鍵2本・3本」のかたまりが目印。黒鍵2本の左が <strong>C（ド／ハ）</strong>、3本の左が <strong>F（ファ／ヘ）</strong>。</li><li>英語音名（C〜B）・ドレミ・日本音名（ハ〜ロ）は同じ音を指す3種類の呼び方。特に <strong>A＝ラ、C＝ド</strong> を最初に押さえる。</li><li><strong>半音</strong> は鍵盤でとなり合う距離、<strong>全音</strong> は半音2つ分。黒鍵がない <strong>E–F</strong> と <strong>B–C</strong> は白鍵どうしでも半音。</li><li><strong>♯</strong> は半音上、<strong>♭</strong> は半音下。C♯ と D♭ のように名前がちがっても同じ音のペアを <strong>異名同音</strong> という。</li><li>1オクターブは半音12個分で周波数2倍。この講座では <strong>C4＝中央のド＝MIDI 60</strong> を基準にし、番号は B → C で切り替わる。</li></ul>
 <hr>
-<h2 id="練習課題">練習課題</h2>
-<ol><li>鍵盤で「黒鍵3本のかたまりの、すぐ左の白鍵」はどの音ですか？ 英語音名・ドレミ・日本音名の3つで答えましょう。さらに、その音から <strong>全音上</strong> と <strong>半音下</strong> の音名も答えましょう。</li><li>次の組み合わせは、「半音」「全音」「オクターブ」「同じ音（異名同音）」のどれにあたるでしょうか？（a）E4 と F4 ／（b）F♯4 と G♭4 ／（c）G4 と A4 ／（d）B3 と C4 ／（e）C4 と MIDI 72</li><li><strong>作ってみる</strong>：C4〜C5 の白鍵だけを使って、上がり下がりのある <strong>4音の短いメロディ</strong> を1つ考えてみましょう。最後に C4 や C5 で終わるパターンと、B4 で終わるパターンでは、聞こえ方にどんなちがいがあるかも比べてみてください。</li></ol>
-<h3 id="解答例">解答例</h3>
-<ol><li>黒鍵3本のかたまりの左は <strong>F（ファ／ヘ）</strong> です。<strong>全音上</strong> は黒鍵（F♯／G♭）を1つとばして <strong>G（ソ／ト）</strong>。<strong>半音下</strong> は間に黒鍵がないのですぐ左の白鍵 <strong>E（ミ／ホ）</strong> です。</li><li>（a）E4 と F4：<strong>半音</strong>（間に黒鍵なし）／（b）F♯4 と G♭4：<strong>同じ音（異名同音）</strong>／（c）G4 と A4：<strong>全音</strong>（間に G♯／A♭ あり）／（d）B3 と C4：<strong>半音</strong>（間に黒鍵なし。ここで番号が 3→4 に上がる）／（e）C4 と MIDI 72：<strong>オクターブ</strong>（C4 は MIDI 60。72−60＝12 で半音12個分なので C5）。</li><li>たとえば次のような4音が作れます。ぜひ聞き比べてみてください。</li></ol>
-<p><strong>C4 で終わる例</strong>（C4 → E4 → D4 → C4）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4 D4 C4">♪ 順番に聴く：C4 E4 D4 C4</button></span> — 「ここで終わった！」という落ち着いた感じが出ます。</p>
-<p><strong>C5 で終わる例</strong>（C4 → E4 → G4 → C5）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4 G4 C5">♪ 順番に聴く：C4 E4 G4 C5</button></span> — 高く上がってスッキリ着地する感じが出ます。</p>
-<p><strong>B4 で終わる例</strong>（C4 → E4 → G4 → B4）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4 G4 B4">♪ 順番に聴く：C4 E4 G4 B4</button></span> — すぐ上の C5 に行きたくなる、少し続きがありそうな感じが出ます。</p>
-<div class="mt-game-cta"><a class="mt-btn mt-btn--primary mt-btn--lg" href="../games/01-notes.html">🎮 第01回ミニゲーム「鍵盤ハンター」に挑戦する</a></div>
+<h2 id="練習問題">練習問題</h2>
+<h3 id="問1">問1</h3>
+<p>鍵盤で「黒鍵3本のかたまりの、すぐ左の白鍵」はどの音ですか？ 英語音名・ドレミ・日本音名の3つで答えましょう。さらに、その音から <strong>全音上</strong> と <strong>半音下</strong> の音名も答えましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p>黒鍵3本のかたまりの左は <strong>F（ファ／ヘ）</strong> です。<strong>全音上</strong> は黒鍵（F♯／G♭）を1つとばして <strong>G（ソ／ト）</strong>。<strong>半音下</strong> は E と F の間に黒鍵がないのですぐ左の白鍵 <strong>E（ミ／ホ）</strong> です。</p></details>
+<h3 id="問2">問2</h3>
+<p>次の組み合わせは、「半音」「全音」「オクターブ」「同じ音（異名同音）」のどれにあたるでしょうか？ （a）E4 と F4 ／（b）F♯4 と G♭4 ／（c）G4 と A4 ／（d）B3 と C4 ／（e）C4 と MIDI 72</p>
+<details class="mt-answer"><summary>答えを見る</summary><p>（a）E4 と F4：<strong>半音</strong>（間に黒鍵なし）／（b）F♯4 と G♭4：<strong>同じ音（異名同音）</strong>（同じ黒鍵の別名）／（c）G4 と A4：<strong>全音</strong>（間に G♯／A♭ の黒鍵あり）／（d）B3 と C4：<strong>半音</strong>（間に黒鍵なし。ここでオクターブ番号が 3→4 に上がる）／（e）C4 と MIDI 72：<strong>オクターブ</strong>（C4＝MIDI 60。72−60＝12 で半音12個分上の C5）。</p></details>
+<h3 id="問3">問3</h3>
+<p><strong>D4（MIDI 62）</strong> から <strong>半音4つ上</strong> の音は、どの音でしょうか？ 異名同音（♯ と ♭ の2通りの名前）と MIDI 番号を答えましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p><strong>F♯4 または G♭4</strong>、MIDI 番号は 62＋4 ＝ <strong>66</strong> です。D4(62) → D♯4(63) → E4(64) → F4(65) → <strong>F♯4／G♭4(66)</strong> とたどります（E→F の間は黒鍵がないので1つで進みます）。</p></details>
+<h3 id="問4">問4</h3>
+<p>基準の <strong>A4＝440Hz（MIDI 69）</strong> のとき、1オクターブ下の <strong>A3</strong> と、1オクターブ上の <strong>A5</strong> はそれぞれ何 Hz でしょうか？ また、A5 の MIDI 番号も答えましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p><strong>A3＝220Hz</strong>、<strong>A5＝880Hz</strong>、A5 の MIDI 番号は 69＋12 ＝ <strong>81</strong> です。1オクターブ上がるごとに周波数は2倍、下がると半分になります。MIDI 番号は1オクターブごとに ±12 です。</p></details>
+<h3 id="問5">問5</h3>
+<p>あるメロディの最高音が <strong>C5（MIDI 72）</strong> でした。歌いやすくするため、曲全体を <strong>半音3つ下げて</strong> 移調すると、新しい最高音と MIDI 番号は何になりますか？ あわせて、C4〜C5 の白鍵4音フレーズで「終わり方のちがい」も聴き比べてみましょう。</p>
+<details class="mt-answer"><summary>答えを見る</summary><p>新しい最高音は <strong>A4（MIDI 69）</strong> です。72−3＝69 で、C5(72) → B4(71) → B♭4(70) → <strong>A4(69)</strong> と下がります（B→C の間が半音な点に注意）。</p>
+<p>終わる音の違いを聴き比べると、主音の C で終わるか、隣の B で終わるかで着地感が大きく変わります。</p>
+<ul><li><strong>C4 で終わる例</strong>（C4 → E4 → D4 → C4）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4 D4 C4">♪ 順番に聴く：C4 E4 D4 C4</button></span> — 「ここで終わった！」という落ち着いた感じが出ます。</li><li><strong>B4 で終わる例</strong>（C4 → E4 → G4 → B4）：<span class="mt-play-inline"><button type="button" class="mt-arp-btn" data-mt-arp="C4 E4 G4 B4">♪ 順番に聴く：C4 E4 G4 B4</button></span> — すぐ上の C5 に行きたくなる、続きがありそうな感じが出ます。</li></ul></details>
       <footer class="mt-lesson-footer">
         <div style="text-align:center;">
-          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="01">この回を読了にする（+20 XP）</button>
+          <button type="button" class="mt-btn mt-btn--primary" id="mt-read-btn" data-nn="01">この回を読了にする</button>
         </div>
         <nav class="mt-lesson-nav" aria-label="前後の回">
           <a class="mt-btn mt-btn--secondary mt-btn--small" href="../index.html">← トップ</a>
           <a class="mt-btn mt-btn--primary mt-btn--small" href="../slides/01-notes.html">▶ スライドで見る</a>
-          <a class="mt-btn mt-btn--secondary mt-btn--small" href="../games/01-notes.html">🎮 ゲームへ</a>
           <a class="mt-btn mt-btn--secondary mt-btn--small" href="02-rhythm.html">第02回 →</a>
         </nav>
       </footer>
@@ -291,13 +311,7 @@ C4  |====           ====</code></pre>
         readBtn.addEventListener('click', function () {
           var res = MT.progress.markRead(nn);
           syncReadBtn();
-          var xpNodes = document.querySelectorAll('[data-mt-xp]');
-          var info = MT.progress.levelInfo(MT.progress.get().xp);
-          for (var i = 0; i < xpNodes.length; i++) {
-            xpNodes[i].textContent = 'Lv.' + info.level + ' · ' + info.xp + ' XP';
-          }
-          if (res.gainedXp > 0) MT.ui.toast('読了しました！ +' + res.gainedXp + ' XP');
-          for (var b = 0; b < res.newBadges.length; b++) MT.ui.badgeToast(res.newBadges[b]);
+          if (res && res.newlyRead) MT.ui.toast('読了しました！');
         });
       }
     })();

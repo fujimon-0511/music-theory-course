@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370">
+  <rect width="800" height="370" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">セカンダリードミナント4種とピボットコード転調</text>
+
+  <!-- 上段タイトル -->
+  <rect x="28" y="48" width="744" height="162" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="74" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#334155">① キー C のセカンダリードミナント（目的地を仮の I と見て、完全5度上に V7 を置く）</text>
+
+  <!-- カード1: V/V -->
+  <rect x="46" y="92" width="166" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="129" y="118" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1e40af">V/V（II7）</text>
+  <text x="129" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">D7 → G</text>
+  <text x="129" y="176" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e3a8a">半音7つ下へ解決</text>
+
+  <!-- カード2: V/VIm -->
+  <rect x="226" y="92" width="166" height="100" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="309" y="118" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#5b21b6">V/VIm（III7）</text>
+  <text x="309" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">E7 → Am</text>
+  <text x="309" y="176" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4c1d95">切なくドラマチック</text>
+
+  <!-- カード3: V/IV -->
+  <rect x="406" y="92" width="166" height="100" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="489" y="118" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#92400e">V/IV（I7）</text>
+  <text x="489" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">C7 → F</text>
+  <text x="489" y="176" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#78350f">明るく IV へ推進</text>
+
+  <!-- カード4: V/IIm -->
+  <rect x="586" y="92" width="166" height="100" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="669" y="118" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#065f46">V/IIm（VI7）</text>
+  <text x="669" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">A7 → Dm</text>
+  <text x="669" y="176" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#064e3b">都会的でなめらか</text>
+
+  <!-- 下段パネル: ピボットコード転調 -->
+  <rect x="28" y="226" width="744" height="128" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="400" y="252" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#312e81">② ピボットコード転調（キー C → キー G）：共通コード Am が橋渡し</text>
+
+  <!-- キー C 行 -->
+  <rect x="48" y="266" width="102" height="34" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="99" y="289" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">C（I）</text>
+  <text x="163" y="289" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">→</text>
+  <rect x="176" y="266" width="102" height="34" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="227" y="289" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">F（IV）</text>
+  <text x="291" y="289" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">→</text>
+
+  <!-- 共通コード Am（2行をまたぐ） -->
+  <rect x="304" y="264" width="174" height="76" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <text x="391" y="290" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#92400e">Am（共通）</text>
+  <text x="391" y="312" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#78350f">キーC では VIm</text>
+  <text x="391" y="332" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#78350f">キーG では IIm</text>
+
+  <!-- キー G 行 -->
+  <text x="493" y="325" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">→</text>
+  <rect x="506" y="302" width="112" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="562" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#166534">D7（V7）</text>
+  <text x="631" y="325" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">→</text>
+  <rect x="644" y="302" width="108" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="698" y="325" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#166534">G（新I）</text>
+</svg>

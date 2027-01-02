@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">拍子のアクセント比較とシンコペーション（食い）</text>
+
+  <!-- 上半分：3/4 vs 6/8 -->
+  <text x="40" y="64" font-family="sans-serif" font-size="16" font-weight="bold" fill="#4f46e5">① 同じ8分音符6個でも「まとめ方」がちがう</text>
+
+  <text x="150" y="102" text-anchor="end" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">3/4 (2×3)</text>
+  <rect x="164" y="76" width="88" height="38" rx="6" fill="#4f46e5"/>
+  <text x="208" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">1 強</text>
+  <rect x="256" y="76" width="88" height="38" rx="6" fill="#eef2ff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="300" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">2</text>
+  <line x1="350" y1="72" x2="350" y2="118" stroke="#334155" stroke-width="2.5"/>
+  <rect x="356" y="76" width="88" height="38" rx="6" fill="#4f46e5"/>
+  <text x="400" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">3 強</text>
+  <rect x="448" y="76" width="88" height="38" rx="6" fill="#eef2ff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="492" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">4</text>
+  <line x1="542" y1="72" x2="542" y2="118" stroke="#334155" stroke-width="2.5"/>
+  <rect x="548" y="76" width="88" height="38" rx="6" fill="#4f46e5"/>
+  <text x="592" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">5 強</text>
+  <rect x="640" y="76" width="88" height="38" rx="6" fill="#eef2ff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="684" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">6</text>
+
+  <text x="150" y="150" text-anchor="end" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">6/8 (3×2)</text>
+  <rect x="164" y="124" width="88" height="38" rx="6" fill="#059669"/>
+  <text x="208" y="149" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">1 強</text>
+  <rect x="256" y="124" width="88" height="38" rx="6" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="300" y="149" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">2</text>
+  <rect x="348" y="124" width="88" height="38" rx="6" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="392" y="149" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">3</text>
+  <line x1="446" y1="120" x2="446" y2="166" stroke="#334155" stroke-width="2.5"/>
+  <rect x="456" y="124" width="88" height="38" rx="6" fill="#10b981"/>
+  <text x="500" y="149" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">4 中強</text>
+  <rect x="548" y="124" width="88" height="38" rx="6" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="592" y="149" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">5</text>
+  <rect x="640" y="124" width="88" height="38" rx="6" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="684" y="149" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e2433">6</text>
+
+  <!-- 下半分：シンコペーション -->
+  <text x="40" y="198" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">② シンコペーション（4拍目の裏で半拍早く鳴らす）</text>
+
+  <!-- 拍目ラベル (8分マス 10個: 1小節8マス + 2小節目2マス, w=58px) -->
+  <text x="193" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">1</text>
+  <text x="251" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">と</text>
+  <text x="309" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">2</text>
+  <text x="367" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">と</text>
+  <text x="425" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">3</text>
+  <text x="483" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">と</text>
+  <text x="541" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">4</text>
+  <text x="599" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">と</text>
+  <text x="657" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">1</text>
+  <text x="715" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">と</text>
+
+  <!-- 普通 -->
+  <text x="150" y="253" text-anchor="end" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">普通</text>
+  <rect x="164" y="228" width="230" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="279" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">C</text>
+  <rect x="396" y="228" width="230" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="511" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">C</text>
+  <rect x="628" y="228" width="116" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="686" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#92400e">F（頭）</text>
+
+  <!-- 食い -->
+  <text x="150" y="303" text-anchor="end" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">食い</text>
+  <rect x="164" y="278" width="230" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="279" y="302" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">C</text>
+  <rect x="396" y="278" width="172" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="482" y="302" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#312e81">C</text>
+  <rect x="570" y="278" width="174" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="657" y="302" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#991b1b">F（半拍早く開始）</text>
+
+  <!-- 小節線 -->
+  <line x1="628" y1="224" x2="628" y2="320" stroke="#0f172a" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="628" y="335" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#334155">小節線</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">4パートの「音域のすみ分け」（マスキングを防ぐ配置）</text>
+
+  <!-- 4段目: 上モノ・リード -->
+  <rect x="36" y="56" width="186" height="54" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="129" y="80" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#991b1b">高い音域</text>
+  <text x="129" y="102" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#7f1d1d">C5〜C6 (72〜84)</text>
+  <rect x="234" y="56" width="530" height="54" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="499" y="89" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#991b1b">上モノ・リード・高い飾り（抜けて聞こえる特等席）</text>
+
+  <!-- 3段目: ボーカル・主旋律 -->
+  <rect x="36" y="122" width="186" height="54" rx="8" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="129" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5b21b6">中高音域</text>
+  <text x="129" y="168" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4c1d95">C4〜C5 (60〜72)</text>
+  <rect x="234" y="122" width="530" height="54" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="499" y="155" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#5b21b6">ボーカル・主旋律（伴奏を詰め込まず空ける）</text>
+
+  <!-- 2段目: コード楽器 -->
+  <rect x="36" y="188" width="186" height="54" rx="8" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>
+  <text x="129" y="212" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#065f46">中低音域</text>
+  <text x="129" y="234" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#064e3b">C3〜B3 (48〜59)</text>
+  <rect x="234" y="188" width="530" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="499" y="221" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#065f46">コード楽器の下側（あたたかい和音の土台）</text>
+
+  <!-- 境界帯: C3 (MIDI 48) -->
+  <line x1="36" y1="264" x2="178" y2="264" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="400" y="270" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#b91c1c">C3 (MIDI 48)：これより下は和音を密集させない</text>
+  <line x1="622" y1="264" x2="764" y2="264" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- 1段目: ベース・キック -->
+  <rect x="36" y="286" width="186" height="54" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="129" y="310" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e40af">低い音域</text>
+  <text x="129" y="332" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e3a8a">C1〜B2 (24〜47)</text>
+  <rect x="234" y="286" width="530" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="499" y="319" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1e40af">ベース・キック（単音でスッキリ支える）</text>
+
+  <text x="400" y="366" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">同じ高さに楽器を重ねないだけで、音がクリアに抜ける</text>
+</svg>

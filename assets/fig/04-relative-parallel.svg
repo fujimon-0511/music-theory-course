@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="34" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e2433">「平行調」と「同主調」のちがい</text>
+
+  <!-- 左カード：平行調 -->
+  <rect x="36" y="56" width="350" height="260" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+  <text x="211" y="90" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#312e81">平行調（リレーティブ）</text>
+  <text x="211" y="118" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#4f46e5">使う音のセットが同じ</text>
+
+  <rect x="58" y="138" width="306" height="42" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="211" y="165" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">C メジャー：C D E F G A B</text>
+
+  <text x="211" y="205" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#4f46e5">↕ どちらも白鍵だけ（調号なし）</text>
+
+  <rect x="58" y="218" width="306" height="42" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="211" y="245" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">A マイナー：A B C D E F G</text>
+
+  <text x="211" y="290" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#312e81">メジャー6番目＝マイナー主音</text>
+
+  <!-- 右カード：同主調 -->
+  <rect x="414" y="56" width="350" height="260" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+  <text x="589" y="90" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#065f46">同主調（パラレル）</text>
+  <text x="589" y="118" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#059669">主音（おうち）が同じ</text>
+
+  <rect x="436" y="138" width="306" height="42" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="589" y="165" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">C メジャー：C D E F G A B</text>
+
+  <text x="589" y="205" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#dc2626">↕ 3・6・7番目が半音ちがい</text>
+
+  <rect x="436" y="218" width="306" height="42" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="589" y="245" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e2433">C マイナー：C D E♭ F G A♭ B♭</text>
+
+  <text x="589" y="290" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#065f46">調号なし ↔ ♭3個（B♭ E♭ A♭）</text>
+</svg>
